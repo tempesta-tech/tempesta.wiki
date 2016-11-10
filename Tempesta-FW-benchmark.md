@@ -1,4 +1,4 @@
-The following describe the details of the Tempesta FW benchmark making it reproducible. Let us know if you find anything is missing or have issues with reproducing the results.
+The following describes the details of the Tempesta FW benchmark which makes it reproducible. Please, let us know if you find anything that is missing, or if you have issues with reproducing the results.
 
 ## Results
 
@@ -18,7 +18,7 @@ The following describe the details of the Tempesta FW benchmark making it reprod
 
 ## Hardware
 
-We use 3 servers, all of them are connected by 10Gbps links:
+We used 3 servers, all of them connected together with 10Gbps links:
 
 1. Tempesta FW server: Intex Xeon E3-1240v5 (4 cores, 8 ht), Mellanox MT26448 (10Gbps), 32GB RAM;
 
@@ -26,24 +26,24 @@ We use 3 servers, all of them are connected by 10Gbps links:
 
 3. Load generator 2: 4x Intel Xeon E5-4620v3 (40 cores, 80 ht), Intel X540-AT2 (10Gbps), 128GB RAM;
 
-Second load generator is much more powerful, so we generated traffic from the machines in 1:3 proportions (see benchmark scripts at the below).
+The second load generator is much more powerful, so we generated traffic from the machines in 1:3 proportion (see benchmark scripts below).
 
-Using 2 servers as load generators makes Tempesta's NIC distribute packets among rx queues more evenly.
+The use of 2 servers as load generators made Tempesta's NIC distribute packets among rx queues more evenly.
 
 ## Linux configurations
 
-Mellanox adapters were configured for 8 tx and rx queues:
+Mellanox adapters were configured for 8 tx and 8 rx queues:
 
         ethtool -L eth2 rx 8
         ethtool -L eth2 tx 8
 
-On all the servers setted up softirq affinities like (this example is for Load generator 2, but the similar command was used for other servers):
+SoftIRQ affinities were set up on all servers in a following manner (this example is for Load generator 2, but a similar command was used for other servers):
 
     for i in `seq 308 371`; do
 	    perl -le 'my $a = 1 << ('$i' - 308); if ($a <= 0x80000000) {printf("%x\n", $a)} else {$a = $a / 0x100000000; printf("%x,00000000\n", $a)}' > /proc/irq/$i/smp_affinity; cat /proc/irq/$i/smp_affinity;
     done
 
-And we used following sysctls:
+Also, the following sysctls  were used:
 
         sysctl -w fs.file-max=5000000
         sysctl -w vm.percpu_pagelist_fraction=8
@@ -75,7 +75,7 @@ And we used following sysctls:
 
 ## Load generation scripts
 
-Load generator 1 was running `run_benchmark1.sh`:
+The Load generator 1 was running `run_benchmark1.sh`:
 
         #!/bin/bash
         
@@ -126,7 +126,7 @@ Load generator 1 was running `run_benchmark1.sh`:
         run_simple 16 8192
         run_simple 16 8192
 
-And Load generator 2 was running `run_benchmark3.sh` which produces 3 times more load:
+And the Load generator 2 was running `run_benchmark3.sh` which produced 3 times more load:
 
         #!/bin/bash
         
@@ -177,16 +177,14 @@ And Load generator 2 was running `run_benchmark3.sh` which produces 3 times more
         run_simple 64 24576
         run_simple 64 24576
 
-The scripts are executed at the same time. The scripts executes each type of load and the best result is choosen to minimize various measurements fluctuations. E.g. if scripts return:
+The scripts were executed at the same time. The scripts executed each type of load and the best result was chosen to minimize various measurements fluctuations. E.g. if the scripts returned the results like shown below, then the resulting values were calculated as `485813.27 + 1317028.70 = 1802842`.
 
         run_benchmark1.sh         run_benchmark3.sh
         485813.27                 1317028.70
         472014.07                 1326896.74
         471848.93                 1312525.05
 
-, then resulting values is calculated as `485813.27 + 1317028.70 = 1802842`.
-
-The script results are (`run_benchmark1.sh` and `run_benchmark3.sj` correspondingly):
+The script results are (`run_benchmark1.sh` and `run_benchmark3.sh` correspondingly):
 
        Benchmarking 192.168.0.3: 32 connections
         Running 30s test @ http://192.168.0.3/
@@ -608,16 +606,16 @@ and
 
 ## Tempesta FW configuration
 
-We used Apache HTTPD as upstream server on the same machine with Tempesta FW. The server was configured with 8 byte index.html.
+We used Apache HTTPD on port 8080 as an upstream server on the same machine with Tempesta FW. The server was configured with an 8 byte index.html.
 
-Tempesta FW was configured as 
+Tempesta FW was configured as:
 
         listen 192.168.0.3:80;
         server 127.0.0.1:8080 conns_n=8;
         cache 1;
         cache_fulfill * *;
 
-We used following `.config` for the [kernel](https://github.com/tempesta-tech/linux-4.1.27-tfw):
+We used the following `.config` for the [kernel](https://github.com/tempesta-tech/linux-4.1.27-tfw):
 
         CONFIG_64BIT=y
         CONFIG_X86_64=y
