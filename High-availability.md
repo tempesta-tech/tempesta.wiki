@@ -1,6 +1,6 @@
 High available Tempesta FW cluster in a cloud (see [Clouds](https://github.com/tempesta-tech/tempesta/wiki/Clouds) Wiki page for description of using Tempesta FW in different cloud environments) or on bare metal machines can be configured using [keepalived](http://www.keepalived.org/). This doc describes cluster configuration of two machines. Each machine must run Tempesta FW and keepalived. Each keepalived instance sends periodic heartbeat messages to the second instance and run failovering process if the instance doesn't respond. It's recommended to use separate network interfaces for ingress HTTP traffic and internal keepalived (VRRP) traffic: if the cluster receives enormous ingress traffic and uses the same interfaces to process ingress traffic and VRRP, then VRRP messages can be dropped by an interfaces and keepalived won't be able to manage possible server failures.
 
-![](https://cloud.githubusercontent.com/assets/884694/23588417/5ceff3a2-01ce-11e7-95e3-bdd26a897720.png)
+![](https://cloud.githubusercontent.com/assets/884694/23590904/4eb31fe6-01f9-11e7-8c79-971dd0b8254d.png)
 
 Keepalived is usually available through standard Linux distribution packages. Use
 
@@ -17,6 +17,8 @@ If a server fails, then it must restart all required services. Thus, add keepali
         # systemctl enable keepalived
 
 Configuration files for keepalived are at the below. Note that **active-active** configuration with two *virtual (floating) IP* addresses, *VIP*s, is used. I.e. both the nodes can process traffic and each node can acquire VIP of the second node if that fails. Two VRRP instances are used for active-active mode: one instance is configured as master at the first node and as backup at the second node and the second instance is configured as backup at the first node and as master at the second one. You can use only one instance for **active-passive** configuration.
+
+The doc doesn't describe keepalived configuration options. However, you can find good description of them from the [user guide](http://www.keepalived.org/pdf/UserGuide.pdf) (the Web site says that it's deprecated, but it's still provides bunch of useful information) or `keepalived.conf(5)` man page. Also Internet has a lot of blog posts about keepalived configuration for various use cases.
 
 The first node configuration:
 
