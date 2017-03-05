@@ -37,7 +37,7 @@ The first node configuration:
                 192.168.100.5
             }
             virtual_ipaddress {
-                172.16.0.50/24 dev eth1
+                172.16.0.5/24 dev eth1
             }
             track_script {
                 chk_tfw
@@ -110,3 +110,43 @@ The second node configuration looks the similar, except assigning master and bac
             }
         }
 
+Now, let's restart keepalived and ensure that the VIP appears the the first node:
+
+        # systemctl restart keepalived
+        # ip addr show dev eth1
+        2: eth1: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP qlen 1000
+            link/ether 52:54:00:12:34:56 brd ff:ff:ff:ff:ff:ff
+            inet 172.16.0.1/24 brd 172.16.0.255 scope global eth1
+               valid_lft forever preferred_lft forever
+            inet 172.16.0.5/24 scope global secondary eth1
+               valid_lft forever preferred_lft forever
+            inet6 fe80::5054:ff:fe12:3456/64 scope link 
+               valid_lft forever preferred_lft forever
+
+If we stop Tempesta FW at the second node, then we'll see following in `/var/log/messages`:
+
+        Mar  5 23:04:38 localhost Keepalived_vrrp[15199]: VRRP_Instance(TFW_2) Transition to MASTER STATE
+        Mar  5 23:04:39 localhost Keepalived_vrrp[15199]: VRRP_Instance(TFW_2) Entering MASTER STATE
+        Mar  5 23:04:39 localhost Keepalived_vrrp[15199]: VRRP_Instance(TFW_2) setting protocol VIPs.
+        Mar  5 23:04:39 localhost Keepalived_vrrp[15199]: VRRP_Instance(TFW_2) Sending gratuitous ARPs on eth1 for 172.16.0.6
+        Mar  5 23:04:39 localhost avahi-daemon[662]: Registering new address record for 192.168.100.60 on eth1.IPv4.
+        Mar  5 23:04:39 localhost Keepalived_healthcheckers[15198]: Netlink reflector reports IP 192.168.100.60 added
+        Mar  5 23:04:44 localhost Keepalived_vrrp[15199]: VRRP_Instance(TFW_2) Sending gratuitous ARPs on eth1 for 172.16.0.6
+
+The second VIP appears at the interface:
+
+        # ip addr show dev eth1
+        2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP qlen 1000
+            link/ether 52:54:00:12:34:56 brd ff:ff:ff:ff:ff:ff
+            inet 172.16.0.1/24 brd 192.168.100.255 scope global eth1
+               valid_lft forever preferred_lft forever
+            inet 172.16.0.5/24 scope global secondary eth1
+               valid_lft forever preferred_lft forever
+            inet 172.16.0.6/24 scope global secondary eth1
+               valid_lft forever preferred_lft forever
+            inet6 fe80::5054:ff:fe12:3456/64 scope link 
+               valid_lft forever preferred_lft forever
+
+If you restart or just switch of the second node, you'll see the same.
+
+You can send an HTTP request to either `172.16.0.5` or `172.16.0.6` and always received response from your Tempesta FW cluster. You can stop any of the nodes for maintenance and do not care about your site availability, keepalived cares about it.
