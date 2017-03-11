@@ -1,6 +1,6 @@
 High available Tempesta FW cluster in a cloud (see [Clouds](https://github.com/tempesta-tech/tempesta/wiki/Clouds) Wiki page for description of using Tempesta FW in different cloud environments) or on bare metal machines can be configured using [keepalived](http://www.keepalived.org/). This doc describes cluster configuration of two machines. Each machine must run Tempesta FW and keepalived. Each keepalived instance sends periodic heartbeat messages to the second instance and run failovering process if the instance doesn't respond. It's recommended to use separate network interfaces for ingress HTTP traffic and internal keepalived (VRRP) traffic: if the cluster receives enormous ingress traffic and uses the same interfaces to process ingress traffic and VRRP, then VRRP messages can be dropped by an interfaces and keepalived won't be able to manage possible server failures.
 
-![](https://cloud.githubusercontent.com/assets/884694/23590904/4eb31fe6-01f9-11e7-8c79-971dd0b8254d.png)
+![](tfw_ha.png)
 
 Keepalived is usually available through standard Linux distribution packages. Use
 

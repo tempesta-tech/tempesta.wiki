@@ -19,6 +19,8 @@ Tempesta FW can be deployed in either a private cloud or a public cloud using
 hardware virtualization. In private cloud you can deply Tempesta FW at the host
 system, so that it will accelerate and protect Web applications runing in VMs.
 
+![](prvt_cloud.png)
+
 # Paravirtualization
 
 # Containers
