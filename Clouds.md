@@ -8,9 +8,12 @@ environments.
 # Hardware virtualization
 
 Examples of hardware virtualization are
-[KVM](https://www.linux-kvm.org/page/Main_Page) and XEN in HVM mode. A guest
-operating system isn't aware about vertualized environment, so the case is the
-most straightforward to deploy and use.
+[KVM](https://www.linux-kvm.org/page/Main_Page) and Xen in HVM mode.
+[Amazon EC2](https://aws.amazon.com/ec2/) uses
+this type of virtualization for
+[HVM AMIs](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/virtualization_types.html).
+A guest operating system isn't aware about vertualized environment, so the case
+is the most straightforward to deploy and use.
 In fact [QEMU](http://www.qemu-project.org/) is the most used virtualization by
 our development team. Since guest OS kernel is totally isolated from the host,
 hardware virtualization provides the most reliability and security at the cost
@@ -33,6 +36,12 @@ scenario in private cloud as well.
 
 ![](pub_cloud.png)
 
+*Note:* Tempesta FW [requires](https://github.com/tempesta-tech/tempesta#prerequisites)
+SSE 4.2 and AVX2, so ensure that the public cloud instance is running on top of
+appropriate hardware. Amazon EC2 uses different hardware depending on an
+instance type, the instance types and their hardware can be found
+[here](https://aws.amazon.com/ec2/instance-types/).
+
 ## Migration
 
 A KVM virtual machine with running Tempesta FW can be migrated to other host
@@ -43,5 +52,35 @@ information.
 
 # Paravirtualization
 
+Probably the most famous example of paravirtualization is
+[Xen](https://xenproject.org/). [Amazon EC2](https://aws.amazon.com/ec2/) uses
+this type of virtualization for
+[PV AMIs](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/virtualization_types.html).
+
+Technically you can use Tempesta FW in paravirtualized environment, either at
+domU or dom0 layer in terms of Xen, just the same way as for hardware
+virtualization case.
+However, [Paravirtualization](https://en.wikipedia.org/wiki/Paravirtualization)
+requires OS kernel awareness about running in paravirtualized environment.
+
+## Amazon EC2 PV AMI
+
+To run Tempesta FW in Amazon EC2 PV instance, you need
+[to build Tempesta FW's kernel](https://github.com/tempesta-tech/tempesta#build)
+according to
+[Xen's kernel config](https://wiki.xenproject.org/wiki/Mainline_Linux_Kernel_Configs).
+Please use following
+[guide](docs.aws.amazon.com/AWSEC2/latest/UserGuide/UserProvidedKernels.html#Paravirtual_instances)
+to load the Xen guest kernel with Tempesta FW support in Amazon EC2 PV AMI.
+
 
 # Containers
+
+The popular examples of container virtualization are
+[LXC (Linux Containers)](https://linuxcontainers.org/),
+[OpenVZ](https://openvz.org/) and its commerical variant
+[Virtuozzo](https://virtuozzo.com/).
+
+All guest containers and the host system share the same Linux kernel,
+so Tempesta FW must be installed on the host system.
+
