@@ -1,0 +1,125 @@
+Instructions below are describes compilation from sources on Debian Stretch
+(Debian 9), which is the only officially supported GNU/Linux distribution for
+the moment. But with a bit of changes the instructions can be applied to other
+distributions.
+
+# Build requirements
+
+* GNU Make 3.82 or higher;
+* GCC and G++ compilers of versions 4.8 or higher;
+* Boost library of version 1.53 or higher.
+
+
+# Compiling the patched Kernel
+
+## Install build dependencies
+
+The easiest way to install all the build dependencies for the Linux kernel is
+to use information from sources repository. Add the next line to 
+`/etc/apt/sources.list`:
+```sh
+deb-src http://ftp.debian.org/debian stretch main
+```
+
+Then all the build dependencies can be simply installed with single command:
+```sh
+apt-get update
+apt-get build-dep linux
+```
+
+## Obtain kernel sources
+
+Get Linux kernel 4.8.15 with Tempesta-Tech patches:
+```sh
+git clone https://github.com/tempesta-tech/linux-4.8.15-tfw
+```
+
+Or apply [the patch set](https://github.com/tempesta-tech/tempesta/blob/master/linux-4.8.15.patch)
+to 4.8.15 kernel sources.
+
+## Configure Kernel
+
+Before build Linux Kernel must be configured. Recommended way is to reuse
+current kernel's configuration with TempestaFw-specific changes. The next
+options must be switched on:
+
+* CONFIG\_SLUB
+* CONFIG\_SECURITY
+* CONFIG\_SECURITY\_NETWORK
+* CONFIG\_SECURITY\_TEMPESTA
+* CONFIG\_DEFAULT\_SECURITY\_TEMPESTA
+* CONFIG\_DEFAULT\_SECURITY="tempesta"
+
+Ensure that the kernel tree is absolutely clean:
+```sh
+cd <path-to-tempesta-patched-kernel>
+make clean && make mrproper
+```
+
+Copy current kernel's configuration:
+```sh
+cp /boot/config-$(uname -r) .config
+```
+
+Update the configuration to suit the sources, this will interactively ask about
+the differences:
+```sh
+make oldconfig
+```
+
+Use ncurses or gui tool to configure the kernel and switch on options required
+for TempestaFW. Run any of the next commands:
+```sh
+make menuconfig
+make nconfig
+make xconfig
+make gconfig
+```
+
+## Compile and install Kernel
+
+The recommended way is to compile the kernel and prepare packages to be
+installed via package manager:
+```sh
+make deb-pkg -j$(nproc)
+dpkg -i ../linux-headers-* ../linux-image-*
+```
+
+Traditional way is to compile the kernel and manually install modules and
+kernel image:
+```sh
+make -j$(nproc)
+make modules_install
+make install
+```
+
+# Compiling TempestaFW
+
+## Install build dependencies
+
+Install build dependencies by calling the next command:
+```sh
+apt-get install build-essential libboost-dev libboost-program-options-dev
+```
+
+## Obtain sources
+
+Get TempestaFW from Github repository:
+```sh
+git clone https://github.com/tempesta-tech/tempesta
+cd tempesta
+```
+
+## Compile TempestaFW
+
+TempestaFW is out-of-tree kernel module. It is recommended to reboot into
+Tempesta's patched kernel and install kernel headers before building the module.
+Simply run `make` to prepare the module:
+```sh
+make
+```
+
+It is also possible to build the module against target kernel sources directory:
+```sh
+make -C <path-to-kernel> M=<path to module>
+```
