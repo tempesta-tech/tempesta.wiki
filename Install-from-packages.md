@@ -14,7 +14,8 @@ crash. It is highly recommended to enable `kdump` during install of
 
 Installer script allows to install latest TempestaFW release by single command.
 It installs all the required packages, downloads latest TempestaFW and patched
-kernel releases and installs them.
+kernel releases (~50MB) to the working directory into `tfw_downloads` directory
+and installs them.
 
 Run the next commands to automatically install or update TempestaFW:
 ```sh
