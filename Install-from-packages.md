@@ -3,6 +3,13 @@ moment. Prebuilt packages are available for both patched kernel and TempestaFW.
 Kernel package is build with patches from Debian maintainers and kernel
 configuration.
 
+Since TempestaFW is implemented as in-kernel module and it is under development,
+issues in it can affect stability of the kernel and may lead to a kernel
+crush. As a solution `kdump` is set as dependency for TempestaFW. It allows to
+save crash dump information to `/var/crash/%Date%` and reboot system after the
+crash. It is highly recommended to enable `kdump` during install of 
+`kdump-tools` package. `kdump` requires system reboot after installation.
+
 # Using Installer script
 
 Installer script allows to install latest TempestaFW release by single command.
@@ -58,13 +65,6 @@ TepmestaFW is available as a
 That allow to recompile TempestaFW once kernel was updated and support both
 AVX2 capable and not-capable machines with single package, but require to have
 compile-time dependencies.
-
-Since TempestaFW is implemented as in-kernel module and it is under development,
-issues in it can affect stability of the kernel and may lead to a kernel
-crush. As a solution `kdump` is set as dependency for TempestaFW. It allows to
-save crash dump information to `/var/crash/%Date%` and reboot system after the
-crash. It is highly recommended to enable `kdump` during install of 
-`kdump-tools` package. `kdump` requires system reboot after installation.
 
 First, install TempestaFW package dependencies. This step can be skipped
 if `gdebi` is used to install packages from `.deb` files, since it
