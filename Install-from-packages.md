@@ -3,7 +3,30 @@ moment. Prebuilt packages are available for both patched kernel and TempestaFW.
 Kernel package is build with patches from Debian maintainers and kernel
 configuration.
 
-# Install patched Kernel
+# Using Installer script
+
+Installer script allows to install latest TempestaFW release by single command.
+It installs all the required packages, downloads latest TempestaFW and patched
+kernel releases and installs them.
+
+Run the next commands to automatically install or update TempestaFW:
+```sh
+wget https://raw.github.com/tempesta-tech/tempesta/ik-dw-script/pkg/scripts/tempesta_installer.sh
+chmod +x tempesta_installer.sh
+sudo ./tempesta_installer.sh --install
+```
+
+The same script can be used to remove TempestaFW. `--remove` option will hold
+configuration file on server, while `--purge` completely removes TempestaFW and
+all configuration files:
+```sh
+sudo ./tempesta_installer.sh --remove
+sudo ./tempesta_installer.sh --purge
+```
+
+# Manual installation of prebuilt packages
+
+## Install patched Kernel
 
 Download Debian packages from
 [the patched kernel repository releases page](https://github.com/tempesta-tech/linux-4.8.15-tfw/releases).
@@ -25,7 +48,7 @@ dpkg -i <package-file>
 Refer to [Install from Sources section](https://github.com/tempesta-tech/tempesta/wiki/Install-from-Sources)
 to compile and install custom kernel.
 
-# Install TempestaFW
+## Install TempestaFW
 
 TepmestaFW is available as a
 [DKMS](https://en.wikipedia.org/wiki/Dynamic_Kernel_Module_Support) module from
@@ -41,15 +64,40 @@ save crash dump information to `/var/crash/%Date%` and reboot system after the
 crash. It is highly recommended to enable `kdump` during install of 
 `kdump-tools` package. `kdump` requires system reboot after installation.
 
-Install TempestaFW package dependencies and the package itself:
+First, install TempestaFW package dependencies. This step can be skipped
+if `gdebi` is used to install packages from `.deb` files, since it
+can download required packages automatically.
 ```sh
 apt-get install dkms libboost-dev libboost-program-options-dev kdump-tools
+```
+Configure DKMS to build installed modules against all kernels, not only
+the running one. Append line below to `/etc/dkms/framework.conf`:
+```sh
+autoinstall_all_kernels="yes"
+```
+Finally, install TempestaFW:
+
+```sh
 dpkg -i tempesta-fw-dkms*
 ```
-
 Once package is installed it will be build against all supported kernels.
+Installation of a new version of TempestaFW package will not stop or reload
+running TempestaFW instance. Manual restart is required.
 
-Package provides systemd unit files for convenient management of TempestaFW.
+
+# Running TempestaFW
+
+First, reboot to tempesta-patched kernel. You may want to set the
+patched kernel [as default](https://wiki.debian.org/GrubReboot).
+
+Then, edit TempestaFW configuration file:
+```sh
+sudo vim /etc/tempesta_fw.conf
+```
+More information about configuration is available in 
+[Readme](https://github.com/tempesta-tech/tempesta/blob/master/README.md).
+
+Finally, systemd unit files can be used for convenient management of TempestaFW.
 To start and stop TempestaFW use the next commands:
 ```sh
 systemctl start tempesta-fw.service
@@ -61,6 +109,3 @@ To add or remove TempestaFW from bootup process, use:
 systemctl enable tempesta-fw.service
 systemctl disable tempesta-fw.service
 ```
-
-Installation of a new version of TempestaFW package will not stop or reload
-running TempestaFW instance. Manual restart is required.
