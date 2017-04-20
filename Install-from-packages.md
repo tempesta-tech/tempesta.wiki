@@ -23,6 +23,8 @@ all configuration files:
 sudo ./tempesta_installer.sh --remove
 sudo ./tempesta_installer.sh --purge
 ```
+See section [Running TempestaFW](running-tempestafw) for further instructions.
+
 
 # Manual installation of prebuilt packages
 
