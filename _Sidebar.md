@@ -1,4 +1,4 @@
-# Table of Contents
+# Contents
 * [Requirements](https://github.com/tempesta-tech/tempesta/wiki/Requirements)
 * Installation
     * [From packages](https://github.com/tempesta-tech/tempesta/wiki/Install-from-packages)
