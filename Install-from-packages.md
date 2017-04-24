@@ -19,7 +19,7 @@ and installs them.
 
 Run the next commands to automatically install or update TempestaFW:
 ```sh
-wget https://raw.github.com/tempesta-tech/tempesta/ik-dw-script/pkg/scripts/tempesta_installer.sh
+wget https://raw.githubusercontent.com/tempesta-tech/tempesta/master/pkg/scripts/tempesta_installer.sh
 chmod +x tempesta_installer.sh
 sudo ./tempesta_installer.sh --install
 ```
