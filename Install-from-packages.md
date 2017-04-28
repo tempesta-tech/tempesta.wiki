@@ -24,6 +24,12 @@ chmod +x tempesta_installer.sh
 sudo ./tempesta_installer.sh --install
 ```
 
+Once installation is completed reboot to a freshly installed kernel is required.
+Choose entry `Debian GNU/Linux, with Linux 4.8.0-tempesta-amd64` in 
+`Advanced options for Debian GNU/Linux` submenu to load the patched kernel.
+See section [Running TempestaFW](#running-tempestafw) for further instructions.
+
+
 The same script can be used to remove TempestaFW. `--remove` option will hold
 configuration file on server, while `--purge` completely removes TempestaFW and
 all configuration files:
@@ -31,7 +37,6 @@ all configuration files:
 sudo ./tempesta_installer.sh --remove
 sudo ./tempesta_installer.sh --purge
 ```
-See section [Running TempestaFW](#running-tempestafw) for further instructions.
 
 
 # Manual installation of prebuilt packages
