@@ -1,24 +1,26 @@
-If you're developing or debugging Tempesta's code (thanks for that by the way!), then you need to make several steps to simplify the process or even save your VM in cloud. Tempesta FW is a Linux kernel extension, so the below are typical steps helping in Linux kernel development and debugging.
+If you're developing or debugging Tempesta's code (thanks for that by the way!), then you need to make several steps to simplify the process or even save your VM in a cloud. Tempesta FW is a Linux kernel extension, so the below are typical steps helping in Linux kernel development and debugging.
 
 # Automatic reboot to safe kernel
 
-If a kernel crash occurs, then the system may hang, so it has sense to setup automatic reboot. Normally your Linux should reboot automatically on kernel panic. You can check it by
+If a kernel crash occurs, then the system may hang, so it has a sense to setup automatic reboot. Normally your Linux should reboot automatically on kernel panic. You can check it by
 
         # cat /proc/sys/kernel/panic
         1
 
-`1` means 1 second before reboot on system panic. You can access and set the setting by sysctl `kernel.panic`. Next you can emulate the panic by
+`1` means 1 second before reboot on system panic. You can access and set the setting by sysctl `kernel.panic`. Next, you can emulate the panic by
 
         # echo c > /proc/sysrq-trigger
 
 and see that the system reboots in 10 seconds. One more important setting is sysctl `kernel.panic_on_oops` (you can find it also in `/proc/sys/kernel/panic_on_oops`). Usually it's set to `1`, i.e. reboot on any kernel fault ("Oops") occurred. Setting this isn't necessary, but you may prefer to use it.
 
-Next, you need to reboot to *testing* kernel, but make the system reboot automatically to *safe* kernel if the first one occasionally crashes. You can do this using
+Next, you need to reboot to *testing* kernel but make the system reboot automatically to *safe* kernel if the first one occasionally crashes. You can do this using
 
         GRUB_DEFAULT=saved
         GRUB_CMDLINE_LINUX_DEFAULT="panic=1"
 
-in `/etc/default/grub`. The settings allow you to set a kernel as *safe*, i.e. booted by default, and add kernel parameter to reboot automatically in 1 second after panic. The kernel parameter automatically sets `kernel.panic` sysctl.
+in `/etc/default/grub`. The settings allow you to set a kernel as *safe*, i.e. booted by default, and add the kernel parameter to reboot automatically in 1 second after panic. The kernel parameter automatically sets `kernel.panic` sysctl. To apply the changes run
+
+        # grub2-mkconfig -o /boot/grub2/grub.cfg
 
 Now let's list all installed kernels in the system (for GRUB2 in CentOS/RHEL 7.x):
 
