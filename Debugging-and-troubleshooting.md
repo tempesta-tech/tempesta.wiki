@@ -1,0 +1,45 @@
+If you're developing or debugging Tempesta's code (thanks for that by the way!), then you need to make several steps to simplify the process or even save your VM in cloud. Tempesta FW is a Linux kernel extension, so the below are typical steps helping in Linux kernel development and debugging.
+
+# Automatic reboot to safe kernel
+
+If a kernel crash occurs, then the system may hang, so it has sense to setup automatic reboot. Normally your Linux should reboot automatically on kernel panic. You can check it by
+
+        # cat /proc/sys/kernel/panic
+        1
+
+`1` means 1 second before reboot on system panic. You can access and set the setting by sysctl `kernel.panic`. Next you can emulate the panic by
+
+        # echo c > /proc/sysrq-trigger
+
+and see that the system reboots in 10 seconds. One more important setting is sysctl `kernel.panic_on_oops` (you can find it also in `/proc/sys/kernel/panic_on_oops`). Usually it's set to `1`, i.e. reboot on any kernel fault ("Oops") occurred. Setting this isn't necessary, but you may prefer to use it.
+
+Next, you need to reboot to *testing* kernel, but make the system reboot automatically to *safe* kernel if the first one occasionally crashes. You can do this using
+
+        GRUB_DEFAULT=saved
+        GRUB_CMDLINE_LINUX_DEFAULT="panic=1"
+
+in `/etc/default/grub`. The settings allow you to set a kernel as *safe*, i.e. booted by default, and add kernel parameter to reboot automatically in 1 second after panic. The kernel parameter automatically sets `kernel.panic` sysctl.
+
+Now let's list all installed kernels in the system (for GRUB2 in CentOS/RHEL 7.x):
+
+        # grep '^menuentry' /boot/grub2/grub.cfg 
+        menuentry 'CentOS Linux (4.8.15-tfw) 7 (Core)' --class centos --class gnu-linux --class gnu --class os --unrestricted $menuentry_id_option 'gnulinux-4.8.15-tfw-advanced-3b2c9f44-81ab-4581-b94a-9c95754a3fd8' {
+        menuentry 'CentOS Linux (4.1.27+) 7 (Core)' --class centos --class gnu-linux --class gnu --class os --unrestricted $menuentry_id_option 'gnulinux-4.1.27+-advanced-3b2c9f44-81ab-4581-b94a-9c95754a3fd8' {
+        menuentry 'CentOS Linux (3.10.0-123.el7.x86_64) 7 (Core)' --class centos --class gnu-linux --class gnu --class os --unrestricted $menuentry_id_option 'gnulinux-3.10.0-123.el7.x86_64-advanced-3b2c9f44-81ab-4581-b94a-9c95754a3fd8' {
+        menuentry 'CentOS Linux (0-rescue-c582b0f7976e47fb9beaa84df9af1a3a) 7 (Core)' --class centos --class gnu-linux --class gnu --class os --unrestricted $menuentry_id_option 'gnulinux-0-rescue-c582b0f7976e47fb9beaa84df9af1a3a-advanced-3b2c9f44-81ab-4581-b94a-9c95754a3fd8' {
+
+We can choose the first kernel as *testing* and the second one as *safe*:
+
+        # grub2-set-default 'CentOS Linux (4.1.27+) 7 (Core)'
+        # grub2-reboot 'CentOS Linux (4.8.15-tfw) 7 (Core)'
+
+After the system reboot it will boot into 4.8.15-tfw kernel, but if it fails it will automatically reboot to 4.1.27+ kernel.
+
+
+# Crash dumps
+
+It might be useful to setup automatic storing kernel crash dumps. Please explore these links for setting it up:
+
+* http://people.redhat.com/anderson/crash_whitepaper/
+* https://www.kernel.org/doc/Documentation/kdump/kdump.txt
+* http://www.dedoimedo.com/computers/crash-book.html
