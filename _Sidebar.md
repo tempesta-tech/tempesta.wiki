@@ -8,3 +8,4 @@
     * [High availability](https://github.com/tempesta-tech/tempesta/wiki/High-availability)
 * [HTTP cache performance](https://github.com/tempesta-tech/tempesta/wiki/HTTP-cache-performance)
 * [Report issues and send patches](https://github.com/tempesta-tech/tempesta/wiki/Report-issues-and-send-patches)
+* [Debugging and troubleshooting](https://github.com/tempesta-tech/tempesta/wiki/Debugging-and-troubleshooting)
