@@ -22,7 +22,11 @@ in `/etc/default/grub`. The settings allow you to set a kernel as *safe*, i.e. b
 
         # grub2-mkconfig -o /boot/grub2/grub.cfg
 
-Now let's list all installed kernels in the system (for GRUB2 in CentOS/RHEL 7.x):
+for CentOS or RHEL and
+
+       # update-grub
+
+for Debian or Ubuntu. Now let's list all installed kernels in the system (for GRUB2 in CentOS/RHEL 7.x):
 
         # grep '^menuentry' /boot/grub2/grub.cfg 
         menuentry 'CentOS Linux (4.8.15-tfw) 7 (Core)' --class centos --class gnu-linux --class gnu --class os --unrestricted $menuentry_id_option 'gnulinux-4.8.15-tfw-advanced-3b2c9f44-81ab-4581-b94a-9c95754a3fd8' {
@@ -30,12 +34,26 @@ Now let's list all installed kernels in the system (for GRUB2 in CentOS/RHEL 7.x
         menuentry 'CentOS Linux (3.10.0-123.el7.x86_64) 7 (Core)' --class centos --class gnu-linux --class gnu --class os --unrestricted $menuentry_id_option 'gnulinux-3.10.0-123.el7.x86_64-advanced-3b2c9f44-81ab-4581-b94a-9c95754a3fd8' {
         menuentry 'CentOS Linux (0-rescue-c582b0f7976e47fb9beaa84df9af1a3a) 7 (Core)' --class centos --class gnu-linux --class gnu --class os --unrestricted $menuentry_id_option 'gnulinux-0-rescue-c582b0f7976e47fb9beaa84df9af1a3a-advanced-3b2c9f44-81ab-4581-b94a-9c95754a3fd8' {
 
-We can choose the first kernel as *testing* and the second one as *safe*:
+In Debian or Ubuntu you'll see something like:
+
+        # grep 'menuentry\>' /boot/grub/grub.cfg
+        menuentry 'Ubuntu' --class ubuntu --class gnu-linux --class gnu --class os $menuentry_id_option 'gnulinux-simple-cfda0544-9803-41e7-badb-43563085ff3a' {
+	        menuentry 'Ubuntu, with Linux 4.8.15+' --class ubuntu --class gnu-linux --class gnu --class os $menuentry_id_option 'gnulinux-4.8.15+-advanced-cfda0544-9803-41e7-badb-43563085ff3a' {
+        	menuentry 'Ubuntu, with Linux 4.8.15+ (recovery mode)' --class ubuntu --class gnu-linux --class gnu --class os $menuentry_id_option 'gnulinux-4.8.15+-recovery-cfda0544-9803-41e7-badb-43563085ff3a' {
+	        menuentry 'Ubuntu, with Linux 4.4.0-75-generic' --class ubuntu --class gnu-linux --class gnu --class os $menuentry_id_option 'gnulinux-4.4.0-75-generic-advanced-cfda0544-9803-41e7-badb-43563085ff3a' {
+        	menuentry 'Ubuntu, with Linux 4.4.0-75-generic (recovery mode)' --class ubuntu --class gnu-linux --class gnu --class os $menuentry_id_option 'gnulinux-4.4.0-75-generic-recovery-cfda0544-9803-41e7-badb-43563085ff3a' {
+	        menuentry 'Ubuntu, with Linux 4.4.0-45-generic' --class ubuntu --class gnu-linux --class gnu --class os $menuentry_id_option 'gnulinux-4.4.0-45-generic-advanced-cfda0544-9803-41e7-badb-43563085ff3a' {
+        	menuentry 'Ubuntu, with Linux 4.4.0-45-generic (recovery mode)' --class ubuntu --class gnu-linux --class gnu --class os $menuentry_id_option 'gnulinux-4.4.0-45-generic-recovery-cfda0544-9803-41e7-badb-43563085ff3a' {
+
+I.e. the new kernel is listed in *submenu*. However, we still can use the same tools to set default and next booted kernels as for RHEL-based distros. We can choose the first kernel as *testing* and the second one as *safe*:
 
         # grub2-set-default 'CentOS Linux (4.1.27+) 7 (Core)'
         # grub2-reboot 'CentOS Linux (4.8.15-tfw) 7 (Core)'
 
-After the system reboot it will boot into 4.8.15-tfw kernel, but if it fails it will automatically reboot to 4.1.27+ kernel.
+After the system reboot it will boot into 4.8.15-tfw kernel, but if it fails it will automatically reboot to 4.1.27+ kernel. In Debian-based distros you can do the same:
+
+       # grub-set-default 'Ubuntu, with Linux 4.4.0-75-generic'
+       # grub-reboot 'Ubuntu, with Linux 4.8.15+'
 
 
 # Crash dumps
