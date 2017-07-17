@@ -3,6 +3,8 @@
 * Installation
     * [From packages](https://github.com/tempesta-tech/tempesta/wiki/Install-from-packages)
     * [From Sources](https://github.com/tempesta-tech/tempesta/wiki/Install-from-Sources)
+* Configuration
+    * [Configure backend servers](https://github.com/tempesta-tech/tempesta/wiki/Configure-backend-servers)
 * Use cases
     * [Clouds](https://github.com/tempesta-tech/tempesta/wiki/Clouds)
     * [High availability](https://github.com/tempesta-tech/tempesta/wiki/High-availability)
