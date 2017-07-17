@@ -29,13 +29,13 @@ apt-get build-dep linux
 
 ## Obtain kernel sources
 
-Get Linux kernel 4.8.15 with Tempesta-Tech patches:
+Get Linux kernel 4.9.35 with Tempesta-Tech patches:
 ```sh
-git clone https://github.com/tempesta-tech/linux-4.8.15-tfw
+git clone https://github.com/tempesta-tech/linux-4.9.35-tfw
 ```
 
-Or apply [the patch set](https://github.com/tempesta-tech/tempesta/blob/master/linux-4.8.15.patch)
-to 4.8.15 kernel sources.
+Or apply [the patch set](https://github.com/tempesta-tech/tempesta/blob/master/linux-4.9.35.patch)
+to 4.9.35 kernel sources.
 
 ## Configure Kernel
 

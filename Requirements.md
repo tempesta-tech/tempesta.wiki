@@ -8,11 +8,11 @@
 * **RSS** capable network adapter;
 * Filesystem with `fallocate(2)` system call (e.g. **ext4**, **btrfs** or 
   **xfs**);
-* Linux Kernel 4.8.15 with TempestaFW patches. Required patches are small
+* Linux Kernel 4.9.35 with TempestaFW patches. Required patches are small
   and can be found in 
-  [TempestaFW Github repository](https://github.com/tempesta-tech/tempesta/blob/master/linux-4.8.15.patch).
+  [TempestaFW Github repository](https://github.com/tempesta-tech/tempesta/blob/master/linux-4.9.35.patch).
   Alternatively kernel sources with the patches applied are available in
-  [the separate repository](https://github.com/tempesta-tech/linux-4.8.15-tfw).
+  [the separate repository](https://github.com/tempesta-tech/linux-4.9.35-tfw).
 
 Currently Debian Stretch is the only officially supported GNU/Linux distribution.
 
