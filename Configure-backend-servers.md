@@ -37,3 +37,13 @@ http {
 
 ...
 ```
+
+# Request Timeout
+
+Some HTTP servers can send 408 (Request Timeout) responses if a client doesn't send a request for long time. Since Tempesta FW establishes persistent connections with a backend server, the server can generate such responses, so you can find many records like the blow in your access log:
+
+        127.0.0.1 - - [22/Jul/2017:18:03:31 +0300] "-" 408 0 "-" "-"
+
+It's recommended to disable request timeouts on a backend server side. For Apache HTTPD you can do this with following configuration option (read the [official documentation](https://httpd.apache.org/docs/2.4/mod/mod_reqtimeout.html) for details):
+
+        RequestReadTimeout header=0 body=0
