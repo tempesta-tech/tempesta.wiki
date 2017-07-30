@@ -18,7 +18,7 @@ We use standard [Git branching workflow](https://git-scm.com/book/en/v2/Git-Bran
 
 Every feature or bug fix must be developed in designated developer's branch. We name developer branches like `ak-47` or `ak-tdb` where `ak` are initials of a developer and `47` or `tdb` is the issue number or name if it's not in github issues yet. When the work is done a pull request from the branch is created and published for a review. At least 2 other developers must agree with the change. When the pull request is approved, the developer merges it into the **develop** branch.
 
-The **develop** branch must be continuously tested on the hardware testbed and in Amazon cloud for performance and stability tests. When all the tests are passed and the code state is considered stable, changes from the **develop** branch are merged int the **master** branch, which is supposed as current [alpha version](https://en.wikipedia.org/wiki/Software_release_life_cycle#Alpha) available for external testing.
+The **develop** branch must be continuously tested on the hardware testbed and in Amazon cloud for performance and stability tests. It's supposed as [alpha version](https://en.wikipedia.org/wiki/Software_release_life_cycle#Alpha). When all the tests are passed and the code state is considered stable, changes from the **develop** branch are merged int the **master** branch, which is supposed as current [release candidate](https://en.wikipedia.org/wiki/Software_release_life_cycle#Release_candidate) available for external testing. Consequently, all bugs found in **master** branch gets the **crucial** label and must be fixed ASAP.
 
 Bug fixes from the **develop** branch can be merged to [release branches](https://github.com/tempesta-tech/tempesta/wiki/Development-Guidelines#releases) as well. Basically, bug fixes must be applied to all supported releases (not reached end of life (EoL) state).
 
@@ -45,7 +45,7 @@ Tests automation is used as much as possible, but cases, which can not be or too
 
 # Releases
 
-Each [release (or GA)](https://en.wikipedia.org/wiki/Software_release_life_cycle#General_availability_.28GA.29) and [release candidate](https://en.wikipedia.org/wiki/Software_release_life_cycle#Release_candidate) must be tagged in master, e.g.
+Each [release (or GA)](https://en.wikipedia.org/wiki/Software_release_life_cycle#General_availability_.28GA.29) must be tagged in master, e.g.
 
         $ git tag
         0.5.0-pre7
