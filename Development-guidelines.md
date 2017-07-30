@@ -34,6 +34,8 @@ Unit and functional tests must be successfully executed by a developer before pu
 
 You can read more about functional tests in the [README](https://github.com/tempesta-tech/tempesta/tree/master/tempesta_fw/t/functional#functional-tests-for-tempestafw).
 
+A developer must create a new test or an appropriate issue for the test for each bug fix, which wasn't found by the testing system, or a new feature.
+
 ## Continuous integration (CI)
 
 **TODO** this is subject for https://github.com/tempesta-tech/tempesta/issues/484
