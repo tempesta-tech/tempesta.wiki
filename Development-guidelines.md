@@ -38,9 +38,7 @@ You can read more about functional tests in the [README](https://github.com/temp
 
 **TODO** this is subject for https://github.com/tempesta-tech/tempesta/issues/484
 
-## Manual testing
-
-Tests automation is used as much as possible, but cases, which can not be or too hard to be covered by automated tests, must be tested manually. A test plan document must be developed for each such test case. The tests are mandatory to execute to reach [GA](https://en.wikipedia.org/wiki/Software_release_life_cycle#General_availability_.28GA.29).
+To avoid bottlenecks in the continuous delivery (DI) pipeline all the tests must be automated. The main difference between functional tests and CI tests is that origins can require complex environment setups (e.g. managing cluster nodes), longer time to run (e.g. tests for memory leaks) and powerful hardware (e.g. for performance testing).
 
 
 # Releases
@@ -52,7 +50,14 @@ Each [release (or GA)](https://en.wikipedia.org/wiki/Software_release_life_cycle
 
 Each release, e.g. 0.5.0, must have its own branch named by first two digits, e.g. **0.5**. Bugfixes (i.e. versions 0.5.1, 0.5.2 etc.) must be fixated in the branches as tags.
 
-Each release (e.g. 0.5 aka 0.5.0) and patch of a release (e.g. 0.5.1) must be issued as a set of operating system packages.
+Each release (e.g. 0.5 aka 0.5.0) and a patch of a release (e.g. 0.5.1) must be issued as a set of operating system packages.
+
+
+# Continuous delivery (CD)
+
+The **master** branch is assumed to provide new functionality to users on a continuous basis, while release branches provide _stable_ versions ready for usage in production.
+
+**TBD** it has sense to automate building of operating system packages for real continuous delivery and easier implementation of continuous deployment of a user side.
 
 
 # References
