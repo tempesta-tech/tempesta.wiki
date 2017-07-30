@@ -1,0 +1,54 @@
+# Coding style
+
+Tempesta uses C, C++ and Python programming languages and all the code must obey the same coding style. We use the same [coding style](https://github.com/tempesta-tech/tempesta/blob/master/CodingStyle), slightly modified Linux kernel's one to be applicable to C++, for both the C and C++ code. Python code must obey standard coding style described in [PEP-8 document](https://www.python.org/dev/peps/pep-0008/).
+
+
+# Versioning
+
+Tempesta uses [Semantic versioning](http://semver.org/).
+
+
+# Development branches
+
+We use standard [Git branching workflow](https://git-scm.com/book/en/v2/Git-Branching-Branching-Workflows).
+
+**TODO** currently we have no **deveop** and release branches since there are no releases and no CI system. **develop** branch must be created when https://github.com/tempesta-tech/tempesta/issues/484 is finished and first release branch should be **0.5**.
+
+Every feature or bug fix must be developed in designated developer's branch. We name developer branches like `ak-47` or `ak-tdb` where `ak` are initials of a developer and `47` or `tdb` is the issue number or name if it's not in github issues yet. When the work is done a pull request from the branch is created and published for a review. At least 2 other developers must agree with the change. When the pull request is approved, the developer merges it into the **develop** branch.
+
+The **develop** branch must be continuously tested on the hardware testbed and in Amazon cloud for performance and stability tests. When all the tests are passed and the code state is considered stable, changes from the **develop** branch are merged int the **master** branch, which is supposed as current [alpha version](https://en.wikipedia.org/wiki/Software_release_life_cycle#Alpha) available for external testing.
+
+Bug fixes from the **develop** branch can be merged to [release branches](https://github.com/tempesta-tech/tempesta/wiki/Development-Guidelines#releases) as well. Basically, bug fixes must be applied to all supported releases (not reached end of life (EoL) state).
+
+
+# Testing
+
+## Developer testing
+
+Unit and functional tests must be successfully executed by a developer before publishing a pull request for a review:
+
+        $ cd tempesta && make test
+        $ cd tempesta_fw/t/functional && ./run_tests.py
+
+You can read more about functional tests in the [README](https://github.com/tempesta-tech/tempesta/tree/master/tempesta_fw/t/functional#functional-tests-for-tempestafw).
+
+## Continuous integration (CI)
+
+**TODO** this is subject for https://github.com/tempesta-tech/tempesta/issues/484
+
+## Manual testing
+
+Tests automation is used as much as possible, but cases, which can not be or too hard to be covered by automated tests, must be tested manually. A test plan document must be developed for each such test case. The tests are mandatory to execute to reach [GA](https://en.wikipedia.org/wiki/Software_release_life_cycle#General_availability_.28GA.29)
+
+
+# Releases
+
+Each [release (or GA)](https://en.wikipedia.org/wiki/Software_release_life_cycle#General_availability_.28GA.29) and [release candidate](https://en.wikipedia.org/wiki/Software_release_life_cycle#Release_candidate) must be tagged in master, e.g.
+
+        $ git tag
+        0.5.0-pre7
+
+Each release, e.g. 0.5.0, must have its own branch named by first two digits, e.g. **0.5**. Bugfixes (i.e. versions 0.5.1, 0.5.2 etc.) must be fixated in the branches as tags.
+
+Each release (e.g. 0.5 aka 0.5.0) and patch of a release (e.g. 0.5.1) must be issued as a set of operating system packages.
+
