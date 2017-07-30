@@ -2,6 +2,8 @@
 
 Tempesta uses C, C++ and Python programming languages and all the code must obey the same coding style. We use the same [coding style](https://github.com/tempesta-tech/tempesta/blob/master/CodingStyle), slightly modified Linux kernel's one to be applicable to C++, for both the C and C++ code. Python code must obey standard coding style described in [PEP-8 document](https://www.python.org/dev/peps/pep-0008/).
 
+Don't forget to check your code against [common code smells](https://en.wikipedia.org/wiki/Code_smell#Common_code_smells) before a commit.
+
 
 # Versioning
 
@@ -38,7 +40,7 @@ You can read more about functional tests in the [README](https://github.com/temp
 
 ## Manual testing
 
-Tests automation is used as much as possible, but cases, which can not be or too hard to be covered by automated tests, must be tested manually. A test plan document must be developed for each such test case. The tests are mandatory to execute to reach [GA](https://en.wikipedia.org/wiki/Software_release_life_cycle#General_availability_.28GA.29)
+Tests automation is used as much as possible, but cases, which can not be or too hard to be covered by automated tests, must be tested manually. A test plan document must be developed for each such test case. The tests are mandatory to execute to reach [GA](https://en.wikipedia.org/wiki/Software_release_life_cycle#General_availability_.28GA.29).
 
 
 # Releases
@@ -52,3 +54,7 @@ Each release, e.g. 0.5.0, must have its own branch named by first two digits, e.
 
 Each release (e.g. 0.5 aka 0.5.0) and patch of a release (e.g. 0.5.1) must be issued as a set of operating system packages.
 
+
+# References
+
+1. [Continuous integration essentials](https://codeship.com/continuous-integration-essentials).
