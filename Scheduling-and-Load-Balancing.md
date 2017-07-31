@@ -6,7 +6,7 @@ all this requirements.
 
 In TempestaFW configuration file all backend servers must be grouped by
 single service principle: each server group must contain sorely interchangeable
-servers. See chapter [Adding Servers]() for more information on syntax.
+servers. See chapter [Adding Servers](https://github.com/tempesta-tech/tempesta/wiki/Adding-Servers) for more information on syntax.
 
 ```
 Fig. 1: General Scheduling routine
