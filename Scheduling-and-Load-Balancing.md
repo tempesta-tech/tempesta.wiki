@@ -1,5 +1,3 @@
-# Scheduling and Load Balancing
-
 TempestaFW can work with thousands backend servers. Some of them are
 interchangeable and proper load balancing is needed. Others provide completely
 different services, so it is important to chose the right server according
