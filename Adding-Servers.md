@@ -16,6 +16,11 @@ other server connections if possible. TempestaFW will continue trying to
 restore the connection, but it will remain not schedulable until the connection
 would be finally established.
 
+Unlike Nginx, HAProxy и Varnish, TempestaFW supports and use by defaults
+[pipelining of HTTP messages](https://tools.ietf.org/html/rfc7230#section-6.3.2).
+Option `server_queue_size` controls size of pipelined messages queue
+(_forward queue_).
+
 Directive to add a single server:
 ```
 server <IPADDR>[:<PORT>] [conns_n=<N>] [weight=<N>];
@@ -183,6 +188,8 @@ srv_group static_storage {
 
 `server_queue_size <N>`: Size of _forward queue_ for each server connection in
 range \[0, 2147483647\].  
+`0` - maximum alowed size of queue;  
+`1` - pipelining is disabled.  
 Defaults: `1000`  
 Example:
 ```

@@ -45,13 +45,18 @@ Sticky Sessions scheduler pins HTTP sessions to specific servers and bypasses
 generic scheduling routine. 
 
 
-# Group Schedulers: HTTP Scheduler
+# HTTP scheduler for server groups
 
 As mentioned above, HTTP scheduler is a group scheduler, it looks inside of an 
 HTTP request and examines it's contents such as URI and headers to find out
 the target server group. The work of HTTP scheduler is controlled
 by pattern-matching rules that map certain header field values to server
-groups. The full syntax is as follows:
+groups.
+
+The scheduler is analogue for directive `location` in 
+[Nginx](https://nginx.ru/en/docs/http/ngx_http_core_module.html#location).
+
+The full syntax is as follows:
 ```
 sched_http_rules {
 	match <SRV_GROUP> <FIELD> <OP> <ARG>  [backup=<BKP_SRV_GROUP>];
@@ -278,9 +283,17 @@ is used as there's no other choice.
 
 Hash scheduler distributes load in completely different way. Requests for the
 same resources are pinned to the same servers in group by the Rendezvous hashing
-(Highest Random Weight) principle, so each backend
-server handles smaller set of resources instead of the full web service. But
-the scheduler doesn't track number of requests forwarded to each server.
+(Highest Random Weight) principle. The pinning is persistent: failure of one
+server doesn't cause re-pinning of all resources, only resources of the
+failed server will be temporaly re-pinned to other servers. When the server will
+return back online temporal pinning will be removed and the server will proceed
+serving the same resources.
+
+With this scheduling method each backend server handles relatively small set of
+resources instead of handling the full web service. Handy if simultaneous access
+of different backend servers to the same resources requires synchronization or
+if pinning resources to servers can save unnecessary I/O operations.
+But the scheduler doesn't track number of requests forwarded to each server.
 
 **Hash** scheduler don't have any additional options:
 ```
@@ -304,17 +317,17 @@ all servers in a group if number of uri's in web service is many times bigger
 than a total number of connections across all servers in the group.
 
 The drawbacks of HRW hashing are:
-    * A weak hash function adds unfairness to the load balancing.
-    There may be a case when a server pulls all load from all other servers.
-    Although it is quite improbable, such condition is quite stable:
-    it cannot be fixed only by restarting Tempesta FW.
-    * If requests for some resources of the Web service are much more frequent
-    than any others, then corresponding servers may be overloaded.
-    * The scheduler is slower than `ratio` scheduler.
+* The hashing may bring unfairness to the load balancing.  
+There may be a case when a server pulls all load from all other servers.
+Although it is quite improbable, such condition is quite stable:
+it can be fixed only by restarting Tempesta FW.
+* If requests for some resources of the Web service are much more frequent
+than any others, then corresponding servers may be overloaded.
+* The scheduler is slower on large groups than the `ratio` scheduler.
 
-
-**Reaction to server unavailability.** Not alive connections are skipped while
-scheduling, so the load moves to other connections or servers.
+**Reaction to server unavailability.** If a server connection goes down
+it is skipped during scheduling. When it is back online, it continues to 
+serve  so other connections or servers 
 
 **Scheduling non-idempotent requests.** The scheduler has no special
 processing of  _non-idempotent requests_ unlike _ratio_ scheduler.
@@ -357,7 +370,7 @@ session from one server to another actually brakes session persistence, so
 the backend application must support the feature.
 
 > Note, that method does not allow to set different backup server groups for
-> the same primary group in [HTTP Scheduler](http-scheduler).
+> the same primary group in [HTTP Scheduler](#http-scheduler-for-server-groups).
 
 First request in a client session to the server group will be forwarded to a 
 server chosen by the group's load balances scheduler (_ratio_ or _hash_).
@@ -434,14 +447,19 @@ sched_http_rules {
 }
 ```
 
-## Example 3: Lot of URI in one web service
+## Example 3: Lot of dynamic content in one web service
 
-If the service have a huge number of resources and access to every resource is
-quite a slow operation, then it can be useful to limit number of requested
-resources processed by each node. This can help to optimize cache usage on
-backends. _Hash_ scheduler is the best option in this case. But it provides
-optimal load for backends only if total number of resources is much bigger than
-total number of connections across all servers.
+The service have a huge number of dynamic resources and access to every
+resource is quite a slow operation requiring a lot of I/O or synchronization.
+I.e. online docs: multiple users can access and modify shared resources.
+_Hash_ scheduler is the best option in this case. Shared resource will be pinned
+to specific server so all users working with the resource will be forwarded to
+the same backend server.
+
+To have optimal load distribution across all backends total number of resources
+should be much bigger than total number of connections between backends and
+TempestaFW.
+
 Example:
 ```
 srv_group lot_of_resources {
