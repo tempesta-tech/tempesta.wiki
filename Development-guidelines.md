@@ -64,4 +64,5 @@ The **master** branch is assumed to provide new functionality to users on a cont
 
 # References
 
-1. [Continuous integration essentials](https://codeship.com/continuous-integration-essentials).
+1. [Continuous Integration](https://martinfowler.com/articles/continuousIntegration.html) by Martin Fowler.
+1. [Continuous integration essentials](https://codeship.com/continuous-integration-essentials) by Codeship.
