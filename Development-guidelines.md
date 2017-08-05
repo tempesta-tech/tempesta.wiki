@@ -14,7 +14,7 @@ Tempesta uses [Semantic versioning](http://semver.org/).
 
 We use standard [Git branching workflow](https://git-scm.com/book/en/v2/Git-Branching-Branching-Workflows).
 
-**TODO** currently we have no **deveop** and release branches since there are no releases and no CI system. **develop** branch must be created when https://github.com/tempesta-tech/tempesta/issues/484 is finished and first release branch should be **0.5**.
+**TODO** currently we have no **deveop** and release branches since there are no releases and no CI system. **develop** branch must be created when [Continuous Integration (#484)](https://github.com/tempesta-tech/tempesta/issues/484) issue is finished and first release branch should be **0.5**.
 
 Every feature or bug fix must be developed in designated developer's branch. We name developer branches like `ak-47` or `ak-tdb` where `ak` are initials of a developer and `47` or `tdb` is the issue number or name if it's not in github issues yet. When the work is done a pull request from the branch is created and published for a review. At least 2 other developers must agree with the change. When the pull request is approved, the developer merges it into the **develop** branch.
 
@@ -40,7 +40,7 @@ A developer must create a new test or an appropriate issue for the test for each
 
 Continuous integration is closely linked with [continuous testing](https://en.wikipedia.org/wiki/Continuous_testing), the subject of the section.
 
-**TODO** this is subject for https://github.com/tempesta-tech/tempesta/issues/484
+**TODO** this is subject for [Continuous Integration (#484)](https://github.com/tempesta-tech/tempesta/issues/484) issue.
 
 To avoid bottlenecks in the continuous delivery (DI) pipeline all the tests must be automated. The main difference between functional tests and CI tests is that origins can require complex environment setups (e.g. managing cluster nodes), longer time to run (e.g. tests for memory leaks) and powerful hardware (e.g. for performance testing).
 
@@ -56,14 +56,13 @@ Each release, e.g. 0.5.0, must have its own branch named by first two digits, e.
 
 Each release (e.g. 0.5 aka 0.5.0) and a patch of a release (e.g. 0.5.1) must be issued as a set of operating system packages.
 
-**TODO** Currently we have scripts for packages building, but the process is still manual. We must use [release automation](https://en.wikipedia.org/wiki/Application_release_automation) tools.
-
 
 # Continuous delivery (CD)
 
 The **master** branch is assumed to provide new functionality to users on a continuous basis, while release branches provide _stable_ versions ready for usage in production.
 
-**TBD** it has sense to automate building of operating system packages for real continuous delivery and easier implementation of continuous deployment of a user side.
+**TBD** it has sense to automate building of operating system packages ([release automation](https://en.wikipedia.org/wiki/Application_release_automation)) for real continuous delivery and easier implementation of continuous deployment of a user side. Currently we have scripts for packages building, but the process is still manual. This is the subject for [Continuous delivery (#786)](https://github.com/tempesta-tech/tempesta/issues/786) issue.
+
 
 
 # References
