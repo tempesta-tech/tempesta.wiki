@@ -38,6 +38,8 @@ A developer must create a new test or an appropriate issue for the test for each
 
 ## Continuous integration (CI)
 
+Continuous integration is closely linked with [continuous testing](https://en.wikipedia.org/wiki/Continuous_testing), the subject of the section.
+
 **TODO** this is subject for https://github.com/tempesta-tech/tempesta/issues/484
 
 To avoid bottlenecks in the continuous delivery (DI) pipeline all the tests must be automated. The main difference between functional tests and CI tests is that origins can require complex environment setups (e.g. managing cluster nodes), longer time to run (e.g. tests for memory leaks) and powerful hardware (e.g. for performance testing).
@@ -53,6 +55,8 @@ Each [release (or GA)](https://en.wikipedia.org/wiki/Software_release_life_cycle
 Each release, e.g. 0.5.0, must have its own branch named by first two digits, e.g. **0.5**. Bugfixes (i.e. versions 0.5.1, 0.5.2 etc.) must be fixated in the branches as tags.
 
 Each release (e.g. 0.5 aka 0.5.0) and a patch of a release (e.g. 0.5.1) must be issued as a set of operating system packages.
+
+**TODO** Currently we have scripts for packages building, but the process is still manual. We must use [release automation](https://en.wikipedia.org/wiki/Application_release_automation) tools.
 
 
 # Continuous delivery (CD)
