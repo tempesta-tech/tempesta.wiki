@@ -7,6 +7,7 @@
     * [Servers: Tempesta's side](https://github.com/tempesta-tech/tempesta/wiki/Servers:-Tempesta's-side)
     * [Servers: backend side](https://github.com/tempesta-tech/tempesta/wiki/Servers:-backend-side)
     * [Load Balancing](https://github.com/tempesta-tech/tempesta/wiki/Scheduling-and-Load-Balancing)
+    * [Caching Responses](https://github.com/tempesta-tech/tempesta/wiki/Caching-Responses)
 * Use cases
     * [Clouds](https://github.com/tempesta-tech/tempesta/wiki/Clouds)
     * [High availability](https://github.com/tempesta-tech/tempesta/wiki/High-availability)
