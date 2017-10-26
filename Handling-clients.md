@@ -52,7 +52,9 @@ Tempesta allows to configure the error response behavior: send HTTP error messag
 block_action <MSG_TYPE> <ACTION> [OPTIONS]
 ```
 `MSG_TYPE`: type of incoming message (e.g. malicious).
+
 `ACTION`: operation which Tempesta must perform with specified message type.
+
 `OPTIONS`: currently only **nolog** option is supported.
 
 The following `MSG_TYPE` keywords are supported:
@@ -64,6 +66,7 @@ The following `ACTION` keywords are supported:
 * **reply** Response with appropriate error status will be sent to client.
 
 The **nolog** option stated that information about error/attack situation must not be logged (by default logging is enabled).
+
 Default setting are as follows:
 ```
 block_action error reply;
