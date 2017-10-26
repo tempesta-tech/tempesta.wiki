@@ -4,6 +4,7 @@
     * [From packages](https://github.com/tempesta-tech/tempesta/wiki/Install-from-packages)
     * [From Sources](https://github.com/tempesta-tech/tempesta/wiki/Install-from-Sources)
 * Configuration
+    * [Handling clients](https://github.com/tempesta-tech/tempesta/wiki/Handling-clients)
     * [Servers: Tempesta's side](https://github.com/tempesta-tech/tempesta/wiki/Servers:-Tempesta's-side)
     * [Servers: backend side](https://github.com/tempesta-tech/tempesta/wiki/Servers:-backend-side)
     * [Load Balancing](https://github.com/tempesta-tech/tempesta/wiki/Scheduling-and-Load-Balancing)
