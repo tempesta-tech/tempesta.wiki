@@ -1,3 +1,29 @@
-![](https://camo.githubusercontent.com/4ab6ed7391609a4c3893d3c7b23964607c541ce1/687474703a2f2f74656d70657374612d746563682e636f6d2f696d616765732f74656d70657374615f746563686e6f6c6f676965735f6c6f676f5f736d616c6c2e706e67)
+![](tempesta_technologies_logo_small.png)
 
-**Tempesta FW** is an open-source application delivery controller (ADC) built into Linux that provides fast web content acceleration and web application protection. It is built into the Linux TCP/IP stack for better and more stable performance relative to usual modern HTTP accelerators and load balancers. Not only that, but it provides the same user experience as normal Linux installations, meaning that it can be installed on almost any server and is easier to use than hardware appliances.
+**Tempesta FW** is an open-source application delivery controller (ADC) built
+into Linux that provides fast web content acceleration and web application
+protection. It is built into the Linux TCP/IP stack for better and more stable
+performance relative to usual modern HTTP accelerators and load balancers.
+Not only that, but it provides the same user experience as normal Linux
+installations, meaning that it can be installed on almost any server and is
+easier to use than hardware appliances.
+
+# Design considerations
+
+Tempesta FW is designed with following considerations which define its
+architecture:
+
+1. Modern hardware has plenty of RAM. This consideration eliminates requirement
+   of slow disks access making Tempesta FW working with RAM only. The web cache
+   is very fast, but doesn't suite to handle volumes of large content. If you
+   need to cache data large than your RAM, then use other web accelerators
+   behind Tempesta FW: the whole installation benefits from small and fast cache
+   at first layer.
+
+1. Tempesta FW is fully Linux compatible. All the existing Linux software works
+   with Tempesta FW. It significantly different from kernel bypass approaches
+   (e.g. DPDK or Netmap): web accelerator built on top of the technologies
+   don't allow you to use such handy tools with your network traffic as
+   Netfilter, Tcpdump, Tc and so on. (Actually, in some cases you can use
+   the tools, but copying through dummy network interfaces is required making
+   the whole system slower).

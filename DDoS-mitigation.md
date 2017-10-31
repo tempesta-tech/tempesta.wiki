@@ -1,0 +1,137 @@
+Tempesta FW is a hybrid of web accelerator and firewall specially designed
+to be resistant to application layer DDoS attacks. High performance architecture
+allows to process usual HTTP floods without any special measures. Meantime,
+we constantly develop new filtering mechanisms helping to filter our complex
+DDoS attacks.
+
+Tempesta FW automatically generates filtering rules on IP layer, which
+drop malicious traffic early:
+1. The IP packet is received by the network adapter and quickly verified against
+   filtering tables.
+1. The HTTP request is immediately parsed in OS's deferred interrupt while the
+   data is still hot in CPU caches.
+1. The request is analyzed by Frang module responsible for detection of HTTP
+   DDoS and web attacks. If the request is classified as malicious, then the
+   attacker is blocked at IP layer and all subsequent requests from them are
+   blocked at step 1.
+1. Otherwise the request is serviced from the cache or forwarded to an upstream
+   server according to the established load balancing policy. The web cache and
+   filtering database are built on top of TempestaDB.
+
+![](tfw_arch.png)
+
+
+# TCP/IP layer DDoS attacks
+
+Tempesta FW extends standard Linux TCP/IP stack, so all well known Linux
+solutions to mitigate DDoS attacks such as Netfilter, Synproxy and eBPF can
+be used with Tempesta FW.
+
+
+# HTTP DDoS attacks
+
+Tempesta FW introduces application layer (HTTP) DDoS protection to web services.
+Following sections describe Tempesta FW use cases for several types for DDoS
+attacks.
+
+
+## HTTP floods
+
+First of all Tempesta FW
+[servers from the cache up to 1.8M HTTP requests per second](https://github.com/tempesta-tech/tempesta/wiki/HTTP-cache-performance)
+on cheapest Xeon CPU, so in most cases you don't need to do any effort to
+protect your backend servers against HTTP floods.
+
+### HTTP Cookie challenge
+
+However, you can use Sticky session cookies to quickly block DDoS bots at IP
+layer. To do so, just use following configuration line:
+
+    sticky name=__tfw_user_id__ enforce;
+
+With the configuration Tempesta FW generated cryptographically strong Cookie
+value for each client and sends HTTP redirect to the client. Tempesta FW doesn't
+forward a HTTP request to a backend without proper Cookie value if `enforce`
+option is specified. Note that several bot nets, e.g.
+[Mirai](https://github.com/jgamblin/Mirai-Source-Code), are able to process the
+Cookie challenge.
+
+
+### JavaScript challenge
+
+With JavaScript challenge Tempesta FW sends a JavaScript code to a client.
+The JavaScript script sets cryptographic Cookie, just like the Cookie challenge,
+and pauses a client for a timeout encoded in the Cookie. If a client sends next
+HTTP request before expiration of the timeout, then it's blocked.
+
+The module is still
+[under development](https://github.com/tempesta-tech/tempesta/issues/536) and
+is planned for upcoming 0.5 release.
+
+
+## iFrames on a busy site
+
+In this type of DDoS attacks an attacker places an iFrame referring to a victim
+site on some quite busy resource (the resource can be even from the Top 100).
+As the resoult the victim receives huge traffic from the iFrames. However,
+an HTTP request for iFrame always has Referer HTTP header referring the
+malicious web site.
+
+You can filter HTTP requests with particular value of Referer header using
+following rule for `http_match` module:
+
+    srv_group backend {
+       # put all your servers here
+    }
+
+    srv_group black_hole { }
+    
+    sched_http_rules {
+        match black_hole hdr_raw prefix "http://badhost.com/";
+	match backend * * *;
+    }
+
+Such configuration drops all malicious requests in `black_hole` while all
+other requests are processed by servers from `backend` group.
+
+
+## XSS'ed 3rd-party site
+
+An attacker can use an XSS injection against some 3rd-party web site (or many
+sites) like
+
+    <img src="http://victim.com/1.jpg">
+    <img src="http://victim.com/2.jpg">
+    <img src="http://victim.com/3.jpg">
+    ....
+
+Single injection can contain many resources requested from the victim web site.
+Thus, every visitor of an XSS'ed web site generates many requests to the victim.
+This attack is similar to iFrame attack and can be also mitigated by blocking
+particular Referer HTTP headers.
+
+Such requests can generate many 404 error responses from backend server.
+Tempesta FW caches such error responses as negative cache entries, so only first
+cliebt access to the XSS'ed page reaches backend server and all next requests
+are processed on Tempesta FW side, without access to backend server.
+
+Upcoming 0.5 release is going to implement a
+[limit for negative cache entries](https://github.com/tempesta-tech/tempesta/issues/520),
+which minimizes effect of the DDoS attack even more.
+
+
+# Targeted DDoS attacks
+
+A targeted DDoS attack is designed specially for a particular victim, so some
+protection techniques such as Cookie or JavaScript challenges can be
+efficiently evaided by DDoS bots. DDoS agents can implement ad-hoc solution
+to bypass the protection, e.g. if an agent doesn't have a JavaScript engine it
+still can parse Cookies and/or JavaScript/HTML code in some very simple way,
+just to find expected tokens, and generate required output.
+
+To mitigate such kind of DDoS attacks we use application performance monitoring
+(APM) accounting ratio of HTTP requests to responses from backend servers.
+The classification logic is
+[planned](https://github.com/tempesta-tech/tempesta/issues/488)
+for next 1.0 release.
+
