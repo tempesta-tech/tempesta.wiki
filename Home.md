@@ -16,7 +16,7 @@ architecture:
 1. Modern hardware has plenty of RAM. This consideration eliminates requirement
    of slow disks access making Tempesta FW working with RAM only. The web cache
    is very fast, but doesn't suite to handle volumes of large content. If you
-   need to cache data large than your RAM, then use other web accelerators
+   need to cache data larger than your RAM, then use other web accelerators
    behind Tempesta FW: the whole installation benefits from small and fast cache
    at first layer.
 
