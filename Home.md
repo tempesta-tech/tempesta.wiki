@@ -13,6 +13,10 @@ easier to use than hardware appliances.
 Tempesta FW is designed with following considerations which define its
 architecture:
 
+1. Tempesta FW targets maximum performance in modern Linux/x86-64 environments.
+   Thus, it frequently migrates to new Linux kernels and requires relatively
+   modern hardware.
+
 1. Modern hardware has plenty of RAM. This consideration eliminates requirement
    of slow disks access making Tempesta FW working with RAM only. The web cache
    is very fast, but doesn't suite to handle volumes of large content. If you
