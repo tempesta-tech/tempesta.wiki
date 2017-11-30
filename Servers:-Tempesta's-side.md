@@ -111,15 +111,15 @@ server [fc00::1]:80 conns_n=1000;
 ```
 
 `<OPTIONS>`: Options applied to entire server group, described in 
-(next Section)[#server-group-options].
+[next Section](#server-group-options).
 
 
 # Server Group Options
 
 A number of options allow to tune load distribution within servers in group,
-performance and to swich off/on some features on per group basis. Note, that
-options defined outside of any server group are related to implicit `default`
-group and doesn't affect global defaults.
+performance and to swich off/on some features on per group basis. Options defined 
+outside of any server group can be used to override default options for the following
+server groups.
 
 ***
 
