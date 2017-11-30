@@ -10,7 +10,7 @@
     * [Load Balancing](https://github.com/tempesta-tech/tempesta/wiki/Scheduling-and-Load-Balancing)
     * [Caching Responses](https://github.com/tempesta-tech/tempesta/wiki/Caching-Responses)
 * [Run & Stop](https://github.com/tempesta-tech/tempesta/wiki/Run-&-Stop)
-* [On-the-fly reconfiguration](https://github.com/tempesta-tech/tempesta/wiki/On-the-fly-Reconfiguration#on-the-fly-configuration-possibilities)
+* [On-the-fly reconfiguration](https://github.com/tempesta-tech/tempesta/wiki/On-the-fly-Reconfiguration)
 * Use cases
     * [Clouds](https://github.com/tempesta-tech/tempesta/wiki/Clouds)
     * [High availability](https://github.com/tempesta-tech/tempesta/wiki/High-availability)
