@@ -235,3 +235,12 @@ srv_group static_storage {
 	sticky_sessions allow_failover;
 }
 ```
+
+# Grace shutdown
+
+When the on-the-fly reconfiguration is requested a removed backend server remain 
+used by TempestaFW until there is active sessions pinned to the server. See
+[on-the-fly reconfiguration](https://github.com/tempesta-tech/tempesta/wiki/On-the-fly-reconfiguration) for more details.
+
+`grace_shutdown_time <LIMIT>`: maximum time limit in seconds to wait before
+all connections to the removed server are terminated. 
