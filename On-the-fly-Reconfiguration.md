@@ -31,7 +31,7 @@ Using on-the-fly reconfiguration is simple:
 - request for on-the-fly reconfiguration using startup script or systemd unit file:
 ```
 $ ${tempesta_src_dir}/scripts/tempesta.sh --reload
-$ systemctl reload tempesta-fw.service
+systemctl reload tempesta-fw.service
 ```
 
 After reconfiguration is requested TempestaFW will parse the updated configuration
@@ -68,7 +68,7 @@ is required.
 Not all configuration options may be changed during on-the-fly reconfiguration.
 All configuration directives that can be changed during reconfiguration are
 listed in 
-[On-the-fly Configuration possibilities section](#On-the-fly-configuration-possibilities).
+[On-the-fly Configuration possibilities section](#on-the-fly-configuration-possibilities).
 
 Sometimes there is no logically correct transition from original to updated
 configuration even if both configurations are semantically valid and correct.
