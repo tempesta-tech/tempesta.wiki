@@ -112,7 +112,7 @@ srv_group A {                            | srv_group A {
 }                                        | }
 sched_http_rules {                       | sched_http_rules {
   match A hdr_host eq "app.a.com";       |   match A hdr_host eq "apps.a.com";
-                                         | }
+}                                        | }
 sticky enforce;                          | sticky enforce;
 ```
 
