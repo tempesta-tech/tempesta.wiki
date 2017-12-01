@@ -10,6 +10,7 @@
     * [Servers: backend side](https://github.com/tempesta-tech/tempesta/wiki/Servers:-backend-side)
     * [Load Balancing](https://github.com/tempesta-tech/tempesta/wiki/Scheduling-and-Load-Balancing)
     * [Caching Responses](https://github.com/tempesta-tech/tempesta/wiki/Caching-Responses)
+    * [TLS/SSL](https://github.com/tempesta-tech/tempesta/wiki/TLS-SSL)
 * [Run & Stop](https://github.com/tempesta-tech/tempesta/wiki/Run-&-Stop)
 * Use cases
     * [Clouds](https://github.com/tempesta-tech/tempesta/wiki/Clouds)
