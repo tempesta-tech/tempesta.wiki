@@ -14,6 +14,7 @@
     * [Non-Idempotent Requests](https://github.com/tempesta-tech/tempesta/wiki/Non-Idempotent-Requests)
     * [Locations](https://github.com/tempesta-tech/tempesta/wiki/Locations)
     * [Sticky Cookie](https://github.com/tempesta-tech/tempesta/wiki/Sticky-Cookie)
+    * [Frang. DDOS prevention](https://github.com/tempesta-tech/tempesta/wiki/Frang.-DDOS-prevention)
 * [Run & Stop](https://github.com/tempesta-tech/tempesta/wiki/Run-&-Stop)
 * Use cases
     * [Clouds](https://github.com/tempesta-tech/tempesta/wiki/Clouds)
