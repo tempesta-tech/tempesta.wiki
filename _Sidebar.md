@@ -25,7 +25,9 @@
     * [High availability](https://github.com/tempesta-tech/tempesta/wiki/High-availability)
     * [DDoS mitigation](https://github.com/tempesta-tech/tempesta/wiki/DDoS-mitigation)
     * [Web security](https://github.com/tempesta-tech/tempesta/wiki/Web-security)
-* [HTTP cache performance](https://github.com/tempesta-tech/tempesta/wiki/HTTP-cache-performance)
-* [Report issues and send patches](https://github.com/tempesta-tech/tempesta/wiki/Report-issues-and-send-patches)
-* [Development guidelines](https://github.com/tempesta-tech/tempesta/wiki/Development-Guidelines)
-* [Debugging and troubleshooting](https://github.com/tempesta-tech/tempesta/wiki/Debugging-and-troubleshooting)
+* Benchmarks
+    * [HTTP cache performance](https://github.com/tempesta-tech/tempesta/wiki/HTTP-cache-performance)
+* Contributing
+    * [Report issues and send patches](https://github.com/tempesta-tech/tempesta/wiki/Report-issues-and-send-patches)
+    * [Development guidelines](https://github.com/tempesta-tech/tempesta/wiki/Development-Guidelines)
+    * [Debugging and troubleshooting](https://github.com/tempesta-tech/tempesta/wiki/Debugging-and-troubleshooting)
