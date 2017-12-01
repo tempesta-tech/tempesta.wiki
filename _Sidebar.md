@@ -3,7 +3,7 @@
 * Installation
     * [From packages](https://github.com/tempesta-tech/tempesta/wiki/Install-from-packages)
     * [From Sources](https://github.com/tempesta-tech/tempesta/wiki/Install-from-Sources)
-* Configuration
+* [Configuration](https://github.com/tempesta-tech/tempesta/wiki/Configuration)
     * [On-the-fly reconfiguration](https://github.com/tempesta-tech/tempesta/wiki/On-the-fly-Reconfiguration)
     * [Handling clients](https://github.com/tempesta-tech/tempesta/wiki/Handling-clients)
     * [Servers: Tempesta's side](https://github.com/tempesta-tech/tempesta/wiki/Servers:-Tempesta's-side)
