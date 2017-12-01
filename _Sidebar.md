@@ -15,6 +15,7 @@
     * [Locations](https://github.com/tempesta-tech/tempesta/wiki/Locations)
     * [Sticky Cookie](https://github.com/tempesta-tech/tempesta/wiki/Sticky-Cookie)
     * [Frang. DDOS prevention](https://github.com/tempesta-tech/tempesta/wiki/Frang.-DDOS-prevention)
+    * [Header Via:](https://github.com/tempesta-tech/tempesta/wiki/Header-Via:)
 * [Run & Stop](https://github.com/tempesta-tech/tempesta/wiki/Run-&-Stop)
 * Use cases
     * [Clouds](https://github.com/tempesta-tech/tempesta/wiki/Clouds)
