@@ -17,6 +17,9 @@
     * [Frang. DDOS prevention](https://github.com/tempesta-tech/tempesta/wiki/Frang.-DDOS-prevention)
     * [Header Via:](https://github.com/tempesta-tech/tempesta/wiki/Header-Via:)
 * [Run & Stop](https://github.com/tempesta-tech/tempesta/wiki/Run-&-Stop)
+* Statistics
+    * [Performance Statistics](https://github.com/tempesta-tech/tempesta/wiki/Performance-Statistics)
+    * [Servers Statistics](https://github.com/tempesta-tech/tempesta/wiki/Servers-Statistics)
 * Use cases
     * [Clouds](https://github.com/tempesta-tech/tempesta/wiki/Clouds)
     * [High availability](https://github.com/tempesta-tech/tempesta/wiki/High-availability)
