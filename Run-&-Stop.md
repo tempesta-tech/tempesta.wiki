@@ -1,3 +1,18 @@
+# Prepare to Start
+
+TempestaFw requires the patched Linux kernel. It can be 
+[built from sources](https://github.com/tempesta-tech/tempesta/wiki/Install-from-Sources) 
+or [installed from binary packages](https://github.com/tempesta-tech/tempesta/wiki/Install-from-packages).
+Boot to the patched kernel before running TempestaFW.
+
+Optionally, add kernel parameter `tempesta_dbmem` to the kernel command line. 
+The value is the order of 2MB memory blocks reserved on each NUMA node for 
+Tempesta database. Huge pages are used if possible. The default value is 
+8 which stands for 512Mb reserved on each NUMA node. Minimum value is 4 (32MB).
+```
+tempesta_dbmem=4
+```
+
 # Startup script
 
 A simple startup provided with TempestaFW sources is able to load TempestaFW
