@@ -8,6 +8,7 @@ Not only that, but it provides the same user experience as normal Linux
 installations, meaning that it can be installed on almost any server and is
 easier to use than hardware appliances.
 
+
 # Design considerations
 
 Tempesta FW is designed with following considerations which define its
@@ -31,3 +32,16 @@ architecture:
    Netfilter, Tcpdump, Tc and so on. (Actually, in some cases you can use
    the tools, but copying through dummy network interfaces is required making
    the whole system slower).
+
+
+# Publications
+
+1. [Kernel HTTP/TCP/IP stack for HTTP DDoS mitigation](https://www.netdevconf.org/2.1/session.html?krizhanovsky),
+   Netdev 2.1, April 2017. **[Video](https://www.youtube.com/watch?v=3oHMFgUY1iY)**.
+
+1. [Tempesta FW: Linux Application Delivery Controller](https://archive.fosdem.org/2017/schedule/event/tempesta/),
+   FOSDEM'17, February 2017. **[Video](https://www.youtube.com/watch?v=EygwuD2SWZ0)**.
+
+1. [Tempesta FW, a handfull firewall against DDoS attacks](https://hackmag.com/uncategorized/tempesta-fw-ddos/),
+   HackMag, 2015.
+
