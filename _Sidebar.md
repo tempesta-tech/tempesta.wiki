@@ -1,6 +1,6 @@
 # Contents
 * [Requirements](https://github.com/tempesta-tech/tempesta/wiki/Requirements)
-* Installation
+* [Installation](https://github.com/tempesta-tech/tempesta/wiki/Installation)
     * [From packages](https://github.com/tempesta-tech/tempesta/wiki/Install-from-packages)
     * [From Sources](https://github.com/tempesta-tech/tempesta/wiki/Install-from-Sources)
 * [Configuration](https://github.com/tempesta-tech/tempesta/wiki/Configuration)
@@ -17,15 +17,15 @@
     * [Frang. DDOS prevention](https://github.com/tempesta-tech/tempesta/wiki/Frang.-DDOS-prevention)
     * [Header Via:](https://github.com/tempesta-tech/tempesta/wiki/Header-Via:)
 * [Run & Stop](https://github.com/tempesta-tech/tempesta/wiki/Run-&-Stop)
-* Statistics
-    * [Performance Statistics](https://github.com/tempesta-tech/tempesta/wiki/Performance-Statistics)
-    * [Servers Statistics](https://github.com/tempesta-tech/tempesta/wiki/Servers-Statistics)
-* Use cases
+* [Performance monitoring](https://github.com/tempesta-tech/tempesta/wiki/Performance-monitoring)
+    * [Performance statistics](https://github.com/tempesta-tech/tempesta/wiki/Performance-statistics)
+    * [Servers statistics](https://github.com/tempesta-tech/tempesta/wiki/Servers-statistics)
+* [Use cases](https://github.com/tempesta-tech/tempesta/wiki/Use-cases)
     * [Clouds](https://github.com/tempesta-tech/tempesta/wiki/Clouds)
     * [High availability](https://github.com/tempesta-tech/tempesta/wiki/High-availability)
     * [DDoS mitigation](https://github.com/tempesta-tech/tempesta/wiki/DDoS-mitigation)
     * [Web security](https://github.com/tempesta-tech/tempesta/wiki/Web-security)
-* Benchmarks
+* [Benchmarks](https://github.com/tempesta-tech/tempesta/wiki/Benchmarks)
     * [HTTP cache performance](https://github.com/tempesta-tech/tempesta/wiki/HTTP-cache-performance)
 * Contributing
     * [Report issues and send patches](https://github.com/tempesta-tech/tempesta/wiki/Report-issues-and-send-patches)
