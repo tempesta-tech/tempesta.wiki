@@ -1,0 +1,36 @@
+Tempesta FW is a Linux kernel hybrid of HTTP accelerator and an application
+layer firewall, so following best practices are recommended for high
+performance, reliable and secure installations.
+
+
+# Virtualization
+
+In fact [Tempesta Technologies web site](http://tempesta-tech.com/) is ran in
+two KVM virtual machines running on a bare metal server in
+active-standby scenario using keepalived.
+
+Tempesta FW
+[significantly outperforms](https://github.com/tempesta-tech/tempesta/wiki/Benchmarks)
+any existing software HTTP accelearator while 2 VMs installation provides the
+whole service availability and maintainability. It has sense to assign all CPU
+cores to both the VMs in active-standby secenarion and only half of CPU cores
+to each VM in active-active scenario. Even running in virtualized environment
+Tempesta FW processes traffic much faster than traditional servers on bare metal.
+
+The benefits of using the virtualized installation are:
+
+1. Performance is still high, thanks to modern virtualization technologies;
+
+1. You can deply fresh versions of software (we do this for the new versions of
+   Tempesta FW) any time: keepalived works quite fast and the service will
+   always be accessible for your clients;
+
+1. Any failures aren't crucial any more: just deploy the newest software version
+   on one VM leaving the second one with older and stable version - update the
+   second one after some time, when you sure that the newest version is stable
+   enough.
+
+Read [Clouds](https://github.com/tempesta-tech/tempesta/wiki/Clouds) page for
+information about support of different virtualization technologies and
+[High availability](https://github.com/tempesta-tech/tempesta/wiki/High-availability)
+for Tempesta FW with keepliaved configuration guide.
