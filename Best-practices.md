@@ -34,3 +34,25 @@ Read [Clouds](https://github.com/tempesta-tech/tempesta/wiki/Clouds) page for
 information about support of different virtualization technologies and
 [High availability](https://github.com/tempesta-tech/tempesta/wiki/High-availability)
 for Tempesta FW with keepliaved configuration guide.
+
+
+# Kexec
+
+While modern virtualization is fast enough, it's still tempting to get the whole
+hardware resources for maximum performance and run Tempesta FW on bare metal.
+In case of a failure, usually it's much faster to restarn a user space daemon
+than reboot the kernel. Thus, if you're going to use Tempesta FW on bare metal,
+then it has sense to use [Kexec](https://en.wikipedia.org/wiki/Kexec) for faster
+kernel reboot on a disaster. Kexec boots an alternate Linux kernel without going
+through BIOS, which saves a lot of time on big servers. Similar to previous
+section discussing, the alternate kernel can use an older and stable version of
+Tempesta FW.
+
+## Reboot speedup
+
+There are many other situations when a faster reboot is wished, so there are
+many guides about the Linux kernel boot process speedup. Consider these links
+as a starting point:
+
+* https://wiki.debian.org/BootProcessSpeedup
+* https://debian-administration.org/article/620/Booting_Debian_in_14_seconds
