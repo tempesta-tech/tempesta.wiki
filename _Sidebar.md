@@ -25,6 +25,7 @@
     * [High availability](https://github.com/tempesta-tech/tempesta/wiki/High-availability)
     * [DDoS mitigation](https://github.com/tempesta-tech/tempesta/wiki/DDoS-mitigation)
     * [Web security](https://github.com/tempesta-tech/tempesta/wiki/Web-security)
+    * [Best practices](https://github.com/tempesta-tech/tempesta/wiki/Best-practices)
 * [Benchmarks](https://github.com/tempesta-tech/tempesta/wiki/Benchmarks)
     * [HTTP cache performance](https://github.com/tempesta-tech/tempesta/wiki/HTTP-cache-performance)
 * Contributing
