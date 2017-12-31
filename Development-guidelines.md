@@ -51,6 +51,9 @@ branch gets the **crucial** label and must be fixed ASAP.
 [Continuous Integration (#484)](https://github.com/tempesta-tech/tempesta/issues/484)
 is done, the **master** branch protection must be strengthen by requirement of
 passed [status checks](https://developer.github.com/v3/repos/statuses/).
+The minimal status checks are passes CI tests. It's also worth adding automatic
+[Coverity scan](https://scan.coverity.com/projects/tempesta-tech-tempesta) to
+the statuses.
 
 Bug fixes from the **develop** branch can be merged to
 [release branches](https://github.com/tempesta-tech/tempesta/wiki/Development-Guidelines#releases)
