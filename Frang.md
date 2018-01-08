@@ -1,7 +1,8 @@
-# Frang
+# Security limits enforcing module
 
-**Frang** is a separate Tempesta module for HTTP DoS and DDoS attacks
-prevention. It uses static limiting and checking of ingress HTTP requests.
+**Frang** is a separate Tempesta module for enforcing security limits to
+prevent Web attacks and mitigate HTTP(S) (D)DoS attacks. It uses static
+limiting and checking of ingress HTTP requests.
 The main portion of it's logic is at HTTP layer, so it's recommended that
 *ip_block* option (enabled by default) is used to block malicious users
 at IP layer.
@@ -60,7 +61,9 @@ request;
 * **http_methods** - the list of accepted HTTP methods;
 
 * **http_resp_code_block** - the list of HTTP response codes followed by the limit
- of such responses in a time frame in seconds as the last parameter;
+ of such responses in a time frame in seconds as the last parameter.
+ See [Password crackers section](https://github.com/tempesta-tech/tempesta/wiki/Web-security#password-crackers)
+ for an example;
 
 Various back end servers may differ in interpretation of certain aspects of
 the standards. Some may follow strict standards, whereas others may allow a

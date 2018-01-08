@@ -20,7 +20,7 @@ produce error HTTP responses.
 
 Tempesta FW provides limiting facility for efficient blocking of all types of
 password crackers (read more at
-[Frang configuration page](https://github.com/tempesta-tech/tempesta/wiki/Frang.-DDOS-prevention)),
+[Frang configuration page](https://github.com/tempesta-tech/tempesta/wiki/Frang)),
 e.g.
 
         http_resp_code_block 401 403 3 10
