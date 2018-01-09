@@ -73,7 +73,7 @@ is planned for upcoming 0.5 release.
 
 In this type of DDoS attacks an attacker places an iFrame referring to a victim
 site on some quite busy resource (the resource can be even from the Top 100).
-As the resoult the victim receives huge traffic from the iFrames. However,
+As the resolt the victim receives huge traffic from the iFrames. However,
 an HTTP request for iFrame always has Referer HTTP header referring the
 malicious web site.
 
@@ -112,7 +112,7 @@ particular Referer HTTP headers.
 
 Such requests can generate many 404 error responses from backend server.
 Tempesta FW caches such error responses as negative cache entries, so only first
-cliebt access to the XSS'ed page reaches backend server and all next requests
+client access to the XSS'ed page reaches backend server and all next requests
 are processed on Tempesta FW side, without access to backend server.
 
 Upcoming 0.5 release is going to implement a
@@ -120,11 +120,28 @@ Upcoming 0.5 release is going to implement a
 which minimizes effect of the DDoS attack even more.
 
 
+## Web cache bypass
+
+[Random URLs](https://blog.sucuri.net/2014/02/layer-7-ddos-blocking-http-flood-attacks.html)
+is a popular method to exhaust Web cache by negative cache entries, so valid
+client requests can not be serviced from the cache and cause load onto backed
+servers. However, the attack is very similar to
+[password crackers](https://github.com/tempesta-tech/tempesta/wiki/Web-security#password-crackers)
+in producing tons of negative responses (however, the responses in this case are
+usually for the same URI and do not waste Web cache). Thus, it's recommended to
+use the same Frang limit to mitigate such kind of attacks, e.g.
+
+        http_resp_code_block 401 403 3 10
+
+The limit efficiently blocks malicious clients, while Web cache garbage collector
+to evicts the negative cache entries produced by the attacker.
+
+
 # Targeted DDoS attacks
 
 A targeted DDoS attack is designed specially for a particular victim, so some
 protection techniques such as Cookie or JavaScript challenges can be
-efficiently evaided by DDoS bots. DDoS agents can implement ad-hoc solution
+efficiently evaded by DDoS bots. DDoS agents can implement ad-hoc solution
 to bypass the protection, e.g. if an agent doesn't have a JavaScript engine it
 still can parse Cookies and/or JavaScript/HTML code in some very simple way,
 just to find expected tokens, and generate required output.
