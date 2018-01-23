@@ -25,7 +25,7 @@ sudo ./tempesta_installer.sh --install
 ```
 
 Once installation is completed reboot to a freshly installed kernel is required.
-Choose entry `Debian GNU/Linux, with Linux 4.8.0-tempesta-amd64` in 
+Choose entry `Debian GNU/Linux, with Linux 4.9.0-tempesta-amd64` in 
 `Advanced options for Debian GNU/Linux` submenu to load the patched kernel.
 See section [Running TempestaFW](#running-tempestafw) for further instructions.
 
@@ -44,16 +44,16 @@ sudo ./tempesta_installer.sh --purge
 ## Install patched Kernel
 
 Download Debian packages from
-[the patched kernel repository releases page](https://github.com/tempesta-tech/linux-4.8.15-tfw/releases).
+[the patched kernel repository releases page](https://github.com/tempesta-tech/linux-4.9.35-tfw/releases).
 Release page contains all packages built from `linux` source package. But the
 minimum set of packages to run TempestaFW is relatively small:
 
-* linux-image-4.8.0-tempesta-amd64-unsigned\_4.8.15-tfw1-1\_amd64.deb
-* linux-kbuild-4.8\_4.8.15-tfw1-1\_amd64.deb
-* linux-headers-4.8.0-tempesta-common\_4.8.15-tfw1-1\_amd64.deb
-* linux-headers-4.8.0-tempesta-amd64\_4.8.15-tfw1-1\_amd64.deb
-* linux-headers-4.8.0-tempesta-all-amd64\_4.8.15-tfw1-1\_amd64.deb
-* linux-headers-4.8.0-tempesta-all\_4.8.15-tfw1-1\_amd64.deb
+* linux-image-4.9.0-tempesta-amd64\_4.9.35-tfw1-1\_amd64.deb
+* linux-kbuild-4.9\_4.9.35-tfw1-1\_amd64.deb
+* linux-headers-4.9.0-tempesta-common\_4.9.35-tfw1-1\_amd64.deb
+* linux-headers-4.9.0-tempesta-amd64\_4.9.35-tfw1-1\_amd64.deb
+* linux-headers-4.9.0-tempesta-all-amd64\_4.9.35-tfw1-1\_amd64.deb
+* linux-headers-4.9.0-tempesta-all\_4.9.35-tfw1-1\_amd64.deb
 
 Simply install packages one-by-one in the same order as listed above:
 ```sh
