@@ -23,7 +23,7 @@ password crackers (read more at
 [Frang configuration page](https://github.com/tempesta-tech/tempesta/wiki/Frang)),
 e.g.
 
-        http_resp_code_block 401 403 3 10
+        http_resp_code_block 401 403 10 3
 
 blocks an attacker's IP address if a protected web application return 10 error
 responses with codes 401 or 403 within 3 seconds.
