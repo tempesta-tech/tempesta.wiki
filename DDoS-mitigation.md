@@ -73,7 +73,7 @@ is planned for upcoming 0.5 release.
 
 In this type of DDoS attacks an attacker places an iFrame referring to a victim
 site on some quite busy resource (the resource can be even from the Top 100).
-As the resolt the victim receives huge traffic from the iFrames. However,
+As the result the victim receives huge traffic from the iFrames. However,
 an HTTP request for iFrame always has Referer HTTP header referring the
 malicious web site.
 
@@ -115,9 +115,8 @@ Tempesta FW caches such error responses as negative cache entries, so only first
 client access to the XSS'ed page reaches backend server and all next requests
 are processed on Tempesta FW side, without access to backend server.
 
-Upcoming 0.5 release is going to implement a
-[limit for negative cache entries](https://github.com/tempesta-tech/tempesta/issues/520),
-which minimizes effect of the DDoS attack even more.
+The attack can be efficiently mitigated using `http_resp_code_block` as
+described in the next section.
 
 
 ## Web cache bypass
