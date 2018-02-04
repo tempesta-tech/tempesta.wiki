@@ -53,3 +53,11 @@ is also a type of injection attacks, so it can be mitigated by strong alphabet
 validation. Besides the input validation Tempesta FW counts number of requests
 and responses and warns a system administrator if they don't match, i.e. the
 attack took place.
+
+
+# Race conditions
+
+Attacks exploiting race conditions in a Web application require many concurrent
+requests, so it's recommended to use
+[rate limiting](https://github.com/tempesta-tech/tempesta/wiki/Frang) to prevent
+the attacks.
