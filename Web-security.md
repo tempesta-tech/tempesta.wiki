@@ -1,7 +1,11 @@
-Temepsta FW isn't a feature full WAF (Web Application Firewall), but rather a
-WAF accelerator which can offload several checks from other WAFs and load
-balance traffic among WAF cluster building multi-gigabit filtering
-installation.
+Temepsta FW implements a lightweight WAF (Web Application Firewall).
+Tempesta FW's core works in OS deferred interrupt context (softirq), so only
+quick security checks can be done. More features will come with the
+[Kernel-User Space Transport](https://github.com/tempesta-tech/tempesta/issues/77).
+Nevertheless, Tempesta FW should be considered as a
+[WAF accelerator](https://github.com/tempesta-tech/tempesta/wiki/Waf-accelerator)
+which can offload many checks from more advanced WAFs and protect them from DDoS
+attacks or usual overloading.
 
 
 # Password crackers
