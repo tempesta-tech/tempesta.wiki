@@ -61,3 +61,24 @@ Attacks exploiting race conditions in a Web application require many concurrent
 requests, so it's recommended to use
 [rate limiting](https://github.com/tempesta-tech/tempesta/wiki/Frang) to prevent
 the attacks.
+
+
+# DNS rebinding
+
+Host header must be validated to prevent
+[DNS rebinding](https://en.wikipedia.org/wiki/DNS_rebinding) attack, so it's
+recommended to use `sched_http_rules` even if only one domain name is serviced
+by Tempesta FW, e.g.
+```
+listen 192.168.100.4:80;
+
+srv_group test_grp {
+        server 127.0.0.1:8080;
+}
+
+sched_http_rules {
+        match   test_grp        host    suffix  ".test.com";
+}
+```
+, now any request out of `test.com` domain in `Host` header will be blocked
+by Tempesta FW.

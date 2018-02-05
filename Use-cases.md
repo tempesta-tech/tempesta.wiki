@@ -7,4 +7,5 @@ Web attacks.
 * [High availability](https://github.com/tempesta-tech/tempesta/wiki/High-availability)
 * [DDoS mitigation](https://github.com/tempesta-tech/tempesta/wiki/DDoS-mitigation)
 * [Web security](https://github.com/tempesta-tech/tempesta/wiki/Web-security)
+* [WAF acceleration](https://github.com/tempesta-tech/tempesta/wiki/Waf-accelerator)
 * [Best practices](https://github.com/tempesta-tech/tempesta/wiki/Best-practices)
