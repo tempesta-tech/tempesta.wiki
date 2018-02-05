@@ -40,6 +40,10 @@ logic, probably having wide attack surface, and servers with static content,
 having minimal attack surface thanks to simplicity (or absence) of application
 logic.
 
+The most straightforward way to setup Tempesta FW as a WAF accelerator is build
+a hierarchy of reverse proxies, i.e. to configure both Tempesta FW and the WAF
+as usual reverse proxies communicating thought TCP/IP sockets and HTTP/1.1.
+
 ![](waf_accel.png)
 
 Tempesta FW accelerates the WAF(s) in following ways:
