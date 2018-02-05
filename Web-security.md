@@ -40,14 +40,23 @@ of passive XSS attack (requiring a client to click a malicious link) is
 
     http://www.site.com/page.php?var=<script>alert('xss');</script>
 
-It worth to mention that XSS attack also can use Cookie, Referer or Host headers.
+It worth to mention that XSS attack also can use Cookie, Referer or Host headers,
+e.g. famous
+[WordPress XSS vulnerability in RSS Feed Generator](https://www.securityfocus.com/archive/1/498652).
 
 Tempesta FW verifies URI and all HTTP headers against allowed by the RFC
 alphabet. In particular, characters `<` and `>` aren't allowed by the RFC, and
-so a request containing such URI will be blocked by Tempesta FW. In next 1.0
-release Tempesta FW is
-[going to implement](https://github.com/tempesta-tech/tempesta/issues/628)
-custom alphabets for HTTP fields.
+so a request containing such URI will be blocked by Tempesta FW. For the
+WordPress example
+```
+$ curl -H "Host: \"><body onload=alert(String.fromCharCode(88,83,83))>" http://www.example.org/blog/feed
+```
+all the special symbols, such as `>`, `<`, `=`, `(`, `)` are blocked by
+Tempesta FW's Host header parser.
+
+In next release Tempesta FW is
+[going to implement](https://github.com/tempesta-tech/tempesta/issues/628) even
+stronger and flexible mechanism for custom alphabets for HTTP fields.
 
 
 # HTTP Response Splitting
