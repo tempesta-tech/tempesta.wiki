@@ -1,5 +1,3 @@
-# WAF acceleration
-
 We've been developing a
 [quite advanced WAF](http://tempesta-tech.com/services.html#net)
 ([Web Application Firewall](https://en.wikipedia.org/wiki/Web_application_firewall))
@@ -14,7 +12,7 @@ attack. Having the problems in mind we came to **WAF acceleration** conception
 in Tempesta FW design.
 
 
-## WAF performance issues
+# WAF performance issues
 
 A good WAF must deeply analyze HTML and XML, use many regular expressions and
 complex machine learning technologies. All the things are quite heavy. As an
