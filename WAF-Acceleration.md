@@ -24,3 +24,46 @@ regular expression libraries, PCRE-JIT or
 requests per second on 24 cores, which wasn't good of course.
 
 ![](regex_perf.png)
+
+
+# WAF acceleration
+
+Tempesta FW and an accelerated WAF(s) can work on the same physical or virtual
+servers as well as on separate servers. Without loss of generality, let's
+consider a cluster installation depicted on the figure at the below with one
+Tempesta FW instance (note that it's
+[recommended](https://github.com/tempesta-tech/tempesta/wiki/High-availability)
+to use 2 mirrored instances for real life installations), 2 WAF instances
+and 4 backend servers protected by Tempesta FW and the WAFs. Consider also
+that there are 2 types of backend servers: servers with dynamic (and compex)
+logic, probably having wide attack surface, and servers with static content,
+having minimal attack surface thanks to simplicity (or abasence) of application
+logic.
+
+![](waf_accel.png)
+
+Tempesta FW accelerates the WAF(s) in follwoing ways:
+
+1. **TLS offload** - accepting HTTPS connections Tempesta FW terminates TLS.
+   The Linux kernel TLS implementation using by Tempesta FW is more efficient,
+   than user-space libraries, so it improves performance of the whole
+   installation in cluster mode as well as in single node case.
+
+1. **DDoS mitigation** - WAF(s) don't need to handle malicious DDoS traffic and
+   received DDoS-filtered traffic only.
+
+1. **Web cache** - some of client requests can be satisfied by Tempesta FW's
+   cache. Since no server logic queried, there is no need to pass the requests
+   to WAF(s) for verification.
+
+1. **WAF bypass** - Tempesta FW can schedule requests for static (and safe)
+   content bypassing WAF(s), leaving only request for dynamic logic for WAF(s)
+   analyzing.
+
+1. **HTTL rules offloading** *(comming soon)* - WAF(s) can offload complex
+   blocking rules using TCP/IP as well as HTTP rules to Tempesta FW, e.g.
+   [`exec` action](https://github.com/SpiderLabs/ModSecurity/wiki/Reference-Manual#exec)
+   for [ModSecurity](http://www.modsecurity.org/) can be used to add a blocking
+   rule to Tempesta FW's
+   [HTTP tables](https://github.com/tempesta-tech/tempesta/issues/731).
+
