@@ -35,8 +35,10 @@ responses with codes 401 or 403 within 3 seconds.
 
 # Injection attacks
 
-The most famous injection attacks are XSS and SQL injections. A classic example
-of passive XSS attack (requiring a client to click a malicious link) is
+The most famous injection attacks are
+[XSS](https://www.owasp.org/index.php/Cross-site_Scripting_(XSS)) and
+SQL injections. A classic example of passive XSS attack (requiring a client to
+click a malicious link) is
 
     http://www.site.com/page.php?var=<script>alert('xss');</script>
 

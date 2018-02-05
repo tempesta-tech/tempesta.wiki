@@ -58,7 +58,8 @@ request;
 
 * **http_ct_vals** - the list of accepted values for `Content-Type` header;
 
-* **http_methods** - the list of accepted HTTP methods;
+* **http_methods** - the list of accepted HTTP methods (see
+  [OWASP recomendations](https://www.owasp.org/index.php/Test_HTTP_Methods_%28OTG-CONFIG-006%29#Summary));
 
 * **http_resp_code_block** - the list of HTTP response codes followed by the limit
  of such responses in a time frame in seconds as the last parameter.
