@@ -37,12 +37,12 @@ to use 2 mirrored instances for real life installations), 2 WAF instances
 and 4 backend servers protected by Tempesta FW and the WAFs. Consider also
 that there are 2 types of backend servers: servers with dynamic (and compex)
 logic, probably having wide attack surface, and servers with static content,
-having minimal attack surface thanks to simplicity (or abasence) of application
+having minimal attack surface thanks to simplicity (or absence) of application
 logic.
 
 ![](waf_accel.png)
 
-Tempesta FW accelerates the WAF(s) in follwoing ways:
+Tempesta FW accelerates the WAF(s) in following ways:
 
 1. **TLS offload** - accepting HTTPS connections Tempesta FW terminates TLS.
    The Linux kernel TLS implementation using by Tempesta FW is more efficient,
@@ -67,3 +67,13 @@ Tempesta FW accelerates the WAF(s) in follwoing ways:
    rule to Tempesta FW's
    [HTTP tables](https://github.com/tempesta-tech/tempesta/issues/731).
 
+Note that since WAF(s) receive client requests from Tempesta FW, not the
+original clients, then must be configured to analyze `X-Forwarded-For` header
+set by Tempesta FW to get client IP addresses.
+
+
+# Conclusion
+
+Setting a powerful WAF behind Tempesta FW you can get high performance, DDoS
+resistant, and secure installation, unreachable by using only one of the
+solutions.
