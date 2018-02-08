@@ -28,7 +28,7 @@
     * [Web security](https://github.com/tempesta-tech/tempesta/wiki/Web-security)
     * [WAF acceleration](https://github.com/tempesta-tech/tempesta/wiki/WAF-acceleration)
     * [Best practices](https://github.com/tempesta-tech/tempesta/wiki/Best-practices)
-* [Benchmarks](https://github.com/tempesta-tech/tempesta/wiki/Benchmarks)
+* [Performance](https://github.com/tempesta-tech/tempesta/wiki/Performance)
     * [HTTP cache performance](https://github.com/tempesta-tech/tempesta/wiki/HTTP-cache-performance)
 * Contributing
     * [Report issues and send patches](https://github.com/tempesta-tech/tempesta/wiki/Report-issues-and-send-patches)

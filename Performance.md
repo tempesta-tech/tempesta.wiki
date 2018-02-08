@@ -3,3 +3,9 @@ scenarios to reproduce the results.
 
 TODO: TLS benchmarks, depends on
 [TLS performance extensions, #614](https://github.com/tempesta-tech/tempesta/issues/614).
+
+
+# Resources
+
+* [Optimizing web servers for high throughput and low latency](https://blogs.dropbox.com/tech/2017/09/optimizing-web-servers-for-high-throughput-and-low-latency/),
+  Dropbox, 2017.

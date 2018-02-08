@@ -10,7 +10,7 @@ two KVM virtual machines running on a bare metal server in
 active-standby scenario using keepalived.
 
 Tempesta FW
-[significantly outperforms](https://github.com/tempesta-tech/tempesta/wiki/Benchmarks)
+[significantly outperforms](https://github.com/tempesta-tech/tempesta/wiki/Performance)
 any existing software HTTP accelearator while 2 VMs installation provides the
 whole service availability and maintainability. It has sense to assign all CPU
 cores to both the VMs in active-standby secenarion and only half of CPU cores
