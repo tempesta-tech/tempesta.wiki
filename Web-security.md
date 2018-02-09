@@ -3,7 +3,7 @@ Tempesta FW's core works in OS deferred interrupt context (softirq), so only
 quick security checks can be done. More features will come with the
 [Kernel-User Space Transport](https://github.com/tempesta-tech/tempesta/issues/77).
 Nevertheless, Tempesta FW should be considered as a
-[WAF accelerator](https://github.com/tempesta-tech/tempesta/wiki/Waf-accelerator)
+[WAF accelerator](https://github.com/tempesta-tech/tempesta/wiki/WAF-acceleration)
 which can offload many checks from more advanced WAFs and protect them from DDoS
 attacks or usual overloading.
 
