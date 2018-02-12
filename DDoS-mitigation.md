@@ -88,7 +88,7 @@ following rule for `http_match` module:
     
     sched_http_rules {
         match black_hole hdr_ref prefix "http://badhost.com";
-	match backend * * *;
+        match backend * * *;
     }
 
 Such configuration drops all malicious requests in `black_hole` while all
