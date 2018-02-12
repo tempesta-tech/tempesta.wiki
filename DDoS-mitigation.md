@@ -87,7 +87,7 @@ following rule for `http_match` module:
     srv_group black_hole { }
     
     sched_http_rules {
-        match black_hole hdr_raw prefix "http://badhost.com/";
+        match black_hole hdr_ref prefix "http://badhost.com/";
 	match backend * * *;
     }
 
