@@ -94,6 +94,7 @@ string if any. (e.g. `/abs/path.html?query&key=val#fragment`).
 header. Host part in URI takes priority over the `Host` header value.
 * **hdr_host** The value of `Host` header.
 * **hdr_conn**  The value of `Connection` header.
+* **hdr_ref**  The value of `Referer` header.
 * **hdr_raw** The contents of any other HTTP header field as specified by
 `ARG`. `ARG` must include contents of an HTTP header starting with the header
 field name. The `suffix` `OP` is not supported for this `FIELD`. Processing
@@ -122,6 +123,7 @@ sched_http_rules {
 	match bar_app  hdr_host  prefix  "bar.";
 	match bar_app  hdr_host  suffix  "natsys-lab.com";
 	match bar_app  hdr_host  eq      "bar.natsys-lab.com";
+	match bar_app  hdr_ref   prefix  "http://tempesta-tech.com";
 	match bar_app  hdr_raw   prefix  "X-Custom-Bar-Hdr: ";
 }
 ```
