@@ -238,10 +238,10 @@ srv_group static_storage {
 
 ***
 
-`health <ID>`: specify health monitor with `ID` name to track HTTP availability of servers in server group.
-For more information refer to
-[health monitor page](https://github.com/tempesta-tech/tempesta/wiki/Health-monitor).
-Defaults: health monitor is disabled for server group.
+`health <ID>`: specify health monitor with name `ID` to track HTTP availability of servers in server group.
+For more information refer to 
+[health monitor page](https://github.com/tempesta-tech/tempesta/wiki/Health-monitor).  
+Defaults: health monitor is disabled for server group.  
 Example:
 ```
 srv_group main {
