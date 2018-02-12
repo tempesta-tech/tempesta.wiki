@@ -236,6 +236,22 @@ srv_group static_storage {
 }
 ```
 
+***
+
+`health <ID>`: specify health monitor with `ID` name to track HTTP availability of servers in server group.
+For more information refer to
+[health monitor page](https://github.com/tempesta-tech/tempesta/wiki/Health-monitor)
+Defaults: health monitor is disabled for server group.
+Example:
+```
+srv_group main {
+	server 10.10.0.1:8080;
+	server 10.10.0.2:8080;
+
+	health h_monitor1;
+}
+``` 
+
 # Grace shutdown
 
 When the on-the-fly reconfiguration is requested a removed backend server remain 
