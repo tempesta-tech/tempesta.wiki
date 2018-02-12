@@ -17,6 +17,7 @@
     * [Sticky Cookie](https://github.com/tempesta-tech/tempesta/wiki/Sticky-Cookie)
     * [HTTP(S) Security](https://github.com/tempesta-tech/tempesta/wiki/Frang)
     * [Header Via:](https://github.com/tempesta-tech/tempesta/wiki/Header-Via:)
+    * [Health monitor](https://github.com/tempesta-tech/tempesta/wiki/Health-monitor)
 * [Run & Stop](https://github.com/tempesta-tech/tempesta/wiki/Run-&-Stop)
 * [Performance monitoring](https://github.com/tempesta-tech/tempesta/wiki/Performance-monitoring)
     * [Performance statistics](https://github.com/tempesta-tech/tempesta/wiki/Performance-statistics)
