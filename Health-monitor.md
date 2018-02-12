@@ -2,9 +2,9 @@ TempestaFW also has health monitoring ability, which allows to measure the healt
 ```
 server_failover_http <status> <count> <timeout>;
 ```
-`<status>` is HTTP status of response.
-`<count>` is a limit of responses.
-`<timeout>` is a timeframe in seconds.
+* `<status>` is HTTP status of response.
+* `<count>` is a limit of responses.
+* `<timeout>` is a timeframe in seconds.
 
 This directive applies to all servers for which the monitor is enabled. Directive may be repeated to configure monitoring of several HTTP statuses.
 
@@ -18,12 +18,12 @@ health_check <name> {
 	timeout		<timeout>;
 }
 ```
-<name> is a unique identifier of health monitor.
-<req_string> is a string containing the health monitoring request; default value is "GET / HTTTP/1.0\r\n\r\n".
-<url_string> is a string with URL; client requests with this URL will be used as health monitoring requests; default value is "/".
-<codes> is a list of space separated HTTP statuses.
-<crc32> is a hex number - calculated CRC32 checksum for expected response body (the <crc32> value along with <codes> value defines conditions for "good" responses, which will signal that server is alive).
-<timeout> is a timeout in seconds after which new health monitoring request (specified in `request` directive) will be send to backend server (if there were no client requests satisfying condition, given in `request_url` directive).
+* `<name>` is a unique identifier of health monitor.
+* `<req_string>` is a string containing the health monitoring request; default value is "GET / HTTTP/1.0\r\n\r\n".
+* `<url_string>` is a string with URL; client requests with this URL will be used as health monitoring requests; default value is "/".
+* `<codes>` is a list of space separated HTTP statuses.
+* `<crc32>` is a hex number - calculated CRC32 checksum for expected response body (the <crc32> value along with <codes> value defines conditions for "good" responses, which will signal that server is alive).
+* `<timeout>` is a timeout in seconds after which new health monitoring request (specified in `request` directive) will be send to backend server (if there were no client requests satisfying condition, given in `request_url` directive).
 
 This section may be repeated to configure several health monitors in TempestaFW. Default health monitor with name `auto` is always present in TempestaFW. Its configuration is given below:
 ```
@@ -40,7 +40,7 @@ To specify particular health monitor for server group - special directive exists
 ```
 health <id>;
 ```
-<id> is a health monitor identifier.
+* `<id>` is a health monitor identifier.
 
 Following example demonstrates how to apply health monitor `h_monitor1` to server group `main` with several HTTP statuses monitoring:
 ```
