@@ -123,7 +123,7 @@ sched_http_rules {
 	match bar_app  hdr_host  prefix  "bar.";
 	match bar_app  hdr_host  suffix  "natsys-lab.com";
 	match bar_app  hdr_host  eq      "bar.natsys-lab.com";
-	match bar_app  hdr_ref   prefix  "http://tempesta-tech.com";
+	match bar_app  hdr_ref   prefix  "http://bar.natsys-lab.com";
 	match bar_app  hdr_raw   prefix  "X-Custom-Bar-Hdr: ";
 }
 ```
