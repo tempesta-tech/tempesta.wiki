@@ -2,9 +2,9 @@ TempestaFW also has health monitoring ability, which allows to measure the healt
 ```
 server_failover_http <status> <count> <timeout>;
 ```
-<status> is HTTP status of response.
-<count> is a limit of responses.
-<timeout> is a timeframe in seconds.
+`<status>` is HTTP status of response.
+`<count>` is a limit of responses.
+`<timeout>` is a timeframe in seconds.
 
 This directive applies to all servers for which the monitor is enabled. Directive may be repeated to configure monitoring of several HTTP statuses.
 
