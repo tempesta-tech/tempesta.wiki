@@ -4,7 +4,7 @@ APM module has two configuration parameters, which could be specified via follow
 apm_stats <timeframe> <scale>;
 ```
 * `<timeframe>` is a time window (in seconds) for which statistics specified above are calculated; default value: 300, minimum: 60, maximum: 3600.
-* `<scale>` is a granularity of data calculation (count of intervals in specified time window); default value: 5, minumum: 1, maximum: 50.
+* `<scale>` is a granularity of data calculation (count of intervals in specified time window); default value: 5, minimum: 1, maximum: 50.
 
 Example:
 ```
