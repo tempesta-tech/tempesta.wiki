@@ -90,3 +90,17 @@ response_body 5* /path/to/5xx.html;
 These directive can be specified repeatedly. In case of the same status codes (or code groups) are repeated, the latter directive overwrites the former one. There is one exception in this rule: directive with simple status code has always higher priority than directive with group of codes (`4*`, `5*`); thus, directive with simple status code cannot be overwritten by directive with group of codes.
 
 By default error responses are sent without bodies.
+
+# Whitelist marks
+
+White list marks are intended to designate HTTP requests from particular sources as allowable to bypass Frang and Sticky cookies modules. The syntax is as follows:
+```
+whilelist_mark <marks>
+```
+* `<marks>` is a list of space separated marks (integers in range from 0 to 4294967295), which can be set for particular types of network packets via nftables/iptables interfaces to designate such packets as allowable to bypass Frang filtering and Sticky cookies procedures of TempestaFW.
+
+By default white list marks are disabled.  
+Example:
+```
+whilelist_mark 1 7531 777 11235;
+```
