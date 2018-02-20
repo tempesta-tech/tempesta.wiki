@@ -22,19 +22,20 @@ health_check <name> {
 * `<req_string>` is a string containing the health monitoring request; default value is "GET / HTTTP/1.0\r\n\r\n".
 * `<url_string>` is a string with URL; client requests with this URL will be used as health monitoring requests; default value is "/".
 * `<codes>` is a list of space separated HTTP statuses.
-* `<crc32>` is a hex number - calculated CRC32 checksum for expected response body (the <crc32> value along with <codes> value defines conditions for "good" responses, which will signal that server is alive); user can generate CRC32 checksum via Linux utility `crc32`, which is a part of `libarchive-zip-perl` package.
+* `<crc32>` is a hex number - calculated CRC32 checksum for expected response body (the <crc32> value along with <codes> value defines conditions for "good" responses, which will signal that server is alive); also keyword `auto` can be specified instead of hex number - this means that no `crc32` verification is required (the same as the absence of `resp_crc32` directive); user can generate CRC32 checksum via Linux utility `crc32`, which is a part of `libarchive-zip-perl` package.
 * `<timeout>` is a timeout in seconds after which new health monitoring request (specified in `request` directive) will be send to backend server (if there were no client requests satisfying condition, given in `request_url` directive).
 
-This section may be repeated to configure several health monitors in TempestaFW. Default health monitor with name `auto` is always present in TempestaFW. Its configuration is given below:
+Administrator must configure either `resp_code` or `resp_crc32` (or both directives) with explicit values (not `auto`). The `health_check` section may be repeated to configure several health monitors in TempestaFW. Default health monitor with name `auto` is always present in TempestaFW. Its configuration is given below:
 ```
 health_check auto {
 	request		"GET / HTTTP/1.0\r\n\r\n";
 	request_url	"/";
 	resp_code	200;
+	resp_crc32	auto;
 	timeout		10;
 }
 ```
-
+`Auto` monitor can be explicitly redefined (with name `auto`) by administrator with custom settings - in this case default `auto` monitor is not created. It is also important to note that keyword `auto` in `resp_crc32` directive has special meaning for `auto` monitor (implicitly or explicitly defined): it means that the `crc32` value will be generated on the fly from the first received response and used to verify the `crc32` values of subsequent responses.   
 Health monitor is specified for separate server groups (explicit or implicit), and for such groups a monitor with specific ID is enabled. This means, that for servers from such groups - all directives 'server_failover_http' and section 'health_check' (with corresponding ID) are applied.
 To specify particular health monitor for server group - special directive exists inside `srv_group` section:
 ```
