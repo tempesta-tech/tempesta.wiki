@@ -19,7 +19,7 @@
     * [Header Via:](https://github.com/tempesta-tech/tempesta/wiki/Header-Via:)
     * [Health monitor](https://github.com/tempesta-tech/tempesta/wiki/Health-monitor)
 * [Run & Stop](https://github.com/tempesta-tech/tempesta/wiki/Run-&-Stop)
-* [Performance monitoring](https://github.com/tempesta-tech/tempesta/wiki/Performance-monitoring)
+* [Application Performance Monitoring](https://github.com/tempesta-tech/tempesta/wiki/Application-Performance-Monitoring)
     * [Performance statistics](https://github.com/tempesta-tech/tempesta/wiki/Performance-statistics)
     * [Servers statistics](https://github.com/tempesta-tech/tempesta/wiki/Servers-statistics)
 * [Use cases](https://github.com/tempesta-tech/tempesta/wiki/Use-cases)
