@@ -26,11 +26,8 @@ Maximum forwarding queue size   : 1000
         Connection 002 queue size       : 0
 
 ```
-First ten lines of the file display APM stats. The Application Performance Monitoring statistics show the time it takes to receive a complete HTTP response to a complete HTTP request. It's measured from the time Tempesta forwards an HTTP request to a back end server, and until the time it receives an HTTP response to the request (the turnaround time). The times are taken per each back end server. Minimum, maximum, median, and average times are measured, as well as 50th, 75th, 90th, 95th, and 99th
-percentiles.
-
+First ten lines of the file display APM stats (see [Application performance monitoring page](https://github.com/tempesta-tech/tempesta/wiki/Application-Performance-Monitoring)).  
 Next two lines show number of pinned sessions and total schedulable connections count for current server.  
-
 Next line display server's health monitor. Value `0` means that health monitoring is disabled. If health monitoring is enabled for current server (value `1`) then next several lines are displayed with more detailed health information:
 * HTTP availability of server (`1` - available, `0` - not available).
 * Time in seconds until next monitoring request will be sent to server.
