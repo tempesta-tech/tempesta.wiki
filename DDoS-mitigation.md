@@ -66,6 +66,8 @@ Tempesta FW sends a JavaScript code to a client.
 The JavaScript script sets cryptographic Cookie, just like the Cookie challenge,
 and pauses a client for a timeout encoded in the Cookie. If a client sends next
 HTTP request before expiration of the timeout, then it's blocked.
+Such timeouts in JS challenge helps to identify bots that manage to parse or process
+JS challenge code and efficiently block them.
 
 The module with the Sticky Cookie rate limiting
 ([under development](https://github.com/tempesta-tech/tempesta/issues/598) and
