@@ -12,53 +12,49 @@ Don't forget to check your code against
 before a commit.
 
 
-# Versioning
-
-Tempesta uses [Semantic versioning](http://semver.org/).
-
-
 # Development branches
 
-We use standard
+We don't use standard
 [Git branching workflow](https://git-scm.com/book/en/v2/Git-Branching-Branching-Workflows).
+Instead, we aim rapid features development and high reliability with release
+branches. There are 3 types of branches:
+1. **master** - current development (HEAD) branch, relatively unstable. All new
+   features (issues labeled as `enhancement`) are here. It can be considered as
+   [alpha version](https://en.wikipedia.org/wiki/Software_release_life_cycle#Alpha).
+1. **release** (e.g. **release-0.5.0**) - quite stable branches. Only bugfixes
+   (issues labeled as `bug`) are here. All bugs found in the branches get the
+   **crucial** label and must be fixed ASAP.
+1. **development** (e.g. **ak-47** or **ak-tdb**) - a personal developer
+   branches, which at some point are merged into **master**.
 
-**TODO** currently we have no **deveop** and release branches since there are
-no releases and no CI system. **develop** branch must be created when
-[Continuous Integration (#484)](https://github.com/tempesta-tech/tempesta/issues/484)
-issue is finished and first release branch should be **0.5**. The branch must be
-made [protected](https://help.github.com/articles/about-protected-branches/) to
-require passed code review before merge.
+**master** and **release** branches are protected, so a pull request must pass
+code review and all CI tests before being merged into the branches.
 
 Every feature or bug fix must be developed in designated developer's branch. We
 name developer branches like `ak-47` or `ak-tdb` where `ak` are initials of a
 developer and `47` or `tdb` is the issue number or name if it's not in github
 issues yet. When the work is done a pull request from the branch is created and
 published for a review. At least 2 other developers must agree with the change.
-When the pull request is approved, the developer merges it into the **develop**
+When the pull request is approved, the developer merges it into the **master**
 branch.
 
-The **develop** branch must be continuously tested on the hardware testbed and
-in Amazon cloud for performance and stability tests. It's supposed as
-[alpha version](https://en.wikipedia.org/wiki/Software_release_life_cycle#Alpha).
-When all the tests are passed and the code state is considered stable, changes
-from the **develop** branch are merged int the **master** branch, which is
-supposed as current
-[release candidate](https://en.wikipedia.org/wiki/Software_release_life_cycle#Release_candidate)
-available for external testing. Consequently, all bugs found in **master**
-branch gets the **crucial** label and must be fixed ASAP.
-
-**TODO** When
-[Continuous Integration (#484)](https://github.com/tempesta-tech/tempesta/issues/484)
-is done, the **master** branch protection must be strengthen by requirement of
-passed [status checks](https://developer.github.com/v3/repos/statuses/).
-The minimal status checks are passes CI tests. It's also worth adding automatic
-[Coverity scan](https://scan.coverity.com/projects/tempesta-tech-tempesta) to
-the statuses.
-
-Bug fixes from the **develop** branch can be merged to
+Bug fixes from the **master** branch can be merged to
 [release branches](https://github.com/tempesta-tech/tempesta/wiki/Development-Guidelines#releases)
 as well. Basically, bug fixes must be applied to all supported releases (not
 reached end of life (EoL) state).
+
+
+# Versioning
+
+Tempesta uses [Semantic versioning](http://semver.org/). If you prepare a pull
+request with some fixes to release branch, e.g. `release-0.5.0`, please update
+the minor version in `TFW_VERSION` in `tempesta/tempesta_fw/tempesta_fw.h`,
+e.g. update it from `"0.5.0"` to `"0.5.1"`.
+
+Your pull request may contain several patches (commits) and only one of them
+changes the version, so please put a new version tag to the accumulated change.
+Thus, in the branch `release-0.5.0` we'll have many tags for minor versions
+(patch levels): `0.5.1`, `0.5.2` etc.
 
 
 # Testing
@@ -83,11 +79,7 @@ Continuous integration is closely linked with
 [continuous testing](https://en.wikipedia.org/wiki/Continuous_testing), the
 subject of the section.
 
-**TODO** this is subject for
-[Continuous Integration (#484)](https://github.com/tempesta-tech/tempesta/issues/484)
-issue.
-
-To avoid bottlenecks in the continuous delivery (DI) pipeline all the tests
+To avoid bottlenecks in the continuous delivery (CD) pipeline all the tests
 must be automated. The main difference between functional tests and CI tests is
 that origins can require complex environment setups (e.g. managing cluster
 nodes), longer time to run (e.g. tests for memory leaks) and powerful hardware
@@ -97,8 +89,8 @@ nodes), longer time to run (e.g. tests for memory leaks) and powerful hardware
 # Releases
 
 Each
-[release (or GA)](https://en.wikipedia.org/wiki/Software_release_life_cycle#General_availability_.28GA.29)
-must be tagged in master, e.g.
+[release (or GA)](https://en.wikipedia.org/wiki/Software_release_life_cycle#General_availability_.28GA.29),
+including minor versions (patch leveld) must be tagged, e.g.
 
         $ git tag
         0.5.0-pre7
@@ -109,6 +101,21 @@ branches as tags.
 
 Each release (e.g. 0.5 aka 0.5.0) and a patch of a release (e.g. 0.5.1) must be
 issued as a set of operating system packages.
+
+## Release procedure
+
+Releases are issues in following steps:
+1. all the issues from current
+   [milestone](https://github.com/tempesta-tech/tempesta/milestones) are closed.
+1. the code is analyzed by
+   [Coverity scan](https://scan.coverity.com/projects/tempesta-tech-tempesta)
+   and all the relevant reported code issues are fixed in context of a new,
+   and the latest, issue in the milestone (please open a new issue by report
+   of static analysis).
+1. long running tests are successfully passed on the same platform with CI.
+1. new packages are built for the current Linux kernel and Tempesta FW
+   (Continuous delivery is described at the below).
+1. new branch and tag are created for the release.
 
 
 # Continuous delivery (CD)
@@ -121,12 +128,17 @@ usage in production.
 ([release automation](https://en.wikipedia.org/wiki/Application_release_automation))
 for real continuous delivery and easier implementation of continuous deployment
 of a user side. Currently we have scripts for packages building, but the process
-is still manual. This is the subject for
+is still manual. The packages must be automatically tested in VMs.
+This is the subject for
 [Continuous delivery (#786)](https://github.com/tempesta-tech/tempesta/issues/786)
 issue.
+
+Users can setup their package managers, e.g. `apt` or `dnf`, to pull the
+pre-built packages from our servers.
 
 
 # References
 
 1. [Continuous Integration](https://martinfowler.com/articles/continuousIntegration.html) by Martin Fowler.
 1. [Continuous integration essentials](https://codeship.com/continuous-integration-essentials) by Codeship.
+1. [A successful Git branching model](http://nvie.com/posts/a-successful-git-branching-model/).
