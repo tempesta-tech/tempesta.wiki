@@ -130,7 +130,7 @@ in producing tons of negative responses (however, the responses in this case are
 usually for the same URI and do not waste Web cache). Thus, it's recommended to
 use the same Frang limit to mitigate such kind of attacks, e.g.
 
-        http_resp_code_block 401 403 3 10
+    http_resp_code_block 401 403 3 10
 
 The limit efficiently blocks malicious clients, while Web cache garbage collector
 to evicts the negative cache entries produced by the attacker.
@@ -150,4 +150,12 @@ To mitigate such kind of DDoS attacks we use application performance monitoring
 The classification logic is
 [planned](https://github.com/tempesta-tech/tempesta/issues/488)
 for next 1.0 release.
+
+
+# Whitelist traffic from Web Search Engines
+
+Frang and especially Sticky Cookie modules may significantly impact user
+experience and the site availability for search engines, so
+IP addresses which should not be impacted by DDoS protection modules can be
+[whitelisted](https://github.com/tempesta-tech/tempesta/wiki/Handling-clients#whitelist-marks).
 
