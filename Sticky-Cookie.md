@@ -167,7 +167,7 @@ request and Sticky Cookie generation time. Optional parameter.
 default is `503`.  
 `<SCRIPT_TEMPLATE>`: Path to response template with JS challenge script.
 Optional parameter, default is `/etc/tempesta/js_challenge.html`, see
-[Custom JS challenge template chapter](##custom-js-challenge-template).  
+[Custom JS challenge template chapter](#custom-js-challenge-template).  
 `<TIME>`: time in usecs.
 
 > NOTE: During start process "tempesta.sh' uses 'grep' to update
