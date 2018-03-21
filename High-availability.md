@@ -1,3 +1,5 @@
+# Keepalive
+
 A high available Tempesta FW cluster in a cloud (see
 [Clouds](https://github.com/tempesta-tech/tempesta/wiki/Clouds) Wiki page for
 description of using Tempesta FW in different cloud environments) or on bare
@@ -189,3 +191,119 @@ You can send an HTTP request to either `172.16.0.5` or `172.16.0.6` and always
 received response from your Tempesta FW cluster. You can stop any of the nodes
 for maintenance and do not care about your site availability, keepalived cares
 about it.
+
+
+# Cross-Zone Load Balancing
+
+In some cases it's [recommended](https://www.youtube.com/watch?v=9TwkMMogojY) to
+backend site in different subnets to achieve better reliability. This is the
+case for
+[Cross-zone load valancing](https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html#cross-zone-load-balancing)
+in Amazon Elastic Load Balancing (ELB). The other example could be a CDN routing
+traffic to different client's data centers. In both the cases your private cloud
+is going to have structure like on the picture at the below.
+
+![](tfw_ha_zones.png)
+
+There are 2 backend server groups in different subnets, `192.168.100.0/24` and
+`192.168.200.0/24` correspondingly. Tempesta FW instances balance load among
+servers of both the groups separately. However, you can configure Tempesta FW
+to use other server group if the current server group fails. To do so you can
+use
+[`backup` option](https://github.com/tempesta-tech/tempesta/wiki/Scheduling-and-Load-Balancing),
+i.e. configuration for the first Tempesta FW instance will look as
+
+```
+srv_group grp1 {
+    server 192.168.100.10;
+    server 192.168.100.11;
+}
+
+srv_group grp2 {
+    server 192.168.200.10;
+    server 192.168.200.11;
+    server 192.168.200.12;
+}
+
+sched_http_rules {
+    match grp1 * * * backup=grp2;
+}
+```
+
+The second Tempesta FW instance can use almost the same configuration, but the
+last rule points out `grp2` as the main server group and `grp1` as a backup
+server group:
+
+```
+srv_group grp1 {
+    server 192.168.100.10;
+    server 192.168.100.11;
+}
+
+srv_group grp2 {
+    server 192.168.200.10;
+    server 192.168.200.11;
+    server 192.168.200.12;
+}
+
+sched_http_rules {
+    match grp2 * * * backup=grp1;
+}
+```
+
+In this scenario both the Tempesta FW instances sends traffic to their local
+server groups and if the local server group fails, then the other one is used.
+This is essentially active-standby scenario and you can make active-active
+scenario by aggregating all the servers into the same group, but set different
+weights. The configuration for the first instance will be:
+
+```
+srv_group grp {
+    server 192.168.100.10 weight=35;
+    server 192.168.100.11 weight=35;
+    server 192.168.200.10 weight=10;
+    server 192.168.200.11 weight=10;
+    server 192.168.200.12 weight=10;
+}
+
+sched_http_rules {
+    match grp * * *;
+}
+```
+
+I.e. the server from the second group will receive 30% of the traffic while
+local group servers will receive 70% of the traffic (given that there are 3
+server from the 2nd group and only 2 from the 1t one). Configuration for the
+second Tempesta FW looks the similar except different weights for the servers.
+Note that there is no `backup` option - the load is automatically redistributes
+if some of the servers are going to die.
+
+The weights `35` and `10` can be considered as something unnatural. Really, it's
+clear that servers from the remote group will reply slower than servers from the
+local group, but usually it's hard to say how much. You can configure
+Tempesta FW to automatically estimate the server response time and distribute
+traffic among all servers from both the groups according to their real response
+time. To do so you can use
+[dynamic load balancing](https://github.com/tempesta-tech/tempesta/wiki/Scheduling-and-Load-Balancing#ratio-scheduler).
+Configuration for the first instance becomes:
+
+```
+srv_group grp {
+    server 192.168.100.10;
+    server 192.168.100.11;
+    server 192.168.200.10;
+    server 192.168.200.11;
+    server 192.168.200.12;
+    sched dynamic percentile 75;
+}
+
+sched_http_rules {
+    match grp * * *;
+}
+```
+
+Note the scheduler option `sched dynamic percentile 75` which dynamically
+calculates 75th percentile for response time of each server and assigns weights
+to the servers according to the response time (a server with lower value of
+the response time percentile get the higher weight).
+
