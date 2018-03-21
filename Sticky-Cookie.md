@@ -9,6 +9,15 @@ Otherwise, TempestaFW asks in an HTTP response that sticky cookie is present in
 HTTP requests from a client. Default behaviour is that TempestaFW sticky cookies
 are not used.
 
+Normal browsers supports cookies and follows redirects:
+
+![](sticky-cookie-normal.png)
+
+Bots not supporting cookies will be filtered:
+
+![](sticky-cookie-bot.png)
+
+
 # Configure Sticky Cookie
 
 The use and behaviour of TempestaFW sticky cookies is controlled by a single
@@ -99,3 +108,86 @@ Example:
 ```
 sess_lifetime 900;
 ```
+
+# Sticky Cookie rate limits
+
+Client too often trying to reach resource with incorrect Sticky Cookie
+value will be blocked. Client too often trying to request a new sticky cookie
+will be blocked. Client trying to acquire too lot of simultaneous sessions
+will be blocked.
+
+The feature is still
+[under development](https://github.com/tempesta-tech/tempesta/issues/598) and
+is planned for upcoming 0.6 release.
+
+
+# JavaScript Challenge
+
+While the Sticky Cookie option is a good solution to protect backend servers
+from the simpliest bots, JavaScript Challenge options enhances the protection
+to filter bots which are capable to follow redirects and suppot cookies.
+
+When a new client client tries to access the protected resource, TempestaFW
+responds with 503 status code, `Set-Cookie:` header and JavaScript code in
+message body. JavaScript code will force client to reload resource inside of
+allowed time frame. After the client reloads resource in allowed time frame
+it will be granted to have access to the protected resource. JavaScript
+challenge won't be sent to the client once again in this session. After the
+sticky cookie assigned to the client will expire, a new JS challenge will be
+performed.
+
+![](js-challenge-normal.png)
+
+If client tries to reach resource outside of allowed time frame, it's requests
+will be treated as Sticky Cookie violation and will be filtered. Client will be
+[blocked if it violate cookies too often](#sticky-cookie-rate-limits).
+
+![](js-challenge-bot.png)
+
+If bot is a full web stack client (full featured web browser), it can process
+JavaScript challenge and proper configuration of
+[Sticky Cookie rate limits](#sticky-cookie-rate-limits) is required.
+
+## Configuration
+
+```
+js_challenge delay_min=<TIME> delay_range=<TIME> [resp_code=<CODE>]
+             [delay_limit=<TIME>] [SCRIPT_TEMPLATE];
+```
+
+`delay_min`: Start of allowed time frame -  delay before client is allowed to
+repeat it's request with Sticky Cookie set. Value is used in JS challenge code
+and to be sent to client.  
+`delay_range`: Duration of allowed time frame - maximum delay when client is
+allowed to send request with Sticky Cookie set. Value is used in JS challenge
+code and to be sent to client.  
+`delay_limit`:  Maximum difference between current time on evaluation client's
+request and Sticky Cookie generation time. Optional parameter.  
+`resp_code`: Status code for response with JS challenge. Optional parameter,
+default is `503`.  
+`<SCRIPT_TEMPLATE>`: Path to response template with JS challenge script.
+Optional parameter, default is `/etc/tempesta/js_challenge.html`, see
+[Custom JS challenge template chapter](##custom-js-challenge-template).  
+`<TIME>`: time in usecs.
+
+> NOTE: During start process "tempesta.sh' uses 'grep' to update
+<SCRIPT_TEMPLATE> file with values described in 'js_challenge' directive, so
+line breaks are not allowed inside directives `js_challenge` and `sticky`.
+
+Examples:
+```
+js_challenge resp_code=503 delay_min=1000 delay_range=1000 delay_limit=3000 /etc/ddos_redirect.html;
+```
+```
+js_challenge delay_min=1000 delay_range=1000;
+```
+
+## Custom JS challenge template
+
+It's recommended to modify default JS challenge response template file
+`js_challenge.tpl` located in configuration files directory
+(`/etc/tempesta/` by default) rather than provide a brand new template file
+since JS challenge code must be synchronised with TempestaFW configuration file.
+Attribute `name` of `sticky` directive, attributes `delay_min` and `delay_range`
+of `js_challenge` directive must be passed to JS challenge code template.
+

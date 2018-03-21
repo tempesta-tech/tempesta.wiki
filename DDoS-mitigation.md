@@ -64,10 +64,10 @@ The JavaScript script sets cryptographic Cookie, just like the Cookie challenge,
 and pauses a client for a timeout encoded in the Cookie. If a client sends next
 HTTP request before expiration of the timeout, then it's blocked.
 
-The module is still
-[under development](https://github.com/tempesta-tech/tempesta/issues/536) and
-is planned for upcoming 0.5 release.
-
+The module with the Sticky Cookie rate limiting
+([under development](https://github.com/tempesta-tech/tempesta/issues/598) and
+planned for upcoming 0.6 release) can block requests from full web stack
+botnets.
 
 ## iFrames on a busy site
 
