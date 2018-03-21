@@ -7,10 +7,6 @@ The main portion of it's logic is at HTTP layer, so it's recommended that
 *ip_block* option (enabled by default) is used to block malicious users
 at IP layer.
 
-Use `-f` command key to start Tempesta with Frang:
-```
-$ ./scripts/tempesta.sh -f --start
-```
 Frang has a separate section in the configuration file, *"frang_limits"*.
 The list of available options:
 
@@ -80,7 +76,7 @@ Invalid requests would be denied before they reach a back end server.
 
 Let's see a simple example to understand Tempesta filtering.
 
-Run Tempesta with [Frang](#frang) enabled and put some load onto the system
+Run Tempesta with [Frang](#frang) configured and put some load onto the system
 to make Frang generate a blocking rule:
 ```
 $ dmesg | grep frang
