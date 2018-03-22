@@ -72,12 +72,10 @@ the TempestaFW module have significant improvements:
 - Sticky Cookie includes timestamp in open and encrypted part of Cookie value,
 so it's not possible either to predict and hardcode Sticky Cookie value in bot code
 nor reuse the same cookie in long term attacks.
-- Sticky Cookie also depends on `User-Agent:` header, so blocking of bots won't
-hurt legitimate users.
-- Programmable timeouts in JS challenge makes bots less efficient since a new
-HTTP session can be accepted by TempestaFW only during relatively small 
-allowed time frame.
-- Module blocks bots, not just give decisions, no additional utilities like fail2ban are required.  
+- If bot violates timeouts defined in JS Challenge, it's
+blocked immediately. Following timeouts enforces bot to
+make significant delays between requests. 
+- The module blocks bots, not just give decisions, no additional utilities like fail2ban are required.  
 [Upcoming integration with Frang module](https://github.com/tempesta-tech/tempesta/issues/598) 
 (planned for 0.6 release) will extend blocking feature by adding rate limits for
 JS challenge failures.  
