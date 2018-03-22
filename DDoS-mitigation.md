@@ -69,16 +69,18 @@ HTTP request before expiration of the timeout, then it's blocked.
 
 In comparison with [traditional JS Challenge]( http://kyprizel.github.io/testcookie-nginx-module/)
 the TempestaFW module have significant improvements:
+- If bot violates timeouts defined in JS Challenge, it's blocked immediately.
+  Following timeouts enforce bot to make significant delays between requests.
+  Thus, Tempesta FW enforces a bot *to significantly decrease requests rate
+  lowering the attack efficiency*.
 - Sticky Cookie includes timestamp in open and encrypted part of Cookie value,
-so it's not possible either to predict and hardcode Sticky Cookie value in bot code
-nor reuse the same cookie in long term attacks.
-- If bot violates timeouts defined in JS Challenge, it's
-blocked immediately. Following timeouts enforces bot to
-make significant delays between requests. 
-- The module blocks bots, not just give decisions, no additional utilities like fail2ban are required.  
-[Upcoming integration with Frang module](https://github.com/tempesta-tech/tempesta/issues/598) 
-(planned for 0.6 release) will extend blocking feature by adding rate limits for
-JS challenge failures.  
+  so it's not possible either to predict and hardcode Sticky Cookie value in bot
+  code nor reuse the same cookie in long term attacks.
+- The module blocks bots, not just give decisions, no additional utilities like
+  fail2ban are required.
+  [Upcoming integration with Frang module](https://github.com/tempesta-tech/tempesta/issues/598)
+  (planned for 0.6 release) will extend blocking feature by adding rate limits
+  for JS challenge failures.  
 
 The module with the Sticky Cookie rate limiting
 ([under development](https://github.com/tempesta-tech/tempesta/issues/598) and
