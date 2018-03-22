@@ -66,8 +66,21 @@ Tempesta FW sends a JavaScript code to a client.
 The JavaScript script sets cryptographic Cookie, just like the Cookie challenge,
 and pauses a client for a timeout encoded in the Cookie. If a client sends next
 HTTP request before expiration of the timeout, then it's blocked.
-Such timeouts in JS challenge helps to identify bots that manage to parse or process
-JS challenge code and efficiently block them.
+
+In comparison with [traditional JS Challenge]( http://kyprizel.github.io/testcookie-nginx-module/)
+the TempestaFW module have significant improvements:
+- Sticky Cookie includes timestamp in open and encrypted part of Cookie value,
+so it's not possible either to predict and hardcode Sticky Cookie value in bot code
+nor reuse the same cookie in long term attacks.
+- Sticky Cookie also depends on `User-Agent:` header, so blocking of bots won't
+hurt legitimate users.
+- Programmable timeouts in JS challenge makes bots less efficient since a new
+HTTP session can be accepted by TempestaFW only during relatively small 
+allowed time frame.
+- Module blocks bots, not just give decisions, no additional utilities like fail2ban are required.  
+[Upcoming integration with Frang module](https://github.com/tempesta-tech/tempesta/issues/598) 
+(planned for 0.6 release) will extend blocking feature by adding rate limits for
+JS challenge failures.  
 
 The module with the Sticky Cookie rate limiting
 ([under development](https://github.com/tempesta-tech/tempesta/issues/598) and
