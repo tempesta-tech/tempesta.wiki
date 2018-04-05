@@ -1,3 +1,7 @@
+**Currently package installation is only available for release-0.5**, please
+use install Tempesta FW 0.6 (current) from
+[sources](https://github.com/tempesta-tech/tempesta/wiki/Install-from-Sources).
+
 Debian 9 Stretch is the only officially supported Linux distribution for the 
 moment. Prebuilt packages are available for both patched kernel and TempestaFW.
 Kernel package is build with patches from Debian maintainers and kernel
