@@ -146,7 +146,8 @@ servers. However, the attack is very similar to
 [password crackers](https://github.com/tempesta-tech/tempesta/wiki/Web-security#password-crackers)
 in producing tons of negative responses (however, the responses in this case are
 usually for the same URI and do not waste Web cache). Thus, it's recommended to
-use the same Frang limit to mitigate such kind of attacks, e.g.
+use the same [Frang limit](https://github.com/tempesta-tech/tempesta/wiki/HTTP-security#frang-security-limits-enforcing-module)
+to mitigate such kind of attacks, e.g.
 
     http_resp_code_block 401 403 3 10
 

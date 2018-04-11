@@ -24,7 +24,7 @@ produce error HTTP responses.
 
 Tempesta FW provides limiting facility for efficient blocking of all types of
 password crackers (read more at
-[Frang configuration page](https://github.com/tempesta-tech/tempesta/wiki/HTTP-security)),
+[Frang configuration page](https://github.com/tempesta-tech/tempesta/wiki/HTTP-security#frang-security-limits-enforcing-module)),
 e.g.
 
         http_resp_code_block 401 403 10 3
@@ -58,7 +58,7 @@ Tempesta FW's Host header parser.
 
 To restrict allowed characters set in a particular HTTP field, such as URI or
 Cookie value, you can use
-[custom characters sets](https://github.com/tempesta-tech/tempesta/wiki/HTTP-security#Custom-character-sets).
+[custom characters sets](https://github.com/tempesta-tech/tempesta/wiki/HTTP-security#custom-character-sets).
 For example, to limit your URI content to only `[a-zA-Z0-9/-%*]` use following
 configuration option:
 ```
