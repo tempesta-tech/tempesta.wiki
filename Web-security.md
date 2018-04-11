@@ -24,7 +24,7 @@ produce error HTTP responses.
 
 Tempesta FW provides limiting facility for efficient blocking of all types of
 password crackers (read more at
-[Frang configuration page](https://github.com/tempesta-tech/tempesta/wiki/Frang)),
+[Frang configuration page](https://github.com/tempesta-tech/tempesta/wiki/HTTP-security)),
 e.g.
 
         http_resp_code_block 401 403 10 3
@@ -56,9 +56,14 @@ $ curl -H "Host: \"><body onload=alert(String.fromCharCode(88,83,83))>" http://w
 all the special symbols, such as `>`, `<`, `=`, `(`, `)` are blocked by
 Tempesta FW's Host header parser.
 
-In next release Tempesta FW is
-[going to implement](https://github.com/tempesta-tech/tempesta/issues/628) even
-stronger and flexible mechanism for custom alphabets for HTTP fields.
+To restrict allowed characters set in a particular HTTP field, such as URI or
+Cookie value, you can use
+[custom characters sets](https://github.com/tempesta-tech/tempesta/wiki/HTTP-security#Custom-character-sets).
+For example, to limit your URI content to only `[a-zA-Z0-9/-%*]` use following
+configuration option:
+```
+http_uri_brange 0x25 0x2A 0x2D 0x2F 0x30-0x39 0x41-5A 0x61-0x7A;
+```
 
 
 # HTTP Response Splitting
@@ -74,8 +79,8 @@ attack took place.
 
 Attacks exploiting race conditions in a Web application require many concurrent
 requests, so it's recommended to use
-[rate limiting](https://github.com/tempesta-tech/tempesta/wiki/Frang) to prevent
-the attacks.
+[rate limiting](https://github.com/tempesta-tech/tempesta/wiki/HTTP-security) to
+prevent the attacks.
 
 
 # DNS rebinding

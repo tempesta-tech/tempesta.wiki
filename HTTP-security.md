@@ -1,4 +1,4 @@
-# Security limits enforcing module
+# Frang security limits enforcing module
 
 **Frang** is a separate Tempesta module for enforcing security limits to
 prevent Web attacks and mitigate HTTP(S) (D)DoS attacks. It uses static
@@ -72,11 +72,49 @@ for a DoS attack. Frang's **http_host_required** option should be used in this
 case. That would leave handling of the `Host:` header field to Tempesta.
 Invalid requests would be denied before they reach a back end server.
 
+
+# Custom character sets
+
+Following configuration options define allowed character sets in various HTTP
+fields:
+
+* **http_uri_brange** - URI path. Note that Accept and Referer headers are also
+  verified by the characters set.
+
+* **http_token_brange** - each header field value defined with 'token' by RFC
+  7230, e.g. unknown for Tempesta FW HTTP methods and HTTP headers, Connection
+  or Transfer-Encoding extension values, Cookie name (note that value is
+  processed with its own alphabet `http_cookie_brange`), E-Tag value.
+
+* **http_qetoken_brange** - 'token' with DQUOTE and '=', e.g. Cache-Control,
+  Pragma, and Keep-Alive headers extension values.
+
+* **http_nctl_brange** - 'non-control characters' for generic filed values
+  defined by RFC 7230 Apendix B and RFC 5234 Apendix B.1. Currently used for
+  HTTP date headers, such as Expires, Date, Last-Modified, and
+  If-Modified-Since, extension values only.
+
+* **http_xff_brange** - X-Forwarded-For Node ID defined by RFC 7239.
+
+* **http_cookie_brange** - Cookie header values.
+
+Syntax for the directives is:
+```
+http_XXX_brange RANGES
+```
+, where `RANGES` is a list of space separated ranges (integers in range [0-255])
+or integers for single characters. Hex and decimal encodings are accepted.
+Example:
+```
+http_uri_brange 0x2f 0x61-0x7a 48 0x2A;
+```
+
+
 # Filtering
 
 Let's see a simple example to understand Tempesta filtering.
 
-Run Tempesta with [Frang](#frang) configured and put some load onto the system
+Run Tempesta FW with Frang configured and put some load onto the system
 to make Frang generate a blocking rule:
 ```
 $ dmesg | grep frang

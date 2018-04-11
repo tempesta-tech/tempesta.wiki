@@ -15,7 +15,7 @@
     * [Modify HTTP Messages](https://github.com/tempesta-tech/tempesta/wiki/Modify-HTTP-Messages)
     * [Locations](https://github.com/tempesta-tech/tempesta/wiki/Locations)
     * [Sticky Cookie](https://github.com/tempesta-tech/tempesta/wiki/Sticky-Cookie)
-    * [HTTP(S) Security](https://github.com/tempesta-tech/tempesta/wiki/Frang)
+    * [HTTP(S) Security](https://github.com/tempesta-tech/tempesta/wiki/HTTP-security)
     * [Header Via:](https://github.com/tempesta-tech/tempesta/wiki/Header-Via:)
     * [Health monitor](https://github.com/tempesta-tech/tempesta/wiki/Health-monitor)
 * [Run & Stop](https://github.com/tempesta-tech/tempesta/wiki/Run-&-Stop)
