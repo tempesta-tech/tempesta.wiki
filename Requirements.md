@@ -18,6 +18,7 @@
 
 Currently Debian Stretch is the only officially supported GNU/Linux distribution.
 
+
 # Kernel Configuration
 
 Tempesta requires that the following Linux kernel configuration options are
@@ -34,3 +35,10 @@ We suggest that CONFIG\_PREEMPT\_NONE is used for better throughput. However,
 please use CONFIG\_PREEMPT\_VOLUNTARY for debugging since this mode causes
 additional stress to synchronization of several algorithms. Also note that
 CONFIG\_PREEMPT is not supported at all.
+
+
+# Prerequisite packages
+
+* [Perl Template-Toolkit](https://metacpan.org/pod/Template::Toolkit)
+  You can find the package as `perl-Template-Toolkit` in Fedora/CentOS or
+  `libtemplate-perl` in Debian-based system.
