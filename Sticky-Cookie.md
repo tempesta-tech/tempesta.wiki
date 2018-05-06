@@ -60,7 +60,7 @@ Tempesta sticky cookie with default name is set in requests from the client.
 
 ***
 ```
-sticky name=`__cookie__`;
+sticky name="__cookie__";
 ```
 Enable Tempesta sticky cookie. The name of the cookie is `__cookie__`.
 Tempesta expects that Tempesta sticky cookie is present in each HTTP request.
@@ -70,7 +70,7 @@ an HTTP response, which prompts that Tempesta sticky cookie with the name
 
 ***
 ```
-sticky name=`__cookie__` enforce;
+sticky name="__cookie__" enforce;
 ```
 Enable Tempesta sticky cookie. The name of the cookie is `__cookie__`.
 Tempesta expects that Tempesta sticky cookie is present in each HTTP request.
