@@ -102,6 +102,7 @@ Example:
 ```
 location prefix "/society/" {
 	proxy_pass heavy backup=bkp_grp;
+	...
 }
 vhost app {
 	proxy_pass base;
