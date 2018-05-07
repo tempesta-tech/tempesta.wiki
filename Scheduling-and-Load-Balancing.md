@@ -8,7 +8,8 @@ In TempestaFW configuration file all backend servers must be grouped by
 single service principle: each server group must contain sorely interchangeable
 servers. See chapter 
 [Servers: Tempesta's side](https://github.com/tempesta-tech/tempesta/wiki/Servers:-Tempesta's-side)
-for more information on syntax.
+for more information on syntax. Server groups in turn are linked with particular virtual hosts and
+locations (see [Virtual hosts and locations](https://github.com/tempesta-tech/tempesta/wiki/Virtual-hosts-and-locations), in particular - _Proxy pass_ section). 
 
 ```
 Fig. 1: General Scheduling routine
@@ -17,7 +18,7 @@ Fig. 1: General Scheduling routine
                            ↓
               ┌────────────┴────────────┐
     ┌─────────┴─────────┐     ┌─────────┴─────────┐
-    │ Group Schedulers: │     │ Sticky Session    │
+    │ Vhost Schedulers: │     │ Sticky Session    │
     │ HTTP scheduler    │     │ Scheduler         │
     └─────────┬─────────┘     └─────────┬─────────┘
               │                         │
@@ -32,10 +33,11 @@ Fig. 1: General Scheduling routine
 ```
 
 To forward HTTP request TempestaFW choses an active backend server
-connection. First request pass though _Group schedulers_ which analyses HTTP
-request to find out the target server group. Currently only one group scheduler
-is available: _HTTP Scheduler_. Then _Load Balancing Scheduler_ attached to 
-the chosen server group picks the most suitable connection to back end server.
+connection. First request pass though _Vhost schedulers_ which analyses HTTP
+request to find out the target virtual host and location and then request pass
+to corresponding server group. Currently only one virtual host scheduler is
+available: _HTTP Scheduler_. Then _Load Balancing Scheduler_ attached
+to the chosen server group picks the most suitable connection to back end server.
 _Ratio_ and _Hash_ schedulers are available for that role.
 
 If target backend server connection is found, it will be used to forward the
@@ -47,13 +49,12 @@ Sticky Sessions scheduler pins HTTP sessions to specific servers and bypasses
 generic scheduling routine. 
 
 
-# HTTP scheduler for server groups
+# HTTP scheduler for virtual hosts
 
-As mentioned above, HTTP scheduler is a group scheduler, it looks inside of an 
-HTTP request and examines it's contents such as URI and headers to find out
-the target server group. The work of HTTP scheduler is controlled
-by pattern-matching rules that map certain header field values to server
-groups.
+As mentioned above, HTTP scheduler is a virtual host scheduler, it looks
+inside of an HTTP request and examines it's contents such as URI and headers
+to find out the target virtual host. The work of HTTP scheduler is controlled
+by pattern-matching rules that map certain header field values to virtual host.
 
 The scheduler is analogue for directive `location` in 
 [Nginx](https://nginx.ru/en/docs/http/ngx_http_core_module.html#location).
@@ -61,30 +62,30 @@ The scheduler is analogue for directive `location` in
 The full syntax is as follows:
 ```
 sched_http_rules {
-	match <SRV_GROUP> <FIELD> <OP> <ARG>  [backup=<BKP_SRV_GROUP>];
+	match <VHOST> <FIELD> <OP> <ARG>;
 	...
 }
 ```
-`SRV_GROUP`: Reference to a previously defined server group.  
+`VHOST`: Reference to a previously defined virtual host.  
 `FIELD`: An HTTP request field, such as `uri`, `host`, etc.  
 `OP`: String comparison operator, such as `eq`, `prefix`, etc.  
 `ARG`: Argument for the operator, such as `/foo/bar.html`, `example.com`,
 etc.  
-`BKP_SRV_GROUP`: Reference to a previously defined server group, optional
-parameter.
 
-> Note: `sched_http_rules` must be defined after definition of all server groups.
+> Note: `sched_http_rules` must be defined after definition of all virtual
+hosts; configuration order `srv_groups/servers -> vhosts -> sched_http_rules`
+is mandatory. 
 
 A `match` entry is a single instruction for the scheduler that says:
 take `FIELD` of an HTTP request, compare it with `ARG` using `OP`.
-If they match, then forward the request to `SRV_GROUP` by using load balancing
-scheduler attached to the group. If this attempt fails then none of servers in
-`SRV_GROUP` are available so the attempt is repeated with the backup server
-group `BKP_SRV_GROUP`. 
+If they match, then forward the request to `VHOST` and then to the server group
+by using load balancing scheduler attached to the group. If this attempt fails
+then none of servers in target server group are available so the attempt is repeated
+with the backup server group (see _Proxy pass_ section in [Virtual hosts and locations](https://github.com/tempesta-tech/tempesta/wiki/Virtual-hosts-and-locations)). 
 
 For every HTTP request, the scheduler executes all `match` instructions
 sequentially until it finds a match. If no match is found, then the request
-is dropped. If the mach is found and both primary and backup groups are
+is dropped. If the match is found and both primary and backup groups are
 not available then the request is dropped.
 
 The following `FIELD` keywords are supported:
@@ -110,37 +111,55 @@ Below are examples of pattern-matching rules that define the HTTP scheduler:
 ```
 srv_group static { ... }
 srv_group foo_app { ... }
-srv_group foo_app_backup { ... }
 srv_group bar_app { ... }
 
+vhost base {
+	proxy_pass static;
+	...
+}
+vhost app {
+	proxy_pass bar_app;
+	location prefix "?" {
+		proxy_pass foo_app;
+		...
+	}
+	location prefix "/static/" {
+		proxy_pass static;
+		...
+	}
+	...
+}
+vhost heavy {
+	proxy_pass bar_app backup=foo_app;
+	...
+}
+
 sched_http_rules {
-	match static   uri       prefix  "/static";
-	match static   uri       suffix  ".php";
-	match static   host      prefix  "static.";
-	match static   host      suffix  "tempesta-tech.com";
-	match foo_app  host      eq      "foo.example.com" backup=foo_app_backup;
-	match bar_app  hdr_conn  eq      "keep-alive";
-	match bar_app  hdr_host  prefix  "bar.";
-	match bar_app  hdr_host  suffix  "natsys-lab.com";
-	match bar_app  hdr_host  eq      "bar.natsys-lab.com";
-	match bar_app  hdr_ref   prefix  "http://bar.natsys-lab.com";
-	match bar_app  hdr_raw   prefix  "X-Custom-Bar-Hdr: ";
+	match base   uri       prefix  "/static";
+	match base   uri       suffix  ".php";
+	match base   host      prefix  "static.";
+	match app    host      suffix  "tempesta-tech.com";
+	match app    host      eq      "foo.example.com";
+	match heavy  hdr_conn  eq      "keep-alive";
+	match heavy  hdr_host  prefix  "bar.";
+	match heavy  hdr_host  suffix  "natsys-lab.com";
+	match heavy  hdr_host  eq      "bar.natsys-lab.com";
+	match heavy  hdr_raw   prefix  "X-Custom-Bar-Hdr: ";
 }
 ```
 
 There's a special default match rule that matches any request. If defined,
 the default rule must come last in the list of rules. All requests that didn't
-match any rule are routed to the server group specified in the default rule.
-If a default match rule is not defined, and there's the group `default` with
-servers defined outside of any group, then the default rule is added
-implicitly to route requests to the group `default`. The syntax is as follows:
+match any rule are routed to the virtual host specified in the default rule.
+If a default match rule is not defined, and there's the default virtual host
+(explicit or implicit), then the default rule is added implicitly to route
+requests to the default vhost. The syntax is as follows:
 ```
-match <SRV_GROUP> * * * ;
+match <VHOST> * * * ;
 ```
 
-By default no rules are defined. If there's the group `default`,
-then the default match rule is added to route HTTP requests to the group
-`default`. Otherwise, requests don't match any rule, and therefore they're
+By default no rules are defined. If there is no default virtual host, default match
+rule is not added, consequently requests don't match any rule, and therefore they're
 dropped.
 
 **Reaction to server unavailability.** This scheduler doesn't work with servers,
@@ -374,7 +393,7 @@ session from one server to another actually brakes session persistence, so
 the backend application must support the feature.
 
 > Note, that method does not allow to set different backup server groups for
-> the same primary group in [HTTP Scheduler](#http-scheduler-for-server-groups).
+> the same primary group in [Proxy pass](https://github.com/tempesta-tech/tempesta/wiki/Virtual-hosts-and-locations#proxy-pass).
 
 First request in a client session to the server group will be forwarded to a 
 server chosen by the group's load balances scheduler (_ratio_ or _hash_).
@@ -426,10 +445,24 @@ srv_group bar { ... }
 srv_group buzz { ... }
 ...
 
+vhost vh_foo {
+	proxy_pass foo;
+	...
+}
+vhost vh_bar {
+	proxy_pass bar;
+	...
+}
+vhost vh_buzz {
+	proxy_pass buzz;
+	...
+}
+...
+
 sched_http_rules {
-	match foo   host  eq  "foo.com";
-	match bar   host  eq  "bar.com";
-	match buzz  host  eq  "buzz.com";
+	match vh_foo   host  eq  "foo.com";
+	match vh_bar   host  eq  "bar.com";
+	match vh_buzz  host  eq  "buzz.com";
 	...
 }
 ```
@@ -437,17 +470,25 @@ sched_http_rules {
 ## Example 2: A/B Testing
 
 _HTTP scheduler_ can also help to organize A/B testing. Group backends in two
-groups depending on service version and use mach rules to chose target group.
+groups depending on service version and use match rules to chose target group.
 Example:
 ```
 srv_group beta { ... }
 srv_group stable { ... }
 ...
+vhost vh_beta {
+	proxy_pass beta;
+	...
+}
+vhost vh_stable {
+	proxy_pass stable;
+	...
+}
 
 sched_http_rules {
 	# Forward to "stable" if "beta" is not available:
-	match beta    host  prefix  "beta." backup=stable;
-	match stable  *     *       *;
+	match vh_beta    host  prefix  "beta." backup=stable;
+	match vh_stable  *     *       *;
 }
 ```
 
@@ -512,8 +553,47 @@ srv_group dynamic {
 	sched ratio dynamic;
 }
 
+vhost vh_static {
+	proxy_pass static;
+	...
+}
+vhost vh_dynamic {
+	proxy_pass dynamic;
+	...
+}
+
 sched_http_rules {
-	match static   uri  prefix  "/static/";
-	match dynamic  *    *       *;
+	match vh_static   uri  prefix  "/static/";
+	match vh_dynamic  *    *       *;
+}
+```
+The same configuration can be achieved with help of `vhost` directive:
+```
+srv_group static {
+	server 10.10.0.1;
+	server 10.10.0.2;
+	server 10.10.0.3;
+
+	sched ratio dynamic;
+}
+srv_group dynamic {
+	server 10.10.0.4;
+	server 10.10.0.5;
+	server 10.10.0.6;
+
+	sched ratio dynamic;
+}
+
+vhost vh_base {
+	proxy_pass dynamic;
+	location prefix "/static/" {
+		proxy_pass static;
+		...
+	} 
+	...
+}
+
+sched_http_rules {
+	match vh_base  *    *       *;
 }
 ```
