@@ -13,7 +13,7 @@
     * [TLS/SSL](https://github.com/tempesta-tech/tempesta/wiki/TLS-SSL)
     * [Non-Idempotent Requests](https://github.com/tempesta-tech/tempesta/wiki/Non-Idempotent-Requests)
     * [Modify HTTP Messages](https://github.com/tempesta-tech/tempesta/wiki/Modify-HTTP-Messages)
-    * [Locations](https://github.com/tempesta-tech/tempesta/wiki/Locations)
+    * [Virtual hosts and locations](https://github.com/tempesta-tech/tempesta/wiki/Locations)
     * [Sticky Cookie](https://github.com/tempesta-tech/tempesta/wiki/Sticky-Cookie)
     * [HTTP(S) Security](https://github.com/tempesta-tech/tempesta/wiki/HTTP-security)
     * [Header Via:](https://github.com/tempesta-tech/tempesta/wiki/Header-Via:)
