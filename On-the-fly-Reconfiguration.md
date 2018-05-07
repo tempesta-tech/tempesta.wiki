@@ -19,7 +19,8 @@ on the fly. It is allowed to:
 - remove entire server group;
 - change scheduler attached to a server group;
 - modify various [server group options](https://github.com/tempesta-tech/tempesta/wiki/Servers:-Tempesta's-side);
-- modify `sched_http_rules` to change load distribution across server groups.
+- modify [virtual hosts, locations and related options](https://github.com/tempesta-tech/tempesta/wiki/Virtual-hosts-and-locations);
+- modify `sched_http_rules` to change load distribution across virtual hosts.
 
 The list of available on-the-fly reconfiguration actions may be extended in future versions.
 
@@ -92,9 +93,15 @@ srv_group B {                            | srv_group B {
   ...                                    |   ...
   sticky_sessions;                       |   sticky_sessions;
 }                                        | }
+                                         | vhost appA {  
+vhost app {	                         | 	proxy_pass A;
+  proxy_pass A backup=B;                 | }
+}                                        | vhost appB { 
+                                         | 	proxy_pass B;
+                                         | }
 sched_http_rules {                       | sched_http_rules {
-  match A hdr_host eq "a.com" backup=B;  |   match A hdr_host eq "a.com";
-}                                        |   match B hdr_host eq "b.com";
+  match app hdr_host eq "a.com";         |   match appA hdr_host eq "a.com";
+}                                        |   match appB hdr_host eq "b.com";
                                          | }
 sticky enforce;                          | sticky enforce;
 ```
@@ -110,8 +117,11 @@ srv_group A {                            | srv_group A {
   ...                                    |   ...
   sticky_sessions;                       |   sticky_sessions;
 }                                        | }
+vhost appA {	                         | vhost appA {  
+  proxy_pass A;                          | 	proxy_pass A;
+}                                        | }
 sched_http_rules {                       | sched_http_rules {
-  match A hdr_host eq "app.a.com";       |   match A hdr_host eq "apps.a.com";
+  match appA hdr_host eq "app.a.com";    |   match appA hdr_host eq "apps.a.com";
 }                                        | }
 sticky enforce;                          | sticky enforce;
 ```
