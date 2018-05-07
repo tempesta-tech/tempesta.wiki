@@ -99,10 +99,24 @@ GROUP is the reference to a previously defined 'srv_group'.
 BKP_GROUP is the reference to a previously defined backup 'srv_group' (optional parameter). Requests
 will be sent to backup BKP_GROUP (if specified), if none of the servers in specified GROUP are available.
 Example:
-```                                                                                                                                                                                                    
-proxy_pass heavy backup=bkp_grp;
 ```
-Directive proxy_pass is mandatory for virtual host and location directive blocks. For explicit
+location prefix "/society/" {
+	proxy_pass heavy backup=bkp_grp;
+}
+vhost app {
+	proxy_pass base;
+	location prefix "?" {
+		proxy_pass heavy;
+		...
+	}
+	location prefix "/static/" {
+		proxy_pass static;
+		...
+	}
+	...
+}
+```
+Directive `proxy_pass` is mandatory for virtual host and location directive blocks. For explicit
 default virtual host directive (and included locations) only `proxy_pass` directives with `default`
 server group is allowed to be specified (or `proxy_pass` directive may be absent at all). For
 implicit default virtual host - `proxy_pass` directive is not allowed (since default virtual host
