@@ -9,7 +9,7 @@ single service principle: each server group must contain sorely interchangeable
 servers. See chapter 
 [Servers: Tempesta's side](https://github.com/tempesta-tech/tempesta/wiki/Servers:-Tempesta's-side)
 for more information on syntax. Server groups in turn are linked with particular virtual hosts and
-locations (see [Virtual hosts and locations](https://github.com/tempesta-tech/tempesta/wiki/Virtual-hosts-and-locations), in particular - _Proxy pass_ section). 
+locations (see [Virtual hosts and locations](https://github.com/tempesta-tech/tempesta/wiki/Virtual-hosts-and-locations) and [Proxy pass](https://github.com/tempesta-tech/tempesta/wiki/Virtual-hosts-and-locations#proxy-pass)). 
 
 ```
 Fig. 1: General Scheduling routine
@@ -81,7 +81,7 @@ take `FIELD` of an HTTP request, compare it with `ARG` using `OP`.
 If they match, then forward the request to `VHOST` and then to the server group
 by using load balancing scheduler attached to the group. If this attempt fails
 then none of servers in target server group are available so the attempt is repeated
-with the backup server group (see _Proxy pass_ section in [Virtual hosts and locations](https://github.com/tempesta-tech/tempesta/wiki/Virtual-hosts-and-locations)). 
+with the backup server group (see [Proxy pass](https://github.com/tempesta-tech/tempesta/wiki/Virtual-hosts-and-locations#proxy-pass)).
 
 For every HTTP request, the scheduler executes all `match` instructions
 sequentially until it finds a match. If no match is found, then the request
