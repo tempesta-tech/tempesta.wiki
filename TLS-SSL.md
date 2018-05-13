@@ -7,8 +7,8 @@ unencrypted traffic.
 It is required that public certificate and private key are configured as
 follows:
 ```
-ssl_certificate /path/to/tfw-root.crt;
-ssl_certificate_key /path/to/tfw-root.key;
+tls_certificate /path/to/tfw-root.crt;
+tls_certificate_key /path/to/tfw-root.key;
 ```
 
 Also, `proto=https` option is needed for the `listen` 
@@ -32,6 +32,6 @@ The file `tfw-root.key` contains the private key, and the file
 `tfw-root.crt` contains the public X.509 certificate. Both are in PEM
 format. These files are used in TempestaFW configuration as follows:
 ```
-ssl_certificate /path/to/tfw-root.crt;
-ssl_certificate_key /path/to/tfw-root.key;
+tls_certificate /path/to/tfw-root.crt;
+tls_certificate_key /path/to/tfw-root.key;
 ```
