@@ -79,8 +79,8 @@ Supported `FIELD` keywords:
 `ARG` is an argument (such as "/foo/bar.html", "example.com", etc.) for comparison
 with `FIELD`. The type of comparison for `FIELD` and `ARG` depends on `==` (`!=`) sign
 and on wildcard existance in `ARG`:
-  * `==`: "ARG" => `eq` / "ARG\*" => `eq_prefix` / "*ARG" => `eq_suffix`.
-  * `!=`: "ARG" => `non_eq` / "ARG\*" => `non_eq_prefix` / "*ARG" => `non_eq_suffix`.
+  * `==`: "ARG" => `eq`, "ARG\*" => `eq_prefix`, "*ARG" => `eq_suffix`.
+  * `!=`: "ARG" => `non_eq`, "ARG\*" => `non_eq_prefix`, "*ARG" => `non_eq_suffix`.
 
 Types of comparison operations:
   * `eq` - `FIELD` is fully equal to the string specified in `ARG`.
