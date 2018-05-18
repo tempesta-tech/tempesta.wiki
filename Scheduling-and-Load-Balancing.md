@@ -19,7 +19,7 @@ Fig. 1: General Scheduling routine
               ┌────────────┴────────────┐
     ┌─────────┴─────────┐     ┌─────────┴─────────┐
     │ Vhost Schedulers: │     │ Sticky Session    │
-    │ HTTP scheduler    │     │ Scheduler         │
+    │ HTTP tables       │     │ Scheduler         │
     └─────────┬─────────┘     └─────────┬─────────┘
               │                         │
     ┌─────────┴─────────┐               │
@@ -36,7 +36,7 @@ To forward HTTP request TempestaFW choses an active backend server
 connection. First request pass though _Vhost schedulers_ which analyses HTTP
 request to find out the target virtual host and location and then request pass
 to corresponding server group. Currently only one virtual host scheduler is
-available: _HTTP Scheduler_. Then _Load Balancing Scheduler_ attached
+available: _HTTP tables_. Then _Load Balancing Scheduler_ attached
 to the chosen server group picks the most suitable connection to back end server.
 _Ratio_ and _Hash_ schedulers are available for that role.
 
@@ -49,76 +49,99 @@ Sticky Sessions scheduler pins HTTP sessions to specific servers and bypasses
 generic scheduling routine. 
 
 
-# HTTP scheduler for virtual hosts
+# HTTP tables
 
-As mentioned above, HTTP scheduler is a virtual host scheduler, it looks
-inside of an HTTP request and examines it's contents such as URI and headers
-to find out the target virtual host. The work of HTTP scheduler is controlled
-by pattern-matching rules that map certain header field values to virtual host.
-
-The scheduler is analogue for directive `location` in 
-[Nginx](https://nginx.ru/en/docs/http/ngx_http_core_module.html#location).
+As mentioned above, HTTP tables is a virtual host scheduler, it looks inside
+of an HTTP request and examines it's contents such as URI and headers to find
+out the target virtual host. The work of HTTP tables is represented by a list
+of linked HTTP chains. Each chain contains pattern-matching rules that map
+certain header field values to virtual host.
 
 The full syntax is as follows:
 ```
-sched_http_rules {
-	match <VHOST> <FIELD> <OP> <ARG>;
+http_chain NAME {
+	[ FIELD == (!=) ARG ] -> ACTION [ = VAL];
 	...
 }
 ```
-`VHOST`: Reference to a previously defined virtual host.  
-`FIELD`: An HTTP request field, such as `uri`, `host`, etc.  
-`OP`: String comparison operator, such as `eq`, `prefix`, etc.  
-`ARG`: Argument for the operator, such as `/foo/bar.html`, `example.com`,
-etc.  
+`NAME`: Unique identifier of HTTP chain
 
-> Note: `sched_http_rules` must be defined after definition of all virtual
-hosts; configuration order `srv_groups/servers -> vhosts -> sched_http_rules`
+`FIELD` is an HTTP request field such as uri, host, etc.
+Supported `FIELD` keywords:
+  * `uri` - only a part of URI is looked at that contains the path and the query string if any (e.g. "/abs/path.html?query&key=val#fragment").
+  * `host` - the host part from URI in HTTP request line, or the value of "Host" header field. The Host part in URI takes priority over the Host header field value.
+  * `hdr_host` - the value of the "Host" header field.
+  * `hdr_conn` - the value of the "Connection" header field.
+  * `hdr_ref` - the value of the "Referer" header field.
+  * `hdr_raw` - the contents of any other HTTP header field as specified by `ARG`, which must include contents of an HTTP header starting with the header field name. Processing of `hdr_raw` may be slow as it requires walking over all headers of an HTTP request.
+  * `mark` - the value of netfilter mark of request's skb.
+
+`ARG` is an argument (such as "/foo/bar.html", "example.com", etc.) for comparison
+with `FIELD`. The type of comparison for `FIELD` and `ARG` depends on `==` (`!=`) sign
+and on wildcard existance in `ARG`:
+  * `==`: "ARG" => `eq` / "ARG\*" => `eq_prefix` / "*ARG" => `eq_suffix`.
+  * `!=`: "ARG" => `non_eq` / "ARG\*" => `non_eq_prefix` / "*ARG" => `non_eq_suffix`.
+
+Types of comparison operations:
+  * `eq` - `FIELD` is fully equal to the string specified in `ARG`.
+  * `non_eq` - `FIELD` is not equal to the string specified in `ARG`.
+  * `eq_prefix` - `FIELD` starts with the string specified in `ARG`.
+  * `non_eq_prefix` - `FIELD` doesn't starts with the string specified in `ARG`.
+  * `eq_suffix` - `FIELD` ends with the string specified in `ARG`.
+  * `non_eq_suffix` - `FIELD` doesn't ends with the string specified in `ARG`.
+
+`ACTION` is a rule action with appropriate type; possible types are:
+  * `vhost` reference - rule with such action pass the request to specified virtual host (must be defined earlier in configuration file).
+  * `chain` reference - rule redirects request to other HTTP chain (must be defined earlier and must not be the same as current).
+  * `mark` - rule set `netfilter` marks into all skbs for all matched requests.
+  * `block` - rule blocks all matched requests.
+
+`VAL` is possible value for specified action; only `mark` action is allowed to
+have value (unsigned integer type).
+
+> Note: all `http_chain` directives must be defined after definition of all
+virtual hosts; configuration order `srv_groups/servers -> vhosts -> http_chains`
 is mandatory. 
 
-A `match` entry is a single instruction for the scheduler that says:
-take `FIELD` of an HTTP request, compare it with `ARG` using `OP`.
-If they match, then forward the request to `VHOST` and then to the server group
-by using load balancing scheduler attached to the group. If this attempt fails
-then none of servers in target server group are available so the attempt is repeated
-with the backup server group (see [Proxy pass](https://github.com/tempesta-tech/tempesta/wiki/Virtual-hosts-and-locations#proxy-pass)).
+Rule entry is a single instruction for HTTP table that says: take the `FIELD`
+of http request, compare it with `ARG`. If they match, then apply rule `ACTION`
+(with possible `VAL`) to that request.
+For every HTTP request, HTTP table executes all rule instructions in all
+linked HTTP chains (beginning from the main chain) sequentially until it finds
+a match. If no match is found, then the request is dropped.
 
-For every HTTP request, the scheduler executes all `match` instructions
-sequentially until it finds a match. If no match is found, then the request
-is dropped. If the match is found and both primary and backup groups are
-not available then the request is dropped.
+Default match rule can be specified. Its syntax looks like this:
+```
+	-> ACTION;
+```
+This rule works as last resort option, and if specified it applies designated
+action to requests that didn't match any more specific rule. As all match
+rules are processed in sequential order, this rule must come last to serve
+the intended role.
+One main HTTP chain (without name) must be specified after all other chains in
+configuration file. If no main chain is specified, it is created implicitly.
+In this case one default match rule pointing to default virtual host will be
+created in implicit main chain if default virtual host is present in
+configuration and if such default rule (with default virtual host) have not
+been specified explicitly in any chain in configuration.
+User can explicitly create main HTTP chain with empty list of rules, which
+means the complete absence of rules - all incoming requests will be dropped
+in such configuration.
 
-The following `FIELD` keywords are supported:
-* **uri** Only a part of URI is looked at that contains the path and the query
-string if any. (e.g. `/abs/path.html?query&key=val#fragment`).
-* **host** The host part from URI in HTTP request line, or the value of `Host`
-header. Host part in URI takes priority over the `Host` header value.
-* **hdr_host** The value of `Host` header.
-* **hdr_conn**  The value of `Connection` header.
-* **hdr_ref**  The value of `Referer` header.
-* **hdr_raw** The contents of any other HTTP header field as specified by
-`ARG`. `ARG` must include contents of an HTTP header starting with the header
-field name. The `suffix` `OP` is not supported for this `FIELD`. Processing
-of `hdr_raw` may be slow because it requires walking over all headers of an
-HTTP request.
-
-The following `OP` keywords are supported:
-* **eq** `FIELD` is fully equal to the string specified in `ARG`.
-* **prefix** `FIELD` starts with the string specified in `ARG`.
-* **suffix** `FIELD` ends with the string specified in `ARG`.
-
-Below are examples of pattern-matching rules that define the HTTP scheduler:
+Below are examples of HTTP table configuration:
 ```
 srv_group static { ... }
+srv_group nts_app { ... }
 srv_group foo_app { ... }
 srv_group bar_app { ... }
+srv_group default { ... }
 
 vhost base {
 	proxy_pass static;
 	...
 }
 vhost app {
-	proxy_pass bar_app;
+	proxy_pass default;
 	location prefix "?" {
 		proxy_pass foo_app;
 		...
@@ -133,34 +156,40 @@ vhost heavy {
 	proxy_pass bar_app backup=foo_app;
 	...
 }
+vhost nts {
+	proxy_pass nts_app backup=bar_app;
+	...
+}
 
-sched_http_rules {
-	match base   uri       prefix  "/static";
-	match base   uri       suffix  ".php";
-	match base   host      prefix  "static.";
-	match app    host      suffix  "tempesta-tech.com";
-	match app    host      eq      "foo.example.com";
-	match heavy  hdr_conn  eq      "keep-alive";
-	match heavy  hdr_host  prefix  "bar.";
-	match heavy  hdr_host  suffix  "natsys-lab.com";
-	match heavy  hdr_host  eq      "bar.natsys-lab.com";
-	match heavy  hdr_raw   prefix  "X-Custom-Bar-Hdr: ";
+http_chain {
+	-> mark = 7;
+	-> heavy;
+}
+http_chain stat {
+	-> mark = 6;
+	-> base;
+}
+http_chain natsys {
+	host == "static.*"	-> stat;
+	host == "*.example.com" -> example;
+				-> mark = 5;
+				-> nts;
+}
+http_chain {
+	mark     == 1                     -> app;
+	mark     == 2                     -> block;
+	hdr_conn == "keep-alive"          -> heavy;
+	hdr_host == "bar.*"               -> heavy;
+	hdr_host == "*natsys-lab.com"     -> natsys;
+	hdr_host == "bar.natsys-lab.com"  -> mark = 3;
+	hdr_raw  == "X-Custom-Bar-Hdr: *" -> mark = 4;
+	uri      == "*.php"               -> app;
+	host     == "static.*"            -> app;
+	host     == "*tempesta-tech.com"  -> base;
+	host     == "foo.example.com"     -> base;
+					  -> app;
 }
 ```
-
-There's a special default match rule that matches any request. If defined,
-the default rule must come last in the list of rules. All requests that didn't
-match any rule are routed to the virtual host specified in the default rule.
-If a default match rule is not defined, and there's the default virtual host
-(explicit or implicit), then the default rule is added implicitly to route
-requests to the default vhost. The syntax is as follows:
-```
-match <VHOST> * * * ;
-```
-
-By default no rules are defined. If there is no default virtual host, default match
-rule is not added, consequently requests don't match any rule, and therefore they're
-dropped.
 
 **Reaction to server unavailability.** This scheduler doesn't work with servers,
 so the reaction depends only on load balancing schedulers attached to the groups.
@@ -436,7 +465,7 @@ different types of schedulers.
 ## Example 1: Lot of servers with different services
 
 In the situation when there is a lot of backend servers and each provides
-the unique web service _HTTP scheduler_ is the only option. Put every server in
+the unique web service _HTTP tables_ is the only option. Put every server in
 it's own group and add match rules to pick up the right server for every request.
 Example:
 ```
@@ -459,17 +488,17 @@ vhost vh_buzz {
 }
 ...
 
-sched_http_rules {
-	match vh_foo   host  eq  "foo.com";
-	match vh_bar   host  eq  "bar.com";
-	match vh_buzz  host  eq  "buzz.com";
+http_chain {
+	host == "foo.com"  -> vh_foo;
+	host == "bar.com"  -> vh_bar;
+	host == "buzz.com" -> vh_buzz;
 	...
 }
 ```
 
 ## Example 2: A/B Testing
 
-_HTTP scheduler_ can also help to organize A/B testing. Group backends in two
+_HTTP tables_ can also help to organize A/B testing. Group backends in two
 groups depending on service version and use match rules to chose target group.
 Example:
 ```
@@ -477,7 +506,8 @@ srv_group beta { ... }
 srv_group stable { ... }
 ...
 vhost vh_beta {
-	proxy_pass beta;
+	# Forward to "stable" if "beta" is not available:
+	proxy_pass beta backup=stable;
 	...
 }
 vhost vh_stable {
@@ -485,10 +515,9 @@ vhost vh_stable {
 	...
 }
 
-sched_http_rules {
-	# Forward to "stable" if "beta" is not available:
-	match vh_beta    host  prefix  "beta." backup=stable;
-	match vh_stable  *     *       *;
+http_chain {
+	host == "beta.*" -> vh_beta;
+			 -> vh_stable;
 }
 ```
 
@@ -562,9 +591,9 @@ vhost vh_dynamic {
 	...
 }
 
-sched_http_rules {
-	match vh_static   uri  prefix  "/static/";
-	match vh_dynamic  *    *       *;
+http_chain {
+	uri == "/static/*" -> vh_static;
+			   -> vh_dynamic;
 }
 ```
 The same configuration can be achieved with help of `vhost` directive:
@@ -593,7 +622,7 @@ vhost vh_base {
 	...
 }
 
-sched_http_rules {
-	match vh_base  *    *       *;
+http_chain {
+	-> vh_base;
 }
 ```
