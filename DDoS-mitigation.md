@@ -96,17 +96,16 @@ an HTTP request for iFrame always has Referer HTTP header referring the
 malicious web site.
 
 You can filter HTTP requests with particular value of Referer header using
-following rule for `http_match` module:
+following rule for
+[HTTP Tables](https://github.com/tempesta-tech/tempesta/wiki/HTTP-tables):
 
     srv_group backend {
        # put all your servers here
     }
 
-    srv_group black_hole { }
-    
-    sched_http_rules {
-        match black_hole hdr_ref prefix "http://badhost.com";
-        match backend * * *;
+    http_chain {
+        hdr_ref == "http://badhost.com*" -> block;
+        -> backend;
     }
 
 Such configuration drops all malicious requests in `black_hole` while all
