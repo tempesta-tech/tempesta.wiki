@@ -154,7 +154,7 @@ http_chain {
 }
 ```
 
-**Reaction to server unavailability.** This scheduler doesn't work with servers,
+**Reaction to server unavailability.** HTTP tables doesn't work with servers,
 so the reaction depends only on load balancing schedulers attached to the groups.
 
 
