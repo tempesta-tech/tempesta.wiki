@@ -30,7 +30,12 @@ Supported `FIELD` keywords:
   * `host` - the host part from URI in HTTP request line, or the value of "Host" header field. The Host part in URI takes priority over the Host header field value.
   * `hdr_host` - the value of the "Host" header field.
   * `hdr_conn` - the value of the "Connection" header field.
+  * `hdr_ctype` - the value of the "Content-Type" header field.                                                                                                                                                         
+  * `hdr_uagent` - the value of the "User-Agent" header field.
+  * `hdr_cookie` - the value of the "Cookie" header field.
   * `hdr_ref` - the value of the "Referer" header field.
+  * `hdr_nmatch` - the value of the "If-None-Match" header field.
+  * `hdr_xfrwd` - the value of the "X-Forwarded-For" header field.
   * `hdr_raw` - the contents of any other HTTP header field as specified by `ARG`, which must include contents of an HTTP header starting with the header field name. Processing of `hdr_raw` may be slow as it requires walking over all headers of an HTTP request.
   * `mark` - the value of netfilter mark of request's skb.
 
