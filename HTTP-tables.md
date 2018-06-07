@@ -53,7 +53,7 @@ Types of comparison operations:
   * `eq_suffix` - `FIELD` ends with the string specified in `ARG`.
   * `non_eq_suffix` - `FIELD` doesn't ends with the string specified in `ARG`.
 
-Wildcard inside of `ARG` has no any special meaning and is regular symbol. Backslach can be used in `ARG` - during configuration processing it is just dropped, leaving escaped symbol in `ARG` (e.g. `\\` means regular simple backslash symbol `\`). If wildcard (at the beginning or end of `ARG`) is escaped, then it will not have any special `prefix/suffix` meaning and will be used as a regular symbol. Also HTTP tables cannot match double-wildcard patterns `*ARG*`, so prefix pattern automatically applied in such cases.
+Wildcard inside of `ARG` has no any special meaning and is a regular symbol. Backslach can be used in `ARG` - during configuration processing it is just dropped, leaving escaped symbol in `ARG` (e.g. `\\` means regular simple backslash symbol `\`). If wildcard (at the beginning or end of `ARG`) is escaped, then it will not have any special `prefix/suffix` meaning and will be used as a regular symbol. Also HTTP tables cannot match double-wildcard patterns `*ARG*`, so prefix pattern automatically applied in such cases.
 
 `ACTION` is a rule action with appropriate type; possible types are:
   * `vhost` reference - rule with such action pass the request to specified virtual host (must be defined earlier in configuration file).
