@@ -28,6 +28,7 @@ http_chain NAME {
 Supported `FIELD` keywords:
   * `uri` - only a part of URI is looked at that contains the path and the query string if any (e.g. "/abs/path.html?query&key=val#fragment").
   * `host` - the host part from URI in HTTP request line, or the value of "Host" header field. The Host part in URI takes priority over the Host header field value.
+  * `method` - HTTP request method. Supported ARG values for this field are: "copy", "delete", "get", "head", "lock", "mkcol", "move", "options", "patch", "post", "propfind", "proppatch", "put", "trace", "unlock", "purge".
   * `hdr_host` - the value of the "Host" header field.
   * `hdr_conn` - the value of the "Connection" header field.
   * `hdr_ctype` - the value of the "Content-Type" header field.                                                                                                                                                         
