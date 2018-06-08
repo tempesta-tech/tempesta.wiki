@@ -39,6 +39,18 @@ Supported `FIELD` keywords:
   * `hdr_raw` - the contents of any other HTTP header field as specified by `ARG`, which must include contents of an HTTP header starting with the header field name. Processing of `hdr_raw` may be slow as it requires walking over all headers of an HTTP request.
   * `mark` - the value of netfilter mark of request's skb.
 
+In configuration example below
+```
+http_chain {
+	mark == 1 -> app;
+	...
+```
+means that all requests with `netfilter` MARK set to 1 must be passed to virtual host `app`. Netfilter MARK can be set via `iptables` command line interface:
+```
+iptables -t mangle -A PREROUTING -p tcp -s 192.168.1.1 -j MARK --set-mark 1
+```
+Command specified above means that all `tcp` packets arrived from `192.168.1.1` address, must be marked with 1 value (MARK is set in `PREROUTING` netfilter chain).
+ 
 `ARG` is an argument (such as "/foo/bar.html", "example.com", etc.) for comparison
 with `FIELD`. The type of comparison for `FIELD` and `ARG` depends on `==` (`!=`) sign
 and on wildcard existance in `ARG`:
