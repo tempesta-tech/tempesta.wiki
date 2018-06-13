@@ -1,6 +1,6 @@
 Tempesta FW's _HTTP tables_ is an extension of standard Linux
 [iptables](https://en.wikipedia.org/wiki/Iptables) and/or
-[nftables](https://en.wikipedia.org/wiki/Nftables) for the network application
+[nftables](https://wiki.nftables.org) for the network application
 layer, HTTP(S) protocol in particilar. The network layers, layer 7 for the
 HTTP tables and layers 3 & 4 for iptables and nftables, are integrated by
 [netfilter packets marking](https://www.tldp.org/HOWTO/Adv-Routing-HOWTO/lartc.netfilter.html).
