@@ -87,6 +87,10 @@ of http request, compare it with `ARG`. If they match, then apply rule `ACTION`
 For every HTTP request, HTTP table executes all rule instructions in all
 linked HTTP chains (beginning from the main chain) sequentially until it finds
 a match. If no match is found, then the request is dropped.
+> Note: rules with 'mark' conditions (in which `FIELD` == `mark`) are processed
+before any other rules in each configured HTTP chain. So even if user placed
+such rules in the end of HTTP chain - they nevertheless will be processed at
+the beginning of that chain.
 
 Default match rule can be specified. Its syntax looks like this:
 ```
