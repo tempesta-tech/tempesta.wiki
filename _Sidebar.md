@@ -10,7 +10,7 @@
     * [Servers: backend side](https://github.com/tempesta-tech/tempesta/wiki/Servers:-backend-side)
     * [Load Balancing](https://github.com/tempesta-tech/tempesta/wiki/Scheduling-and-Load-Balancing)
     * [Caching Responses](https://github.com/tempesta-tech/tempesta/wiki/Caching-Responses)
-    * [TLS/SSL](https://github.com/tempesta-tech/tempesta/wiki/TLS-SSL)
+    * [TLS](https://github.com/tempesta-tech/tempesta/wiki/Tempesta-TLS)
     * [Non-Idempotent Requests](https://github.com/tempesta-tech/tempesta/wiki/Non-Idempotent-Requests)
     * [Modify HTTP Messages](https://github.com/tempesta-tech/tempesta/wiki/Modify-HTTP-Messages)
     * [Virtual hosts and locations](https://github.com/tempesta-tech/tempesta/wiki/Virtual-hosts-and-locations)

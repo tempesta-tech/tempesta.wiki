@@ -11,7 +11,7 @@ Tempesta TLS supports TLS 1.2 only and TLS 1.3 is
 soon. Any SSL versions as well as old TLS versions such as 1.0 and 1.1 aren't
 supported. Insecure features commented in
 [RFC 2525](https://tools.ietf.org/html/rfc7525) are also gone: compression,
-renegotiations, RC4, truncated HMAC and so on.
+renegotiations, RC4, MD5, DES, truncated HMAC and so on.
 
 
 # Configure TLS/SSL
