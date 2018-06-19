@@ -1,6 +1,6 @@
 # Compatibility
 
-Tempesta TLS is based on
+Tempesta TLS was forked from GPL version of
 [mbed TLS 2.8.0](https://tls.mbed.org/download/start/mbedtls-2.8.0-gpl.tgz).
 The main changes are:
 * Zero-copy I/O;
