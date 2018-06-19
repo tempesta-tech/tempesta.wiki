@@ -1,3 +1,19 @@
+# Compatibility
+
+Tempesta TLS is based on
+[mbed TLS 2.8.0](https://tls.mbed.org/download/start/mbedtls-2.8.0-gpl.tgz).
+The main changes are:
+* Zero-copy I/O;
+* Using Linux native crypto API with optimized algorithm implementations.
+
+Tempesta TLS supports TLS 1.2 only and TLS 1.3 is
+[going](https://github.com/tempesta-tech/tempesta/issues/1031) to be implemented
+soon. Any SSL versions as well as old TLS versions such as 1.0 and 1.1 aren't
+supported. Insecure features commented in
+[RFC 2525](https://tools.ietf.org/html/rfc7525) are also gone: compression,
+renegotiations, RC4, truncated HMAC and so on.
+
+
 # Configure TLS/SSL
 
 TempestaFW allows the use of TLS-encrypted HTTP connections (HTTPS).
@@ -13,6 +29,7 @@ tls_certificate_key /path/to/tfw-root.key;
 
 Also, `proto=https` option is needed for the `listen` 
 [directive](https://github.com/tempesta-tech/tempesta/wiki/Handling-clients#listening-address).
+
 
 # Self-signed certificate generation
 
@@ -35,3 +52,10 @@ format. These files are used in TempestaFW configuration as follows:
 tls_certificate /path/to/tfw-root.crt;
 tls_certificate_key /path/to/tfw-root.key;
 ```
+
+# Resources
+
+* [Tempesta TLS: design and performance](https://www.netdevconf.org/0x12/session.html?kernel-tls-handshakes-for-https-ddos-mitigation)
+* [Security/Server Side TLS](https://wiki.mozilla.org/Security/Server_Side_TLS),
+  Mozilla Wiki.
+
