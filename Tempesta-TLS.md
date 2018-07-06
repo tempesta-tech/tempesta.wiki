@@ -27,7 +27,9 @@ tls_certificate /path/to/tfw-root.crt;
 tls_certificate_key /path/to/tfw-root.key;
 ```
 
-Also, `proto=https` option is needed for the `listen` 
+[PKCS#12](https://en.wikipedia.org/wiki/PKCS_12) format is'n supported, please
+use OpenSSL command line tool to convert file formats if you want to store
+certificates in PKCS#12. Also, `proto=https` option is needed for the `listen`
 [directive](https://github.com/tempesta-tech/tempesta/wiki/Handling-clients#listening-address).
 
 
