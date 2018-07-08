@@ -1,7 +1,7 @@
 The following document describes HTTPS performance analysis and benchmark.
 
 
-#Hardware
+# Hardware
 
 We used 3 servers, all of them connected together with 10Gbps links:
 
