@@ -40,7 +40,9 @@ convenient to use OpenSSL to generate a key and a certificate. The
 following shell command can be used:
 
 ```
-openssl req -nodes -new -x509 -keyout tfw-root.key -out tfw-root.crt
+openssl req -new -days 365 -nodes -x509 -newkey ec \
+	-pkeyopt ec_paramgen_curve:prime256v1 \
+	-keyout tfw-root.key -out tfw-root.crt
 ```
 
 You'll be prompted to fill out several X.509 certificate fields. The
