@@ -385,9 +385,10 @@ Overhead  Shared Object             Symbol
 ```
 
 Flamegraph:
-![Nginx and OpenSSL Handshakes handling](./perf_ossl_exp_p256.svg)
-<img src="./perf_ossl_exp_p256.svg">
 
+![Nginx and OpenSSL Handshakes handling](https://raw.githubusercontent.com/wiki/tempesta-tech/tempesta/perf_ossl_exp_p256.svg?sanitize=true)
+
+[Full SVG download](https://raw.githubusercontent.com/wiki/tempesta-tech/tempesta/perf_ossl_exp_p256.svg)
 
 ### Tempesta FW
 
@@ -396,8 +397,8 @@ TODO: a new revision of Tempesta TLS is no be tested, but not released yet.
 
 ## Continuous TLS load
 
-Concurrent connections: 16384  
-File size: 8b or 20Kb  
+Concurrent connections: 16384
+File size: 8b or 20Kb
 DUT load: 100%
 
 ### Nginx
@@ -467,8 +468,9 @@ Overhead  Shared Object             Symbol
 
 Flamegraph:
 
-![Nginx and OpenSSL 8b response handling](./perf_ossl_exp_p256_wrk_8byte.svg)
-<img src="./perf_ossl_exp_p256_wrk_8byte.svg">
+![Nginx and OpenSSL 8b response handling](https://raw.githubusercontent.com/wiki/tempesta-tech/tempesta/perf_ossl_exp_p256_wrk_8byte.svg?sanitize=true)
+
+[Full SVG download](https://raw.githubusercontent.com/wiki/tempesta-tech/tempesta/perf_ossl_exp_p256_wrk_8byte.svg)
 
 For 20Kb bytes file: ~55'000 Requests/sec
 
@@ -535,8 +537,9 @@ Overhead  Shared Object             Symbol
 
 Flamegraph:
 
-![Nginx and OpenSSL 20kb response handling](./perf_ossl_exp_p256_wrk_20kb.svg)
-<img src="./perf_ossl_exp_p256_wrk_20kb.svg">
+![Nginx and OpenSSL 20kb response handling](https://raw.githubusercontent.com/wiki/tempesta-tech/tempesta/perf_ossl_exp_p256_wrk_20kb.svg?sanitize=true)
+
+[Full SVG download](https://raw.githubusercontent.com/wiki/tempesta-tech/tempesta/perf_ossl_exp_p256_wrk_20kb.svg)
 
 ### Tempesta FW
 
