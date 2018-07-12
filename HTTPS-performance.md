@@ -18,7 +18,7 @@ single server if it's powerful enough to load the DUT.
 # Software
 
 
-## DUT
+## Device Undeer Test
 
 * Debian 9 Stretch
 
@@ -321,7 +321,7 @@ response-per-second metrics.
 We've achieved 15'000 handshakes/second on our servers using
 `ECDHE-ECDSA-AES256-GCM-SHA384` cipher, curve chosen for ECDHE and ECDSA -
 `prime256v1` (`secp256r1`). RSA authentication algorithm shows much less
-prformance: 4'900 handshakes/second.
+performance: 4'900 handshakes/second.
 
 Perf top:
 ```
@@ -385,7 +385,8 @@ Overhead  Shared Object             Symbol
 ```
 
 Flamegraph:
-
+![Nginx and OpenSSL Handshakes handling](./perf_ossl_exp_p256.svg)
+<img src="./perf_ossl_exp_p256.svg">
 
 
 ### Tempesta FW
@@ -395,8 +396,9 @@ TODO: a new revision of Tempesta TLS is no be tested, but not released yet.
 
 ## Continuous TLS load
 
-Concurrent connections: 16384
-File size: 8b or 20Kb
+Concurrent connections: 16384  
+File size: 8b or 20Kb  
+DUT load: 100%
 
 ### Nginx
 
@@ -465,6 +467,9 @@ Overhead  Shared Object             Symbol
 
 Flamegraph:
 
+![Nginx and OpenSSL 8b response handling](./perf_ossl_exp_p256_wrk_8byte.svg)
+<img src="./perf_ossl_exp_p256_wrk_8byte.svg">
+
 For 20Kb bytes file: ~55'000 Requests/sec
 
 Perf top:
@@ -530,6 +535,8 @@ Overhead  Shared Object             Symbol
 
 Flamegraph:
 
+![Nginx and OpenSSL 20kb response handling](./perf_ossl_exp_p256_wrk_20kb.svg)
+<img src="./perf_ossl_exp_p256_wrk_20kb.svg">
 
 ### Tempesta FW
 
