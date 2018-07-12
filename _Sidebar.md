@@ -32,6 +32,7 @@
     * [Best practices](https://github.com/tempesta-tech/tempesta/wiki/Best-practices)
 * [Performance](https://github.com/tempesta-tech/tempesta/wiki/Performance)
     * [HTTP cache performance](https://github.com/tempesta-tech/tempesta/wiki/HTTP-cache-performance)
+    * [HTTPS performance](https://github.com/tempesta-tech/tempesta/wiki/HTTPS-performance)
 * Contributing
     * [Report issues and send patches](https://github.com/tempesta-tech/tempesta/wiki/Report-issues-and-send-patches)
     * [Development guidelines](https://github.com/tempesta-tech/tempesta/wiki/Development-Guidelines)
