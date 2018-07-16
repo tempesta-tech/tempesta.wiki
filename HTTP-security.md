@@ -29,7 +29,7 @@ client;
 * **client_header_timeout** - maximum time for receiving the whole HTTP
 message header of incoming request;
 
-* **client_body_timeout** - maximum time between receiving parts of HTTP
+* **client_body_timeout** - maximum time between receiving the whole HTTP
 message body of incoming request;
 
 * **http_uri_len** - maximum length of URI part in a request;
