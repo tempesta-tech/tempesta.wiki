@@ -18,7 +18,7 @@ rules that map certain header field values to virtual host.
 The full syntax is as follows:
 ```
 http_chain NAME {
-	[ FIELD == (!=) ARG ] -> ACTION [ = VAL];
+	[ FIELD [HDR_NAME] == (!=) ARG ] -> ACTION [ = VAL];
 	...
 }
 ```
@@ -26,18 +26,19 @@ http_chain NAME {
 
 `FIELD` is an HTTP request field such as uri, host, etc.
 Supported `FIELD` keywords:
-  * `uri` - only a part of URI is looked at that contains the path and the query string if any (e.g. "/abs/path.html?query&key=val#fragment").
-  * `host` - the host part from URI in HTTP request line, or the value of "Host" header field. The Host part in URI takes priority over the Host header field value.
-  * `method` - HTTP request method. Supported ARG values for this field are: "copy", "delete", "get", "head", "lock", "mkcol", "move", "options", "patch", "post", "propfind", "proppatch", "put", "trace", "unlock", "purge".
-  * `hdr_host` - the value of the "Host" header field.
-  * `hdr_conn` - the value of the "Connection" header field.
-  * `hdr_ctype` - the value of the "Content-Type" header field.                                                                                                                                                         
-  * `hdr_uagent` - the value of the "User-Agent" header field.
-  * `hdr_cookie` - the value of the "Cookie" header field.
-  * `hdr_ref` - the value of the "Referer" header field.
-  * `hdr_nmatch` - the value of the "If-None-Match" header field.
-  * `hdr_xfrwd` - the value of the "X-Forwarded-For" header field.
-  * `hdr_raw` - the contents of any other HTTP header field as specified by `ARG`, which must include contents of an HTTP header starting with the header field name. Processing of `hdr_raw` may be slow as it requires walking over all headers of an HTTP request.
+  * `uri` - only a part of URI is looked at that contains the path and the query
+string if any (e.g. "/abs/path.html?query&key=val#fragment").
+  * `host` - the host part from URI in HTTP request line, or the value of "Host"
+header field. The Host part in URI takes priority over the Host header field value.
+  * `method` - HTTP request method. Supported ARG values for this field are: "copy",
+"delete", "get", "head", "lock", "mkcol", "move", "options", "patch", "post",
+"propfind", "proppatch", "put", "trace", "unlock", "purge".
+  * `hdr` - the content of specific HTTP header. In this case HDR_NAME field is
+used to specify the name of header; the value of header should be specified in
+ARG. Matching of special headers: "X-Forwarded-For", "If-None-Match", "Referer",
+"Cookie", "User-Agent", "Content-Type", "Connection", "Host" - is accelerated;
+proccessing of other headers may be slow as it requires walking over all headers
+of an HTTP request. Also, suffix OP is not supported for not special headers.
   * `mark` - the value of netfilter mark of request's skb.
 
 In configuration example below
