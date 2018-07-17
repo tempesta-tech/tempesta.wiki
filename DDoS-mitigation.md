@@ -178,6 +178,17 @@ The limit efficiently blocks malicious clients, while Web cache garbage collecto
 to evicts the negative cache entries produced by the attacker.
 
 
+## Slow HTTP 
+
+In this kind of attack the attacker tries to keep many connections to the target
+web server, sending through these connections partial HTTP requests - requests in
+small pieces with large timeouts. In this case server is forced to keep such
+connections open, spending its resources and waiting for the rest of the data.
+If the transfer rate is very low, affected server will fill up its concurrent
+connections pool and begin to deny the legitimate clients.
+ 
+
+
 # Targeted DDoS attacks
 
 A targeted DDoS attack is designed specially for a particular victim, so some
