@@ -33,6 +33,7 @@ be used with Tempesta FW.
 This type of attack uses vulnerabilities in TCP protocol implementation to
 utilize network resources of targeted server in attempt to prevent some or
 all legitimate clients from being serviced.
+
 There are several methods of sockstress attack. One of the most well-known
 method is exploiting of TCP persist timer: in the last packet of the three-way
 handshake - attacker sets 0 size of receiver window which means that the
@@ -43,6 +44,12 @@ In such a way the server will try to send the remaining data, taking up
 a limited queue of connections. If the entire queue is occupied by such
 malicious connections, the server will start denying service to legitimated
 clients.
+
+This kind of attacks can be mitigated using `concurrent_connections` directive
+in Tempesta FW (see [Frang limit](https://github.com/tempesta-tech/tempesta/wiki/HTTP-security#frang-security-limits-enforcing-module)), which limit maximum number of concurrent connections per
+one client, e.g. 
+
+    concurrent_connections 10;
 
 
 # HTTP DDoS attacks
