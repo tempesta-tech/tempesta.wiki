@@ -28,6 +28,23 @@ solutions to mitigate DDoS attacks such as Netfilter, Synproxy and eBPF can
 be used with Tempesta FW.
 
 
+## Sockstress
+
+This type of attack uses vulnerabilities in TCP protocol implementation to
+utilize network resources of targeted server in attempt to prevent some or
+all legitimate clients from being serviced.
+There are several methods of sockstress attack. One of the most well-known
+method is exploiting of TCP persist timer: in the last packet of the three-way
+handshake - attacker sets 0 size of receiver window which means that the
+client is unable to receive data, the persist timer on targeted server is
+triggered, forcing it to keep the connection alive and periodically probe
+the client to check if the window size updated and client can receive data.
+In such a way the server will try to send the remaining data, taking up
+a limited queue of connections. If the entire queue is occupied by such
+malicious connections, the server will start denying service to legitimated
+clients.
+
+
 # HTTP DDoS attacks
 
 Tempesta FW introduces application layer (HTTP) DDoS protection to web services.
