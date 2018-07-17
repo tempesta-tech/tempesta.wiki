@@ -180,14 +180,34 @@ to evicts the negative cache entries produced by the attacker.
 
 ## Slow HTTP 
 
-In this kind of attack the attacker tries to keep many connections to the target
-web server, sending through these connections partial HTTP requests - requests in
-small pieces with large timeouts. In this case server is forced to keep such
-connections open, spending its resources and waiting for the rest of the data.
-If the transfer rate is very low, affected server will fill up its concurrent
-connections pool and begin to deny the legitimate clients.
- 
+In this kind of attack the attacker tries to keep many connections to the target web
+server, sending through these connections partial HTTP requests - requests in small
+pieces with large timeouts. In this case server is forced to keep such connections
+open, spending its resources and waiting for the rest of the data. If the transfer
+rate is very low, affected server will fill up its concurrent connections pool and
+begin to deny the legitimate clients.
 
+To mitigate slow HTTP attacks Tempesta FW provides several possibilities via special
+configuration directives (see [Frang limit](https://github.com/tempesta-tech/tempesta/wiki/HTTP-security#frang-security-limits-enforcing-module) and [Keep-alive timeout](https://github.com/tempesta-tech/tempesta/wiki/Handling-clients)):
+* Limit the chunks count of header and/or body of HTTP message to minimal reasonable
+value: `http_header_chunk_cnt` and `http_body_chunk_cnt` directives are intended for
+this purpose.
+* Limit maximum time for receiving header and/or body of HTTP message: `client_header_timeout`
+and `client_body_timeout` directives respectively.
+* Limit maximum time between arrival of separate chunks of HTTP message: `keepalive_timeout`
+directive; also this limit will effectively drop idle TCP connections, which is not used
+for sending/receiving HTTP traffic at all.
+Example might look as follows:
+```
+    frang_limits {
+        http_header_chunk_cnt 10;
+        http_body_chunk_cnt 30;
+        client_header_timeout 10;
+        client_body_timeout 25;
+    }
+    keepalive_timeout 50;
+```
+ 
 
 # Targeted DDoS attacks
 
