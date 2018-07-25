@@ -544,3 +544,8 @@ Flamegraph:
 ### Tempesta FW
 
 TODO: a new revision of Tempesta TLS is no be tested, but not released yet.
+
+
+# Resources
+
+* [Mozilla SSL Configuration Generator](https://mozilla.github.io/server-side-tls/ssl-config-generator/)
