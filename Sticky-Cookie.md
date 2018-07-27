@@ -24,7 +24,7 @@ The use and behaviour of TempestaFW sticky cookies is controlled by a single
 configuration directive that can have several parameters. The full form of
 the directive and parameters is as follows:
 ```
-sticky [name=<COOKIE_NAME>] [enforce];
+sticky [name=<COOKIE_NAME>] [enforce] [max_misses=<LIMIT>];
 ```
 
 `name` parameter specifies a custom Tempesta sticky cookie name `COOKIE_NAME`
@@ -36,6 +36,11 @@ HTTP request. If it is not present in a request, a client receives HTTP 302
 response from Tempesta that redirects the client to the same URI, and prompts
 that Tempesta sticky cookie is set in requests from the client.
 
+`max_misses` parameter sets the maximum count of requests without cookie for
+separate client. This option is applicable only if 'enforce' mode is enabled.
+If configured limit is exhausted, the corresponding client will be blocked.
+`LIMIT` is non-negative integer (default value is 0, which means that limit
+verification is disabled).
 
 Below are examples of TempestaFW sticky cookie directive.
 ***
@@ -70,14 +75,15 @@ an HTTP response, which prompts that Tempesta sticky cookie with the name
 
 ***
 ```
-sticky name="__cookie__" enforce;
+sticky name="__cookie__" enforce max_misses=10;
 ```
 Enable Tempesta sticky cookie. The name of the cookie is `__cookie__`.
 Tempesta expects that Tempesta sticky cookie is present in each HTTP request.
 If it is not present, Tempesta sends HTTP 302 response that redirects
 the client to the same URI and includes `Set-Cookie` header field,
 which prompts that Tempesta sticky cookie with the name `__cookie__` is set
-in requests from the client.
+in requests from the client. If the number of HTTP requests without sticky
+cookie from particular client will exceed 10, such client will be blocked.
 ***
 
 # Cookie generation
