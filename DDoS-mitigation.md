@@ -73,12 +73,15 @@ However, you can use
  to quickly block DDoS bots at IP
 layer. To do so, just use following configuration line:
 
-    sticky name=__tfw_user_id__ enforce;
+    sticky name=__tfw_user_id__ enforce max_misses=10;
 
 With the configuration Tempesta FW generated cryptographically strong Cookie
 value for each client and sends HTTP redirect to the client. Tempesta FW doesn't
-forward a HTTP request to a backend without proper Cookie value if `enforce`
-option is specified. Note that several bot nets, e.g.
+forward a HTTP request to a backend without proper Cookie value (or without
+Cookie value at all) if `enforce` option is specified. If the amount of HTTP
+requests without Cookie value from separate client will exceed specified number
+for `max_misses` parameter (10 in our example), such client will be blocked in order
+not to spend system resources on malicious traffic. Note that several bot nets, e.g.
 [Mirai](https://github.com/jgamblin/Mirai-Source-Code), are able to process the
 Cookie challenge.
 
