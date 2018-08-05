@@ -75,6 +75,20 @@ and responses and warns a system administrator if they don't match, i.e. the
 attack took place.
 
 
+# HTTP Request Smuggling
+
+[HTTP Request Smuggling](http://www.securiteam.com/securityreviews/5GP0220G0U.html)
+attack technique becomes possible when one or more HTTP entities (e.g. proxy server) are
+between the user and the destination web server. The essence of this technique is that
+additional HTTP requests is inserted in the body of the original (enveloping) HTTP request,
+that cause two attacked HTTP entities will see two (or more) different requests. This
+technique can be performed via including double `Content-Length` headers in the request;
+as a result, HTTP entities parsing the request may each use a different header.
+To mitigate this type of attack Tempesta FW rejects as invalid HTTP messages which
+have both a `Transfer-Encoding` and a `Content-Length` headers or HTTP messages
+which contain multiple `Content-Length` headers.
+
+
 # Race conditions
 
 Attacks exploiting race conditions in a Web application require many concurrent
