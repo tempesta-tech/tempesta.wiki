@@ -159,18 +159,18 @@ http_chain natsys {
 				-> nts;
 }
 http_chain {
-	mark     == 1                     -> app;
-	mark     == 2                     -> block;
-	hdr_conn == "keep-alive"          -> heavy;
-	hdr_host == "bar.*"               -> heavy;
-	hdr_host == "*natsys-lab.com"     -> natsys;
-	hdr_host == "bar.natsys-lab.com"  -> mark = 3;
-	hdr_raw  == "X-Custom-Bar-Hdr: *" -> mark = 4;
-	uri      == "*.php"               -> app;
-	host     == "static.*"            -> app;
-	host     == "*tempesta-tech.com"  -> base;
-	host     == "foo.example.com"     -> base;
-					  -> app;
+	mark                    == 1                     -> app;
+	mark                    == 2                     -> block;
+	hdr "Connection"        == "keep-alive"          -> heavy;
+	hdr "Host"              == "bar.*"               -> heavy;
+	hdr "Host"              == "*natsys-lab.com"     -> natsys;
+	hdr "Host"              == "bar.natsys-lab.com"  -> mark = 3;
+	hdr "X-Custom-Bar-Hdr"  == "*"                   -> mark = 4;
+	uri                     == "*.php"               -> app;
+	host                    == "static.*"            -> app;
+	host                    == "*tempesta-tech.com"  -> base;
+	host                    == "foo.example.com"     -> base;
+	                                                 -> app;
 }
 ```
 
