@@ -110,6 +110,18 @@ http_uri_brange 0x2f 0x61-0x7a 48 0x2A;
 ```
 
 
+# HTTP Strict Transport Security (HSTS)
+
+[HTTP Strict Transport Security (HSTS)](https://en.wikipedia.org/wiki/HTTP_Strict_Transport_Security)
+is defined in ([RFC 6797](https://tools.ietf.org/html/rfc6797)) and can be
+implemented just by adding `Strict-Transport-Security` header to a required
+vhost or location:
+```
+resp_hdr_set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+```
+
+
+
 # Filtering
 
 Let's see a simple example to understand Tempesta filtering.

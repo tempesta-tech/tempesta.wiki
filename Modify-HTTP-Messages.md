@@ -1,5 +1,3 @@
-> Note: The feature is [implemented and scheduled for upcoming 0.5 release](https://github.com/tempesta-tech/tempesta/pull/872) but not available in current master.
-
 TempestaFW can modify, add and remove HTTP headers before forwarding messages to recipient. Both request and response messages can be modified. User is responsible for correctness of HTTP message after the modifications. Although it's possible to modify any header, the modification took place just before transmitting and no additional HTTP headers validation happen.
 
 Directives for modifying responses and requests have the same syntax which is described below.
@@ -41,6 +39,12 @@ With directive `resp_hdr_set Cache-Control;`:
 - if `Cache-Control` header is not found in response, no modifications will happen.
 
 ***
+
+A usage example to implement
+[HTTP Strict Transport Security](https://en.wikipedia.org/wiki/HTTP_Strict_Transport_Security)
+```
+resp_hdr_set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+```
 
 Up to 64 directives (64 modifications) may be specified for each of request and response. The directives can be grouped by locations as defined in the 
 [Locations](https://github.com/tempesta-tech/tempesta/wiki/Locations) section.
