@@ -24,7 +24,7 @@ The use and behaviour of TempestaFW sticky cookies is controlled by a single
 configuration directive that can have several parameters. The full form of
 the directive and parameters is as follows:
 ```
-sticky [name=<COOKIE_NAME>] [enforce] [max_misses=<LIMIT>];
+sticky [name=<COOKIE_NAME>] [enforce] [max_misses=<LIMIT>] [timeout=<TMT>];
 ```
 
 `name` parameter specifies a custom Tempesta sticky cookie name `COOKIE_NAME`
@@ -36,11 +36,17 @@ HTTP request. If it is not present in a request, a client receives HTTP 302
 response from Tempesta that redirects the client to the same URI, and prompts
 that Tempesta sticky cookie is set in requests from the client.
 
-`max_misses` parameter sets the maximum count of requests without cookie for
-separate client. This option is applicable only if 'enforce' mode is enabled.
-If configured limit is exhausted, the corresponding client will be blocked.
-`LIMIT` is non-negative integer (default value is 0, which means that limit
-verification is disabled).
+`max_misses` parameter sets the maximum count of redirected requests
+(with no cookie or with incorrect cookie value). This option is applicable
+only if 'enforce' mode is enabled. If configured limit is exhausted, the
+corresponding client will be blocked. `LIMIT` is non-negative integer
+(default value is 0, which means that limit verification is disabled).
+
+`timeout` - sets the maximum period between the first redirected request and
+successful cookie verification. This option is applicable only if 'enforce' mode
+is enabled and 'max_misses' parameter has value greater then zero. If configured
+timeout is expired, the corresponding client will be blocked. `TMT` is non-negative
+integer (default value is 0, which means that timeout tracking is disabled).   
 
 Below are examples of TempestaFW sticky cookie directive.
 ***
@@ -75,15 +81,16 @@ an HTTP response, which prompts that Tempesta sticky cookie with the name
 
 ***
 ```
-sticky name="__cookie__" enforce max_misses=10;
+sticky name="__cookie__" enforce max_misses=10 timeout=15;
 ```
 Enable Tempesta sticky cookie. The name of the cookie is `__cookie__`.
 Tempesta expects that Tempesta sticky cookie is present in each HTTP request.
 If it is not present, Tempesta sends HTTP 302 response that redirects
-the client to the same URI and includes `Set-Cookie` header field,
-which prompts that Tempesta sticky cookie with the name `__cookie__` is set
-in requests from the client. If the number of HTTP requests without sticky
-cookie from particular client will exceed 10, such client will be blocked.
+the client to the same URI and includes `Set-Cookie` header field, which
+prompts that Tempesta sticky cookie with the name `__cookie__` is set in
+requests from the client. If the number of HTTP requests without sticky cookie
+will exceed 10 or 15 seconds have elapsed since first redirected request until
+successful cookie verification, such client will be blocked.
 ***
 
 # Cookie generation
