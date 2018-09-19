@@ -8,31 +8,6 @@ which can offload many checks from more advanced WAFs and protect them from DDoS
 attacks or usual overloading.
 
 
-# Password crackers
-
-If your web application works with user accounts, then typically it requires
-a user authentication. If you implement the user authentication on your web
-site, then an attacker may try to use a
-[brute-force password cracker](https://en.wikipedia.org/wiki/Password_cracking)
-to get access to accounts of your users. An attacker can try many passwords for
-each known user name (i.e. you'll see many authorization requests for the same
-user name, but with different passwords) or use a database with user name and
-password pairs (now you'll be seeing many different login/password pairs -
-just like many users are trying to authorize). The second case is much harder to
-detect. It's worth mentioning that unsuccessful authorization requests typically
-produce error HTTP responses.
-
-Tempesta FW provides limiting facility for efficient blocking of all types of
-password crackers (read more at
-[Frang configuration page](https://github.com/tempesta-tech/tempesta/wiki/HTTP-security#frang-security-limits-enforcing-module)),
-e.g.
-
-        http_resp_code_block 401 403 10 3
-
-blocks an attacker's IP address if a protected web application return 10 error
-responses with codes 401 or 403 within 3 seconds.
-
-
 # Injection attacks
 
 The most famous injection attacks are
@@ -77,13 +52,29 @@ so the SSRF example above can be filtered out by simple prohibition of `:` in
 the `http_ur_brange`.
 
 
-# HTTP Response Splitting
+# Password crackers
 
-[HTTP Response Splitting](https://www.owasp.org/index.php/HTTP_Response_Splitting)
-is also a type of injection attacks, so it can be mitigated by strong alphabet
-validation. Besides the input validation Tempesta FW counts number of requests
-and responses and warns a system administrator if they don't match, i.e. the
-attack took place.
+If your web application works with user accounts, then typically it requires
+a user authentication. If you implement the user authentication on your web
+site, then an attacker may try to use a
+[brute-force password cracker](https://en.wikipedia.org/wiki/Password_cracking)
+to get access to accounts of your users. An attacker can try many passwords for
+each known user name (i.e. you'll see many authorization requests for the same
+user name, but with different passwords) or use a database with user name and
+password pairs (now you'll be seeing many different login/password pairs -
+just like many users are trying to authorize). The second case is much harder to
+detect. It's worth mentioning that unsuccessful authorization requests typically
+produce error HTTP responses.
+
+Tempesta FW provides limiting facility for efficient blocking of all types of
+password crackers (read more at
+[Frang configuration page](https://github.com/tempesta-tech/tempesta/wiki/HTTP-security#frang-security-limits-enforcing-module)),
+e.g.
+
+        http_resp_code_block 401 403 10 3
+
+blocks an attacker's IP address if a protected web application return 10 error
+responses with codes 401 or 403 within 3 seconds.
 
 
 # HTTP Request Smuggling
@@ -100,12 +91,13 @@ have both a `Transfer-Encoding` and a `Content-Length` headers or HTTP messages
 which contain multiple `Content-Length` headers.
 
 
-# Race conditions
+# HTTP Response Splitting
 
-Attacks exploiting race conditions in a Web application require many concurrent
-requests, so it's recommended to use
-[rate limiting](https://github.com/tempesta-tech/tempesta/wiki/HTTP-security) to
-prevent the attacks.
+[HTTP Response Splitting](https://www.owasp.org/index.php/HTTP_Response_Splitting)
+is also a type of injection attacks, so it can be mitigated by strong alphabet
+validation. Besides the input validation Tempesta FW counts number of requests
+and responses and warns a system administrator if they don't match, i.e. the
+attack took place.
 
 
 # DNS rebinding
@@ -127,3 +119,13 @@ http_chain {
 ```
 , now any request out of `test.com` domain in `Host` header will be blocked
 by Tempesta FW.
+
+
+# Race conditions
+
+Attacks exploiting race conditions in a Web application require many concurrent
+requests, so it's recommended to use
+[rate limiting](https://github.com/tempesta-tech/tempesta/wiki/HTTP-security) to
+prevent the attacks.
+
+
