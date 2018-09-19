@@ -46,6 +46,13 @@ It worth to mention that XSS attack also can use Cookie, Referer or Host headers
 e.g. famous
 [WordPress XSS vulnerability in RSS Feed Generator](https://www.securityfocus.com/archive/1/498652).
 
+Another example is
+[SSRF](https://www.owasp.org/index.php/Server_Side_Request_Forgery) attack,
+which can use malformed URI to get access to internal company resources, e.g.
+```
+http://example.com/?id=https://192.168.0.1/private
+```
+
 Tempesta FW verifies URI and all HTTP headers against allowed by the RFC
 alphabet. In particular, characters `<` and `>` aren't allowed by the RFC, and
 so a request containing such URI will be blocked by Tempesta FW. For the
@@ -64,6 +71,10 @@ configuration option:
 ```
 http_uri_brange 0x25 0x2A 0x2D 0x2F 0x30-0x39 0x41-5A 0x61-0x7A;
 ```
+
+`http_uri_brange` defines allowed alphabet for `abs_path` defined by RFC 7230,
+so the SSRF example above can be filtered out by simple prohibition of `:` in
+the `http_ur_brange`.
 
 
 # HTTP Response Splitting
