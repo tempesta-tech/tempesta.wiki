@@ -37,3 +37,4 @@
     * [Report issues and send patches](https://github.com/tempesta-tech/tempesta/wiki/Report-issues-and-send-patches)
     * [Development guidelines](https://github.com/tempesta-tech/tempesta/wiki/Development-Guidelines)
     * [Debugging and troubleshooting](https://github.com/tempesta-tech/tempesta/wiki/Debugging-and-troubleshooting)
+    * [Prepare a new release](https://github.com/tempesta-tech/tempesta/wiki/Prepare-a-new-release)
