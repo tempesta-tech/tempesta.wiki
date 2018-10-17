@@ -4,6 +4,7 @@ Tempesta TLS was forked from GPL version of
 [mbed TLS 2.8.0](https://tls.mbed.org/download/start/mbedtls-2.8.0-gpl.tgz).
 The main changes are:
 * Zero-copy I/O;
+* Awareness about current TCP congestion and receive windows;
 * Using Linux native crypto API with optimized algorithm implementations.
 
 Tempesta TLS supports TLS 1.2 only and TLS 1.3 is
