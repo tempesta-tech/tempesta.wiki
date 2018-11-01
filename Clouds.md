@@ -60,11 +60,13 @@ instructions and events cause VM-exits to the hypervisor. VMX non-root operation
 structure (`VMCS`). A hypervisor could use a different VMCS for each virtual machine (VM)
 that it supports. For a VMs with multiple processors (VCPUs), QEMU-KVM hypervisor use
 different VMCS for each VCPU.  
+
 If, for example, consider IPI processing in VM guest - on Intel processors with `x2APIC`
 support, IPI generation is simply write operation into some address of model specific
 registers (MSR), which (in QEMU-KVM hypervisor) causes a VM-exit on IPI source CPU.
 IPI receiving also causes VM-exit - at least on Intel processors without `posted-interrupt`
 (so called `APICv`) support.  
+
 At the same time, KVM uses domain model for `performance monitoring counters`
 (PMC) virtualization, which implies saving and restoring of relevant PMC registers
 only while execution switching between different guests, and not save/restore PMC
@@ -92,7 +94,7 @@ for `Intel 64` architecture:
 
 besides, kernel must be built with `CONFIG_X86_LOCAL_APIC` enabled and `kvm_intel`
 kernel module must be loaded with parameter `enable_apicv` = `Y` (default: `N`).
-The values of specified bits can be read via `rdmsr` utility (package `mrs-tools`):
+The values of specified bits can be read via `rdmsr` utility (package `msr-tools`):
 ```
 rdmsr [options] <register_address>
 ```
@@ -117,7 +119,8 @@ not pinned to any CPU and can be distributed between all of them (regardless of 
 count specified in `-smp` QEMU option). E.g. if we defined two VCPU for guest VM on
 the host with four CPUs, then any of these two VCPU can be executed on any of host
 CPUs. Besides, due to free distribution between all host CPUs, situations with several
-VCPUs on one CPU processing often could occur.  
+VCPUs on one CPU processing often could occur.
+  
 To avoid this default behavior there is variant of pinning guest's all VCPUs to host's
 CPUs (e.g. via `libvirt` command `virsh vcpupin <VM> <VCPU> <CPU>`). However, result
 of such pinning, during Tempesta FW testing under load, demonstrates the same
