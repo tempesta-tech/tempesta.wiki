@@ -11,7 +11,7 @@ test 'APIC-register virtualization', 0x48b, 40;
 test 'Virtual-interrupt delivery', 0x48b, 41;
 
 print "'Process posted interrupts' bit: ",
-    ((hex(`rdmsr 0x482`) & (1 << 39))
-     || ((hex(`rdmsr 0x481`) & (1 << 39))
-	 && (hex(`rdmsr 0x480`) & (1 << 55))))
+    (((hex(`rdmsr 0x480`) & (1 << 55))
+      && (hex(`rdmsr 0x48d`) & (1 << 39)))
+     || (hex(`rdmsr 0x481`) & (1 << 39)))
     ? "" : "NOT ", "found\n";
