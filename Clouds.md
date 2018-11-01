@@ -105,6 +105,8 @@ Registers specified above have following addresses:
 * IA32_VMX_PINBASED_CTLS: `0x481`
 * IA32_VMX_TRUE_PINBASED_CTLS: `0x48D`
 
+For automation of cumbersome process of bits calculation - [perl script](https://raw.githubusercontent.com/wiki/tempesta-tech/tempesta/apicv_bits.pl) can be used.
+
 Detailed information about `Capability Reporting VMX registers` and
 their connection with VM-execution control can be found in
 [Intel® 64 and IA-32 Architectures Software Developer’s Manual: Volume 3](https://software.intel.com/en-us/download/intel-64-and-ia-32-architectures-sdm-combined-volumes-3a-3b-3c-and-3d-system-programming-guide) (Sections 35.1, 24.6.1, 24.6.2, Appendix A.3).
