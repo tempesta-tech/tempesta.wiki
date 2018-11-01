@@ -89,8 +89,8 @@ for `Intel 64` architecture:
 * Virtualize APIC accesses (bit 32 of `IA32_VMX_PROCBASED_CTLS2`)
 * APIC-register virtualization (bit 40 of `IA32_VMX_PROCBASED_CTLS2`)
 * Virtual-interrupt delivery (bit 41 of `IA32_VMX_PROCBASED_CTLS2`)
-* Process posted interrupts (bit 39 of `IA32_VMX_PINBASED_CTLS`; or bit 39 of
-`IA32_VMX_TRUE_PINBASED_CTLS` if bit 55 is set in `IA32_VMX_BASIC`)
+* Process posted interrupts (bit 39 of `IA32_VMX_TRUE_PINBASED_CTLS`
+if bit 55 is set in `IA32_VMX_BASIC`; otherwise - bit 39 of `IA32_VMX_PINBASED_CTLS`)
 
 besides, kernel must be built with `CONFIG_X86_LOCAL_APIC` enabled and `kvm_intel`
 kernel module must be loaded with parameter `enable_apicv` = `Y` (default: `N`).
