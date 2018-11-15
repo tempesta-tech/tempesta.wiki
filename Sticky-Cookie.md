@@ -153,7 +153,7 @@ performed.
 
 If client tries to reach resource outside of allowed time frame, it's requests
 will be treated as Sticky Cookie violation and will be filtered. Client will be
-[blocked if it violate cookies too often](#sticky-cookie-rate-limits).
+[blocked if it violates cookies too often](#sticky-cookie-rate-limits).
 
 ![](js-challenge-bot.png)
 
