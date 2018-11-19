@@ -20,7 +20,8 @@ on the fly. It is allowed to:
 - change scheduler attached to a server group;
 - modify various [server group options](https://github.com/tempesta-tech/tempesta/wiki/Servers:-Tempesta's-side);
 - modify [virtual hosts, locations and related options](https://github.com/tempesta-tech/tempesta/wiki/Virtual-hosts-and-locations);
-- modify `sched_http_rules` to change load distribution across virtual hosts.
+- modify [HTTPtables](https://github.com/tempesta-tech/tempesta/wiki/HTTP-tables)
+  rules to change load distribution across virtual hosts.
 
 The list of available on-the-fly reconfiguration actions may be extended in future versions.
 
