@@ -98,6 +98,14 @@ cache_fulfill * *;
 cache_bypass * *;
 ```
 
+Note that Tempesta FW always takes priority to `Cache-Control` HTTP header to
+prevent
+[web cache deception attack](https://omergil.blogspot.com/2017/02/web-cache-deception-attack.html).
+For example if you specify `cache_fulfill * *` in you configuration, but a
+web server sends a response with `Cache-Control: no-cache`, then the response
+_is not cached_.
+
+
 # Manual Cache Purging
 
 Cached responses may be purged manually using the PURGE request method
