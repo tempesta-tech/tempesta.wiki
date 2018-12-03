@@ -119,6 +119,6 @@ vhost app {
 ```
 Directive `proxy_pass` is mandatory for virtual host and location directive blocks. For explicit
 default virtual host directive (and included locations) only `proxy_pass` directives with `default`
-server group is allowed to be specified (or `proxy_pass` directive may be absent at all). For
-implicit default virtual host - `proxy_pass` directive is not allowed (since default virtual host
-must point to default server group).
+server group is allowed to be specified (it's created automatically if it's missed.). For implicit
+default virtual host - `proxy_pass` directive is not allowed (since default virtual host must point
+to default server group).
