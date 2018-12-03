@@ -125,7 +125,7 @@ server group is allowed to be specified (it's created automatically if it's miss
 default virtual host - `proxy_pass` directive is not allowed (since default virtual host must point
 to default server group).
 
-# HTTP security limits
+# Local HTTP security limits
 
 HTTP limits (see [Frang security limits](https://github.com/tempesta-tech/tempesta/wiki/HTTP-security#frang-security-limits-enforcing-module)) also can be grouped by the `location` directives. If HTTP limit is
 specified inside `location` then this limit (instead of globally defined limit) is used against the
