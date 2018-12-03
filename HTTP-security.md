@@ -1,6 +1,6 @@
 # Frang security limits enforcing module
 
-**Frang** is a separate Tempesta module for enforcing security limits to
+**Frang** is an internal Tempesta module for enforcing security limits to
 prevent Web attacks and mitigate HTTP(S) (D)DoS attacks. It uses static
 limiting and checking of ingress HTTP requests.
 The main portion of it's logic is at HTTP layer, so it's recommended that
@@ -71,6 +71,10 @@ an empty `Host:` field value in more cases. This can present an opportunity
 for a DoS attack. Frang's **http_host_required** option should be used in this
 case. That would leave handling of the `Host:` header field to Tempesta.
 Invalid requests would be denied before they reach a back end server.
+
+Besides *"frang_limits"* section, security limits can be specified inside 
+`location` directives to apply them for particular URLs and for particular
+virtual hosts (for details see [Virtual hosts and locations](https://github.com/tempesta-tech/tempesta/wiki/Virtual-hosts-and-locations) and [Local HTTP security limits](https://github.com/tempesta-tech/tempesta/wiki/Virtual-hosts-and-locations#local-http-security-limits)).
 
 
 # Custom character sets
