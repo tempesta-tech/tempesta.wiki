@@ -130,7 +130,7 @@ to default server group).
 HTTP limits (see [Frang security limits](https://github.com/tempesta-tech/tempesta/wiki/HTTP-security#frang-security-limits-enforcing-module)) also can be grouped by the `location` directives. If HTTP limit is
 specified inside `location` then this limit (instead of globally defined limit) is used against the
 request of that location. Note, only limits which depend on contents of HTTP request - can be specified
-inside `location` directive; directives for these limit are specified below:
+inside `location` directive; directives for these limits are specified below:
 ```
 * client_header_timeout
 * client_body_timeout
