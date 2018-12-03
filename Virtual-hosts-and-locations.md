@@ -26,8 +26,7 @@ location <OP> "<string>" {
 Multiple virtual hosts and locations may be defined and are processed strictly in the order they
 are defined in the configuration file. Virtual host directive block can include location directive block. 
 
-Only
-[caching policy](https://github.com/tempesta-tech/tempesta/wiki/Caching-Responses#caching-policy),
+[Caching policy](https://github.com/tempesta-tech/tempesta/wiki/Caching-Responses#caching-policy),
 [nonidempotent](https://github.com/tempesta-tech/tempesta/wiki/Non-Idempotent-Requests),
 [headers modification](https://github.com/tempesta-tech/tempesta/wiki/Modify-HTTP-Messages) and
 `proxy_pass` (see below) directives can be grouped by the `vhost` and `location` directives.
