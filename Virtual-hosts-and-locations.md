@@ -50,11 +50,14 @@ location prefix "/society/" {
 }
 
 vhost app {
+	proxy_pass base;
 	location prefix "?" {
+		proxy_pass heavy backup=bkp_grp;
 		nonidempotent GET prefix "/users/";
 		resp_hdr_add Cache-Control "no-cache";
 	}
 	location prefix "/static/" {
+		proxy_pass static;
 		cache_fulfill suffix ".jpg" ".png";
 		req_hdr_set Host "example3.com";
 	}
@@ -96,7 +99,7 @@ proxy_pass GROUP [backup=BKP_GROUP];
 GROUP is the reference to a previously defined 'srv_group'.
 
 BKP_GROUP is the reference to a previously defined backup 'srv_group' (optional parameter). Requests
-will be sent to backup BKP_GROUP (if specified), if none of the servers in specified GROUP are available.
+will be sent to backup BKP_GROUP (if specified), if none of the servers in specified GROUP are available.  
 Example:
 ```
 location prefix "/society/" {
@@ -118,6 +121,52 @@ vhost app {
 ```
 Directive `proxy_pass` is mandatory for virtual host and location directive blocks. For explicit
 default virtual host directive (and included locations) only `proxy_pass` directives with `default`
-server group is allowed to be specified (it's created automatically if it's missed.). For implicit
+server group is allowed to be specified (it's created automatically if it's missed). For implicit
 default virtual host - `proxy_pass` directive is not allowed (since default virtual host must point
 to default server group).
+
+# HTTP security limits
+
+HTTP limits (see [Frang security limits](https://github.com/tempesta-tech/tempesta/wiki/HTTP-security#frang-security-limits-enforcing-module)) also can be grouped by the `location` directives. If HTTP limit is
+specified inside `location` then this limit (instead of globally defined limit) is used against the
+request of that location. Note, only limits which depend on contents of HTTP request - can be specified
+inside `location` directive; directives for these limit are specified below:
+```
+* client_header_timeout
+* client_body_timeout
+* http_uri_len
+* http_field_len
+* http_body_len
+* http_header_cnt
+* http_header_chunk_cnt
+* http_body_chunk_cnt
+* http_host_required
+* http_ct_required
+* http_ct_vals
+* http_methods
+```
+For details about specified directives see [Frang security limits](https://github.com/tempesta-tech/tempesta/wiki/HTTP-security#frang-security-limits-enforcing-module).  
+Example:
+```
+location prefix "?" {
+	http_ct_vals "text/html";
+	client_body_timeout 50;
+	...
+}
+vhost primary {
+	proxy_pass base;
+	location prefix "/some_content" {
+		proxy_pass base;
+		http_uri_len 512;
+		...
+	}
+	location prefix "/static/" {
+		proxy_pass static;
+		http_field_len 256;
+		http_methods get head;
+		http_header_chunk_cnt 10;
+		...
+	}
+	...
+}
+```
