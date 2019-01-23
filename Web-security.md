@@ -11,7 +11,8 @@ attacks or usual overloading.
 # Injection attacks
 
 The most famous injection attacks are
-[XSS](https://www.owasp.org/index.php/Cross-site_Scripting_(XSS)) and
+[XSS](https://www.owasp.org/index.php/Cross-site_Scripting_(XSS)),
+[command injection](https://www.owasp.org/index.php/Command_Injection), and
 SQL injections. A classic example of passive XSS attack (requiring a client to
 click a malicious link) is
 
