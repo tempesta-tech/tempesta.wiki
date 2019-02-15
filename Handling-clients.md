@@ -125,3 +125,17 @@ Example:
 ```
 whilelist_mark 1 7531 777 11235;
 ```
+
+# Client resource accounting
+
+The current accounting data for [HTTP limits](https://github.com/tempesta-tech/tempesta/wiki/HTTP-security#Frang-security-limits-enforcing-module) is stored with the client descruptor. This data is kept for new connections for some time after closing all connections for a given client in order to take better account of security restrictions. When the connection is established, the client is determined by the address of the peer from which it is received. When processing requests, the client can be precised using the User-Agent and X-Forwarded-For headers.
+
+# Cache DB
+During Tempesta work client accounting data is stored in a database that is configured by the following options:
+`сlient_db <PATH_TO_DB>`: Path to a client database file used as a storage for clients info.
+Defaults: `/opt/tempesta/db/client.tdb`
+The PATH must be absolute and the directory must exist. The database file must end with `.tbd`. 
+ - Size of client drop table.
+`client_tbl_size <SIZE>`: Size of Tempesta DB file in bytes used as client accounting data storage.
+Defaults: `16777216` (16MB).
+Suffixes like 'MB' are not supported yet. The size must be multiple of 2MB (Tempesta DB extent size).
