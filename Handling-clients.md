@@ -135,7 +135,6 @@ During Tempesta work client accounting data is stored in a database that is conf
 `сlient_db <PATH_TO_DB>`: Path to a client database file used as a storage for clients info.
 Defaults: `/opt/tempesta/db/client.tdb`
 The PATH must be absolute and the directory must exist. The database file must end with `.tbd`. 
- - Size of client drop table.
 `client_tbl_size <SIZE>`: Size of Tempesta DB file in bytes used as client accounting data storage.
 Defaults: `16777216` (16MB).
 Suffixes like 'MB' are not supported yet. The size must be multiple of 2MB (Tempesta DB extent size).
