@@ -102,6 +102,8 @@ fields:
 
 * **http_cookie_brange** - Cookie header values.
 
+* **http_ctext_vchar_brange** - 'ctext | VCHAR' headers, e.g. User-Agent.
+
 Syntax for the directives is:
 ```
 http_XXX_brange RANGES
