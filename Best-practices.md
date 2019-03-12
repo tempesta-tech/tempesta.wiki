@@ -21,7 +21,7 @@ The benefits of using the virtualized installation are:
 
 1. Performance is still high, thanks to modern virtualization technologies;
 
-1. You can deply fresh versions of software (we do this for the new versions of
+1. You can deploy fresh versions of software (we do this for the new versions of
    Tempesta FW) any time: keepalived works quite fast and the service will
    always be accessible for your clients;
 
