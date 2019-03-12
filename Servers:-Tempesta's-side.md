@@ -16,7 +16,7 @@ other server connections if possible. TempestaFW will continue trying to
 restore the connection, but it will remain not schedulable until the connection
 would be finally established.
 
-Unlike Nginx, HAProxy и Varnish, TempestaFW supports and use by defaults
+Unlike Nginx, HAProxy and Varnish, TempestaFW supports and use by defaults
 [pipelining of HTTP messages](https://tools.ietf.org/html/rfc7230#section-6.3.2).
 Option `server_queue_size` controls size of pipelined messages queue
 (_forward queue_).
