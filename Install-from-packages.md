@@ -52,12 +52,12 @@ Download Debian packages from
 Release page contains all packages built from `linux` source package. But the
 minimum set of packages to run TempestaFW is relatively small:
 
-* linux-image-4.9.0-tempesta-amd64\_4.9.35-tfw1-1\_amd64.deb
-* linux-kbuild-4.9\_4.9.35-tfw1-1\_amd64.deb
-* linux-headers-4.9.0-tempesta-common\_4.9.35-tfw1-1\_amd64.deb
-* linux-headers-4.9.0-tempesta-amd64\_4.9.35-tfw1-1\_amd64.deb
-* linux-headers-4.9.0-tempesta-all-amd64\_4.9.35-tfw1-1\_amd64.deb
-* linux-headers-4.9.0-tempesta-all\_4.9.35-tfw1-1\_amd64.deb
+* linux-image-4.14.0-tempesta-amd64\_4.14.32-tfw6-1\_amd64.deb
+* linux-kbuild-4.14\_4.14.32-tfw6-1\_amd64.deb
+* linux-headers-4.14.0-tempesta-common\_4.14.32-tfw6-1\_all.deb
+* linux-headers-4.14.0-tempesta-amd64\_4.14.32-tfw6-1\_amd64.deb
+* linux-headers-4.14.0-tempesta-all-amd64\_4.14.32-tfw6-1\_amd64.deb
+* linux-headers-4.14.0-tempesta-all\_4.14.32-tfw6-1\_amd64.deb
 
 Simply install packages one-by-one in the same order as listed above:
 ```sh
