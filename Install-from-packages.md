@@ -1,4 +1,3 @@
-**
 Debian 9 Stretch is the only officially supported Linux distribution for the 
 moment. Prebuilt packages are available for both patched kernel and TempestaFW.
 Kernel package is build with patches from Debian maintainers and kernel
