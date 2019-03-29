@@ -1,8 +1,4 @@
-**Currently package installation is only available for release-0.5**, please
-use install Tempesta FW 0.6 (current) from
-[sources](https://github.com/tempesta-tech/tempesta/wiki/Install-from-Sources).
-
-Debian 9 Stretch is the only officially supported Linux distribution for the 
+**Debian 9 Stretch is the only officially supported Linux distribution for the 
 moment. Prebuilt packages are available for both patched kernel and TempestaFW.
 Kernel package is build with patches from Debian maintainers and kernel
 configuration.
@@ -29,7 +25,7 @@ sudo ./tempesta_installer.sh --install
 ```
 
 Once installation is completed reboot to a freshly installed kernel is required.
-Choose entry `Debian GNU/Linux, with Linux 4.9.0-tempesta-amd64` in 
+Choose entry `Debian GNU/Linux, with Linux 4.14.0-tempesta-amd64` in 
 `Advanced options for Debian GNU/Linux` submenu to load the patched kernel.
 See section [Running TempestaFW](#running-tempestafw) for further instructions.
 
