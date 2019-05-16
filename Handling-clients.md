@@ -32,7 +32,7 @@ ALPN extension of TLS) to be specified: **HTTP/2** or **HTTP/1.1** with RFC comp
 names '**h2**' and '**http/1.1**' respectively. It is also possible to specify both
 protocols separated by comma; in this case, the protocols' order is significant
 for TLS ALPN: first specified protocol takes precedence over the last one in
-negotiation procedure. If no application level protocol is given, then HTTP/2
+negotiation procedure. If no application level protocol is given, then HTTP/1.1
 is default. If the entire 'proto' option is absent, then plain HTTP protocol
 (over TCP) is supposed by default.
 
