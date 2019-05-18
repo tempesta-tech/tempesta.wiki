@@ -5,6 +5,23 @@ TODO: TLS benchmarks, depends on
 [TLS performance extensions, #614](https://github.com/tempesta-tech/tempesta/issues/614).
 
 
+# Intelpocalypse
+
+Opposite to traditional user-space HTTP proxies like HAproxy or Nginx,
+Tempesta FW works in kernel space, so it doesn't pay the price for heavyweight
+prevention of [Metdown](https://meltdownattack.com/meltdown.pdf) and
+[MDS (aka ZombieLoad)](https://www.intel.com/content/www/us/en/architecture-and-technology/mds.html)
+Intel vulnerabilities.
+
+The most price for the user-space daemons comes from
+[Kernel page table isolation (KPTI)](https://en.wikipedia.org/wiki/Kernel_page-table_isolation)
+which degrades Nginx performance up to
+[20%](https://www.phoronix.com/scan.php?page=article&item=linux-419-mitigations&num=4).
+
+There are no context switches for Tempesta FW, so there is no extra cost to be
+Metdown and MDS safe.
+
+
 # Tips for Linux performance settings
 
 ## CPU
@@ -15,17 +32,9 @@ TODO: TLS benchmarks, depends on
   parameters
 
 
-## Kernel
-
-* `PAGE_TABLE_ISOLATION=n` - KPTI costs about
-  [5% performance](https://lwn.net/Articles/741878/) and doesn't introduce
-  additional security for Tempesta FW. Do not switch the option off if you
-  run on the same machine with Tempesta FW some user space daemon accessible
-  from the outside.
-
-
 # Resources
 
 * [Brendan Gregg's blog: Linux performance](http://www.brendangregg.com/linuxperf.html)
 * [Optimizing web servers for high throughput and low latency](https://blogs.dropbox.com/tech/2017/09/optimizing-web-servers-for-high-throughput-and-low-latency/),
   Dropbox, 2017.
+* [Intelpocalypse: goodbye fast system calls](https://natsys-lab.blogspot.com/2019/05/goodbye-fast-system-calls.html)
