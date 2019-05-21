@@ -37,4 +37,4 @@ Metdown and MDS safe.
 * [Brendan Gregg's blog: Linux performance](http://www.brendangregg.com/linuxperf.html)
 * [Optimizing web servers for high throughput and low latency](https://blogs.dropbox.com/tech/2017/09/optimizing-web-servers-for-high-throughput-and-low-latency/),
   Dropbox, 2017.
-* [Intelpocalypse: goodbye fast system calls](https://natsys-lab.blogspot.com/2019/05/goodbye-fast-system-calls.html)
+* [Intelpocalypse: goodbye fast system calls](https://medium.com/@krizhanovsky/intelpocalypse-goodbye-fast-system-calls-a0824683d67e)
