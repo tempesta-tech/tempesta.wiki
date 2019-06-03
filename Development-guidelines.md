@@ -68,7 +68,7 @@ publishing a pull request for a review:
         $ cd tempesta_fw/t/functional && ./run_tests.py
 
 You can read more about functional tests in the
-[README](https://github.com/tempesta-tech/tempesta/tree/master/tempesta_fw/t/functional#functional-tests-for-tempestafw).
+[README](https://github.com/tempesta-tech/tempesta-test/blob/master/README.md).
 
 A developer must create a new test or an appropriate issue for the test for
 each bug fix, which wasn't found by the testing system, or a new feature.
