@@ -33,6 +33,9 @@ architecture:
    the tools, but copying through dummy network interfaces is required making
    the whole system slower).
 
+The best description of Tempesta FW design and architecture can be found in
+our talk on Netdev 2.1 referenced at the below.
+
 
 # Publications
 
