@@ -16,6 +16,12 @@
 
 Currently Debian Stretch is the only officially supported GNU/Linux distribution.
 
+Check [supported virtualization types](https://github.com/tempesta-tech/tempesta/wiki/Clouds)
+if you want to run Tempesta FW inside a virtual machine.
+[QEMU](https://www.qemu.org/) is the most tested VM. There were complains about
+[VirtualBox](https://www.virtualbox.org/) support of necessary CPU flags from
+a host system.
+
 
 # Kernel Configuration
 
