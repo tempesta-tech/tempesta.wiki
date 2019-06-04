@@ -3,6 +3,7 @@ Instructions below are describes compilation from sources on Debian Stretch
 the moment. But with a bit of changes the instructions can be applied to other
 distributions.
 
+
 # Build requirements
 
 * GNU Make 3.82 or higher;
@@ -59,6 +60,8 @@ options must be switched on:
 * CONFIG\_SECURITY\_TEMPESTA
 * CONFIG\_DEFAULT\_SECURITY\_TEMPESTA
 * CONFIG\_DEFAULT\_SECURITY="tempesta"
+
+![](menuconfig.png)
 
 Ensure that the kernel tree is absolutely clean:
 ```sh
