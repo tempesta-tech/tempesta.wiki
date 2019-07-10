@@ -89,7 +89,7 @@ Finally, check your certbot configuration with
 ```
 sudo certbot renew --dry-run
 ```
-If it shouws no errors, then you did everything right.
+If it shows no errors, then you did everything right.
 
 
 # Resources
