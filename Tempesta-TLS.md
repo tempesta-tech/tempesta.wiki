@@ -58,6 +58,40 @@ tls_certificate /path/to/tfw-root.crt;
 tls_certificate_key /path/to/tfw-root.key;
 ```
 
+
+# Zero-downtime certificate update with Certbot
+
+[Certbot](https://certbot.eff.org/) provides API to automatically get free
+certificates from [Let's Encrypt](https://letsencrypt.org/) service.
+
+We recommend to use [webroot](https://letsencrypt.readthedocs.io/en/latest/using.html#webroot)
+plugin with Tempesta FW, for example:
+```
+# certbot certonly --webroot -w /your/site/root/ --preferred-challenges http -d your.domain.com
+```
+
+Configure your Tempesta FW to work with the certificate and private key updated
+by certbot:
+```
+tls_certificate /etc/letsencrypt/live/your.domain.com/cert.pem;
+tls_certificate_key /etc/letsencrypt/live/your.domain.com/privkey.pem;
+```
+
+To make certbot reload Tempesta FW configuration on certificate update, add
+following renewal hook to `/etc/letsencrypt/renewal/your.domain.com.conf`
+(supposed that you've installed Tempesta FW from
+[packages](https://github.com/tempesta-tech/tempesta/wiki/Install-from-packages)):
+```
+renew_hook = systemctl reload tempesta-fw.service
+```
+
+Finally, check your certbot configuration with
+```
+sudo certbot renew --dry-run
+```
+If it shouws no errors, then you did everything right.
+
+
 # Resources
 
 * [Tempesta TLS: design and performance](https://www.netdevconf.org/0x12/session.html?kernel-tls-handshakes-for-https-ddos-mitigation)
