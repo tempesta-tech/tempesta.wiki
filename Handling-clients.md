@@ -19,22 +19,16 @@ which is an equivalent to `listen 80` directive.
 Below are examples of `listen` directive:
 ```
 listen 80;
-listen 443 proto=https:h2;
+listen 443 proto=h2;
 listen [::0]:80;
 listen 127.0.0.1:8001;
 listen [::1]:8001;
 ```
 
-It is allowed to specify the type of listening socket via the `proto`. At
-the moment **HTTP** and **HTTPS** protos are supported. For HTTPS proto
-(TLS actually) it is allowed the application level protocol (in context of
-ALPN extension of TLS) to be specified: **HTTP/2** or **HTTP/1.1** with RFC compliant
-names '**h2**' and '**http/1.1**' respectively. It is also possible to specify both
-protocols separated by comma; in this case, the protocols' order is significant
-for TLS ALPN: first specified protocol takes precedence over the last one in
-negotiation procedure. If no application level protocol is given, then HTTP/1.1
-is default. If the entire 'proto' option is absent, then plain HTTP protocol
-(over TCP) is supposed by default.
+It is allowed to specify the type of listening socket via the `proto` attribute.
+At the moment following values for `proto` attribute are supported: `http` (means
+HTTP/1.1 over TCP), `https` (means HTTP/1.1 over TLS) and `h2` (means HTTP/2
+over TLS). If `proto` option is absent, then `proto=http` is supposed by default.  
 
 **NOTE: currently, the implementation of HTTP/2 is partial and not yet completed.**              
 
