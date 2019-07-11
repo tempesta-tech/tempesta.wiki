@@ -21,17 +21,311 @@ TempestaFW allows the use of TLS-encrypted HTTP connections (HTTPS).
 HTTPS traffic is terminated on TempestaFW. Backend servers always receive
 unencrypted traffic.
 
-It is required that public certificate and private key are configured as
-follows:
+First configure TLS listening ports by adding `proto=https` option for the `listen`
+[directive](https://github.com/tempesta-tech/tempesta/wiki/Handling-clients#listening-address).
+
+Example:
+```sh
+listen 443 proto=https;
 ```
+
+Then add public certificate and the private key to configuration.
+[PKCS#12](https://en.wikipedia.org/wiki/PKCS_12) format isn't supported, please
+use OpenSSL command line tool to convert file formats if you want to store
+certificates in PKCS#12.
+
+## For Tempesta versions prior to 0.7
+
+Only one public certificate and private key can be configured. All services
+protected by Tempesta will use this certificate. It can be configured by two
+directives applied at top level of the config file:
+
+```sh
 tls_certificate /path/to/tfw-root.crt;
 tls_certificate_key /path/to/tfw-root.key;
 ```
 
-[PKCS#12](https://en.wikipedia.org/wiki/PKCS_12) format is'n supported, please
-use OpenSSL command line tool to convert file formats if you want to store
-certificates in PKCS#12. Also, `proto=https` option is needed for the `listen`
-[directive](https://github.com/tempesta-tech/tempesta/wiki/Handling-clients#listening-address).
+Both directives are required.
+
+## For Tempesta versions 0.7 and above
+
+Certificates can be defined on per-vhost basis or at global level. Up to 8
+certificates can be defined for each vhost.
+
+To configure certificates for specific vhost, insert directives
+`tls_certificate` -- path to file with public certificate;
+`tls_certificate_key` -- path to file with private key;
+inside `vhost` section. The directives can be listed multiple times to configure
+multiple possible certificates. Note, that certificates based on elliptic curves
+provide better performance and less CPU consumption that RSA ones. It is
+recommended to place certificates based on elliptic curves before RSA ones in
+certificate list, because certificates are tried one-by-one.
+```sh
+vhost tempesta-tech.com {
+    tls_certificate /path/to/tfw-root.crt;
+    tls_certificate_key /path/to/tfw-root.key;
+
+    tls_certificate /path/to/other/tfw-root.crt;
+    tls_certificate_key /path/to/other/tfw-root.key;
+}
+```
+Directive `tls_certificate` must be always followed by `tls_certificate_key`
+directive. If the confition is broken the syntax error will be thrown. Once both
+are described, certificate is parsed and loaded into Tempesta. If an error
+happens, configuration process will be aborted and line number of the
+certificate coused error will be printed in the error message.
+
+Same syntax is used to describe global certificates, but directives are
+applied at the top level of the config file:
+```sh
+tls_certificate /path/to/tfw-root.crt;
+tls_certificate_key /path/to/tfw-root.key;
+
+tls_certificate /path/to/other/tfw-root.crt;
+tls_certificate_key /path/to/other/tfw-root.key;
+```
+
+To chose the most suitable certificate for a new TLS connection Tempesta
+extracts
+[Server Name Indication](https://en.wikipedia.org/wiki/Server_Name_Indication)
+and information about supported algorithms from `ClientHello` message.
+
+To chose the correct vhost during TLS connection establishing vhost name must
+conform domain name that client passes in SNI extension in it's Hello message.
+E.g. if client requests server name `example.com`, vhost name `example.com`
+will be chosen for that connection. If vhost `example.com` doesn't exist in
+the configuration incoming TLS connection will be rejected. If vhost
+`example.com` has no certificates configured incoming TLS connection will be
+rejected.
+
+After vhost is determined, Tempesta tries certificates defined for that vhost
+one-by-one and chooses the first matching client abilities. Thus more preferable
+certificates should be defined first.
+
+> Note, although vhost is chosen for the TLS connection at establishing stage,
+it doesn't affect request distribution and doesn't replace `http_chain` directive.
+
+The `tls_fallback_default` directive controls how the global certificates are
+used.
+```sh
+tls_fallback_default [off] [allow_any] [allow_fallback];
+```
+`off` - Global certificates are never used. Default value.
+`allow_any` - Global certificates are used, when requested SNI is not found
+among vhost names or if client doesn't support SNI extension.
+`allow_fallback` - Global certificates are used if no TLS certificates defined
+in target vhost section.
+`allow_any` and `allow_fallback` options can be combined, option `off` can't be
+combined with others.
+
+## Example configurations
+
+**Example 1.** Multiple vhosts are defined in the configuration, each has its
+own certificate.
+
+```sh
+listen 443 proto=https;
+listen 80;
+
+srv_group sg1 {
+    server 127.0.0.1:8080;
+}
+srv_group sg2 {
+    server 127.0.0.1:8081;
+}
+srv_group sg3 {
+    server 127.0.0.1:8082;
+}
+
+vhost example.com {
+    proxy_pass sg1;
+    tls_certificate     /root/certbot/example/cert.pem;
+    tls_certificate_key /root/certbot/example/privkey.pem;
+}
+vhost library.com {
+    proxy_pass sg2;
+    tls_certificate     /root/certbot/library/cert.pem;
+    tls_certificate_key /root/certbot/library/privkey.pem;
+}
+vhost store.com {
+    proxy_pass sg3;
+    tls_certificate     /root/certbot/store/cert.pem;
+    tls_certificate_key /root/certbot/store/privkey.pem;
+}
+
+http_chain {
+    host == "example.com" -> example.com;
+    host == "library.com" -> library.com;
+    host == "store.com"   -> store.com;
+    -> block;
+}
+```
+
+**Example 2.** Two vhosts, but only one supports TLS connections:
+```sh
+listen 443 proto=https;
+listen 80;
+
+srv_group sg1 {
+    server 127.0.0.1:8080;
+}
+srv_group sg2 {
+    server 127.0.0.1:8081;
+}
+
+vhost example.com {
+    proxy_pass sg1;
+    # No TLS certificates: this vhost is available only by HTTP connections.
+}
+vhost library.com {
+    proxy_pass sg2;
+    # TLS certificates configured, both HTTP and HTTPS connections to this vhost
+    # are possible.
+    tls_certificate     /root/certbot/library/cert.pem;
+    tls_certificate_key /root/certbot/library/privkey.pem;
+}
+
+http_chain {
+    host == "example.com" -> example.com;
+    host == "library.com" -> library.com;
+    -> block;
+}
+```
+
+**Example 3.** Global certificate is used for two vhosts, while the third uses
+it's own certificate.
+```sh
+listen 443 proto=https;
+listen 80;
+
+srv_group sg1 {
+    server 127.0.0.1:8080;
+}
+srv_group sg2 {
+    server 127.0.0.1:8081;
+}
+srv_group sg3 {
+    server 127.0.0.1:8083;
+}
+
+vhost crm.example.com {
+    proxy_pass sg1;
+}
+vhost example.com {
+    proxy_pass sg2;
+}
+    # vhost with it's own certificate.
+vhost store.com {
+    proxy_pass sg3;
+    tls_certificate /root/certbot/store/cert.pem;
+    tls_certificate_key /root/certbot/store/privkey.pem;
+}
+
+# Singe TLS certificate for all the domains except 'store.com'
+tls_certificate /root/certbot/cert.pem;
+tls_certificate_key /root/certbot/privkey.pem;
+tls_fallback_default allow_fallback;
+
+
+http_chain {
+    host == "crm.example.com" -> crm;
+    host == "example.com"     -> site;
+    host == "store.com"       -> store;
+    -> block;
+}
+```
+
+**Example 4.** Thousands of vhosts, few have their own certificates, but majority
+relies on global certificate. Clients with no SNI extension are allowed to
+open TLS connection using global certificate.
+
+```sh
+# Normal clients: Vhost names - domain names. No TLS certificates are configured
+# global certificates will be used.
+vhost baloons-for-sale.com {
+   ...
+}
+vhost bnl.com {
+   ...
+}
+vhost pizza-planet.com {
+   ...
+}
+...
+
+# Temporal clients pool for evaluation purposes. Vhost names - some abstract
+# strings, not domain names, since domain names are auto generated.
+vhost temp-client1 {
+   ...
+}
+vhost temp-client2 {
+   ...
+}
+vhost temp-client3 {
+   ...
+}
+...
+
+# Special clients with own TLS certificates.
+vhost alstoybarn.com {
+    ...
+
+    tls_certificate /root/certbot/store/cert_rsa.pem;
+    tls_certificate_key /root/certbot/store/privkey_rsa.pem;
+
+    tls_certificate /root/certbot/store/cert_ec.pem;
+    tls_certificate_key /root/certbot/store/privkey_ec.pem;
+}
+
+
+# We use one master certificate for all vhosts except very specific ones.
+# -> need to enable option 'allow_fallback';
+# Some clients - automation scripts (curl) and IoT devices that doesn't set SNI
+# in TLS connections -> need to enable option 'allow_any' to use at least
+# master certificate for them.
+# Some vhosts - temporal clients, we provide auto generated 3-rd level domain
+# names for them. When a new client is added, we just update http_chain rules,
+# but never update pool of vhosts in configuration.
+# -> enable option 'allow_any'.
+
+tls_fallback_default allow_any allow_fallback;
+
+tls_certificate /root/certbot/cert.pem;
+tls_certificate_key /root/certbot/privkey.pem;
+
+# Dynamic rules, updated every two days:
+http_chain evaluation_clients {
+    host == "mrpotato.cdn.com" -> temp-client1;
+    host == "linguine.cdn.com" -> temp-client2;
+    host == "zurg.cdn.com" -> temp-client3;
+    -> block;
+}
+
+# Constant rules, almost never updated.
+http_chain {
+    # Normal clients:
+    host == "baloons-for-sale.com" -> baloons-for-sale.com;
+    host == "bnl.com" -> bnl.com;
+    host == "pizza-planet.com" -> pizza-planet.com;
+
+    # Special clients
+    host == "alstoybarn.com" -> alstoybarn.com;
+
+    # Clients on evaluation period
+    -> evaluation_clients;
+}
+```
+
+## Certificate chains
+
+If the server certificate is issued by Authority not known by the clients,
+chain of intermediate certificates up to root CA should be sent to clients
+in addition to server certificate.
+
+To do so, just append intermediate certificates to file with server certificate.
+```sh
+cat server.crt intermediate1_cart.crt intermediate1_cart.crt > server_chained.crt
+```
 
 
 # Self-signed certificate generation
@@ -97,4 +391,5 @@ If it shows no errors, then you did everything right.
 * [Tempesta TLS: design and performance](https://www.netdevconf.org/0x12/session.html?kernel-tls-handshakes-for-https-ddos-mitigation)
 * [Security/Server Side TLS](https://wiki.mozilla.org/Security/Server_Side_TLS),
   Mozilla Wiki.
+* [Kernel TLS handshakes for HTTPS DDoS mitigation](Kernel TLS handshakes for HTTPS DDoS mitigation)
 
