@@ -391,5 +391,5 @@ If it shows no errors, then you did everything right.
 * [Tempesta TLS: design and performance](https://www.netdevconf.org/0x12/session.html?kernel-tls-handshakes-for-https-ddos-mitigation)
 * [Security/Server Side TLS](https://wiki.mozilla.org/Security/Server_Side_TLS),
   Mozilla Wiki.
-* [Kernel TLS handshakes for HTTPS DDoS mitigation](Kernel TLS handshakes for HTTPS DDoS mitigation)
+* [Kernel TLS handshakes for HTTPS DDoS mitigation](https://www.netdevconf.org/0x12/session.html?kernel-tls-handshakes-for-https-ddos-mitigation)
 
