@@ -7,6 +7,9 @@ The main portion of it's logic is at HTTP layer, so it's recommended that
 *ip_block* option (enabled by default) is used to block malicious users
 at IP layer.
 
+
+## For Tempesta versions prior to 0.7
+
 Frang has a separate section in the configuration file, *"frang_limits"*.
 The list of available options:
 
@@ -72,9 +75,283 @@ for a DoS attack. Frang's **http_host_required** option should be used in this
 case. That would leave handling of the `Host:` header field to Tempesta.
 Invalid requests would be denied before they reach a back end server.
 
-Besides *"frang_limits"* section, security limits can be specified inside 
-`location` directives to apply them for particular URLs and for particular
-virtual hosts (for details see [Virtual hosts and locations](https://github.com/tempesta-tech/tempesta/wiki/Virtual-hosts-and-locations) and [Local HTTP security limits](https://github.com/tempesta-tech/tempesta/wiki/Virtual-hosts-and-locations#local-http-security-limits)).
+Besides *"frang_limits"* section, security limits can be specified inside
+`location` directives to apply them for particular URIs
+(for details see [Virtual hosts and locations](https://github.com/tempesta-tech/tempesta/wiki/Virtual-hosts-and-locations#local-http-security-limits)).
+
+
+## For Tempesta versions 0.7 and above
+
+Frang limits are split into two parts: connection level limits and message level
+limits. Connection level limits are applied at very early processing stages,
+when there is no enough data to determine target vhost. E.g. when client
+establish connections or until full set of request headers is received.
+Thus connection level limits are configured only _globally_.
+
+Message level limits are accounted on later processing stages when
+target vhost and location are already known. Such request can be configured
+_globally_ as defaults, _per vhost_ and _per location_.
+
+The limits are described inside section `frang_limits`. The section may apper:
+
+* at top level - to configure connection level limits and to override default
+values for message level limits for vhosts below this directive section.
+May appear multiple times. Implicit `default` vhost will use the last effective
+set of the message level limits.
+
+* inside `vhost` section - to override defaults for locations of the current
+vhost below this directive section. May appear multiple times. Implicit `default`
+location of the vhost will use the last effective set of the limits.
+
+* inside `location` section - to configure message level limits for the current
+location.
+
+If section `frang_limits` is not stated in the configuration file, the
+whole Frang subsystem is disabled. See examples below how the limits can be
+configured and overridden.
+
+The Frang limits are calculated inside sliding windows, mostly window size
+equals to 1 second, but some limits has configurable window size.
+
+
+### Connection level limits
+
+`ip_block [off|on]`  
+If disabled client connection(-s) are closed of security events. If enabled
+client connections are closed and client will be blocked by it's IP address.  
+Defaults: `off` - disabled.
+
+***
+
+`request_rate [NUM]`  
+Maximum number of requests per second from a single client across all it's
+connections. `0` to disable the limit.  
+Defaults: `0` (disabled).
+
+***
+
+`request_burst [NUM]`  
+Maximum burst of request rate on short periods of time (125 ms). The option
+can be used independedly from `request_rate` limit. `0` to disable the limit.  
+Defaults: `0` (disabled).
+
+***
+
+`connection_rate [NUM]`  
+Maximum number of new connection openings per second from a single client.
+`0` to disable the limit.  
+Defaults: `0` (disabled).
+
+***
+
+`connection_burst [NUM]`  
+Maximum burst of new connection openings rate on short periods of time (125 ms).
+The option can be used independedly from `connection_rate` limit. `0` to disable
+the limit.  
+Defaults: `0` (disabled).
+
+***
+
+`concurrent_connections [NUM]`  
+Maximum number of new concurrent connections from a single client.
+`0` to disable the limit.  
+Defaults: `0` (disabled).
+
+***
+
+`client_header_timeout [TIME]`  
+Maximum time is seconds to receive the whole HTTP headers set of incoming
+request.`0` to disable the limit.  
+Defaults: `0` (disabled).
+
+***
+
+`client_body_timeout [TIME]`  
+Maximum time is seconds to receive the whole HTTP body of incoming
+request.`0` to disable the limit.  
+Defaults: `0` (disabled).
+
+***
+
+`http_header_chunk_cnt [NUM]`  
+HTTP messages can be sent by parts. The option controls maximum number of parts
+(chunks) in the request header part.`0` to disable the limit.  
+Defaults: `0` (disabled).
+
+***
+
+`http_body_chunk_cnt [NUM]`  
+HTTP messages can be sent by parts. The option controls maximum number of parts
+(chunks) in the request body part.`0` to disable the limit.  
+Defaults: `0` (disabled).
+
+
+### Message level limits
+
+`http_uri_len [NUM]`  
+Maximum length of URI part in a request.`0` to disable the limit.  
+Defaults: `0` (disabled).
+
+***
+
+`http_field_len [NUM]`  
+Maximum length of a single HTTP header field in an incoming request. This limit
+is helpful to prevent
+[HTTP Response Splitting](http://projects.webappsec.org/w/page/13246931/HTTP-Response-Splitting)
+and other attacks using arbitrary injections in HTTP headers.
+`0` to disable the limit.  
+Defaults: `0` (disabled).
+
+***
+
+`http_body_len [NUM]`  
+Maximum length of HTTP message body of incoming request. `0` to disable the limit.  
+Defaults: `1073741824` (1 Gb).
+
+***
+
+`http_header_cnt [NUM]`  
+Maximum number of HTTP headers in a HTTP message. `0` to disable the limit.  
+Defaults: `0` (disabled).
+
+***
+
+`http_host_required [true|false]`  
+Require presence of `Host` header in a request.  
+Defaults: `true`.
+
+***
+
+`http_ct_required [true|false]`  
+Require presence of `Content-Type` header in a request.  
+Defaults: `false`.
+
+***
+
+`http_trailer_split_allowed [true|false]`  
+Allow the same header appear in both request header part and chunked trailer
+part.  
+Defaults: `false`.
+
+***
+
+`http_methods METHOD [METHOD]...`  
+The list of accepted HTTP methods (see
+[OWASP recommendations](https://www.owasp.org/index.php/Test_HTTP_Methods_%28OTG-CONFIG-006%29#Summary)).  
+Defaults: limit disabled (all methods are allowed).  
+Example: `http_methods get post head;`
+
+***
+
+`http_ct_vals ["CONTENT_TYPE"]...`  
+The list of accepted values for `Content-Type` header  
+Defaults: limit disabled (all values are allowed).  
+Example: `http_ct_vals "text/plain" "text/html";`
+
+***
+
+`http_resp_code_block RESPONSE_CODE [RESPONSE_CODE]... LIMIT TIME_FRAME_IN_SECONDS`  
+Block client if it cause to many errors on backend server in the selected
+time frame (responses from the Tempesta cache is not counted for this limit).
+ See [Password crackers section](https://github.com/tempesta-tech/tempesta/wiki/Web-security#password-crackers).  
+`RESPONSE_CODE` - status code in the response from backend server.  
+`LIMIT` - responses count.  
+`TIME_FRAME_IN_SECONDS` - size of sliding window to count the limit.  
+Defaults: limit disabled.  
+Example: `http_resp_code_block 403 404 502 20 5;`
+
+
+### Configuration examples
+
+**Example 1.** Configure all Frang limits globally for all vhosts.
+```sh
+frang_limits {
+    request_rate 20;
+    request_burst 15;
+    connection_rate 8;
+    connection_burst 6;
+    concurrent_connections 8;
+    client_header_timeout 20;
+    client_body_timeout 10;
+    http_uri_len 1024;
+    http_field_len 256;
+    http_ct_required false;
+    http_methods get post head;
+    http_ct_vals "text/plain" "text/html";
+    http_header_chunk_cnt 10;
+    http_body_chunk_cnt 0;
+    http_resp_code_block 403 404 502 20 5;
+}
+
+# The `frang_limits` section is listed before vhosts definitions, thus the
+# vhosts and all their locations will be using the limits defined above.
+vhost crm.example.com {
+    ...
+}
+vhost example.com {
+    ...
+}
+...
+```
+
+**Example 2.** Overriding Frang limits default values.
+
+```sh
+# Any limits can be overridden, update just one to keep the example short.
+frang_limits {
+    http_uri_len 1024;
+}
+
+vhost crm.example.com {
+    # No `frang_limits` section in this vhost, effective Frang configuration is:
+    # http_uri_len 1024;
+    ...
+}
+
+frang_limits {
+    http_uri_len 2048;
+}
+# Frang configuration was updated, current defaults is:
+# http_uri_len 2048;
+
+vhost example.com {
+    location prefix "/img/" {
+        frang_limits {
+            http_uri_len 3096;
+        }
+        # Frang configuration was updated inside location, current defaults is:
+        # http_uri_len 3096;
+    }
+    location prefix "/video/" {
+        # Frang configuration was not updated inside location, keep using
+        # global defaults. Effective configuration is:
+        # http_uri_len 2048;
+    }
+
+    frang_limits {
+        http_uri_len 1024;
+    }
+    # Frang configuration was updated, current defaults for other locations is:
+    # http_uri_len 1024;
+
+    location prefix "/docs/" {
+        # Frang configuration was not updated inside location, keep using
+        # global defaults. Effective configuration is:
+        # http_uri_len 1024;
+    }
+
+    # Frang limits for implicit default location is:
+    # http_uri_len 1024;
+}
+
+vhost test-net.com {
+    # Frang settings was updated multiple times in vhost `example.com` section,
+    # but that changes doesn't affect global defaults. Effective configuration
+    # is:
+    # http_uri_len 2048;
+}
+...
+```
 
 
 # Custom character sets
@@ -136,9 +413,9 @@ Run Tempesta FW with Frang configured and put some load onto the system
 to make Frang generate a blocking rule:
 ```
 $ dmesg | grep frang
-[tempesta] Warning: frang: connections max num. exceeded for ::ffff:7f00:1: 9 (lim=8)
+[tempesta] Warning: frang: connections max num. exceeded for 192.168.0.1: 9 (lim=8)
 ```
-`::ffff:7f00:1` is IPv4 mapped loopback address 127.0.0.1. Frang's rate limiting
+Frang's rate limiting
 calls the filter module that stores the blocked IPs in Tempesta DB, so now we
 can run some queries on the database (you can read more about
 [tdbq](https://github.com/tempesta-tech/tempesta/tree/master/tempesta_db#tempesta-db-query-tool)):
