@@ -208,14 +208,14 @@ srv_group sg3 {
     server 127.0.0.1:8083;
 }
 
-vhost crm.example.com {
+vhost crm {
     proxy_pass sg1;
 }
-vhost example.com {
+vhost site {
     proxy_pass sg2;
 }
-    # vhost with it's own certificate.
-vhost store.com {
+# vhost with it's own certificate.
+vhost store {
     proxy_pass sg3;
     tls_certificate /root/certbot/store/cert.pem;
     tls_certificate_key /root/certbot/store/privkey.pem;
