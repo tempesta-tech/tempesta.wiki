@@ -75,8 +75,9 @@ are described, certificate is parsed and loaded into Tempesta. If an error
 happens, configuration process will be aborted and line number of the
 certificate coused error will be printed in the error message.
 
-Same syntax is used to describe global certificates, but directives are
-applied at the top level of the config file:
+Same syntax is used to describe certificates at the top level of the
+configuration file, the certificates will be applied to implicit `default` vhost
+then:
 ```sh
 tls_certificate /path/to/tfw-root.crt;
 tls_certificate_key /path/to/tfw-root.key;
@@ -90,13 +91,22 @@ extracts
 [Server Name Indication](https://en.wikipedia.org/wiki/Server_Name_Indication)
 and information about supported algorithms from `ClientHello` message.
 
-To chose the correct vhost during TLS connection establishing vhost name must
-conform domain name that client passes in SNI extension in it's Hello message.
+Server name extracted from the SNI extension in the `ClientHello` is compared
+across vhosts names defined in configuration file. If match is found that
+vhost is used, otherwise connection is rejected. If client doesn't send SNI
+default vhost is used.
+
+Server name in the SNI extension in the `ClientHello` message must conform
+one of the vhost names defined in the configuration file, otherwise connection
+will be rejected. If no TLS certificates is configured for target vhost,
+`default` vhost is chosen as a fallback option.
+
+If client doesn't send SNI extension, then target server name
+is not specified and the connection is established to `default` vhost.
+
 E.g. if client requests server name `example.com`, vhost name `example.com`
 will be chosen for that connection. If vhost `example.com` doesn't exist in
-the configuration incoming TLS connection will be rejected. If vhost
-`example.com` has no certificates configured incoming TLS connection will be
-rejected.
+the configuration incoming TLS connection will be rejected.
 
 After vhost is determined, Tempesta tries certificates defined for that vhost
 one-by-one and chooses the first matching client abilities. Thus more preferable
@@ -105,23 +115,18 @@ certificates should be defined first.
 > Note, although vhost is chosen for the TLS connection at establishing stage,
 it doesn't affect request distribution and doesn't replace `http_chain` directive.
 
-The `tls_fallback_default` directive controls how the global certificates are
-used.
+The `tls_match_any_server_name` directive can be defined for the `default`
+vhost to match unknown server names to `default` vhost:
 ```sh
-tls_fallback_default [off] [allow_any] [allow_fallback];
+tls_match_any_server_name;
 ```
-`off` - Global certificates are never used. Default value.
-`allow_any` - Global certificates are used, when requested SNI is not found
-among vhost names or if client doesn't support SNI extension.
-`allow_fallback` - Global certificates are used if no TLS certificates defined
-in target vhost section.
-`allow_any` and `allow_fallback` options can be combined, option `off` can't be
-combined with others.
 
 ## Example configurations
 
 **Example 1.** Multiple vhosts are defined in the configuration, each has its
-own certificate.
+own certificate. If a client requests server names `example.com`, `library.com`
+or `store.com`, TLS connection is established. If client doesn't send SNI
+extension, TLS connection is rejected.
 
 ```sh
 listen 443 proto=https;
@@ -161,7 +166,9 @@ http_chain {
 }
 ```
 
-**Example 2.** Two vhosts, but only one supports TLS connections:
+**Example 2.** Two vhosts, but only one supports TLS connections.
+If a client requests server names `library.com`, TLS connection is established.
+If client doesn't send SNI extension, TLS connection is rejected.
 ```sh
 listen 443 proto=https;
 listen 80;
@@ -193,7 +200,11 @@ http_chain {
 ```
 
 **Example 3.** Global certificate is used for two vhosts, while the third uses
-it's own certificate.
+it's own certificate. If a client requests server names `example.com`,
+`crm.example.com` or doesn't specify any (missing SNI extension), TLS connection
+is established  using `/root/certbot/cert.pem` certificate.
+If a client requests server name `store.com`, TLS connection is established
+using `/root/certbot/store/cert.pem` certificate.
 ```sh
 listen 443 proto=https;
 listen 80;
@@ -208,14 +219,14 @@ srv_group sg3 {
     server 127.0.0.1:8083;
 }
 
-vhost crm {
+vhost crm.example.com {
     proxy_pass sg1;
 }
-vhost site {
+vhost example.com {
     proxy_pass sg2;
 }
 # vhost with it's own certificate.
-vhost store {
+vhost store.com {
     proxy_pass sg3;
     tls_certificate /root/certbot/store/cert.pem;
     tls_certificate_key /root/certbot/store/privkey.pem;
@@ -224,13 +235,11 @@ vhost store {
 # Singe TLS certificate for all the domains except 'store.com'
 tls_certificate /root/certbot/cert.pem;
 tls_certificate_key /root/certbot/privkey.pem;
-tls_fallback_default allow_fallback;
-
 
 http_chain {
-    host == "crm.example.com" -> crm;
-    host == "example.com"     -> site;
-    host == "store.com"       -> store;
+    host == "crm.example.com" -> crm.example.com;
+    host == "example.com"     -> example.com;
+    host == "store.com"       -> store.com;
     -> block;
 }
 ```
@@ -238,6 +247,8 @@ http_chain {
 **Example 4.** Thousands of vhosts, few have their own certificates, but majority
 relies on global certificate. Clients with no SNI extension are allowed to
 open TLS connection using global certificate.
+
+
 
 ```sh
 # Normal clients: Vhost names - domain names. No TLS certificates are configured
@@ -279,17 +290,17 @@ vhost alstoybarn.com {
 
 
 # We use one master certificate for all vhosts except very specific ones.
-# -> need to enable option 'allow_fallback';
+# If there is no 'tls_certificate' sertificate in vhost section, master
+# certificate is used.
 # Some clients - automation scripts (curl) and IoT devices that doesn't set SNI
-# in TLS connections -> need to enable option 'allow_any' to use at least
-# master certificate for them.
+# in TLS connections, master certificate is used for them.
 # Some vhosts - temporal clients, we provide auto generated 3-rd level domain
 # names for them. When a new client is added, we just update http_chain rules,
-# but never update pool of vhosts in configuration.
-# -> enable option 'allow_any'.
+# but never update pool of vhosts in configuration. Thus we use
+# `tls_match_any_server_name` directive to use mater key for all the unknown
+# server names.
 
-tls_fallback_default allow_any allow_fallback;
-
+tls_match_any_server_name;
 tls_certificate /root/certbot/cert.pem;
 tls_certificate_key /root/certbot/privkey.pem;
 
