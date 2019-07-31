@@ -113,6 +113,21 @@ server [fc00::1]:80 conns_n=1000;
 `<OPTIONS>`: Options applied to entire server group, described in 
 [next Section](#server-group-options).
 
+You can use the `default` server group name, e.g.
+```
+listen 80;
+cache 0;
+
+server 127.0.0.1:8000;
+
+vhost default_vhost {
+	proxy_pass default; # reference to the server group
+}
+http_chain {
+	-> default_vhost;
+}
+```
+
 
 # Server Group Options
 
