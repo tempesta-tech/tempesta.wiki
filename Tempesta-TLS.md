@@ -93,8 +93,8 @@ and information about supported algorithms from `ClientHello` message.
 
 Server name extracted from the SNI extension in the `ClientHello` is compared
 across vhosts names defined in configuration file. If match is found that
-vhost is used, otherwise connection is rejected. If client doesn't send SNI
-default vhost is used.
+vhost is used, otherwise connection is rejected. If client doesn't send SNI,
+then default vhost is used.
 
 Server name in the SNI extension in the `ClientHello` message must conform
 one of the vhost names defined in the configuration file, otherwise connection
