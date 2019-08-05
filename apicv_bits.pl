@@ -1,5 +1,7 @@
 #!/usr/bin/env perl
 
+`modprobe msr`;
+
 sub test {
     print "'$_[0]' bit: ",
     (hex(`rdmsr $_[1]`) & (1 << $_[2]) ? "" : "NOT "), "found\n";
