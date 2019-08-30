@@ -44,7 +44,7 @@ and other attacks using arbitrary injections in HTTP headers;
 
 * **http_body_len** - maximum length of HTTP message body of incoming request;
 
-* **http_header_cnt** - maximum number of HTTP header in a HTTP message;
+* **http_header_cnt** - maximum number of HTTP headers in an HTTP message;
 
 * **http_header_chunk_cnt** - limit number of chunks in all headers for HTTP
 request;
