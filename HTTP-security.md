@@ -160,14 +160,14 @@ Defaults: `0` (disabled).
 ***
 
 `client_header_timeout [TIME]`  
-Maximum time is seconds to receive the whole HTTP headers set of incoming
+Maximum time in seconds to receive the whole HTTP headers set of incoming
 request.`0` to disable the limit.  
 Defaults: `0` (disabled).
 
 ***
 
 `client_body_timeout [TIME]`  
-Maximum time is seconds to receive the whole HTTP body of incoming
+Maximum time in seconds to receive the whole HTTP body of incoming
 request.`0` to disable the limit.  
 Defaults: `0` (disabled).
 
