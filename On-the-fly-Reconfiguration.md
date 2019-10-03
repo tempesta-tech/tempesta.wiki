@@ -74,59 +74,9 @@ listed in
 
 Sometimes there is no logically correct transition from original to updated
 configuration even if both configurations are semantically valid and correct.
-E.g. the same servers and server groups are configured to handle completely
-different HTTP application after reconfiguration. Users of the pinned HTTP
-sessions to that servers will receive not the responses they expected.
-
-Here is an examples of such case. Let's imagine we have original configuration
-as below. Then we decide, that server_group `B` is not used most of the time 
-and we can use that servers for other HTTP application. So we prepare the 
-updated configuration (right column). In this case after reconfiguration clients 
-pinned to group `B` will start to receive a wrong content.
-```
-     Original configuration              |          Updated Configuration
------------------------------------------|--------------------------------------
-srv_group A {                            | srv_group A {
-  ...                                    |   ...
-  sticky_sessions;                       |   sticky_sessions;
-}                                        | }
-srv_group B {                            | srv_group B {
-  ...                                    |   ...
-  sticky_sessions;                       |   sticky_sessions;
-}                                        | }
-                                         | vhost appA {  
-vhost app {	                         | 	proxy_pass A;
-  proxy_pass A backup=B;                 | }
-}                                        | vhost appB { 
-                                         | 	proxy_pass B;
-                                         | }
-sched_http_rules {                       | sched_http_rules {
-  match app hdr_host eq "a.com";         |   match appA hdr_host eq "a.com";
-}                                        |   match appB hdr_host eq "b.com";
-                                         | }
-sticky enforce;                          | sticky enforce;
-```
-
-In the same time there might be situations when it looks like that the same
-server group is responsible for different HTTP services in original and updated
-configuration. But actually that's not true. E.g. the application is the same
-but it's DNS address changed, see example below.
-```
-     Original configuration              |          Updated Configuration
------------------------------------------|--------------------------------------
-srv_group A {                            | srv_group A {
-  ...                                    |   ...
-  sticky_sessions;                       |   sticky_sessions;
-}                                        | }
-vhost appA {	                         | vhost appA {  
-  proxy_pass A;                          | 	proxy_pass A;
-}                                        | }
-sched_http_rules {                       | sched_http_rules {
-  match appA hdr_host eq "app.a.com";    |   match appA hdr_host eq "apps.a.com";
-}                                        | }
-sticky enforce;                          | sticky enforce;
-```
-
-TempestaFW can't figure out if the transition from original configuration to
-updated one is valid or not. System administrator is responsible to provide
-valid configuration file for on-the-fly reconfiguration.
+E.g. The same vhost name or is configured to handle completely
+different HTTP application after reconfiguration. Or HTTP tables has changed
+significantly so the same requests will be forwarded to different vhosts. Since
+TempestaFW doen't break existent user sessions, clients may receive
+unexpected content. Such changes defines application logic, which TempestaFW
+is not aware of, so such transition issues can't be spotted and reported.
