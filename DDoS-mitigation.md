@@ -48,9 +48,9 @@ clients.
 This kind of attacks can be mitigated using `concurrent_connections` directive
 in Tempesta FW (see [Frang limit](https://github.com/tempesta-tech/tempesta/wiki/HTTP-security#frang-security-limits-enforcing-module)), which limit maximum number of concurrent connections per
 one client, e.g. 
-
-    concurrent_connections 10;
-
+```
+concurrent_connections 10;
+```
 
 # HTTP DDoS attacks
 
@@ -71,9 +71,15 @@ protect your backend servers against HTTP floods.
 However, you can use 
 [Sticky session cookies](https://github.com/tempesta-tech/tempesta/wiki/Sticky-Cookie)
  to quickly block DDoS bots at IP
-layer. To do so, just use following configuration line:
+layer. To do so, just use following configuration line to vhost definition:
 
-    sticky name=__tfw_user_id__ enforce max_misses=10;
+```
+vhost protected {
+  sticky {
+    cookie name=__tfw_user_id__ enforce max_misses=10;
+  }
+}
+```
 
 With the configuration Tempesta FW generated cryptographically strong Cookie
 value for each client and sends HTTP redirect to the client. Tempesta FW doesn't
@@ -125,15 +131,16 @@ malicious web site.
 You can filter HTTP requests with particular value of Referer header using
 following rule for
 [HTTP Tables](https://github.com/tempesta-tech/tempesta/wiki/HTTP-tables):
+```
+srv_group backend {
+    # put all your servers here
+}
 
-    srv_group backend {
-       # put all your servers here
-    }
-
-    http_chain {
-        hdr_ref == "http://badhost.com*" -> block;
-        -> backend;
-    }
+http_chain {
+    hdr_ref == "http://badhost.com*" -> block;
+    -> backend;
+}
+```
 
 Such configuration drops all malicious requests in `black_hole` while all
 other requests are processed by servers from `backend` group.
@@ -143,11 +150,12 @@ other requests are processed by servers from `backend` group.
 
 An attacker can use an XSS injection against some 3rd-party web site (or many
 sites) like
-
-    <img src="http://victim.com/1.jpg">
-    <img src="http://victim.com/2.jpg">
-    <img src="http://victim.com/3.jpg">
+```
+<img src="http://victim.com/1.jpg">
+<img src="http://victim.com/2.jpg">
+<img src="http://victim.com/3.jpg">
     ....
+```
 
 Single injection can contain many resources requested from the victim web site.
 Thus, every visitor of an XSS'ed web site generates many requests to the victim.
@@ -175,7 +183,9 @@ usually for the same URI and do not waste Web cache). Thus, it's recommended to
 use the same [Frang limit](https://github.com/tempesta-tech/tempesta/wiki/HTTP-security#frang-security-limits-enforcing-module)
 to mitigate such kind of attacks, e.g.
 
-    http_resp_code_block 401 403 3 10
+```
+http_resp_code_block 401 403 3 10
+```
 
 The limit efficiently blocks malicious clients, while Web cache garbage collector
 to evicts the negative cache entries produced by the attacker.
@@ -203,13 +213,13 @@ for sending/receiving HTTP traffic at all.
 
 Example might look as follows:
 ```
-    frang_limits {
-        http_header_chunk_cnt 10;
-        http_body_chunk_cnt 30;
-        client_header_timeout 10;
-        client_body_timeout 25;
-    }
-    keepalive_timeout 50;
+frang_limits {
+    http_header_chunk_cnt 10;
+    http_body_chunk_cnt 30;
+    client_header_timeout 10;
+    client_body_timeout 25;
+}
+keepalive_timeout 50;
 ```
  
 

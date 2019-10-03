@@ -253,21 +253,45 @@ To distinguish client sessions TempestaFW installs session **Sticky Cookies**
 on clients. **Sticky Cookies** must be configured properly to use the feature.
 Sticky Sessions Scheduler cannot be used if client doesn't support cookies.
 
-`sticky_sessions [allow_failover]`: Enable Sticky Sessions Scheduler to the
-specific server group.  
-Defaults: Sticky Sessions Scheduler is disabled.  
 Example:
 ```
-# Enable sticky cookies
-sticky;
-sticky_secret "f00)9eR59*_/22";
-
 srv_group persistent {
-	server 10.10.0.1:8000;
-	server 10.10.0.1:8080;
-	server 10.10.0.1:8081;
+    server 10.10.0.1:8000;
+    server 10.10.0.1:8080;
+    server 10.10.0.1:8081;
 
-	sticky_sessions;
+}
+
+vhost example.com {
+    sticky {
+        cookie;
+        sticky_secret "f00)9eR59*_/22";
+        sticky_sessions;
+    }
+    proxy_pass persistent;
+}
+```
+
+TempestaFW can also learn sessions created from backend servers. In this case it
+doesn't set any cookie to the client itself. Insted the `Set-Cookie:` header is
+learned from backend server and all the requests with the same cookie will be
+be delivered to that client.
+
+Example:
+```
+srv_group persistent {
+    server 10.10.0.1:8000;
+    server 10.10.0.1:8080;
+    server 10.10.0.1:8081;
+
+}
+
+vhost example.com {
+    sticky {
+        learn name=user_id;
+        sticky_sessions;
+    }
+    proxy_pass persistent;
 }
 ```
 

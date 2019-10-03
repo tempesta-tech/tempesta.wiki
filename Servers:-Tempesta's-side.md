@@ -233,26 +233,6 @@ srv_group static_storage {
 
 ***
 
-`sticky_sessions [allow_failover]`: If stated use TempestaFW sticky cookie to pin HTTP
-sessions to servers and bypass full scheduling algorithm. `allow_failover` option
-can be used to allow re-pinning sessions to a new server in group if previous went offline.
-Sticky cookies must be enabled to use the feature.
-For more information refer to 
-[schedulers page](https://github.com/tempesta-tech/tempesta/wiki/Scheduling-and-Load-Balancing).  
-Defaults: sessions pinning is disabled.  
-Example:
-```
-srv_group static_storage {
-	server 10.10.0.1:8080;
-	
-	sticky_sessions;
-	# or
-	sticky_sessions allow_failover;
-}
-```
-
-***
-
 `health <ID>`: Health monitor with name `ID` to track HTTP availability of servers in server group.
 For more information refer to 
 [health monitor page](https://github.com/tempesta-tech/tempesta/wiki/Health-monitor).  
