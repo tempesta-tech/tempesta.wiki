@@ -48,19 +48,30 @@ configuration will be far away from both original and updated configurations.
 
 # Graceful Server Shutdown
 
-TempestaFW supports graceful server removal. 
-If a server removed from the configuration is still alive, then TempestaFW keeps
-connections to that server open until there is pending responses from the server.
-If the server group is configured to use sticky sessions, the server will be
-still in use until all pinned sessions are finished. New sessions or requests
-won't be assigned to that server. Since HTTP sessions can be almost infinite, 
+TempestaFW supports graceful server removal. After a server is removed from its
+server group, the server connections are moved from active to grace-shutdown state,
+and only after the grace shutdown timeout runs out the connections are permanently
+closed and removed from the configuration.
+
+The grace-shutdown state is a special state of a backend server connection. Similarly to
+active state connections, TempestaFW will try to reopen failed or closed by backend
+server connections. But unlike active connections, the grace-shutdown are used only to
+serve either already scheduled (and forwarded) requests or to serve any amount of new
+requests from _already pinned_ [HTTP sessions](https://github.com/tempesta-tech/tempesta/wiki/Scheduling-and-Load-Balancing#sticky-sessions-scheduler).
+
+HTTP sessions can be almost infinite, thus
 the `grace_shutdown_time` 
 [configuration option](https://github.com/tempesta-tech/tempesta/wiki/Servers:-Tempesta's-side#grace-shutdown) 
 specifies maximum time limit in seconds to wait for sessions to close before
-all connections to the server are terminated.
+all connections to the server are terminated. If the grace timeout is not set (defaults), 
+then all the connections to the removed server are terminated immediately on reconfiguration.
 
-If the grace timeout is not set, then all the connections to the removed
-server are terminated immediately on reconfiguration.
+Grace shutdown process is started _only if the original server group is still used in the configuration_. If the
+whole server group is fully removed from the configuration, including its vhost and corresponding
+`http_chain` rules, then no rules in the new configuration will match new requests to existing HTTP sessions
+and the removed server groups. The newly reconfigured `http_chains` are matched to new requests before the
+HTTP sessions are identified. Usually the new rules blocks the requests to removed server groups and vhosts.
+
 
 # Restart vs On-the-fly Reconfiguration
 
