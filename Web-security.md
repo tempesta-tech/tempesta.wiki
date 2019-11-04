@@ -29,8 +29,18 @@ which can use malformed URI to get access to internal company resources, e.g.
 http://example.com/?id=https://192.168.0.1/private
 ```
 
+Google was
+[attacked in 2016 with Relative Path Overwrite (RPO)](https://blog.innerht.ml/rpo-gadgets/)
+with following line in the URI:
+```
+/tools/toolbar/buttons/gallery?q=%0a{}*{background:red}/..//apis/howto_guide.html
+```
+(note the anomaly characters `{`, `}`, `:` in the URI).
+
 Tempesta FW verifies URI and all HTTP headers against allowed by the RFC
-alphabet. In particular, characters `<` and `>` aren't allowed by the RFC, and
+alphabet. You also can restrict the allowed characters for your web application
+(e.g. exclude `{`, `}`, `:` from the allowed alphabet in the Google's case).
+In particular, characters `<` and `>` aren't allowed by the RFC, and
 so a request containing such URI will be blocked by Tempesta FW. For the
 WordPress example
 ```
