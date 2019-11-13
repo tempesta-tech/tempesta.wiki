@@ -44,7 +44,7 @@ sudo ./tempesta_installer.sh --purge
 ## Install patched Kernel
 
 Download Debian packages from
-[the patched kernel repository releases page](https://github.com/tempesta-tech/linux-4.9.35-tfw/releases).
+[the patched kernel repository releases page](https://github.com/tempesta-tech/linux-4.14.32-tfw/releases).
 Release page contains all packages built from `linux` source package. But the
 minimum set of packages to run TempestaFW is relatively small:
 
