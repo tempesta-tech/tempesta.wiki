@@ -140,3 +140,24 @@ requests, so it's recommended to use
 prevent the attacks.
 
 
+# Cache Attacks
+
+Most widespread attacks on cache subsystem are:
+- cache depletion,
+- cache poisoning.
+
+With cache depletion attacks intruders are trying to exhaust cache system on
+Application delivery controller and to vastly increase number of backend server
+requests making it unreachable by end user. Another type of attack here -- is forcing to cache private responses and make them publically available. To cope
+the attack TempestaFW analyses both request and responses and avoids caching
+private responses. For full cache depletion attack mitigations Frang limits
+will be used, but the feature is under development.
+
+Cache poisoning attacks are targeted on filling the web cache by incorrect
+responses. E.g. temporal backend server errors can be cached or intruder may
+forge the request so ADC and backend server will understand the request in
+very different manners. See [CPDoS](https://cpdos.org/) for examples. To
+mitigate the attack TempestaFW doesn't cache error responses as stated in
+the relevant RFCs and parses additional well-known not-standarded headers that
+might cause the cache issues. TempestaFW is not vulnerable for attacks listed
+in CPDoS whitepapers.

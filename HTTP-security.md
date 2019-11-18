@@ -260,6 +260,16 @@ time frame (responses from the Tempesta cache is not counted for this limit).
 Defaults: limit disabled.  
 Example: `http_resp_code_block 403 404 502 20 5;`
 
+***
+
+`http_method_override_allowed [true|false]`
+The option controls how the requests with method override headers
+(`X-Http-Method`, `X-Method-Override`, `X-Http-Method-Override`) are processed.
+If the option is disabled (defaults) such requests are blocked. If the option
+is enabled, the overridden method is used as primary request method inside
+request processing logic. The overridden method must be allowed by `http_methods`
+directive, otherwise it will be blocked.
+
 
 ### Configuration examples
 
