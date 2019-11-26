@@ -30,7 +30,11 @@ At the moment following values for `proto` attribute are supported: `http` (mean
 HTTP/1.1 over TCP), `https` (means HTTP/1.1 over TLS) and `h2` (means HTTP/2
 over TLS). If `proto` option is absent, then `proto=http` is supposed by default.  
 
-**NOTE: currently, the implementation of HTTP/2 is partial and not yet completed.**              
+**NOTE: currently, the implementation of HTTP/2 is partial and not yet completed.**
+
+**HTTP/2 provides better performance, so since 0.9 (Beta) HTTP/1 on client
+side will be deprecated and all new features will got to HTTP/2 only.
+HTTP/1 on server side will still be suported and developed.**
 
 # Keep-alive timeout
 
