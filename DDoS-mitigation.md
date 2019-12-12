@@ -137,7 +137,7 @@ srv_group backend {
 }
 
 http_chain {
-    hdr_ref == "http://badhost.com*" -> block;
+    hdr "Referer" == "http://badhost.com*" -> block;
     -> backend;
 }
 ```
