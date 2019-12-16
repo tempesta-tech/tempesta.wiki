@@ -34,21 +34,6 @@ Then add public certificate and the private key to configuration.
 use OpenSSL command line tool to convert file formats if you want to store
 certificates in PKCS#12.
 
-## For Tempesta versions prior to 0.7
-
-Only one public certificate and private key can be configured. All services
-protected by Tempesta will use this certificate. It can be configured by two
-directives applied at top level of the config file:
-
-```sh
-tls_certificate /path/to/tfw-root.crt;
-tls_certificate_key /path/to/tfw-root.key;
-```
-
-Both directives are required.
-
-## For Tempesta versions 0.7 and above
-
 Certificates can be defined on per-vhost basis or at global level. Up to 8
 certificates can be defined for each vhost.
 
