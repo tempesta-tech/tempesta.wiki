@@ -1,11 +1,9 @@
 # Common requirements
 
-* **x86-64 Haswell** or later CPU. Tempesta FW requires **SSE 4.2** and 
-  **2MB huge pages** enabled. **AVX2** significantly improves performance of
-  strings processing, but this is not the mandatory. Also
-  [large integer arithmetic](https://www.intel.com/content/dam/www/public/us/en/documents/white-papers/large-integer-squaring-ia-paper.pdf)
-  improves TLS performance. Check **sse4\_2**, **pse**, **avx2**, **bmi**, and
-  **adx** flags respectively in your /proc/cpuinfo;
+* x86-64 CPU with **SSE 4.2**, **AVX2**, **ADX** and **BMI2** support
+  (Intel Broadwell and later microarchitectures). Tempesta DB also requires
+  **2MB huge pages** enabled. Check **sse4\_2**, **pse**, **avx2**, **bmi**,
+  and **adx** flags respectively in your /proc/cpuinfo;
 * At least **2GB RAM**;
 * **RSS** capable network adapter;
 * Filesystem with `fallocate(2)` system call (e.g. **ext4**, **btrfs** or 
