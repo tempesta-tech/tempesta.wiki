@@ -2,7 +2,7 @@
 
 * x86-64 CPU with **SSE 4.2**, **AVX2**, **ADX** and **BMI2** support
   (Intel Broadwell and later microarchitectures). Tempesta DB also requires
-  **2MB huge pages** enabled. Check **sse4\_2**, **pse**, **avx2**, **bmi**,
+  **2MB huge pages** enabled. Check **sse4\_2**, **pse**, **avx2**, **bmi2**,
   and **adx** flags respectively in your /proc/cpuinfo;
 * At least **2GB RAM**;
 * **RSS** capable network adapter;
