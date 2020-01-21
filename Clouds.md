@@ -178,3 +178,17 @@ so Tempesta FW must be installed on the host system. In this case Tempesta FW
 can proxy ingress traffic to hosted containers, just like
 [the private cloud case](https://github.com/tempesta-tech/tempesta/wiki/Clouds#private-cloud).
 
+
+# Kubernetes Ingress
+
+While Tempesta FW can not work inside a container, it can be used as an edge
+router for
+[Kubernetes Ingress](https://kubernetes.io/docs/concepts/services-networking/ingress/)
+either being installed on the host system servicing the pods or on a separate
+node.
+
+At the moment we don't have an
+[ingress controller](https://kubernetes.io/docs/concepts/services-networking/ingress-controllers/)
+for Tempesta FW. If you need one, then please
+[fill an issue](https://github.com/tempesta-tech/tempesta/issues/new/choose)
+so that we can take it into the development scope.
