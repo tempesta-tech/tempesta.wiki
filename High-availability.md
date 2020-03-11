@@ -1,3 +1,10 @@
+Regardless of how reliable each component is, the whole web resource must be
+built in assumption that each software component, hardware node or upsream link
+can fail any time. We encourage you to install Tempesta FW, as well as other web
+acceleration and protection software, in a setup implying high availability
+scenario.
+
+
 # Keepalive
 
 A high available Tempesta FW cluster in a cloud (see
