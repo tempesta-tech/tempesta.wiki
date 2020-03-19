@@ -64,7 +64,7 @@ configuration directive that can have several parameters. The full form of
 the directive and parameters is as follows:
 ```
 sticky {
-cookie [name=<COOKIE_NAME>] [enforce] [max_misses=<LIMIT>] [timeout=<TMT>] [options=<OPT>];
+    cookie [name=<COOKIE_NAME>] [enforce] [max_misses=<LIMIT>] [timeout=<TMT>] [options=<OPT>];
 }
 ```
 
@@ -228,8 +228,13 @@ confirmed, it receives `503` response with `Retry-After:` hint.
 
 ## Configuration
 
+The JavaScript challenge requires explicit sticky cookie configuration, so
+`cookie` option with at least `enforce` attribute is required for the JS
+challenge `sticky` configuration.
+
 ```
 sticky {
+    cookie enforce;
     js_challenge delay_min=<TIME> delay_range=<TIME> [resp_code=<CODE>]
                  [delay_limit=<TIME>] [SCRIPT_TEMPLATE];
 }
@@ -256,10 +261,16 @@ line breaks are not allowed inside directives `js_challenge` and `sticky`.
 
 Examples:
 ```
-js_challenge resp_code=503 delay_min=1000 delay_range=1000 delay_limit=3000 /etc/ddos_redirect.html;
+sticky {
+    cookie name=my_js_cookie enforce max_misses=3 timeout=3;
+    js_challenge resp_code=503 delay_min=1000 delay_range=1000 delay_limit=3000 /etc/ddos_redirect.html;
+}
 ```
 ```
-js_challenge delay_min=1000 delay_range=1000;
+sticky {
+    cookie enforce;
+    js_challenge delay_min=1000 delay_range=1000;
+}
 ```
 
 ## Custom JS challenge template
