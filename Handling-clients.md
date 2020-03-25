@@ -89,7 +89,7 @@ as little spent resources as possible, especially for DDoS, many browsers are
 retrying failed or timed out requests. In practice, `drop` action, even for
 attack message types, may make a regular browser to retry an erroneously blocked
 request, while leads to rate limiting on Tempesta FW side with following banning
-of the client. Thus, we recommend to use `retply` action in regular installations.
+of the client. Thus, we recommend to use `reply` action in regular installations.
 
 
 # Custom error pages
