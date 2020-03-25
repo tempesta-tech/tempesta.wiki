@@ -1,8 +1,8 @@
 We've been developing a
 [quite advanced WAF](http://tempesta-tech.com/services.html#net)
 ([Web Application Firewall](https://en.wikipedia.org/wiki/Web_application_firewall))
-since 2013. When the first version of the WAF was release, we learnt an
-important lesson: *there are inevitable trade-off - WAFs are either accurate in
+since 2013. When the first version of the WAF was released, we learnt an
+important lesson: *there is an inevitable trade-off - WAFs are either accurate in
 their security checks or fast, not the both.* Of course good WAF must not pass
 attacks, i.e. it must run tons of heavy-weight logic to do its tasks well.
 So it's not rare to see peak performance for strong WAFs as just like 50Mbps,
@@ -64,12 +64,12 @@ Tempesta FW accelerates the WAF(s) in following ways:
    content bypassing WAF(s), leaving only request for dynamic logic for WAF(s)
    analyzing.
 
-1. **HTTL rules offloading** *(comming soon)* - WAF(s) can offload complex
+1. **HTTP rules offloading** - WAF(s) can offload complex
    blocking rules using TCP/IP as well as HTTP rules to Tempesta FW, e.g.
    [`exec` action](https://github.com/SpiderLabs/ModSecurity/wiki/Reference-Manual#exec)
    for [ModSecurity](http://www.modsecurity.org/) can be used to add a blocking
    rule to Tempesta FW's
-   [HTTP tables](https://github.com/tempesta-tech/tempesta/issues/731).
+   [HTTP tables](https://github.com/tempesta-tech/tempesta/wiki/HTTP-tables).
 
 Note that since WAF(s) receive client requests from Tempesta FW, not the
 original clients, then must be configured to analyze `X-Forwarded-For` header
