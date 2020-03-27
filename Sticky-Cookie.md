@@ -221,10 +221,15 @@ JavaScript challenge and proper configuration of
 [Sticky Cookie rate limits](#sticky-cookie-rate-limits) is required.
 
 Not all requests can be challenged with JavaScript. Browsers don't run
-JavaScript for responses to images, multimedia and non-GET responses. All GET
-requests with `text/html`, `text/*` and `*` values in `Accept:` header are
-challengable. If client sends non-challengable request until the session is
-confirmed, it receives `503` response with `Retry-After:` hint.
+JavaScript for responses to images, multimedia and non-GET responses. But
+when a user loads page in his browser (following a link, opening bookmark
+or manually inputting address in the address bar), the very first request
+is used to get and build DOM. Such request always contain `text/html`
+token in `Accept` header and browser evaluates JS code even on direct
+links to images. Thus only the very first request is subject for
+JS challenge. But if HTTP client sends non-challengable request until the session is
+confirmed, it receives `503` response with `Retry-After:` hint or gets 
+blocked by connection close.
 
 ## Configuration
 
