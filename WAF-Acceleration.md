@@ -8,7 +8,8 @@ attacks, i.e. it must run tons of heavy-weight logic to do its tasks well.
 So it's not rare to see peak performance for strong WAFs as just like 50Mbps,
 which surely not enough in modern Internet, especially with IoT in mind.
 Moreover, due to the low performance, the WAFs are attractive targets for DDoS
-attack. Having the problems in mind we came to **WAF acceleration** conception
+attack. Having the problems in mind we came to
+[**WAF acceleration**](http://tempesta-tech.com/blog/waf-acceleration) conception
 in Tempesta FW design.
 
 
@@ -24,6 +25,9 @@ regular expression libraries, PCRE-JIT or
 requests per second on 24 cores, which wasn't good of course.
 
 ![](regex_perf.png)
+
+Read about more performance issues with modern WAFs in our blog
+[post](http://tempesta-tech.com/blog/waf-acceleration).
 
 
 # WAF acceleration
@@ -48,8 +52,8 @@ as usual reverse proxies communicating thought TCP/IP sockets and HTTP/1.1.
 
 Tempesta FW accelerates the WAF(s) in following ways:
 
-1. **TLS offload** - accepting HTTPS connections Tempesta FW terminates TLS.
-   The Linux kernel TLS implementation using by Tempesta FW is more efficient,
+1. **TLS offload** - accepting HTTPS connections, Tempesta FW terminates TLS.
+   The Linux kernel TLS implementation used by Tempesta FW is more efficient
    than user-space libraries, so it improves performance of the whole
    installation in cluster mode as well as in single node case.
 
@@ -70,6 +74,9 @@ Tempesta FW accelerates the WAF(s) in following ways:
    for [ModSecurity](http://www.modsecurity.org/) can be used to add a blocking
    rule to Tempesta FW's
    [HTTP tables](https://github.com/tempesta-tech/tempesta/wiki/HTTP-tables).
+
+Our blog article [WAF acceleration](http://tempesta-tech.com/blog/waf-acceleration)
+describes the accleration features in more details.
 
 Note that since WAF(s) receive client requests from Tempesta FW, not the
 original clients, then must be configured to analyze `X-Forwarded-For` header
