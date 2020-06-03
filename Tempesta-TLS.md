@@ -7,6 +7,42 @@ supported. Insecure features commented in
 [RFC 2525](https://tools.ietf.org/html/rfc7525) are also gone: compression,
 renegotiations, RC4, MD5, DES, truncated HMAC and so on.
 
+## Supported ciphersuites
+
+* ECDHE-ECDSA-WITH-AES-128-GCM-SHA256
+* ECDHE-ECDSA-WITH-AES-256-GCM-SHA384
+* ECDHE-ECDSA-WITH-AES-256-CCM
+* ECDHE-ECDSA-WITH-AES-256-CCM-8
+* ECDHE-ECDSA-WITH-AES-128-CCM
+* ECDHE-ECDSA-WITH-AES-128-CCM-8
+* ECDHE-RSA-WITH-AES-128-GCM-SHA256
+* ECDHE-RSA-WITH-AES-256-GCM-SHA384
+* DHE-RSA-WITH-AES-256-GCM-SHA384
+* DHE-RSA-WITH-AES-128-GCM-SHA256
+* DHE-RSA-WITH-AES-256-CCM
+* DHE-RSA-WITH-AES-256-CCM-8
+* DHE-RSA-WITH-AES-128-CCM
+* DHE-RSA-WITH-AES-128-CCM-8
+
+During a TLS handshake Tempesta TLS picks the first ciphersuite from the list
+which is also present in the ClientHello list.
+
+ECDHE and ECDSA algorithms are the most optimized, so we recommend to use
+`ECDHE-ECDSA` ciphersuites. At the moment, the RSA algorithm isn't performance
+optimized, so we recommend to avoid it (RSA is the subject for performance
+optimization is task https://github.com/tempesta-tech/tempesta/issues/1335).
+
+## Supported elliptic curves
+
+At the moment we support only 2 NIST curves (short Weierstrass):
+
+* secp256r1 (prime256v1)
+* secp384r1
+
+`secp256r1` is the most performance optimized and recommended for usage.
+Support of `Curve25519` (Montgomery) and `Curve448` (Edwards) is the subject
+for the task https://github.com/tempesta-tech/tempesta/issues/1335 .
+
 
 # Configure TLS/SSL
 
@@ -317,31 +353,6 @@ cat server.crt intermediate1_cart.crt intermediate1_cart.crt > server_chained.cr
 ```
 
 
-# Self-signed certificate generation
-
-In case of using a self-signed certificate with Tempesta, it's
-convenient to use OpenSSL to generate a key and a certificate. The
-following shell command can be used:
-
-```
-openssl req -new -days 365 -nodes -x509 -newkey ec \
-	-pkeyopt ec_paramgen_curve:prime256v1 \
-	-keyout tfw-root.key -out tfw-root.crt
-```
-
-You'll be prompted to fill out several X.509 certificate fields. The
-values are the same for the subject and the issuer in a self-signed
-certificate. Use any valid values as you like.
-
-The file `tfw-root.key` contains the private key, and the file
-`tfw-root.crt` contains the public X.509 certificate. Both are in PEM
-format. These files are used in TempestaFW configuration as follows:
-```
-tls_certificate /path/to/tfw-root.crt;
-tls_certificate_key /path/to/tfw-root.key;
-```
-
-
 # Zero-downtime certificate update with Certbot
 
 [Certbot](https://certbot.eff.org/) provides API to automatically get free
@@ -377,8 +388,10 @@ If it shows no errors, then you did everything right.
 
 # Resources
 
-* [Tempesta TLS: design and performance](https://www.netdevconf.org/0x12/session.html?kernel-tls-handshakes-for-https-ddos-mitigation)
+* [Tempesta TLS: design and performance (Netdev talk)](https://www.netdevconf.org/0x12/session.html?kernel-tls-handshakes-for-https-ddos-mitigation)
+* [Kernel TLS handshakes for HTTPS DDoS mitigation (Netdev talk)](https://www.netdevconf.org/0x12/session.html?kernel-tls-handshakes-for-https-ddos-mitigation)
+* [Tempest TLS performance, Wiki](https://github.com/tempesta-tech/tempesta/wiki/HTTPS-performance)
+* [Performance study of Tempesta TLS (Netdev talk)](https://netdevconf.info/0x14/session.html?talk-performance-study-of-kernel-TLS-handshakes)
 * [Security/Server Side TLS](https://wiki.mozilla.org/Security/Server_Side_TLS),
   Mozilla Wiki.
-* [Kernel TLS handshakes for HTTPS DDoS mitigation](https://www.netdevconf.org/0x12/session.html?kernel-tls-handshakes-for-https-ddos-mitigation)
 
