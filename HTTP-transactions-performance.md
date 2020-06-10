@@ -28,7 +28,7 @@ in case of the inability to reproduce the results._
 
 ## Benchmarks summary
 
-TODO plot a results table and a graph for 1 CPU, 2 CPUs and 4 CPUs SUT tests.
+_TODO plot a results table and a graph for 1 CPU, 2 CPUs and 4 CPUs SUT tests._
 
 
 ## The test environment
@@ -164,7 +164,7 @@ total 4
 -rw-r--r-- 1 root root 600 Jun 10 15:54 index.html
 ```
 
-## Test 1:
+## Test 2 CPUs
 
 The load generation VM has 4 virtual CPUs and the SUT VM has 2 virtual CPUs.
 
@@ -193,9 +193,10 @@ Running 30s test @ http://192.168.122.100:80/
   1895876 requests in 30.08s, 1.57GB read
   Socket errors: connect 31755, read 0, write 0, timeout 0
 **Requests/sec:  63020.10**
-Transfer/sec:     53.55MB```
+Transfer/sec:     53.55MB
+```
 
-## Test 2: 
+## Test 4 CPUs
 
 Let's use 4 CPUs for the SUT to check whether the Linux TCP/IP stack and Nginx
 can scale and disprove the [F5](https://www.youtube.com/watch?v=d0vPUwJT1mw) and
