@@ -1,5 +1,3 @@
-# HTTP transactions performance
-
 In this test a load generator establishes a new TCP connection with an HTTP
 server for each HTTP request. I.e. all the HTTP requests contain header
 ```
@@ -12,7 +10,7 @@ TCP/IP stack and check how the stack and Tempesta FW scale.
 ## The misbeliefs
 
 There is a misbelief that the Linux kernel TCP/IP stack does not scale.
-The **'not scale'** could be even 4 CPUs. For example wath this
+The **'not scale'** could be even 4 CPUs. For example watch this
 [video from F5](https://www.youtube.com/watch?v=d0vPUwJT1mw) or see the
 [F-stack benchmarks](https://github.com/F-Stack/f-stack#nginx-testing-result)
 which shows that Nginx can scale only for 40% from 1 CPU to 12!
@@ -21,9 +19,11 @@ There are discussion issues:
 * [in Tempesta FW](https://github.com/tempesta-tech/tempesta/issues/1415)
 * and [F-stack](https://github.com/F-Stack/f-stack/issues/519)
 
-The most our concern about the benchmarks was ansence of the test data and
-generally inproducability of the benchmarks. In this page we do our best to
-provide as much data as possible to get the **reporoducable results**.
+The most our concern about the benchmarks was the ansence of the tests data and
+generally unability to reproduce the benchmarks. In this page we do our best to
+provide as much data as possible to get the **reporoducable results**. _We appreciate
+if you [file an issue](https://github.com/tempesta-tech/tempesta/issues/new/choose)
+in case of the inability to reproduce the results._
 
 
 ## Benchmarks summary
@@ -43,7 +43,7 @@ TODO plot a results table and a graph for 1 CPU, 2 CPUs and 4 CPUs SUT tests.
 ### VMs
 
 Two virtual KVM machines were deployed on the server. The number of virtual
-CPUs for them were changed between the tests usign `libvirt` interface, e.g.
+CPUs for them were changed between the tests using `libvirt` interface, e.g.
 for 4 CPUs:
 ```
 <vcpu placement='static'>4</vcpu>

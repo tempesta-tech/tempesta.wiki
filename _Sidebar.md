@@ -31,9 +31,9 @@
     * [WAF acceleration](https://github.com/tempesta-tech/tempesta/wiki/WAF-acceleration)
     * [Best practices](https://github.com/tempesta-tech/tempesta/wiki/Best-practices)
 * [Performance](https://github.com/tempesta-tech/tempesta/wiki/Performance)
-    * [Virtualization](https://github.com/tempesta-tech/tempesta/wiki/virt-perf)
+    * [Virtualization](https://github.com/tempesta-tech/tempesta/wiki/Hardware-virtualization-performance)
     * [HTTP cache performance](https://github.com/tempesta-tech/tempesta/wiki/HTTP-cache-performance)
-    * [HTTP transactions](https://github.com/tempesta-tech/tempesta/wiki/http-trx)
+    * [HTTP transactions](https://github.com/tempesta-tech/tempesta/wiki/HTTP-transactions-performance)
     * [HTTPS performance](https://github.com/tempesta-tech/tempesta/wiki/HTTPS-performance)
 * Contributing
     * [Report issues and send patches](https://github.com/tempesta-tech/tempesta/wiki/Report-issues-and-send-patches)

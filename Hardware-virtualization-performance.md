@@ -1,5 +1,3 @@
-# Hardware virtualization (KVM) performance
-
 An example of the Quemu command line to run tiny VM suitable for Tempest FW:
 ```
 qemu-system-x86_64 -s -machine dump-guest-core=on -enable-kvm -m 2048 \
@@ -18,10 +16,10 @@ It's recommended to use `virtio-net` networking for a VM running Tempesta FW.
 which is much faster than default emulation of `e1000` network adapter.
 You can check that `virtio-net` was correctly setup by `ethtool -i`, e.g.
 ```shell
-$ # ethtool -i ens2 | grep driver
+# ethtool -i ens2 | grep driver
 driver: virtio_net
 ```
-The example above uses `virtio-net`, or you can chech the official
+The example above uses `virtio-net`, or you can check the official
 [Qemu documentation](https://wiki.qemu.org/Documentation/Networking) how to setup
 it properly. Also you can use this example to configure a VM with `libvirt`:
 ```XML
