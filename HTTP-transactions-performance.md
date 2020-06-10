@@ -117,7 +117,10 @@ http_chain {
 
 ## Nginx
 
-Version 1.18.0. Configuration file:
+Version 1.18.0. We use the same Nginx configuration file with several
+well-known performance tuning options, which were
+_[verified](https://natsys-lab.blogspot.com/2018/03/http-requests-proxying.html)
+by the Nginx development team_:
 ```
 user www-data;
 worker_processes auto;
@@ -157,12 +160,17 @@ http {
     }
 }
 ```
+
 The data files:
 ```
 # ls -l /var/www/html/
 total 4
 -rw-r--r-- 1 root root 600 Jun 10 15:54 index.html
 ```
+We use the same file size of 600 bytes as F-stack uses in their
+[the most impressive test](https://github.com/F-Stack/f-stack#nginx-testing-result)
+against Nginx and the Linux TCP/IP stack.
+
 
 ## Test 2 CPUs
 
@@ -178,7 +186,7 @@ Running 30s test @ http://192.168.122.100:9090/
     Req/Sec     4.40k     3.99k   17.17k    69.49%
   1024477 requests in 30.09s, 813.86MB read
   Socket errors: connect 31755, read 0, write 0, timeout 257
-**Requests/sec:  34048.14**
+Requests/sec:  34048.14
 Transfer/sec:     27.05MB
 ```
 
@@ -192,7 +200,7 @@ Running 30s test @ http://192.168.122.100:80/
     Req/Sec     9.38k    10.23k   39.72k    77.47%
   1895876 requests in 30.08s, 1.57GB read
   Socket errors: connect 31755, read 0, write 0, timeout 0
-**Requests/sec:  63020.10**
+Requests/sec:  63020.10
 Transfer/sec:     53.55MB
 ```
 
@@ -213,7 +221,7 @@ Running 30s test @ http://192.168.122.100:9090/
     Req/Sec     8.00k     2.35k   18.03k    70.94%
   1907212 requests in 30.08s, 1.48GB read
   Socket errors: connect 0, read 0, write 0, timeout 433
-**Requests/sec:  63409.50**
+Requests/sec:  63409.50
 Transfer/sec:     50.37MB
 ```
 
