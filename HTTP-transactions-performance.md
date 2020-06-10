@@ -204,6 +204,10 @@ Requests/sec:  63020.10
 Transfer/sec:     53.55MB
 ```
 
+**Resume: Tempesta FW scales about 2 times better than Nginx on 2 CPUs,
+even having a bug of 20% performance regression.**
+
+
 ## Test 4 CPUs
 
 Let's use 4 CPUs for the SUT to check whether the Linux TCP/IP stack and Nginx
@@ -228,5 +232,8 @@ Transfer/sec:     50.37MB
 While that the load generator and the SUT have the same CPU power, so `wrk` can't
 produce enough load. I beleive vanilla Nginx/Linux can show higher results.
 
+**Resume: Nginx and the Linux TCP/IP stack do scale from 2 CPUs to 4 CPUs, almost
+linearly.**
+
 _TODO measure performance for Tempesta FW on 4 cores, probably using an external
-server or mTCP ab.__
+server or mTCP ab._
