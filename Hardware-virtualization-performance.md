@@ -71,7 +71,7 @@ Or you can use following configuration for
 ## vCPU binding
 
 A virtual machine is a normal Linux process, which can migrate from one CPU to
-another. The migrations can hurt the VM performance by frequest CPU cache
+another. The migrations can hurt the VM performance by frequent CPU cache
 invalidations and/or slower memory transfers on multi-processor (NUMA) systems.
 
 [It's recommended](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/virtualization_tuning_and_optimization_guide/sect-virtualization_tuning_optimization_guide-numa-numa_and_libvirt)
