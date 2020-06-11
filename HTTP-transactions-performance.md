@@ -117,7 +117,7 @@ http_chain {
 
 ## Nginx
 
-Version 1.18.0. We use the same Nginx configuration file with several
+Version 1.18.0. We use almost the same Nginx configuration file with several
 well-known performance tuning options, which were
 _[verified](https://natsys-lab.blogspot.com/2018/03/http-requests-proxying.html)
 by the Nginx development team_:

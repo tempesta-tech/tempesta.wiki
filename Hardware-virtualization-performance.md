@@ -1,14 +1,18 @@
 An example of the Quemu command line to run tiny VM suitable for Tempest FW:
 ```
 qemu-system-x86_64 -s -machine dump-guest-core=on -enable-kvm -m 2048 \
-                   -cpu host -smp cpus=1 -no-hpet -name tfw-test \
+                   -cpu host -smp cpus=2 -no-hpet -name tfw-test \
 		   -drive file=/vm/debian9.img,format=raw \
-		   -netdev type=tap,id=n1,script=no,ifname=tap0 -device virtio-net-pci,netdev=n1 \
+		   -netdev tap,id=n1,vhost=on,queues=2,script=no \
+		   -device virtio-net-pci,netdev=n1,mq=on,vectors=4 \
 		   -boot order=cd,menu=on &
 ```
 
+Read the Tempesta FW [benchmarks in a virtualized environment](https://github.com/tempesta-tech/tempesta/wiki/HTTP-transactions-performance).
 
 ## Networking
+
+### virtio-net
 
 It's recommended to use `virtio-net` networking for a VM running Tempesta FW.
 `virtio-net` is a
@@ -29,6 +33,58 @@ it properly. Also you can use this example to configure a VM with `libvirt`:
   <model type='virtio'/>
   <address type='pci' domain='0x0000' bus='0x00' slot='0x02' function='0x0'/>
 </interface>
+```
+
+### Multiqueue
+
+Tempesta FW works in
+[soft interrupt](https://www.kernel.org/doc/htmldocs/kernel-hacking/basics-softirqs.html)
+Linux kernel threads (aka softirq). The same threads (`softirq`) is also used by the
+Linux kernel firewall, netfilter. Each system CPU has it's own softirq context and
+the most network processing logic, such as IP and TCP protocols processing or
+network filtering, is done in 'local' CPU context, i.e. the Linux kernel does
+it's best to not to access data structures from one CPU to another.
+
+The best network performance can be achieved if a network adapter, even a virtual
+one, uses separate queues to deliver network packets to the TCP/IP stack. The
+queues are processed by the softirq kernel threads, so it makes sense to configure
+a network adapter to use the number of the queues equal to the number of available
+CPUs.
+
+You can use configure a `virtio-net` virtual network interface to
+[use separate queues](https://www.linux-kvm.org/page/Multiqueue)
+for
+[Qemu command line](https://fedoraproject.org/wiki/Features/MQ_virtio_net)
+using the `vectors`, `queues`, and `mq=on` options as in the example above.
+
+Or you can use following configuration for
+[libvirt](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/virtualization_tuning_and_optimization_guide/sect-virtualization_tuning_optimization_guide-networking-techniques):
+```XML
+<interface type='network'>
+  <source network='default'/>
+  <model type='virtio'/>
+  <driver name='vhost' queues='N'/>
+</interface>
+```
+
+
+## vCPU binding
+
+A virtual machine is a normal Linux process, which can migrate from one CPU to
+another. The migrations can hurt the VM performance by frequest CPU cache
+invalidations and/or slower memory transfers on multi-processor (NUMA) systems.
+
+[It's recommended](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/virtualization_tuning_and_optimization_guide/sect-virtualization_tuning_optimization_guide-numa-numa_and_libvirt)
+to bind VM CPUs to particular host system CPUS. You can do this with following
+configuration for libvirt:
+```XML
+<vcpu cpuset='0-7'>8</vcpu>
+  <cputune>
+    <vcpupin vcpu='0' cpuset='0'/>
+    <vcpupin vcpu='1' cpuset='1'/>
+    <vcpupin vcpu='2' cpuset='2'/>
+    <vcpupin vcpu='3' cpuset='3'/>
+  </cputune>
 ```
 
 
