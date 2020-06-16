@@ -150,7 +150,8 @@ Registers specified above have following addresses:
 * IA32_VMX_PINBASED_CTLS: `0x481`
 * IA32_VMX_TRUE_PINBASED_CTLS: `0x48D`
 
-For automation of cumbersome process of bits calculation - [perl script](https://raw.githubusercontent.com/wiki/tempesta-tech/tempesta/apicv_bits.pl) can be used.
+For automation of cumbersome process of bits calculation -
+[tempesta/scripts/check_conf.pl](https://github.com/tempesta-tech/tempesta/blob/master/scripts/check_conf.pl) can be used.
 
 Detailed information about `Capability Reporting VMX registers` and
 their connection with VM-execution control can be found in
