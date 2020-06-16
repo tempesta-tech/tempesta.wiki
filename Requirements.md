@@ -2,7 +2,7 @@
 
 * x86-64 CPU with **SSE 4.2**, **AVX2**, **ADX** and **BMI2** support
   (Intel Broadwell and later microarchitectures). Tempesta DB also requires
-  **2MB huge pages** enabled. Check **sse4\_2**, **pse**, **avx2**, **bmi2**,
+  **2MB huge pages** enabled. Check **sse4_2**, **pse**, **avx2**, **bmi2**,
   and **adx** flags respectively in your /proc/cpuinfo;
 * At least **2GB RAM**;
 * **RSS** capable network adapter;
@@ -12,7 +12,7 @@
   [instructions](https://github.com/tempesta-tech/tempesta/wiki/Install-from-Sources#obtain-kernel-sources)
   to build the patched Linux kernel.
 
-Currently Debian Stretch is the only officially supported GNU/Linux distribution.
+Currently Debian 9.x and 10.x are the only officially supported GNU/Linux distribution.
 
 ## Virtualization
 
@@ -25,6 +25,17 @@ a host system.
 Since Tempesta FW uses advanced CPU features, please make sure that your VM
 properly exports the CPU featrues. For QEMU you can do this with `-cpu host`
 command line option.
+
+For the best Tempesta FW performance inside a virtual machine, the hardware
+must meet following requirements (plese check the
+[Wiki](https://github.com/tempesta-tech/tempesta/wiki/Hardware-virtualization-performance)
+for details):
+
+* VT-d and VT-x technologies must be supported by the CPU and enabled in BIOS;
+
+* vAPIC support in the CPU
+
+* SR-IOV support in the network adapter.
 
 
 # Kernel Configuration
