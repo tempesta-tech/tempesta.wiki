@@ -14,9 +14,9 @@ workload.**
 # Virtualization
 
 The single step of the benchmark involves only 2 HTTP messages (a request and a
-response correspondingy) processing, while,
+response correspondingly) processing, while,
 generally speaking, there are 3 TCP connection handshake segments, 4 connection
-closing segments, and 2 data segments ACKnoleddes (the TCP/IP stack coalesces some of the
+closing segments, and 2 data segments ACKnoledges (the TCP/IP stack coalesces some of the
 segments though). The main property of the benchmark is processing many small
 packets.
 
@@ -41,8 +41,8 @@ There are discussion issues:
 
 The most our concern about the benchmarks was the absence of data about the tests
 environment and
-generally unability to reproduce the benchmarks. In this page we do our best to
-provide as much data as possible to get the **reporoducable results**. _We appreciate
+generally inability to reproduce the benchmarks. In this page we do our best to
+provide as much data as possible to get the **reproducible results**. _We appreciate
 if you [file an issue](https://github.com/tempesta-tech/tempesta/issues/new/choose)
 in case of the inability to reproduce the results._
 
@@ -68,7 +68,7 @@ Server 2:
 ## `sysctl` settings
 
 In all the tests We used the same `sysctl` settings for the SUT (system under test).
-We used hardare and VM-base load generates, which also used similar `sysctl`
+We used hardware and VM-base load generates, which also used similar `sysctl`
 settings.
 ```
     sysctl -w net.ipv4.tcp_max_tw_buckets=32
@@ -81,8 +81,9 @@ Since the hardware load generator has Linux 4.4, we also used
 sysctl -w net.ipv4.tcp_tw_recycle=1
 ```
 on it. These settings are required to faster release sockets. Otherwise too
-many `TIME-WAIT` sockets are produced and the system (either server and client)
-stucks on looping in `__inet_check_established()` (see more in bug report
+many `TIME-WAIT` sockets are produced and the system (either server or client)
+spends a lot of time for looping in `__inet_check_established()`
+(see more in bug report
 [Poor \_\_inet\_check\_established() implementation](https://github.com/tempesta-tech/tempesta/issues/1419)).
 
 Plus to these settings, Tempesta FW's start script implies following `sysctl`'s:
@@ -472,7 +473,7 @@ PING 172.16.0.200 (172.16.0.200) 56(84) bytes of data.
 5 packets transmitted, 5 received, 0% packet loss, time 3998ms
 rtt min/avg/max/mdev = 0.043/0.060/0.068/0.012 ms
 ```
-Network throughtput:
+The network throughput:
 ```
 # iperf3 -c 172.16.0.200 -p 5000
 Connecting to host 172.16.0.200, port 5000

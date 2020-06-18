@@ -66,7 +66,7 @@ to directly map a host NIC to a VM. There are
 In this case it's possible to coalesce interruptions to avoid host/guest
 transitions (see at the below).
 
-If your addapter doesn't support SR-IOV, then you can use
+If your adapter doesn't support SR-IOV, then you can use
 [macvtap](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/virtualization_deployment_and_administration_guide/sect-virtual_networking-directly_attaching_to_physical_interface)
 interface. An example for `private` connection with 4 queues:
 ```XML
