@@ -7,12 +7,16 @@ The main purpose of the test is to cause significant load onto the Linux
 TCP/IP stack and check how the stack and Tempesta FW scale. In this test case
 we run Tempesta FW and Nginx inside a virtual machine.
 
+**While the Linux TCP/IP stack does scale, it's a real issue to get an appropriate
+hardware setup, which can deliver small enough overhead for the small packets
+workload.**
 
 # Virtualization
 
-The single step of the benchmark involves only 2 HTTP messages processing, while,
+The single step of the benchmark involves only 2 HTTP messages (a request and a
+response correspondingy) processing, while,
 generally speaking, there are 3 TCP connection handshake segments, 4 connection
-closing segments, and 2 ACK segnement (the TCP/IP stack coalesces some of the
+closing segments, and 2 data segments ACKnoleddes (the TCP/IP stack coalesces some of the
 segments though). The main property of the benchmark is processing many small
 packets.
 
@@ -35,7 +39,8 @@ There are discussion issues:
 * [in Tempesta FW](https://github.com/tempesta-tech/tempesta/issues/1415)
 * and [F-stack](https://github.com/F-Stack/f-stack/issues/519)
 
-The most our concern about the benchmarks was the ansence of the tests data and
+The most our concern about the benchmarks was the absence of data about the tests
+environment and
 generally unability to reproduce the benchmarks. In this page we do our best to
 provide as much data as possible to get the **reporoducable results**. _We appreciate
 if you [file an issue](https://github.com/tempesta-tech/tempesta/issues/new/choose)
@@ -44,7 +49,7 @@ in case of the inability to reproduce the results._
 
 # VM-to-VM on the same host
 
-_TODO plot a results table and a graph for 1 CPU, 2 CPUs and 4 CPUs SUT tests._
+![](vm2vm_tfw_nginx_perf.png)
 
 ## The server
 
@@ -112,7 +117,6 @@ sysctl -w net.ipv4.tcp_max_orphans=1000
 sysctl -w net.ipv4.tcp_syncookies=1
 sysctl -w net.ipv4.tcp_tw_reuse=1
 sysctl -w net.ipv4.tcp_fin_timeout=1
-sysctl -w net.ipv4.tcp_autocorking=1
 ```
 Plus to these settings, Tempesta FW's start script implies following `sysctl`'s:
 ```shell
@@ -129,7 +133,7 @@ sysctl -w net.ipv4.tcp_max_syn_backlog=131072 >/dev/null
 ## Tempesta FW
 
 Current master (commit f6946bdefc016944216e297d94e216baab84bf98, with
-[the HTTP/2 performance regression](https://github.com/tempesta-tech/tempesta/issues/1415#issuecomment-641326456),
+[the HTTP/2 performance regression](https://github.com/tempesta-tech/tempesta/issues/1422),
 which has `about 20% worse performance than a normal Tempesta FW build`).
 Configuration file:
 ```
@@ -207,44 +211,89 @@ We use the same file size of 600 bytes as F-stack uses in their
 [the most impressive test](https://github.com/F-Stack/f-stack#nginx-testing-result)
 against Nginx and the Linux TCP/IP stack.
 
+## VM-to-VM: 1 CPU SUT
 
-## 2 CPUs
+Nginx:
+```
+# wrk --latency -H 'Connection: close' -c 8192 -d 30 -t 8 http://192.168.200.80:9090/
+Running 30s test @ http://192.168.200.80:9090/
+  8 threads and 8192 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency    49.46ms  113.73ms   1.88s    89.24%
+    Req/Sec     1.70k   726.97     6.68k    71.25%
+  Latency Distribution
+     50%   17.98ms
+     75%   20.20ms
+     90%  234.95ms
+     99%  465.98ms
+  405901 requests in 30.09s, 322.45MB read
+  Socket errors: connect 0, read 0, write 0, timeout 579
+Requests/sec:  13489.36
+Transfer/sec:     10.72MB
+```
+
+Tempesta FW:
+```
+# wrk --latency -H 'Connection: close' -c 8192 -d 30 -t 8 http://192.168.200.80/
+Running 30s test @ http://192.168.200.80/
+  8 threads and 8192 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency    37.40ms   88.27ms   1.81s    91.36%
+    Req/Sec     1.76k   823.02     9.36k    71.88%
+  Latency Distribution
+     50%   14.31ms
+     75%   15.73ms
+     90%   19.14ms
+     99%  446.43ms
+  419715 requests in 30.09s, 356.24MB read
+  Socket errors: connect 0, read 0, write 0, timeout 1
+Requests/sec:  13947.89
+Transfer/sec:     11.84MB
+```
+
+## VM-to-VM: 2 CPUs SUT
 
 The load generation VM has 4 virtual CPUs and the SUT VM has 2 virtual CPUs.
 
 Nginx:
 ```
-# wrk -H 'Connection: close' -c 32768 -d 30 -t 8 http://192.168.122.100:9090/
-Running 30s test @ http://192.168.122.100:9090/
-  8 threads and 32768 connections
+# wrk --latency -H 'Connection: close' -c 8192 -d 30 -t 8 http://192.168.200.80:9090/
+Running 30s test @ http://192.168.200.80:9090/
+  8 threads and 8192 connections
   Thread Stats   Avg      Stdev     Max   +/- Stdev
-    Latency     7.58ms   44.76ms   1.96s    98.81%
-    Req/Sec     4.40k     3.99k   17.17k    69.49%
-  1024477 requests in 30.09s, 813.86MB read
-  Socket errors: connect 31755, read 0, write 0, timeout 257
-Requests/sec:  34048.14
-Transfer/sec:     27.05MB
+    Latency    63.85ms  162.82ms   1.98s    91.65%
+    Req/Sec     2.37k   584.55     5.34k    68.52%
+  Latency Distribution
+     50%   24.56ms
+     75%   28.57ms
+     90%   39.13ms
+     99%  861.46ms
+  563342 requests in 30.08s, 447.52MB read
+  Socket errors: connect 0, read 1, write 0, timeout 2215
+Requests/sec:  18727.89
+Transfer/sec:     14.88MB
 ```
 
 Tempesta FW:
 ```
-# wrk -H 'Connection: close' -c 32768 -d 30 -t 8 http://192.168.122.100:80/
-Running 30s test @ http://192.168.122.100:80/
-  8 threads and 32768 connections
+# wrk --latency -H 'Connection: close' -c 8192 -d 30 -t 8 http://192.168.200.80/
+Running 30s test @ http://192.168.200.80/
+  8 threads and 8192 connections
   Thread Stats   Avg      Stdev     Max   +/- Stdev
-    Latency     4.44ms   14.78ms 429.96ms   98.96%
-    Req/Sec     9.38k    10.23k   39.72k    77.47%
-  1895876 requests in 30.08s, 1.57GB read
-  Socket errors: connect 31755, read 0, write 0, timeout 0
-Requests/sec:  63020.10
-Transfer/sec:     53.55MB
+    Latency     8.37ms   17.84ms 465.51ms   99.42%
+    Req/Sec     6.01k     4.49k   14.92k    46.67%
+  Latency Distribution
+     50%    6.80ms
+     75%   11.09ms
+     90%   14.04ms
+     99%   19.59ms
+  1256004 requests in 30.07s, 1.04GB read
+  Socket errors: connect 7179, read 60, write 0, timeout 0
+Requests/sec:  41775.59
+Transfer/sec:     35.54MB
 ```
 
-**Resume: Tempesta FW scales about 2 times better than Nginx on 2 CPUs,
-even having a bug of 20% performance regression.**
-
-
-## Test 4 CPUs
+## VM-to-VM: 4 CPUs SUT
 
 Let's use 4 CPUs for the SUT to check whether the Linux TCP/IP stack and Nginx
 can scale and disprove the [F5](https://www.youtube.com/watch?v=d0vPUwJT1mw) and
@@ -253,26 +302,88 @@ the Linux kernel issues.
 
 The results for Nginx are:
 ```
- wrk -H 'Connection: close' -c 4096 -d 30 -t 8 http://192.168.122.100:9090/
-Running 30s test @ http://192.168.122.100:9090/
-  8 threads and 4096 connections
+# wrk --latency -H 'Connection: close' -c 8192 -d 30 -t 8 http://192.168.200.80:9090/
+Running 30s test @ http://192.168.200.80/
+  8 threads and 8192 connections
   Thread Stats   Avg      Stdev     Max   +/- Stdev
-    Latency    27.15ms   79.86ms   1.85s    92.03%
-    Req/Sec     8.00k     2.35k   18.03k    70.94%
-  1907212 requests in 30.08s, 1.48GB read
-  Socket errors: connect 0, read 0, write 0, timeout 433
-Requests/sec:  63409.50
-Transfer/sec:     50.37MB
+    Latency    11.02ms   48.66ms   1.74s    99.12%
+    Req/Sec     7.69k     2.05k   16.31k    71.06%
+  Latency Distribution
+     50%    6.16ms
+     75%   10.63ms
+     90%   16.31ms
+     99%   49.30ms
+  1832094 requests in 30.10s, 1.52GB read
+  Socket errors: connect 0, read 13133, write 0, timeout 13
+Requests/sec:  60865.96
+Transfer/sec:     51.72MB
+```
+
+Tempesta FW:
+```
+# wrk --latency -H 'Connection: close' -c 8192 -d 30 -t 8 http://192.168.200.80/
+Running 30s test @ http://192.168.200.80:9090/
+  8 threads and 8192 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency    10.89ms   15.06ms 924.32ms   95.50%
+    Req/Sec     8.48k     2.07k   18.37k    71.04%
+  Latency Distribution
+     50%    8.38ms
+     75%   13.60ms
+     90%   20.25ms
+     99%   40.00ms
+  2015012 requests in 30.10s, 1.56GB read
+  Socket errors: connect 0, read 11684, write 0, timeout 23
+Requests/sec:  66954.88
+Transfer/sec:     53.19MB
 ```
 
 While that the load generator and the SUT have the same CPU power, so `wrk` can't
-produce enough load. I beleive vanilla Nginx/Linux can show higher results.
+produce enough load: we can check this with `top` on the host - the host server
+is fully loaded. The load generation VM has PID 3545 and uses the same CPU as
+the SUT VM with Nginx (PID 4131):
 
-**Resume: Nginx and the Linux TCP/IP stack do scale from 2 CPUs to 4 CPUs, almost
-linearly.**
+```
+# top -b
+top - 20:39:57 up 1 day, 22:13,  4 users,  load average: 9.03, 4.39, 2.64
+Tasks: 188 total,   8 running, 180 sleeping,   0 stopped,   0 zombie
+%Cpu(s): 65.6 us, 25.4 sy,  0.0 ni,  9.0 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st
+MiB Mem :  32058.4 total,  24400.9 free,   6056.4 used,   1601.1 buff/cache
+MiB Swap:   8192.0 total,   8192.0 free,      0.0 used.  25510.1 avail Mem 
 
-_TODO measure performance for Tempesta FW on 4 cores, probably using an external
-server or mTCP ab._
+  PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+ 3545 libvirt+  20   0 3724052 526820  21000 S 275.0   1.6  27:15.28 qemu-system-x86
+ 4131 libvirt+  20   0 3262420   1.6g  21132 S 275.0   5.2  16:32.54 qemu-system-x86
+ 3551 root      20   0       0      0      0 R  25.0   0.0   1:41.21 vhost-3545
+ 4136 root      20   0       0      0      0 R  25.0   0.0   1:20.74 vhost-4131
+ 4138 root      20   0       0      0      0 R  25.0   0.0   1:19.12 vhost-4131
+ 3549 root      20   0       0      0      0 R  18.8   0.0   1:41.26 vhost-3545
+ 3550 root      20   0       0      0      0 S  18.8   0.0   1:39.53 vhost-3545
+ 3552 root      20   0       0      0      0 R  18.8   0.0   1:43.35 vhost-3545
+ 4135 root      20   0       0      0      0 R  18.8   0.0   1:19.22 vhost-4131
+ 4137 root      20   0       0      0      0 R  18.8   0.0   1:19.67 vhost-4131
+```
+Or little bit less for Tempesta FW:
+```
+# top -b
+top - 20:55:01 up 1 day, 22:28,  4 users,  load average: 4.07, 2.21, 2.53
+Tasks: 195 total,   8 running, 187 sleeping,   0 stopped,   0 zombie
+%Cpu(s): 48.0 us, 37.0 sy,  0.0 ni, 14.2 id,  0.0 wa,  0.0 hi,  0.8 si,  0.0 st
+MiB Mem :  32058.4 total,  24358.7 free,   6097.1 used,   1602.6 buff/cache
+MiB Swap:   8192.0 total,   8192.0 free,      0.0 used.  25469.4 avail Mem 
+
+  PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+ 3545 libvirt+  20   0 3724052 566296  21000 S 268.8   1.7  38:26.09 qemu-system-x86
+ 4131 libvirt+  20   0 3460056   1.6g  21132 S 231.2   5.2  23:53.14 qemu-system-x86
+ 3549 root      20   0       0      0      0 R  25.0   0.0   2:19.51 vhost-3545
+ 4135 root      20   0       0      0      0 R  25.0   0.0   1:59.48 vhost-4131
+ 4137 root      20   0       0      0      0 S  25.0   0.0   2:00.91 vhost-4131
+ 4138 root      20   0       0      0      0 R  25.0   0.0   1:59.67 vhost-4131
+ 3550 root      20   0       0      0      0 R  18.8   0.0   2:16.52 vhost-3545
+ 3552 root      20   0       0      0      0 R  18.8   0.0   2:22.02 vhost-3545
+ 4136 root      20   0       0      0      0 R  18.8   0.0   2:02.14 vhost-4131
+ 3551 root      20   0       0      0      0 R  12.5   0.0   2:19.66 vhost-3545
+```
 
 
 # Hardware-to-VM
@@ -337,7 +448,7 @@ Connecting to host 172.16.0.200, port 5000
 [  4]   0.00-10.00  sec  10.9 GBytes  9.33 Gbits/sec                  receiver
 ```
 
-_TODO plot a results table and a graph for 1 CPU, 2 CPUs and 4 CPUs SUT tests._
+![](hw2vm_tfw_nginx_perf.png)
 
 We used the same server to host the SUT VM, as in the previous test, and
 follwing server to generate workload with `wrk`:
@@ -350,9 +461,96 @@ follwing server to generate workload with `wrk`:
 The same `sysctl` for the load generator and a SUT are used as in the previous
 VM-to-VM test.
 
+Between the tests run make sure that there are no TIME-WAIT sockets on the
+server side:
+```
+# ss -npt state time-wait|wc -l
+1001
+# sleep 10
+# ss -npt state time-wait|wc -l
+10
+```
+
 ## 1 CPU VM
-## 2 CPU VM
-## 4 CPU VM
+
+Nginx:
+```
+# wrk --latency -H 'Connection: close' -c 16384 -d 30 -t 16 http://172.16.0.200:9090/
+Running 30s test @ http://172.16.0.200:9090/
+  16 threads and 8192 connections
+^C  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency    85.96ms  219.14ms   1.73s    91.60%
+    Req/Sec     1.25k   786.01     5.83k    73.10%
+  Latency Distribution
+     50%    7.38ms
+     75%   10.40ms
+     90%  218.75ms
+     99%    1.10s 
+  39835 requests in 2.03s, 31.65MB read
+Requests/sec:  19644.42
+Transfer/sec:     15.61MB
+```
+
+Tempesta FW:
+```
+# wrk --latency -H 'Connection: close' -c 16384 -d 30 -t 16 http://172.16.0.200/
+Running 30s test @ http://172.16.0.200/
+  16 threads and 16384 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency    44.68ms  123.44ms   1.70s    85.79%
+    Req/Sec     1.58k   613.33    11.94k    76.34%
+  Latency Distribution
+     50%    5.80ms
+     75%    6.90ms
+     90%  208.40ms
+     99%  421.52ms
+  755829 requests in 30.06s, 641.53MB read
+  Socket errors: connect 0, read 0, write 0, timeout 1338
+Requests/sec:  25140.11
+Transfer/sec:     21.34MB
+```
+## 2 CPUs VM
+
+Nginx:
+```
+# wrk --latency -H 'Connection: close' -c 16384 -d 30 -t 16 http://172.16.0.200:9090/
+Running 30s test @ http://172.16.0.200:9090/
+  16 threads and 16384 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency    94.23ms  153.62ms   2.00s    87.33%
+    Req/Sec     2.22k   475.19    10.61k    79.10%
+  Latency Distribution
+     50%   23.06ms
+     75%  121.31ms
+     90%  279.46ms
+     99%  601.62ms
+  1063509 requests in 30.10s, 844.86MB read
+  Socket errors: connect 0, read 568, write 0, timeout 315
+Requests/sec:  35332.82
+Transfer/sec:     28.07MB
+```
+
+Tempesta FW:
+```
+# wrk --latency -H 'Connection: close' -c 16384 -d 30 -t 16 http://172.16.0.200/
+Running 30s test @ http://172.16.0.200/
+  16 threads and 16384 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency    35.47ms  106.19ms   2.00s    88.99%
+    Req/Sec     3.51k     0.86k   10.87k    74.44%
+  Latency Distribution
+     50%    4.41ms
+     75%    8.07ms
+     90%  204.60ms
+     99%  438.66ms
+  1677128 requests in 30.10s, 1.39GB read
+  Socket errors: connect 0, read 708, write 0, timeout 4388
+Requests/sec:  55719.40
+Transfer/sec:     47.29MB
+```
+
+## 4 CPUs VM
+
 Nginx:
 ```
 # wrk --latency -H 'Connection: close' -c 16384 -d 30 -t 16 http://172.16.0.200:9090/
@@ -374,7 +572,7 @@ Transfer/sec:     65.32MB
 
 Tempesta FW:
 ```
-wrk --latency -H 'Connection: close' -c 16384 -d 30 -t 16 http://172.16.0.200/
+# wrk --latency -H 'Connection: close' -c 16384 -d 30 -t 16 http://172.16.0.200/
 Running 30s test @ http://172.16.0.200/
   16 threads and 16384 connections
   Thread Stats   Avg      Stdev     Max   +/- Stdev
@@ -392,7 +590,9 @@ Transfer/sec:     95.48MB
 ```
 
 And here we reach the KVM interruptions bottleneck. Since our hardware doesn't
-support `vAPIC` we had to stop our tests. `perf kvm stat report` is
+support `vAPIC` we had to stop our tests. `perf kvm stat report` (see
+[Interruptions & network performance](https://github.com/tempesta-tech/tempesta/wiki/Hardware-virtualization-performance#interruptions--network-performance) wiki
+for the problem description) is
 ```
              VM-EXIT    Samples  Samples%     Time%    Min Time    Max Time         Avg time
 

@@ -300,4 +300,4 @@ An example of `sysctl` settings to reduce number of network interruptions
     sysctl -w net.core.netdev_usecs=100000
     sysctl -w net.core.netdev_budget_usecs=100000
     sysctl -w net.core.netdev_max_backlog=32768
-```						`
+```
