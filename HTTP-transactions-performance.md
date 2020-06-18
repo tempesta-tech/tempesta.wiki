@@ -47,52 +47,66 @@ if you [file an issue](https://github.com/tempesta-tech/tempesta/issues/new/choo
 in case of the inability to reproduce the results._
 
 
-# VM-to-VM on the same host
+# Testing environment
 
-![](vm2vm_tfw_nginx_perf.png)
+## The hardware
 
-## The server
+We used two servers. Server 1:
 
 * [Intel Xeon CPU E3-1240v5](https://ark.intel.com/content/www/us/en/ark/products/88176/intel-xeon-processor-e3-1240-v5-8m-cache-3-50-ghz.html) (4 cores, 8 hyperthreads)
 * 32GB RAM
 * Mellanox ConnectX-2 Ethernet 10Gbps network adapter
 * Debian 9.12 (Linux 4.19.0-0.bpo.8-amd6)
 
+Server 2:
 
-## VMs
+* [Intel Xeon CPU E3-1240v5](https://ark.intel.com/content/www/us/en/ark/products/88176/intel-xeon-processor-e3-1240-v5-8m-cache-3-50-ghz.html) (4 cores, 8 hyperthreads)
+* 32GB RAM
+* Mellanox ConnectX-2 Ethernet 10Gbps network adapter
+* Ubuntu 16.04.6 LTS (Linux 4.4.0-97-generic)
 
-Two virtual KVM machines were deployed on the server. The number of virtual
-CPUs for them were changed between the tests using `libvirt` interface, e.g.
-for 4 CPUs:
-```
-<vcpu placement='static'>4</vcpu>
-```
-Both the VMs use `virtio-net` NICs:
-```
-# ethtool -i ens2|grep driver
-driver: virtio_net
-```
-To be more precise the machines are running with following options
-(`Debian9` is the load generator and `TempestaPerfTest` is the system under the
-test):
-```
-# ps -waef|grep 'Debian9\|TempestaPerfTest'
-root     11979 15567  0 21:14 pts/0    00:00:00 grep Debian9\|TempestaPerfTest
-libvirt+ 22528     1 29 16:16 ?        01:27:31 qemu-system-x86_64 -enable-kvm -name guest=Debian9,debug-threads=on -S -object secret,id=masterKey0,format=raw,file=/var/lib/libvirt/qemu/domain-74-Debian9/master-key.aes -machine pc-i440fx-2.8,accel=kvm,usb=off,dump-guest-core=off -cpu Skylake-Client,+ds,+acpi,+ss,+ht,+tm,+pbe,+dtes64,+monitor,+ds_cpl,+vmx,+smx,+est,+tm2,+xtpr,+pdcm,+osxsave,+tsc_adjust,+clflushopt,+pdpe1gb -m 2048 -realtime mlock=off -smp 4,sockets=4,cores=1,threads=1 -uuid bca6ec61-316d-464e-8fc4-b67054bb26ba -display none -no-user-config -nodefaults -chardev socket,id=charmonitor,path=/var/lib/libvirt/qemu/domain-74-Debian9/monitor.sock,server,nowait -mon chardev=charmonitor,id=monitor,mode=control -rtc base=utc,driftfix=slew -global kvm-pit.lost_tick_policy=delay -no-hpet -no-shutdown -global PIIX4_PM.disable_s3=1 -global PIIX4_PM.disable_s4=1 -boot strict=on -device ich9-usb-ehci1,id=usb,bus=pci.0,addr=0x3.0x7 -device ich9-usb-uhci1,masterbus=usb.0,firstport=0,bus=pci.0,multifunction=on,addr=0x3 -device ich9-usb-uhci2,masterbus=usb.0,firstport=2,bus=pci.0,addr=0x3.0x1 -device ich9-usb-uhci3,masterbus=usb.0,firstport=4,bus=pci.0,addr=0x3.0x2 -device virtio-serial-pci,id=virtio-serial0,bus=pci.0,addr=0x4 -drive file=/var/lib/libvirt/images/tempesta-perf-test-clone.qcow2,format=qcow2,if=none,id=drive-virtio-disk0 -device virtio-blk-pci,scsi=off,bus=pci.0,addr=0x5,drive=drive-virtio-disk0,id=virtio-disk0,bootindex=1 -fsdev local,security_model=passthrough,id=fsdev-fs0,path=/opt/tempesta/tempesta-vm -device virtio-9p-pci,id=fs0,fsdev=fsdev-fs0,mount_tag=tempesta,bus=pci.0,addr=0x7 -netdev tap,fd=28,id=hostnet0,vhost=on,vhostfd=30 -device virtio-net-pci,netdev=hostnet0,id=net0,mac=52:54:00:ea:4b:97,bus=pci.0,addr=0x2 -chardev pty,id=charserial0 -device isa-serial,chardev=charserial0,id=serial0 -add-fd set=2,fd=32 -chardev file,id=charserial1,path=/dev/fdset/2,append=on -device isa-serial,chardev=charserial1,id=serial1 -chardev socket,id=charchannel0,path=/var/lib/libvirt/qemu/channel/target/domain-74-Debian9/org.qemu.guest_agent.0,server,nowait -device virtserialport,bus=virtio-serial0.0,nr=1,chardev=charchannel0,id=channel0,name=org.qemu.guest_agent.0 -device usb-tablet,id=input0,bus=usb.0,port=1 -device virtio-balloon-pci,id=balloon0,bus=pci.0,addr=0x6 -msg timestamp=on
-libvirt+ 31137     1  7 20:01 ?        00:05:38 qemu-system-x86_64 -enable-kvm -name guest=TempestaPerfTest,debug-threads=on -S -object secret,id=masterKey0,format=raw,file=/var/lib/libvirt/qemu/domain-75-TempestaPerfTest/master-key.aes -machine pc-i440fx-2.8,accel=kvm,usb=off,dump-guest-core=off -cpu Skylake-Client,+ds,+acpi,+ss,+ht,+tm,+pbe,+dtes64,+monitor,+ds_cpl,+vmx,+smx,+est,+tm2,+xtpr,+pdcm,+osxsave,+tsc_adjust,+clflushopt,+pdpe1gb -m 2048 -realtime mlock=off -smp 4,sockets=4,cores=1,threads=1 -uuid ead2372f-af65-47d2-9d1a-e83e286c159f -display none -no-user-config -nodefaults -chardev socket,id=charmonitor,path=/var/lib/libvirt/qemu/domain-75-TempestaPerfTest/monitor.sock,server,nowait -mon chardev=charmonitor,id=monitor,mode=control -rtc base=utc,driftfix=slew -global kvm-pit.lost_tick_policy=delay -no-hpet -no-shutdown -global PIIX4_PM.disable_s3=1 -global PIIX4_PM.disable_s4=1 -boot strict=on -device ich9-usb-ehci1,id=usb,bus=pci.0,addr=0x3.0x7 -device ich9-usb-uhci1,masterbus=usb.0,firstport=0,bus=pci.0,multifunction=on,addr=0x3 -device ich9-usb-uhci2,masterbus=usb.0,firstport=2,bus=pci.0,addr=0x3.0x1 -device ich9-usb-uhci3,masterbus=usb.0,firstport=4,bus=pci.0,addr=0x3.0x2 -device virtio-serial-pci,id=virtio-serial0,bus=pci.0,addr=0x4 -drive file=/var/lib/libvirt/images/tempesta-perf-test.qcow2,format=qcow2,if=none,id=drive-virtio-disk0 -device virtio-blk-pci,scsi=off,bus=pci.0,addr=0x5,drive=drive-virtio-disk0,id=virtio-disk0,bootindex=1 -fsdev local,security_model=passthrough,id=fsdev-fs0,path=/opt/tempesta/tempesta-vm -device virtio-9p-pci,id=fs0,fsdev=fsdev-fs0,mount_tag=tempesta,bus=pci.0,addr=0x7 -netdev tap,fd=27,id=hostnet0,vhost=on,vhostfd=30 -device virtio-net-pci,netdev=hostnet0,id=net0,mac=52:54:00:cb:dd:d9,bus=pci.0,addr=0x2 -chardev pty,id=charserial0 -device isa-serial,chardev=charserial0,id=serial0 -add-fd set=2,fd=32 -chardev file,id=charserial1,path=/dev/fdset/2,append=on -device isa-serial,chardev=charserial1,id=serial1 -chardev socket,id=charchannel0,path=/var/lib/libvirt/qemu/channel/target/domain-75-TempestaPerfTest/org.qemu.guest_agent.0,server,nowait -device virtserialport,bus=virtio-serial0.0,nr=1,chardev=charchannel0,id=channel0,name=org.qemu.guest_agent.0 -device usb-tablet,id=input0,bus=usb.0,port=1 -device virtio-balloon-pci,id=balloon0,bus=pci.0,addr=0x6 -msg timestamp=on
-```
+## `sysctl` settings
 
-### The load generation VM
-
-Debian 9.12, Linux kernel 4.19.0. Only this non-standard `sysctl` was used
+In all the tests We used the same `sysctl` settings for the SUT (system under test).
+We used hardare and VM-base load generates, which also used similar `sysctl`
+settings.
+```
+    sysctl -w net.ipv4.tcp_max_tw_buckets=32
+    sysctl -w net.ipv4.tcp_max_orphans=32
+    sysctl -w net.ipv4.tcp_tw_reuse=1
+    sysctl -w net.ipv4.tcp_fin_timeout=1
+```
+Since the hardware load generator has Linux 4.4, we also used
 ```
 sysctl -w net.ipv4.tcp_tw_recycle=1
-sysctl -w net.ipv4.tcp_tw_reuse=1
-sysctl -w net.ipv4.tcp_fin_timeout=1                                           
 ```
-to faster release sockets between the tests. (Otherwise a test running, while
-there are still many `TIME-WAIT` sockets from a previous test, stucks on
-looping in `__inet_check_established()`).
+on it. These settings are required to faster release sockets. Otherwise too
+many `TIME-WAIT` sockets are produced and the system (either server and client)
+stucks on looping in `__inet_check_established()` (see more in bug report
+[Poor \_\_inet\_check\_established() implementation](https://github.com/tempesta-tech/tempesta/issues/1419)).
+
+Plus to these settings, Tempesta FW's start script implies following `sysctl`'s:
+```shell
+# Tempesta builds socket buffers by itself, don't cork TCP segments.
+sysctl -w net.ipv4.tcp_autocorking=0 >/dev/null
+# Sotfirqs are doing more work, so increase input queues.
+sysctl -w net.core.netdev_max_backlog=10000 >/dev/null
+sysctl -w net.core.somaxconn=131072 >/dev/null
+sysctl -w net.ipv4.tcp_max_syn_backlog=131072 >/dev/null
+```
+, so Nginx also benefits from the settings.
+
+## The system under test (SUT) VM
+
+In all the tests we used the same VM running on the 1st server with Debian 9.12 and
+Tempesta kernel 4.14.32-tfw (we also tried Nginx with the native Debian kernel
+and it didn't show any performance differences).
+
+## The load generator
+
+Either a 4 vCPU VM with Debian 9.12 (Linux kernel 4.19.0) running on the same
+server 1 (`VM-to-VM` tests). Or a separate hardware server 2 with Ubuntu 16.04.6 LTS
+(Linux 4.4.0-97-generic) for tests `Hardware-to-VM` tests.
 
 ## Benchmark tool
 
@@ -105,60 +119,11 @@ so Nginx and Tempesta FW are underutilized.
 For the non-keepalive test we used [wrk](https://github.com/wg/wrk) with
 `-H 'Connection: close'` command line attribute option.
 
-
-### The system under test (SUT) VM
-
-Debian 9.12, Tempesta kernel 4.14.32-tfw.
-
-Following `sysctl` settings were used for the VM:
-```
-sysctl -w net.ipv4.tcp_max_tw_buckets=1000
-sysctl -w net.ipv4.tcp_max_orphans=1000
-sysctl -w net.ipv4.tcp_syncookies=1
-sysctl -w net.ipv4.tcp_tw_reuse=1
-sysctl -w net.ipv4.tcp_fin_timeout=1
-```
-Plus to these settings, Tempesta FW's start script implies following `sysctl`'s:
-```shell
-# Tempesta builds socket buffers by itself, don't cork TCP segments.
-sysctl -w net.ipv4.tcp_autocorking=0 >/dev/null
-# Sotfirqs are doing more work, so increase input queues.
-sysctl -w net.core.netdev_max_backlog=10000 >/dev/null
-sysctl -w net.core.somaxconn=131072 >/dev/null
-sysctl -w net.ipv4.tcp_max_syn_backlog=131072 >/dev/null
-```
-, so Nginx also benefits from the settings.
-
-
-## Tempesta FW
-
-Current master (commit f6946bdefc016944216e297d94e216baab84bf98, with
-[the HTTP/2 performance regression](https://github.com/tempesta-tech/tempesta/issues/1422),
-which has `about 20% worse performance than a normal Tempesta FW build`).
-Configuration file:
-```
-listen 80;
-
-srv_group default {
-    server 127.0.0.1:9090; # apache
-}
-vhost default {
-    proxy_pass default;
-}
-
-cache 1;
-cache_fulfill * *;
-
-http_chain {
-    -> default;
-}
-```
-
-
 ## Nginx
 
-Version 1.18.0. We use almost the same Nginx configuration file with several
-well-known performance tuning options, which were
+In all the tests we used the same Nginx 1.18.0 configuration.
+This is almost the same Nginx configuration with several
+well-known performance tuning options, as was
 _[verified](https://natsys-lab.blogspot.com/2018/03/http-requests-proxying.html)
 by the Nginx development team_:
 ```
@@ -210,6 +175,90 @@ total 4
 We use the same file size of 600 bytes as F-stack uses in their
 [the most impressive test](https://github.com/F-Stack/f-stack#nginx-testing-result)
 against Nginx and the Linux TCP/IP stack.
+
+## Tempesta FW
+
+The current master version (commit f6946bdefc016944216e297d94e216baab84bf98, with
+[the HTTP/2 performance regression](https://github.com/tempesta-tech/tempesta/issues/1422),
+which has `about 20% worse performance than a normal Tempesta FW build`).
+Configuration file:
+```
+listen 80;
+
+srv_group default {
+    server 127.0.0.1:9090;
+}
+vhost default {
+    proxy_pass default;
+}
+
+cache 1;
+cache_fulfill * *;
+
+http_chain {
+    -> default;
+}
+```
+Tempesta FW fetches the data file from the Nginx and stores it in the cache.
+
+
+# VM-to-VM on the same host
+
+![](vm2vm_tfw_nginx_perf.png)
+
+## VMs
+
+Two virtual KVM machines were deployed on the 1st server.
+```
+    +----------------------------------------------------+
+    |                    [Server 1]                      |
+    |                    v                               |
+    | +--------------+   i                               |
+    | |   [SUT VM]   |   r      +----------------------+ |
+    | |              |   t      | [Load generation VM] | |
+    | |   Nginx -----*-- i      |                      | |
+    | |     ^        |   o <=== *         wrk          | |
+    | |     |        |   -      |                      | |
+    | | Tempesta FW -*-- n      +----------------------+ |
+    | +--------------+   e                               |
+    |                    t                               |
+    +----------------------------------------------------+
+```
+The number of virtual
+CPUs for them were changed between the tests using `libvirt` interface, e.g.
+for 4 CPUs:
+```
+    <cputune>
+      <vcpupin vcpu='0' cpuset='0'/>
+      <vcpupin vcpu='1' cpuset='1'/>
+      <vcpupin vcpu='2' cpuset='2'/>
+      <vcpupin vcpu='3' cpuset='3'/>
+    </cputune>
+```
+Both the VMs use `virtio-net` NICs:
+```
+# ethtool -i ens2|grep driver
+driver: virtio_net
+```
+The libvirt configuration:
+```
+    <interface type='network'>
+      <mac address='52:54:00:ea:4b:97'/>
+      <source network='routed'/>
+      <model type='virtio'/>
+      <driver name='vhost' queues='4'/>
+      <address type='pci' domain='0x0000' bus='0x00' slot='0x02' function='0x0'/>
+    </interface>
+```
+To be more precise the machines are running with following options
+(`Debian9` is the load generator and `TempestaPerfTest` is the system under the
+test):
+```
+# ps -waef|grep 'Debian9\|TempestaPerfTest'
+libvirt+  3545     1 13 17:07 ?        00:42:02 qemu-system-x86_64 -enable-kvm -name guest=Debian9,debug-threads=on -S -object secret,id=masterKey0,format=raw,file=/var/lib/libvirt/qemu/domain-12-Debian9/master-key.aes -machine pc-i440fx-2.8,accel=kvm,usb=off,dump-guest-core=off -cpu Skylake-Client,ss=on,hypervisor=on,tsc_adjust=on,clflushopt=on,umip=on,xsaves=on,pdpe1gb=on -m 2048 -realtime mlock=off -smp 4,sockets=4,cores=1,threads=1 -uuid bca6ec61-316d-464e-8fc4-b67054bb26ba -display none -no-user-config -nodefaults -chardev socket,id=charmonitor,fd=29,server,nowait -mon chardev=charmonitor,id=monitor,mode=control -rtc base=utc,driftfix=slew -global kvm-pit.lost_tick_policy=delay -no-hpet -no-shutdown -global PIIX4_PM.disable_s3=1 -global PIIX4_PM.disable_s4=1 -boot strict=on -device ich9-usb-ehci1,id=usb,bus=pci.0,addr=0x3.0x7 -device ich9-usb-uhci1,masterbus=usb.0,firstport=0,bus=pci.0,multifunction=on,addr=0x3 -device ich9-usb-uhci2,masterbus=usb.0,firstport=2,bus=pci.0,addr=0x3.0x1 -device ich9-usb-uhci3,masterbus=usb.0,firstport=4,bus=pci.0,addr=0x3.0x2 -device virtio-serial-pci,id=virtio-serial0,bus=pci.0,addr=0x4 -drive file=/var/lib/libvirt/images/tempesta-perf-test-clone.qcow2,format=qcow2,if=none,id=drive-virtio-disk0 -device virtio-blk-pci,scsi=off,bus=pci.0,addr=0x5,drive=drive-virtio-disk0,id=virtio-disk0,bootindex=1 -fsdev local,security_model=passthrough,id=fsdev-fs0,path=/opt/tempesta/tempesta-vm -device virtio-9p-pci,id=fs0,fsdev=fsdev-fs0,mount_tag=tempesta,bus=pci.0,addr=0x7 -netdev tap,fds=31:32:33:34,id=hostnet0,vhost=on,vhostfds=35:36:37:38 -device virtio-net-pci,mq=on,vectors=10,netdev=hostnet0,id=net0,mac=52:54:00:ea:4b:97,bus=pci.0,addr=0x2 -chardev pty,id=charserial0 -device isa-serial,chardev=charserial0,id=serial0 -add-fd set=9,fd=40 -chardev file,id=charserial1,path=/dev/fdset/9,append=on -device isa-serial,chardev=charserial1,id=serial1 -chardev socket,id=charchannel0,fd=39,server,nowait -device virtserialport,bus=virtio-serial0.0,nr=1,chardev=charchannel0,id=channel0,name=org.qemu.guest_agent.0 -device usb-tablet,id=input0,bus=usb.0,port=1 -device virtio-balloon-pci,id=balloon0,bus=pci.0,addr=0x6 -sandbox on,obsolete=deny,elevateprivileges=deny,spawn=deny,resourcecontrol=deny -msg timestamp=on
+libvirt+  4131     1 18 20:13 ?        00:24:17 qemu-system-x86_64 -enable-kvm -name guest=TempestaPerfTest,debug-threads=on -S -object secret,id=masterKey0,format=raw,file=/var/lib/libvirt/qemu/domain-14-TempestaPerfTest/master-key.aes -machine pc-i440fx-2.8,accel=kvm,usb=off,dump-guest-core=off -cpu Skylake-Client,ss=on,hypervisor=on,tsc_adjust=on,clflushopt=on,umip=on,xsaves=on,pdpe1gb=on -m 2048 -realtime mlock=off -smp 4,sockets=4,cores=1,threads=1 -uuid ead2372f-af65-47d2-9d1a-e83e286c159f -display none -no-user-config -nodefaults -chardev socket,id=charmonitor,fd=28,server,nowait -mon chardev=charmonitor,id=monitor,mode=control -rtc base=utc,driftfix=slew -global kvm-pit.lost_tick_policy=delay -no-hpet -no-shutdown -global PIIX4_PM.disable_s3=1 -global PIIX4_PM.disable_s4=1 -boot strict=on -device ich9-usb-ehci1,id=usb,bus=pci.0,addr=0x3.0x7 -device ich9-usb-uhci1,masterbus=usb.0,firstport=0,bus=pci.0,multifunction=on,addr=0x3 -device ich9-usb-uhci2,masterbus=usb.0,firstport=2,bus=pci.0,addr=0x3.0x1 -device ich9-usb-uhci3,masterbus=usb.0,firstport=4,bus=pci.0,addr=0x3.0x2 -device virtio-serial-pci,id=virtio-serial0,bus=pci.0,addr=0x4 -drive file=/var/lib/libvirt/images/tempesta-perf-test.qcow2,format=qcow2,if=none,id=drive-virtio-disk0 -device virtio-blk-pci,scsi=off,bus=pci.0,addr=0x5,drive=drive-virtio-disk0,id=virtio-disk0,bootindex=1 -fsdev local,security_model=passthrough,id=fsdev-fs0,path=/opt/tempesta/tempesta-vm -device virtio-9p-pci,id=fs0,fsdev=fsdev-fs0,mount_tag=tempesta,bus=pci.0,addr=0x7 -netdev tap,fds=31:32:33:34,id=hostnet0,vhost=on,vhostfds=35:36:37:38 -device virtio-net-pci,mq=on,vectors=10,netdev=hostnet0,id=net0,mac=52:54:00:07:88:51,bus=pci.0,addr=0x2 -chardev pty,id=charserial0 -device isa-serial,chardev=charserial0,id=serial0 -add-fd set=9,fd=40 -chardev file,id=charserial1,path=/dev/fdset/9,append=on -device isa-serial,chardev=charserial1,id=serial1 -chardev socket,id=charchannel0,fd=39,server,nowait -device virtserialport,bus=virtio-serial0.0,nr=1,chardev=charchannel0,id=channel0,name=org.qemu.guest_agent.0 -device usb-tablet,id=input0,bus=usb.0,port=1 -device virtio-balloon-pci,id=balloon0,bus=pci.0,addr=0x6 -sandbox on,obsolete=deny,elevateprivileges=deny,spawn=deny,resourcecontrol=deny -msg timestamp=on
+```
+
 
 ## VM-to-VM: 1 CPU SUT
 
@@ -394,7 +443,7 @@ listening on separate sockets inside a VM on the first server.
     +-----------------------+      +--------------+
     |    [Server 1]     NIC |      |  [Server 2]  |
     | +--------------+   +--* <=== * NIC          |
-    | |    [VM]      |   m  |      |              |
+    | |   [SUT VM]   |   m  |      |              |
     | |              |   a  |      |      wrk     |
     | |   Nginx -----*-- c  |      +--------------+
     | |     ^        |   v  |
@@ -450,26 +499,9 @@ Connecting to host 172.16.0.200, port 5000
 
 ![](hw2vm_tfw_nginx_perf.png)
 
-We used the same server to host the SUT VM, as in the previous test, and
-follwing server to generate workload with `wrk`:
+Now we use the sam SUT VM on the same 1st server, but we use the 2nd server
+instead of a VM to generate workload with `wrk`:
 
-* [Intel Xeon CPU E3-1240v5](https://ark.intel.com/content/www/us/en/ark/products/88176/intel-xeon-processor-e3-1240-v5-8m-cache-3-50-ghz.html) (4 cores, 8 hyperthreads)
-* 32GB RAM
-* Mellanox ConnectX-2 Ethernet 10Gbps network adapter
-* Ubuntu 16.04.6 LTS (Linux 4.4.0-97-generic)
-
-The same `sysctl` for the load generator and a SUT are used as in the previous
-VM-to-VM test.
-
-Between the tests run make sure that there are no TIME-WAIT sockets on the
-server side:
-```
-# ss -npt state time-wait|wc -l
-1001
-# sleep 10
-# ss -npt state time-wait|wc -l
-10
-```
 
 ## 1 CPU VM
 
