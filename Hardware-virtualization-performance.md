@@ -148,7 +148,7 @@ for `Intel 64` architecture:
 if bit 55 is set in `IA32_VMX_BASIC`; otherwise - bit 39 of `IA32_VMX_PINBASED_CTLS`)
 
 besides, kernel must be built with `CONFIG_X86_LOCAL_APIC` enabled and `kvm_intel`
-kernel module must be loaded with parameter `enable_apicv` = `Y` (default: `N`).
+kernel module must be loaded with parameter `enable_apicv=Y` (default: `N`).
 You can check whether KVM is loaded with APICv support with:
 ```
 # cat /sys/module/kvm_intel/parameters/enable_apicv
@@ -286,7 +286,7 @@ To efficiently process small packets workloads inside a VM you need to:
 * use SR-IOV network adapter and configure the direct network interface for the VM;
 * use coalescing on the network adapter (see `ethtool -C`)
 * use vAPIC CPU
-* enable IOMMU (`intel_iommu=on) kernel boot parameter
+* enable IOMMU (`intel_iommu=on`) kernel boot parameter
 * enable vAPIC for KVM kernel module
 * tune `sysctl` parameters
 
