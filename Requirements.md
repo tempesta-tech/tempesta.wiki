@@ -12,7 +12,19 @@
   [instructions](https://github.com/tempesta-tech/tempesta/wiki/Install-from-Sources#obtain-kernel-sources)
   to build the patched Linux kernel.
 
+**Security warning:** Tempesta TLS uses the CPU hardware random generator, provided by
+the RDRND instruction in x86-64, to speedup the most performance crucial cryptography
+calculations. Some Intel CPUs are
+[vulnerable](https://software.intel.com/security-software-guidance/insights/processors-affected-special-register-buffer-data-sampling)
+to for the Special Register Buffer Data Sampling (SRBDS): the RDRAND result can be
+exposed to a sibling CPU core. This means that you should not run Tempesta FW in a
+public cloud environment with switched off
+[SRBDS mitigation](https://wiki.ubuntu.com/SecurityTeam/KnowledgeBase/SRBDS).
+If you run Tempesta FW on a dedicated hardware server or CPU starting with
+Ice Lake microarchitecture, you don't need to care about the issue.
+
 Currently Debian 9.x and 10.x are the only officially supported GNU/Linux distribution.
+
 
 ## Virtualization
 
