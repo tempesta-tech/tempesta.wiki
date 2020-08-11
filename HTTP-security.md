@@ -33,8 +33,12 @@ location of the vhost will use the last effective set of the limits.
 location.
 
 If section `frang_limits` is not stated in the configuration file, the
-whole Frang subsystem is disabled. See examples below how the limits can be
-configured and overridden.
+whole Frang subsystem is disabled.
+
+The global Frang limits must be specified **before** all vhosts, which must
+inherit the global limits.
+
+See examples below how the limits can be configured and overridden.
 
 The Frang limits are calculated inside sliding windows, mostly window size
 equals to 1 second, but some limits has configurable window size.
