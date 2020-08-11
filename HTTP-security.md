@@ -230,7 +230,46 @@ vhost example.com {
 ...
 ```
 
-**Example 2.** Overriding Frang limits default values.
+**Example 2.** Global/connection-level vs per-vhost/message limits.
+```sh
+listen 192.168.100.4:443 proto=https;
+
+srv_group default {
+	server 127.0.0.1:8080 conns_n=4;
+}
+
+vhost default {
+	tls_certificate /root/tempesta/etc/tfw-root.crt;
+	tls_certificate_key /root/tempesta/etc/tfw-root.key;
+
+	resp_hdr_set Strict-Transport-Security "max-age=31536000; includeSubDomains";
+
+	frang_limits {
+		http_methods GET;
+		http_uri_len 512;
+		http_resp_code_block 400 403 404 3 10;
+	}
+
+	proxy_pass default;
+}
+
+cache 0;
+
+frang_limits {
+	client_header_timeout 20;
+	client_body_timeout 10;
+	http_header_chunk_cnt 10;
+	http_body_chunk_cnt 0;
+}
+
+block_action attack reply;
+
+http_chain {
+	-> default;
+}
+```
+
+**Example 3.** Overriding Frang limits default values.
 
 ```sh
 # Any limits can be overridden, update just one to keep the example short.
