@@ -2,11 +2,6 @@ On-the-fly reconfiguration, or live reconfiguration, or in-service configuration
 update, can be used to change TempestaFW configuration without stopping,
 unnecessary backend server reconnects, client disconnects, HTTP sessions losses.
 
-# Prerequisites
-
-Prior to starting using the on-the-fly configuration, make sure that you have the following environment:
-- TempestaFW version **0.5.0-pre8** or later.
-
 # On-the-fly Configuration possibilities
 
 Tempesta FW allows to update 
