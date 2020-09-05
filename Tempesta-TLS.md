@@ -388,8 +388,8 @@ If it shows no errors, then you did everything right.
 
 # Resources
 
-* [Tempesta TLS: design and performance (Netdev talk)](https://www.netdevconf.org/0x12/session.html?kernel-tls-handshakes-for-https-ddos-mitigation)
-* [Kernel TLS handshakes for HTTPS DDoS mitigation (Netdev talk)](https://www.netdevconf.org/0x12/session.html?kernel-tls-handshakes-for-https-ddos-mitigation)
+* [Performance study of kernel TLS handshakes (Netdev 0x14)](https://netdevconf.info/0x14/session.html?talk-performance-study-of-kernel-TLS-handshakes)
+* [Kernel TLS handshakes for HTTPS DDoS mitigation (Netdev 0x12)](https://www.netdevconf.org/0x12/session.html?kernel-tls-handshakes-for-https-ddos-mitigation)
 * [Tempest TLS performance, Wiki](https://github.com/tempesta-tech/tempesta/wiki/HTTPS-performance)
 * [Performance study of Tempesta TLS (Netdev talk)](https://netdevconf.info/0x14/session.html?talk-performance-study-of-kernel-TLS-handshakes)
 * [Security/Server Side TLS](https://wiki.mozilla.org/Security/Server_Side_TLS),
