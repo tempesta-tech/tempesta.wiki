@@ -260,8 +260,8 @@ Optional parameter, default is `/etc/tempesta/js_challenge.html`, see
 [Custom JS challenge template chapter](#custom-js-challenge-template).
 `<TIME>`: time in usecs.
 
-> NOTE: During start process "tempesta.sh' uses 'grep' to update
-<SCRIPT_TEMPLATE> file with values described in 'js_challenge' directive, so
+> NOTE: During start process `tempesta.sh` uses `grep` to update
+<SCRIPT_TEMPLATE> file with values described in `js_challenge` directive, so
 line breaks are not allowed inside directives `js_challenge` and `sticky`.
 
 Examples:
@@ -277,6 +277,19 @@ sticky {
     js_challenge delay_min=1000 delay_range=1000;
 }
 ```
+
+> Note that browswers automatically retry error responses such as 3xx or 5xx.
+It's recommended to use `resp_code=503` with the JavaScript challenge since
+a browser should display a 5xx response body by RFC 7231 6.6 (i.e. don't ignore
+the response body). The retry timeout is crucial for the JavaScript challenge,
+so any earlier retries from a browser side may lead to full client blocking.
+At the moment we do no send
+[Retry-After](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Retry-After)
+due to vague state of all the browser implementations.
+Also see [the Mozilla bug report](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Retry-After).
+Please file us a
+[bug report](https://github.com/tempesta-tech/tempesta/issues/new/choose)
+face any issues with the redirection timeouts.
 
 ## Custom JS challenge template
 
