@@ -21,6 +21,10 @@ Metdown and MDS safe.
 
 # Tips for Linux performance settings
 
+## Kernel configuration
+
+* `CONFIG\_PREEMPT\_NONE` to eliminate preemtion management overhead.
+
 ## CPU
 
 * Set `/sys/devices/system/cpu/cpuX/cpufreq/scaling_governor` for all CPUs to
