@@ -37,6 +37,14 @@ The best description of Tempesta FW design and architecture can be found in
 our talk on Netdev 2.1 referenced at the below.
 
 
+# Demo
+
+Tempesta FW has appeared in the Security Weekly show (issue PSW #669):
+[Fast And Secure Web](https://securityweekly.com/shows/fast-and-secure-web-alexander-krizhanovsky-psw-669/).
+In the show we has discussed the typical use cases for Tempesta FW as well
+as show the demo.
+
+
 # Publications
 
 1. [Kernel HTTP/TCP/IP stack for HTTP DDoS mitigation](https://www.netdevconf.org/2.1/session.html?krizhanovsky),
