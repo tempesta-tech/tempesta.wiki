@@ -42,7 +42,7 @@ our talk on Netdev 2.1 referenced at the below.
 Tempesta FW has appeared in the Security Weekly show (issue PSW #669):
 [Fast And Secure Web](https://securityweekly.com/shows/fast-and-secure-web-alexander-krizhanovsky-psw-669/).
 In the show we has discussed the typical use cases for Tempesta FW as well
-as show the demo.
+as showed the demo.
 
 
 # Publications
