@@ -15,6 +15,9 @@ URI and headers to find out the target virtual host. The work of HTTP tables is
 represented by a list of linked HTTP chains. Each chain contains pattern-matching
 rules that map certain header field values to virtual host.
 
+
+# The syntax for rule chains
+
 The full syntax is as follows:
 ```
 http_chain NAME {
@@ -85,31 +88,102 @@ is mandatory.
 Rule entry is a single instruction for HTTP table that says: take the `FIELD`
 of http request, compare it with `ARG`. If they match, then apply rule `ACTION`
 (with possible `VAL`) to that request.
+
+
+# The chains and rules
+
+## The rules processing
+
 For every HTTP request, HTTP table executes all rule instructions in all
 linked HTTP chains (beginning from the main chain) sequentially until it finds
-a match. If no match is found, then the request is dropped.
+a match.
+
 > Note: rules with `mark` conditions (in which `FIELD` == `mark`) are processed
 before any other rules in each configured HTTP chain. So, even if user placed
 such rules in the end of HTTP chain - they nevertheless will be processed at
 the beginning of that chain.
 
-Default match rule can be specified. Its syntax looks like this:
+# Default rules and chains
+
+If no match is found, then the current request is dropped.
+
+A default match rule can be specified. Its syntax looks like this:
 ```
 	-> ACTION;
 ```
-This rule works as last resort option, and if specified it applies designated
+This rule works as last resort option, and, if specified, it applies designated
 action to requests that didn't match any more specific rule. As all match
 rules are processed in sequential order, this rule must come last to serve
 the intended role.
+
 One main HTTP chain (without name) must be specified after all other chains in
-configuration file. If no main chain is specified, it is created implicitly.
+configuration file, e.g.
+```
+http_chain l7_rules {
+	hdr "Referer" == "http://badhost.com*" -> block;
+	-> debian;
+}
+
+http_chain {
+	mark == 1 -> l7_rules;
+	-> debian;
+}
+```
+The example of **wrong configuration**:
+```
+http_chain {
+	mark == 1 -> l7_rules;
+	-> debian;
+}
+
+http_chain l7_rules {
+	hdr "Referer" == "http://badhost.com*" -> block;
+	-> debian;
+}
+```
+
+If no main chain is specified, it is created implicitly.
 In this case one default match rule pointing to default virtual host will be
 created in implicit main chain if default virtual host is present in
 configuration and if such default rule (with default virtual host) have not
-been specified explicitly in any chain in configuration.
-User can explicitly create main HTTP chain with empty list of rules, which
+been specified explicitly in any chain in configuration. An example of a
+configuration with an implicit main chain:
+```
+listen 192.168.100.4:80;
+
+srv_group default {
+	server 127.0.0.1:9090;
+}
+
+vhost default {
+	proxy_pass default;
+}
+```
+In this example the implicitly created the main chain looks as
+```
+http_chain {
+	-> default;
+}
+```
+
+User can explicitly create the main HTTP chain with empty list of rules, which
 means the complete absence of rules - all incoming requests will be dropped
-in such configuration.
+in such configuration, i.e. in this configuration:
+```
+listen 192.168.100.4:80;
+
+srv_group default {
+	server 127.0.0.1:9090;
+}
+
+vhost default {
+	proxy_pass default;
+}
+
+http_chain {
+}
+```
+Tempesta FW will **drop** all the requests.
 
 Below are examples of HTTP table configuration:
 ```
