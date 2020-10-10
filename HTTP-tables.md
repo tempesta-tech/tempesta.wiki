@@ -105,7 +105,15 @@ the beginning of that chain.
 
 # Default rules and chains
 
-If no match is found, then the current request is dropped.
+If during a chain processing no matching rule is found for a request, then the
+request is dropped. For example, any request passing through the chain
+```
+http_chain strict_match {
+	hdr "referer" == "http://good.com" -> some_host;
+}
+```
+and having `Referer` header not equal to `good.com` or not having the header
+at all, will be **blocked**.
 
 A default match rule can be specified. Its syntax looks like this:
 ```
@@ -129,7 +137,7 @@ http_chain {
 	-> debian;
 }
 ```
-The example of **wrong configuration**:
+The example of a **wrong configuration**:
 ```
 http_chain {
 	mark == 1 -> l7_rules;
