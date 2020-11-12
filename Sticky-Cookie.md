@@ -12,29 +12,71 @@ good for load balancing stickiness, the own TempestaFW's cookies can provide ext
 DDoS mitigation possibilities.
 
 Session management options are configured per-vhost inside `sticky` block.
-Defining `sticky` block outside of any vhost will modify session management
-defaults for vhosts below the definition.
+```
+sticky {
+    cookie [name=<COOKIE_NAME>] [enforce] [max_misses=<LIMIT>] [timeout=<TMT>]
+           [options=<OPT>];
+    learn name=<NAME>;
+    secret <SECRET_PHRASE>;
+    js_challenge delay_min=<TIME> delay_range=<TIME> [resp_code=<CODE>]
+                 [delay_limit=<TIME>] [SCRIPT_TEMPLATE];
+    sticky_sessions [allow_failover];
+
+}
+```
+Sections below describe each directive in particular.
+
+A `sticky` block outside of any vhost modifies session management
+defaults for vhosts below and doesn't affect configuration of previously defined
+vhosts. Default values can be modified multiple times, but every time a new
+`sticky` section is added, results of the previous one are negated. Example:
 
 ```
+# Vhost description has no 'sticky' section, thus session management is disabled.
 vhost static_content.com {
-    # Session managemet is disabled.
 }
 
+# Vhost description has 'sticky' section, session management is configured as
+# defined there.
 vhost example.com {
     sticky {
-        # Session management for vhost example.com
+        cookie name=__tfw;
     }
 }
 
+# Modify session management defaults for all vhosts below. Directives not listed
+# in this section will follow default values from the documentation.
 sticky {
-    # Modify session management defaults.
+    cookie name=__tfw;
 }
 
-vhost other-example.com {
-    # Modified session management defaults will be used for vhost
-    # other-example.com
+# Vhost description without 'sticky' section follows modified defaults:
+# directive 'cookie name=__tfw' is inherited here.
+vhost inherit.com {
+}
+
+# Vhost description with explicit 'sticky' directive will use the modified
+# defaults unless other values are described in 'sticky' section: 'cookie'
+# directive will be inherited, while 'sticky_sessions' is redefined here.
+vhost inherit-n-update.com {
+    sticky {
+        sticky_sessions;
+    }
+}
+
+# Modify session management defaults once again. All the previous
+# modifications are removed.
+sticky {
+    ...
 }
 ```
+
+Only exception is the `cookie` and `js_challenge` directives, which can be
+inherited either both or none. Since `js_challenge` is highly depended on
+`cookie` configuration, it can be inherited only with `cookie` directive,
+if the `cookie` directive is explicitly set, the `js_challenge` directive is
+not derived.
+
 
 # Sticky cookie
 
@@ -228,7 +270,7 @@ is used to get and build DOM. Such request always contain `text/html`
 token in `Accept` header and browser evaluates JS code even on direct
 links to images. Thus only the very first request is subject for
 JS challenge. But if HTTP client sends non-challengable request until the session is
-confirmed, it receives `503` response with `Retry-After:` hint or gets 
+confirmed, it receives `503` response with `Retry-After:` hint or gets
 blocked by connection close.
 
 ## Configuration
@@ -305,7 +347,7 @@ of `js_challenge` directive must be passed to JS challenge code template.
 
 By default **Sticky cookie** only provide challenge to mitigate DDoS attacks
 and doesn't imply session persistence. To pin the session to the backend server
-additional directive `sticky_session` should be used.
+additional directive `sticky_sessions` should be used.
 
 When client passes sticky cookie challenge, his session is confirmed but not
 assigned to any backend server. First request in the session is scheduled to
