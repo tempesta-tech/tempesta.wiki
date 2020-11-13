@@ -5,9 +5,9 @@
 
 NGINX supports
 [three methods](https://docs.nginx.com/nginx/admin-guide/load-balancer/http-load-balancer/#enabling-session-persistence)
-of configuring session persistence: **Sticky Cookies**,
+to configure session persistence: **Sticky Cookies**,
 **Sticky routes**, and **sticky learn** method. Tempesta doesn't support sticky
-routes, but it supports two other methods.
+routes, but it supports the rest two methods.
 
 While session persistence in NGINX is configured inside of `upstream` block,
 which defines a server group for load balancing, in Tempesta
@@ -44,24 +44,23 @@ vhost example.com {
 }
 ```
 
-In Tempesta **sticky cookie** contains cryptographily strong hash string,
+In Tempesta **sticky cookie** contains cryptographically strong hash string,
 depends on client properties, and is unique for every HTTP session. The primary
-sicky cookie aim is to provide cookie challenge, which is still can be used to
-filter simplest botnet traffic. String from `options` parameter is passed inside
+aim of sticky cookie is to provide cookie challenge, which is still can be used to
+mitigate simple DDoS attack. The `options` string parameter is passed into
 'set-cookie' header to provide additional lifetime and security hints for a
-clients browser.
+client browser.
 
 The directive `sticky_sessions` allows Tempesta to use the cookie value to pin
-HTTP sessions to specific servers. Option `allow_failover` for the directive
-allows to permanently re-pin the session to another server in group if original
-one goes offline.
+HTTP sessions to a specific server. The option `allow_failover` for the directive
+allows to permanently re-pin the session to another server from the same server
+group if the original one goes offline.
 
 `sess_lifetime` directive controls how long the session is stored in Tempesta's
-session cache. Longer live of sessions allows to maintain session persistence
-across several TCP connection live times.
+session cache.
 
 Since Tempesta's sticky cookie contains strong hashing, client can't generate
-a valid cookie on it's own, and force Tempesta to follow his choice of backend
+a valid cookie on it's own and force Tempesta to follow their choice of a backend
 server.
 
 **Sticky learn** method can be migrated in the same way:
@@ -96,8 +95,8 @@ vhost example.com {
 }
 ```
 
-Unlike in sticky cookie, with **sticky learn** Tempesta "learns" from
-'set-cookie' response header which backend server created a session identifier
+Unlike the sticky cookie, with **sticky learn** Tempesta "learns" from
+'set-cookie' response header which backend server creates a session identifier
 for a client and then uses this information to route future requests in this
 HTTP session to the origin backend server.
 
@@ -114,12 +113,13 @@ Using NGINX it is [possible to limit](https://docs.nginx.com/nginx/admin-guide/s
 be processed during a second or minute)
 * The download speed for a connection
 
-With NGINX it's required to create a separate key-value shared cache.
+NGINX requires to create a separate key-value shared cache.
 The key can contain text, variables, and their combination. Every request is
-mathed through the shared cache, which describes long-living entities such as
+matched through the shared cache, which describes long-living entities such as
 connections or sessions, and blocked if the limit is reached.
 
-Security events are logged to a file, and external programs parse it to block
+Security events are logged to a file, and external programs (e.g.
+[Fail2ban](https://www.fail2ban.org/wiki/index.php/Main_Page)) parse it to block
 malicious clients.
 
 E.g. connection and request rate limits can be configured in NGINX within
@@ -137,23 +137,23 @@ http {
 }
 ```
 
-Tempesta has [wider set of limits](https://github.com/tempesta-tech/tempesta/wiki/HTTP-security),
+Tempesta provides [wider set of limits](https://github.com/tempesta-tech/tempesta/wiki/HTTP-security),
 it supports both connection and request rate limits, but lacks download speed
-limit. The limits in Tempesta are split into two groups: connection-level and
-message-level limits. Connection-level limits are checked target virtual server
-is defined. On that level HTTP parser was not invoked yet and target virtual
-server is not yet known. Connection and request rate limits are examples of
+limit. The limits in Tempesta are split into two groups: *connection-level* and
+*message-level* limits. Connection-level limits are checked target virtual server
+is defined. The connection level limits work before the HTTP parser, when a target virtual
+server is unknown yet. Connection and request rate limits are examples of
 such limits. All connections with the same client IP address use the same
 context for the limits.
 
-Another group, message-level limits, validated once target virtual servers
-and locations are already known.
+Another group, message-level limits, are validated when the HTTP parser defines the
+target virtual servers and locations.
 
-Connection-level limits can be defined only at top-level context, while
-message-level limits are defined either in virtual server or in location context.
+Connection-level limits can be defined only at a top-level context, while
+message-level limits can be defined either in a virtual server or in a location context.
 The limits are defined under `frang_limits` [section](https://github.com/tempesta-tech/tempesta/wiki/HTTP-security).
 
-Unlike NGINX, Tempesta maintains inmemory database of blocked IP addresses, and
+Unlike NGINX, Tempesta maintains in-memory database of blocked IP addresses, and
 the blocked addresses are forwarded to iptables to block the malicious clients
 as soon as possible. This is described by `ip_block` directive.
 
@@ -169,9 +169,9 @@ frang_limits {
 
 ## Migrating from testcookie module
 
-An [external testcookie-nginx-module module by kyprizel](https://kyprizel.github.io/testcookie-nginx-module/)
+An [external testcookie-nginx-module module](https://kyprizel.github.io/testcookie-nginx-module/)
 provides cookie and JavaScript challenge to mitigate various DDoS attacks.
-With it challenge cookies can be set using different methods:
+With this challenge cookies can be set using different methods:
 * "Set-Cookie" + 302/307 HTTP Location redirect,
 * "Set-Cookie" + HTML meta refresh redirect,
 * Custom template, JavaScript can be used here.

@@ -24,7 +24,7 @@ sticky {
 
 }
 ```
-Sections below describe each directive in particular.
+The sections at the below describe each directive in details.
 
 A `sticky` block outside of any vhost modifies session management
 defaults for vhosts below and doesn't affect configuration of previously defined
@@ -71,11 +71,11 @@ sticky {
 }
 ```
 
-Only exception is the `cookie` and `js_challenge` directives, which can be
-inherited either both or none. Since `js_challenge` is highly depended on
-`cookie` configuration, it can be inherited only with `cookie` directive,
-if the `cookie` directive is explicitly set, the `js_challenge` directive is
-not derived.
+The only exception is the `cookie` and `js_challenge` directives, which can be
+inherited together only. Since `js_challenge` is highly depended on
+`cookie` configuration, it can be inherited only with `cookie` directive.
+If the `cookie` directive is explicitly set in a vhost, then the `js_challenge`
+directive is not derived.
 
 
 # Sticky cookie
