@@ -77,6 +77,10 @@ inherited together only. Since `js_challenge` is highly depended on
 If the `cookie` directive is explicitly set in a vhost, then the `js_challenge`
 directive is not derived.
 
+Detailed description of every directive is below, but there is also an article
+on [migration from NGINX](https://github.com/tempesta-tech/tempesta/wiki/Migration-Nginx#Enabling-session-persistence)
+in our wiki.
+
 
 # Sticky cookie
 
@@ -333,6 +337,9 @@ Please file us a
 [bug report](https://github.com/tempesta-tech/tempesta/issues/new/choose)
 face any issues with the redirection timeouts.
 
+Learn how to configure JavaScrip challenge when
+[migrating from NGINX and testcookie-nginx-module.](https://github.com/tempesta-tech/tempesta/wiki/Migration-Nginx#Migrating-from-testcookie-module)
+
 ## Custom JS challenge template
 
 It's recommended to modify default JS challenge response template file
@@ -363,6 +370,9 @@ no re-pinning will happen.
 `sticky_sessions [allow_failover];` If the directive is set, the session is pinned
 to backend server. `allow_failover` option allows to re-pin session to other
 server, if original goes down.
+
+Learn how to configure session persistence when
+[migrating from NGINX.](https://github.com/tempesta-tech/tempesta/wiki/Migration-Nginx#Enabling-session-persistence)
 
 
 # Learned sessions

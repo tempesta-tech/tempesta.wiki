@@ -7,6 +7,9 @@ The main portion of it's logic is at HTTP layer, so it's recommended that
 *ip_block* option (enabled by default) is used to block malicious users
 at IP layer.
 
+Learn how to configure limits when
+[migrating from NGINX.](https://github.com/tempesta-tech/tempesta/wiki/Migration-Nginx#Limiting-access-to-proxied-http-resources)
+
 
 Frang limits are split into two parts: connection level limits and message level
 limits. Connection level limits are applied at very early processing stages,

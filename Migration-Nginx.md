@@ -140,9 +140,8 @@ http {
 Tempesta provides [wider set of limits](https://github.com/tempesta-tech/tempesta/wiki/HTTP-security),
 it supports both connection and request rate limits, but lacks download speed
 limit. The limits in Tempesta are split into two groups: *connection-level* and
-*message-level* limits. Connection-level limits are checked target virtual server
-is defined. The connection level limits work before the HTTP parser, when a target virtual
-server is unknown yet. Connection and request rate limits are examples of
+*message-level* limits. Connection-level limits are checked before target
+virtual server is identified. Connection and request rate limits are examples of
 such limits. All connections with the same client IP address use the same
 context for the limits.
 
@@ -151,7 +150,8 @@ target virtual servers and locations.
 
 Connection-level limits can be defined only at a top-level context, while
 message-level limits can be defined either in a virtual server or in a location context.
-The limits are defined under `frang_limits` [section](https://github.com/tempesta-tech/tempesta/wiki/HTTP-security).
+The limits are defined under `frang_limits`
+[section](https://github.com/tempesta-tech/tempesta/wiki/HTTP-security).
 
 Unlike NGINX, Tempesta maintains in-memory database of blocked IP addresses, and
 the blocked addresses are forwarded to iptables to block the malicious clients
@@ -165,6 +165,9 @@ frang_limits {
     ip_block;
 }
 ```
+
+Other examples on Frang limits can be found on
+[corresponding wiki page.](https://github.com/tempesta-tech/tempesta/wiki/HTTP-security#Configuration-examples)
 
 
 ## Migrating from testcookie module
@@ -184,6 +187,15 @@ configure custom HTML and JavaScript templates.
 [Sticky cookie](https://github.com/tempesta-tech/tempesta/wiki/Sticky-Cookie)
 can be used as a basic sticky challenge. `js_challenge` directive will harden
 the challenge, so only clients, that support JavaScript, can pass it.
+
+JavaScript challenge in testcookie-nginx-module is used to set a cookie using
+indirect methods, and cookies are sent as cipher text, client
+has to decrypt them before use. A slow AES implementation in JavaScript is used
+to slow down clients and to avoid flood on connection establishing.
+In Tempesta JavaScript challenge is more strict,
+client has to repeat request at exact time frame or the challenge will be failed.
+There is no computations on client side that can be optimised or reduced,
+client simply can't bypass wait period, otherwise it will be blocked.
 
 
 Typical testcookie-nginx-module module configuration:
@@ -220,3 +232,12 @@ sticky {
 
 server 127.0.0.1:80;
 ```
+
+The testcookie-nginx-module can be disabled for selected clients, e.g. Google
+search engine `testcookie_whitelist`, but only IPv4 CIDR addresses can be defined.
+Configuration in Tempesta is different. Instead of defining list of client
+addresses, that can bypass any checks, Tempesta relies on
+[traffic marks](https://github.com/tempesta-tech/tempesta/wiki/Handling-clients#Whitelist-marks)
+added by netfilter/iptables or by `http_table` rules. This allows to make a
+decision, whether a client can bypass challenges, based not only on any possible
+client address description, but also on specific HTTP headers values.
