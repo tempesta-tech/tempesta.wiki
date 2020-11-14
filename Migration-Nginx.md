@@ -171,6 +171,9 @@ frang_limits {
 
 An [external testcookie-nginx-module module](https://kyprizel.github.io/testcookie-nginx-module/)
 provides cookie and JavaScript challenge to mitigate various DDoS attacks.
+
+The module is not included into the Nginx code base.
+
 With this challenge cookies can be set using different methods:
 * "Set-Cookie" + 302/307 HTTP Location redirect,
 * "Set-Cookie" + HTML meta refresh redirect,
