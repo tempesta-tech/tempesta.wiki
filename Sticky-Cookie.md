@@ -77,7 +77,7 @@ inherited together only. Since `js_challenge` is highly depended on
 If the `cookie` directive is explicitly set in a vhost, then the `js_challenge`
 directive is not derived.
 
-Detailed description of every directive is below, but there is also an article
+Detailed description of every directive is at the below, but there is also an article
 on [migration from NGINX](https://github.com/tempesta-tech/tempesta/wiki/Migration-Nginx#Enabling-session-persistence)
 in our wiki.
 

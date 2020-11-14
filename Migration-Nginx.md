@@ -140,7 +140,7 @@ http {
 Tempesta provides [wider set of limits](https://github.com/tempesta-tech/tempesta/wiki/HTTP-security),
 it supports both connection and request rate limits, but lacks download speed
 limit. The limits in Tempesta are split into two groups: *connection-level* and
-*message-level* limits. Connection-level limits are checked before target
+*message-level* limits. Connection-level limits are checked before a target
 virtual server is identified. Connection and request rate limits are examples of
 such limits. All connections with the same client IP address use the same
 context for the limits.
@@ -189,13 +189,15 @@ can be used as a basic sticky challenge. `js_challenge` directive will harden
 the challenge, so only clients, that support JavaScript, can pass it.
 
 JavaScript challenge in testcookie-nginx-module is used to set a cookie using
-indirect methods, and cookies are sent as cipher text, client
-has to decrypt them before use. A slow AES implementation in JavaScript is used
+indirect methods, and cookies are sent as cipher text, so a client
+has to decrypt them. A slow AES implementation in JavaScript is used
 to slow down clients and to avoid flood on connection establishing.
+However, an attacker still can use an ad-hoc the cookie solving code, which
+efficiently solves the cookie challenge.
 In Tempesta JavaScript challenge is more strict,
-client has to repeat request at exact time frame or the challenge will be failed.
+client has to repeat a request within an exact time frame or the challenge will be failed.
 There is no computations on client side that can be optimised or reduced,
-client simply can't bypass wait period, otherwise it will be blocked.
+client simply can't bypass the wait period, otherwise it will be blocked.
 
 
 Typical testcookie-nginx-module module configuration:
@@ -235,9 +237,8 @@ server 127.0.0.1:80;
 
 The testcookie-nginx-module can be disabled for selected clients, e.g. Google
 search engine `testcookie_whitelist`, but only IPv4 CIDR addresses can be defined.
-Configuration in Tempesta is different. Instead of defining list of client
+Configuration in Tempesta is different. Instead of defining the list of client
 addresses, that can bypass any checks, Tempesta relies on
 [traffic marks](https://github.com/tempesta-tech/tempesta/wiki/Handling-clients#Whitelist-marks)
-added by netfilter/iptables or by `http_table` rules. This allows to make a
-decision, whether a client can bypass challenges, based not only on any possible
-client address description, but also on specific HTTP headers values.
+added by netfilter/iptables or by `http_table` rules. This provides much greater
+flexibility on clients whitelisting.
