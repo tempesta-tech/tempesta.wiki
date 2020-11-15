@@ -23,7 +23,7 @@ Metdown and MDS safe.
 
 ## Kernel configuration
 
-* `CONFIG\_PREEMPT\_NONE` to eliminate preemtion management overhead.
+* `CONFIG_PREEMPT_NONE` to eliminate preemtion management overhead.
 
 ## CPU
 

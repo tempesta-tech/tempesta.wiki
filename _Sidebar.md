@@ -20,7 +20,7 @@
     * [Health monitor](https://github.com/tempesta-tech/tempesta/wiki/Health-monitor)
     * [TLS](https://github.com/tempesta-tech/tempesta/wiki/Tempesta-TLS)
 * [Run & Stop](https://github.com/tempesta-tech/tempesta/wiki/Run-&-Stop)
-* [Migration from other servers]
+* Migration from other servers
     * [Migration from Nginx](https://github.com/tempesta-tech/tempesta/wiki/Migration-Nginx)
 * [Application Performance Monitoring](https://github.com/tempesta-tech/tempesta/wiki/Application-Performance-Monitoring)
     * [Performance statistics](https://github.com/tempesta-tech/tempesta/wiki/Performance-statistics)
