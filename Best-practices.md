@@ -11,9 +11,9 @@ active-standby scenario using keepalived.
 
 Tempesta FW
 [significantly outperforms](https://github.com/tempesta-tech/tempesta/wiki/Performance)
-any existing software HTTP accelearator while 2 VMs installation provides the
+any existing software HTTP accelerator while 2 VMs installation provides the
 whole service availability and maintainability. It has sense to assign all CPU
-cores to both the VMs in active-standby secenarion and only half of CPU cores
+cores to both the VMs in active-standby scenario and only half of CPU cores
 to each VM in active-active scenario. Even running in virtualized environment
 Tempesta FW processes traffic much faster than traditional servers on bare metal.
 

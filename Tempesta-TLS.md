@@ -138,6 +138,7 @@ vhost to match unknown server names to `default` vhost:
 tls_match_any_server_name;
 ```
 
+
 ## Example configurations
 
 **Example 1.** Multiple vhosts are defined in the configuration, each has its
@@ -354,6 +355,74 @@ To do so, just append intermediate certificates to file with server certificate.
 ```sh
 cat server.crt intermediate1_cart.crt intermediate1_cart.crt > server_chained.crt
 ```
+
+
+## TLS Session Resumption
+
+TempestaFW can resume previously established TLS sessions without storing
+session state as described in [RFC 5077](https://tools.ietf.org/html/rfc5077).
+This allows to save heavy computations on TLS handshake stage and reduce single
+packet round-trip between server and client. *TLS Session ticket* extension
+support is required from a client. Majority of the browsers and TLS libraries
+support it.
+
+After a new TLS session is established, an encrypted ticket is sent to the client.
+The client can't decrypt or examine ticket content.
+The ticket can be sent by client in a new TLS handshake, if it can be successfully
+decrypted and not expired, server can reuse session state saved in the ticket.
+In this scenario, called abbreviated handshake, both client and server will
+reuse master key generated on the previous handshake and *resume* previous
+session.
+
+Abbreviated handshakes are
+[less expensive for server](https://netdevconf.info/0x14/session.html?talk-performance-study-of-kernel-TLS-handshakes)
+and enabled by default on majority of the clients, so the feature is enabled by
+default in TempestaFW too. But the configuration can be changed for each
+virtual host.
+
+To reduce number of tickets, encrypted by the same key, TempestaFW uses
+individual keys for each virtual host and constantly rotates the ticket keys.
+Key rotation can be synchronised between multiple TempestaFW server, allowing
+to resume session created on another TempestaFW node. No shared cache is required,
+all the necessary information is stored inside TLS session ticket.
+
+TLS tickets can be configured in vhost context with the following syntax:
+```sh
+tls_tickets secret="SECRET" lifetime=SECS;
+```
+where `secret` - secret string, used to synchronize key rotation between multiple
+servers. If not defined, a random value will be used on each node. `lifetime` -
+describes both key rotation time and maximum ticket lifetime, default -
+`3600` (1 hour). When a ticket is received by TempestaFW, it's creation time
+is evaluated and, if it's already expired, fallback to full handshake is performed.
+
+
+TLS tickets can be switched off using directive:
+```
+tls_tickets off;
+```
+
+Example:
+```
+vhost example.com {
+    tls_tickets secret="f00)9eR59*_/22" lifetime=7200;
+}
+```
+
+
+## Avoiding Virtual Host Confusion
+
+The [Virtual Host Confusion article](http://bh.ht.vc/vhost_confusion.pdf)
+from The Black Hat conference shows that use of shared TLS session caches
+and session tickets across different virtual hosts and connection reuse may
+weaken server authentication. Such network-based redirection attacks can lead to
+cookies and sign-on tokens theft, sessions hijacking, or certificate validation
+bypass.
+
+In TempestaFW each session ticket is encrypted with a key, unique for each
+virtual host, contains authentication tag and requested SNI information. Thus
+ticket issued for one virtual host can't be used to resume session with another
+virtual host.
 
 
 # Zero-downtime certificate update with Certbot

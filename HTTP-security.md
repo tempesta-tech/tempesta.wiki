@@ -79,7 +79,7 @@ Defaults: `0` (disabled).
 
 `connection_burst [NUM]`  
 Maximum burst of new connection openings rate on short periods of time (125 ms).
-The option can be used independedly from `connection_rate` limit. `0` to disable
+The option can be used independently from `connection_rate` limit. `0` to disable
 the limit.  
 Defaults: `0` (disabled).
 
@@ -116,6 +116,31 @@ Defaults: `0` (disabled).
 `http_body_chunk_cnt [NUM]`  
 HTTP messages can be sent by parts. The option controls maximum number of parts
 (chunks) in the request body part.`0` to disable the limit.  
+Defaults: `0` (disabled).
+
+***
+
+`tls_connection_rate [NUM]`  
+Maximum number of new TLS sessions established witha single client per second. 
+Establishing a new TLS connection (handshake
+processing) requires much more computations on server side than on resuming a
+previous one. Malicious clients can DDoS server constantly establishing
+thousands new TLS connection. With the option Tempesta blocks new connections
+with a client, if it establishes new TLS connections too often.  
+Defaults: `0` (disabled).
+
+***
+
+`tls_connection_burst [NUM]`  
+Maximum burst of new TLS sessions rate on short periods of time (125 ms). 
+The option can be used independently from `tls_connection_rate` limit. `0` to 
+disable the limit.  
+Defaults: `0` (disabled).
+
+***
+
+`tls_uncomplete_rate [NUM]`  
+Block client if it fails more than `NUM` TLS handshakes per second.  
 Defaults: `0` (disabled).
 
 
