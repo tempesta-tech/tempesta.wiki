@@ -424,6 +424,9 @@ virtual host, contains authentication tag and requested SNI information. Thus
 ticket issued for one virtual host can't be used to resume session with another
 virtual host.
 
+More information, tips and common mistakes explanation can be found on
+[Virtual host confusion wiki page](https://github.com/tempesta-tech/tempesta/wiki/Vhost-Confusion).
+
 
 # Zero-downtime certificate update with Certbot
 

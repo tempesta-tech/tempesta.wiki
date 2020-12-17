@@ -19,6 +19,8 @@
     * [Header Via:](https://github.com/tempesta-tech/tempesta/wiki/Header-Via:)
     * [Health monitor](https://github.com/tempesta-tech/tempesta/wiki/Health-monitor)
     * [TLS](https://github.com/tempesta-tech/tempesta/wiki/Tempesta-TLS)
+* Best practices and Common mistakes
+    * [Virtual host confusion](https://github.com/tempesta-tech/tempesta/wiki/Vhost-Confusion)
 * [Run & Stop](https://github.com/tempesta-tech/tempesta/wiki/Run-&-Stop)
 * Migration from other servers
     * [Migration from Nginx](https://github.com/tempesta-tech/tempesta/wiki/Migration-Nginx)
