@@ -139,7 +139,7 @@ Defaults: `0` (disabled).
 
 ***
 
-`tls_uncomplete_rate [NUM]`  
+`tls_incomplete_connection_rate [NUM]`  
 Block client if it fails more than `NUM` TLS handshakes per second.  
 Defaults: `0` (disabled).
 
