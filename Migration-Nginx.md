@@ -242,3 +242,11 @@ addresses, that can bypass any checks, Tempesta relies on
 [traffic marks](https://github.com/tempesta-tech/tempesta/wiki/Handling-clients#Whitelist-marks)
 added by netfilter/iptables or by `http_table` rules. This provides much greater
 flexibility on clients whitelisting.
+
+
+# Common security misconfigurations
+
+As all flexible servers, Nginx can be configured incorrectly or insecurely.
+A [separate article](https://github.com/tempesta-tech/tempesta/wiki/Vhost-Confusion-Nginx)
+contains tricky configuration issues and how the same issues are resolved in
+TempestaFW.
