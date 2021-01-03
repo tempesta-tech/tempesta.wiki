@@ -37,14 +37,29 @@ optimization is task https://github.com/tempesta-tech/tempesta/issues/1335).
 
 ## Supported elliptic curves
 
-At the moment we support only 2 NIST curves (short Weierstrass):
+At the moment we support only 1 NIST curve (short Weierstrass): secp256r1 (prime256v1).
 
-* secp256r1 (prime256v1)
-* secp384r1
+Support of `Curve25519` (Montgomery) is the subject for the task
+https://github.com/tempesta-tech/tempesta/issues/1335 .
 
-`secp256r1` is the most performance optimized and recommended for usage.
-Support of `Curve25519` (Montgomery) and `Curve448` (Edwards) is the subject
-for the task https://github.com/tempesta-tech/tempesta/issues/1335 .
+
+# Performance & security
+
+By default Tempesta TLS uses point randomization to prevent side channel attacks
+(read [our Netdev 0x14 paper](https://netdevconf.info/0x14/session.html?talk-performance-study-of-kernel-TLS-handshakes) for details). This configuration provide the best performance
+and good security **if you trust your CPU vendor** since we use
+[RDRAND](https://en.wikipedia.org/wiki/RDRAND) instruction for random numbers
+generation.
+
+If you do not trust your CPU vendor, then please use `TLS_CONST_TIME` configuration
+option to make Tempesta TLS to use algorithms with constant time instead of
+relying on point randomization. To do so, you need to recompile Tempesta with:
+```
+$ TLS_CONST_TIME=1 make
+```
+Also reference
+[how to build Tempesta FW](https://github.com/tempesta-tech/tempesta/wiki/Install-from-Sources)
+from source code.
 
 
 # Configure TLS/SSL
