@@ -247,6 +247,6 @@ flexibility on clients whitelisting.
 # Common security misconfigurations
 
 As all flexible servers, Nginx can be configured incorrectly or insecurely.
-A [separate article](https://github.com/tempesta-tech/tempesta/wiki/Vhost-Confusion-Nginx)
+A [separate article](https://github.com/tempesta-tech/tempesta/wiki/Vhost-Confusion)
 contains tricky configuration issues and how the same issues are resolved in
 TempestaFW.
