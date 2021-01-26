@@ -175,7 +175,16 @@ Defaults: `0` (disabled).
 ***
 
 `http_host_required [true|false]`  
-Require presence of `Host` header in a request.  
+A request has an explicit authority declaration. The authority musn't be an IP 
+address. `Host:` header is a mandatory for HTTP/1.1 requests, but if the URI
+has a full form with authority provided, t must has the same value as `Host:`
+header. In HTTP/2 requests at least one of headers `:authority` or `host:`
+must be provided, the headers must have the same meaning, if both are provided
+simultaneously.  
+Port, requested in authority, must be equal to the TCP port, where request was 
+received. SNI in TLS connection must be equal to the requested authority.  
+The only exception are protocols below HTTP/1.1, since an authority is not 
+defined for them, they musn't provide authority headers.  
 Defaults: `true`.
 
 ***
