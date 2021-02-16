@@ -49,182 +49,182 @@ equals to 1 second, but some limits has configurable window size.
 
 ### Connection level limits
 
-`ip_block [off|on]`
+`ip_block [off|on]`  
 If disabled client connection(-s) are closed of security events. If enabled
-client connections are closed and client will be blocked by it's IP address.
+client connections are closed and client will be blocked by it's IP address.  
 Defaults: `off` - disabled.
 
 ***
 
-`request_rate [NUM]`
+`request_rate [NUM]`  
 Maximum number of requests per second from a single client across all it's
-connections. `0` to disable the limit.
+connections. `0` to disable the limit.  
 Defaults: `0` (disabled).
 
 ***
 
-`request_burst [NUM]`
+`request_burst [NUM]`  
 Maximum burst of request rate on short periods of time (125 ms). The option
-can be used independedly from `request_rate` limit. `0` to disable the limit.
+can be used independedly from `request_rate` limit. `0` to disable the limit.  
 Defaults: `0` (disabled).
 
 ***
 
-`connection_rate [NUM]`
+`connection_rate [NUM]`  
 Maximum number of new connection openings per second from a single client.
-`0` to disable the limit.
+`0` to disable the limit.  
 Defaults: `0` (disabled).
 
 ***
 
-`connection_burst [NUM]`
+`connection_burst [NUM]`  
 Maximum burst of new connection openings rate on short periods of time (125 ms).
 The option can be used independently from `connection_rate` limit. `0` to disable
-the limit.
+the limit.  
 Defaults: `0` (disabled).
 
 ***
 
-`concurrent_connections [NUM]`
+`concurrent_connections [NUM]`  
 Maximum number of new concurrent connections from a single client.
-`0` to disable the limit.
+`0` to disable the limit.  
 Defaults: `0` (disabled).
 
 ***
 
-`client_header_timeout [TIME]`
+`client_header_timeout [TIME]`  
 Maximum time in seconds to receive the whole HTTP headers set of incoming
-request.`0` to disable the limit.
+request.`0` to disable the limit.  
 Defaults: `0` (disabled).
 
 ***
 
-`client_body_timeout [TIME]`
+`client_body_timeout [TIME]`  
 Maximum time in seconds to receive the whole HTTP body of incoming
-request.`0` to disable the limit.
+request.`0` to disable the limit.  
 Defaults: `0` (disabled).
 
 ***
 
-`http_header_chunk_cnt [NUM]`
+`http_header_chunk_cnt [NUM]`  
 HTTP messages can be sent by parts. The option controls maximum number of parts
-(chunks) in the request header part.`0` to disable the limit.
+(chunks) in the request header part.`0` to disable the limit.  
 Defaults: `0` (disabled).
 
 ***
 
-`http_body_chunk_cnt [NUM]`
+`http_body_chunk_cnt [NUM]`  
 HTTP messages can be sent by parts. The option controls maximum number of parts
-(chunks) in the request body part.`0` to disable the limit.
+(chunks) in the request body part.`0` to disable the limit.  
 Defaults: `0` (disabled).
 
 ***
 
-`tls_connection_rate [NUM]`
+`tls_connection_rate [NUM]`  
 Maximum number of new TLS sessions established witha single client per second.
 Establishing a new TLS connection (handshake
 processing) requires much more computations on server side than on resuming a
 previous one. Malicious clients can DDoS server constantly establishing
 thousands new TLS connection. With the option Tempesta blocks new connections
-with a client, if it establishes new TLS connections too often.
+with a client, if it establishes new TLS connections too often.  
 Defaults: `0` (disabled).
 
 ***
 
-`tls_connection_burst [NUM]`
+`tls_connection_burst [NUM]`  
+disable the limit.  
 Maximum burst of new TLS sessions rate on short periods of time (125 ms).
 The option can be used independently from `tls_connection_rate` limit. `0` to
-disable the limit.
 Defaults: `0` (disabled).
 
 ***
 
-`tls_incomplete_connection_rate [NUM]`
-Block client if it fails more than `NUM` TLS handshakes per second.
+`tls_incomplete_connection_rate [NUM]`  
+Block client if it fails more than `NUM` TLS handshakes per second.  
 Defaults: `0` (disabled).
 
 
 ### Message level limits
 
-`http_uri_len [NUM]`
-Maximum length of URI part in a request.`0` to disable the limit.
+`http_uri_len [NUM]`  
+Maximum length of URI part in a request.`0` to disable the limit.  
 Defaults: `0` (disabled).
 
 ***
 
-`http_field_len [NUM]`
+`http_field_len [NUM]`  
 Maximum length of a single HTTP header field in an incoming request. This limit
 is helpful to prevent
 [HTTP Response Splitting](http://projects.webappsec.org/w/page/13246931/HTTP-Response-Splitting)
 and other attacks using arbitrary injections in HTTP headers.
-`0` to disable the limit.
+`0` to disable the limit.  
 Defaults: `0` (disabled).
 
 ***
 
-`http_body_len [NUM]`
-Maximum length of HTTP message body of incoming request. `0` to disable the limit.
+`http_body_len [NUM]`  
+Maximum length of HTTP message body of incoming request. `0` to disable the limit.  
 Defaults: `1073741824` (1 Gb).
 
 ***
 
-`http_header_cnt [NUM]`
-Maximum number of HTTP headers in a HTTP message. `0` to disable the limit.
+`http_header_cnt [NUM]`  
+Maximum number of HTTP headers in a HTTP message. `0` to disable the limit.  
 Defaults: `0` (disabled).
 
 ***
 
-`http_host_required [true|false]`
+`http_host_required [true|false]`  
 A request has an explicit authority declaration. The authority must not be an IP
 address. `Host:` header is a mandatory for HTTP/1.1 requests, but if the URI
 has a full form with authority provided, it must have the same value as `Host:`
 header. In HTTP/2 requests at least one of headers `:authority` or `host:`
 must be provided, the headers must have the same values, if both are provided
-simultaneously.
+simultaneously.  
 Port, requested in authority, must be equal to the TCP port, where request was
 received. SNI in TLS connection must be equal to the requested authority.
 The only exception is the protocols below HTTP/1.1, since an authority is not
-defined for them, they must not provide authority headers.
+defined for them, they must not provide authority headers.  
 Defaults: `true`.
 
 ***
 
-`http_ct_required [true|false]`
-Require presence of `Content-Type` header in a request.
+`http_ct_required [true|false]`  
+Require presence of `Content-Type` header in a request.  
 Defaults: `false`.
 
 ***
 
-`http_trailer_split_allowed [true|false]`
+`http_trailer_split_allowed [true|false]`  
 Allow the same header appear in both request header part and chunked trailer
-part.
+part.  
 Defaults: `false`.
 
 ***
 
-`http_methods METHOD [METHOD]...`
+`http_methods METHOD [METHOD]...`  
 The list of accepted HTTP methods (see
-[OWASP recommendations](https://www.owasp.org/index.php/Test_HTTP_Methods_%28OTG-CONFIG-006%29#Summary)).
-Defaults: limit disabled (all methods are allowed).
+[OWASP recommendations](https://www.owasp.org/index.php/Test_HTTP_Methods_%28OTG-CONFIG-006%29#Summary)).  
+Defaults: limit disabled (all methods are allowed).  
 Example: `http_methods get post head;`
 
 ***
 
-`http_ct_vals ["CONTENT_TYPE"]...`
-The list of accepted values for `Content-Type` header
-Defaults: limit disabled (all values are allowed).
+`http_ct_vals ["CONTENT_TYPE"]...`  
+The list of accepted values for `Content-Type` header  
+Defaults: limit disabled (all values are allowed).  
 Example: `http_ct_vals "text/plain" "text/html";`
 
 ***
 
-`http_resp_code_block RESPONSE_CODE [RESPONSE_CODE]... LIMIT TIME_FRAME_IN_SECONDS`
+`http_resp_code_block RESPONSE_CODE [RESPONSE_CODE]... LIMIT TIME_FRAME_IN_SECONDS`  
 Block client if it cause to many errors on backend server in the selected
 time frame (responses from the Tempesta cache is not counted for this limit).
- See [Password crackers section](https://github.com/tempesta-tech/tempesta/wiki/Web-security#password-crackers).
-`RESPONSE_CODE` - status code in the response from backend server.
-`LIMIT` - responses count.
-`TIME_FRAME_IN_SECONDS` - size of sliding window to count the limit.
-Defaults: limit disabled.
+ See [Password crackers section](https://github.com/tempesta-tech/tempesta/wiki/Web-security#password-crackers).  
+`RESPONSE_CODE` - status code in the response from backend server.  
+`LIMIT` - responses count.  
+`TIME_FRAME_IN_SECONDS` - size of sliding window to count the limit.  
+Defaults: limit disabled.  
 Example: `http_resp_code_block 403 404 502 20 5;`
 
 ***
