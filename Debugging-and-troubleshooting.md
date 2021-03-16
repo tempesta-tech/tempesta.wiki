@@ -95,6 +95,30 @@ Just some settings for quick start and to fix known issues:
   `GRUB_CMDLINE_LINUX_DEFAULT="$GRUB_CMDLINE_LINUX_DEFAULT crashkernel=2048M-:512M"`
 
 
+# Serial console
+
+It's extremely important for the kernel debugging to get output of the serial
+console (`dmesg`), which contains call stacks and necessary system output just
+before a problem occurred.
+
+## Virtual machines
+
+If you use a KVM virtual machine, then it's very straightforward to enable serial
+console output:
+1. add `-serial file:serial.txt` option to `qemu-system-x86_64` call so KVM will
+   write the output of the serial console to the `serial.txt` file.
+2. add `console=tty0 console=ttyS0,115200n8` to `GRUB_CMDLINE_LINUX` line in
+   `/etc/default/grub` to let the kernel forward the console output to the tty
+   device.
+3. update the grub as in the instructions above and reboot your VM.
+
+## Hardware servers
+
+If you run Tempesta FW on a hardware server and do not have access to IPMI, then
+a `netconsole` can be used to get the output of serial console. You can use the
+[Ubuntu guide](https://wiki.ubuntu.com/Kernel/Netconsole) how to set it up.
+
+
 ## References
 
 * http://people.redhat.com/anderson/crash_whitepaper/
