@@ -94,6 +94,12 @@ Just some settings for quick start and to fix known issues:
 * adjust `/etc/default/grub.d/kdump-tools.default` as
   `GRUB_CMDLINE_LINUX_DEFAULT="$GRUB_CMDLINE_LINUX_DEFAULT crashkernel=2048M-:512M"`
 
+## References
+
+* http://people.redhat.com/anderson/crash_whitepaper/
+* https://www.kernel.org/doc/Documentation/kdump/kdump.txt
+* http://www.dedoimedo.com/computers/crash-book.html
+
 
 # Serial console
 
@@ -118,9 +124,3 @@ If you run Tempesta FW on a hardware server and do not have access to IPMI, then
 a `netconsole` can be used to get the output of serial console. You can use the
 [Ubuntu guide](https://wiki.ubuntu.com/Kernel/Netconsole) how to set it up.
 
-
-## References
-
-* http://people.redhat.com/anderson/crash_whitepaper/
-* https://www.kernel.org/doc/Documentation/kdump/kdump.txt
-* http://www.dedoimedo.com/computers/crash-book.html
