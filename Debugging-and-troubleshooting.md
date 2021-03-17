@@ -18,7 +18,7 @@ setting by sysctl `kernel.panic`. Next, you can emulate the panic by
 
         # echo c > /proc/sysrq-trigger
 
-and see that the system reboots in 10 seconds. One more important setting is
+and see that the system reboots in 1 second. One more important setting is
 sysctl `kernel.panic_on_oops` (you can find it also in
 `/proc/sys/kernel/panic_on_oops`). Usually it's set to `1`, i.e. reboot on any
 kernel fault ("Oops") occurred. Setting this isn't necessary, but you may prefer
