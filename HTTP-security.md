@@ -393,6 +393,8 @@ fields:
 
 * **http_xff_brange** - X-Forwarded-For Node ID defined by RFC 7239.
 
+* **http_etag_brange** - ETag accepted characters set (RFC  7232 2.3).
+
 * **http_cookie_brange** - Cookie header values.
 
 * **http_ctext_vchar_brange** - 'ctext | VCHAR' headers, e.g. User-Agent.
