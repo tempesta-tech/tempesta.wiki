@@ -447,8 +447,11 @@ certificates from [Let's Encrypt](https://letsencrypt.org/) service.
 We recommend to use [webroot](https://letsencrypt.readthedocs.io/en/latest/using.html#webroot)
 plugin with Tempesta FW, for example:
 ```
-# certbot certonly --webroot -w /your/site/root/ --preferred-challenges http -d your.domain.com
+# certbot certonly --key-type ecdsa --elliptic-curve secp256r1 --webroot -w /your/site/root/ --preferred-challenges http -d your.domain.com
 ```
+
+Note that ECDSA certificate for secp256r1 curve is explicitly specified. By default
+certbot generates RSA certificates, which make TLS handshake much slower.
 
 Configure your Tempesta FW to work with the certificate and private key updated
 by certbot:
