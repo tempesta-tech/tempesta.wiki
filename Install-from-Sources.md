@@ -39,14 +39,14 @@ git clone https://github.com/tempesta-tech/linux-4.14.32-tfw
 Or apply [the patch set](https://github.com/tempesta-tech/tempesta/blob/release-0.6/linux-4.14.32.patch)
 to 4.14.32 kernel sources.
 
-For the build of **0.7** (current), get Linux kernel 4.14.32 with Tempesta-Tech
+For the build of **0.7** (current), get Linux kernel 5.10.35 with Tempesta-Tech
 patches:
 ```sh
-git clone https://github.com/tempesta-tech/linux-4.14.32-tfw
+git clone https://github.com/tempesta-tech/linux-5.10.35-tfw
 ```
 
-Or apply [the patch set](https://github.com/tempesta-tech/tempesta/blob/master/linux-4.14.32.patch)
-to 4.14.32 kernel sources.
+Or apply [the patch set](https://github.com/tempesta-tech/tempesta/blob/master/linux-5.10.35.patch)
+to 5.10.35 kernel sources.
 
 ## Configure Kernel
 
