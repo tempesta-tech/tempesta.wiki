@@ -24,6 +24,8 @@ Metdown and MDS safe.
 ## Kernel configuration
 
 * `CONFIG_PREEMPT_NONE` to eliminate preemtion management overhead.
+* Switch off debugging facilities, e.g. `CONFIG_DEBUG_KMEMLEAK` and `CONFIG_KASAN`.
+  Check all the `CONFIG_DEBUG` options in your `.config`.
 
 ## CPU
 
