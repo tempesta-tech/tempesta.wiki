@@ -90,6 +90,15 @@ It's extremely important for the kernel debugging to get output of the serial
 console (`dmesg`), which contains call stacks and necessary system output just
 before a problem occurred.
 
+Add `printk.synchronous=1` to the kernel cmdline to get all `printk()` messages.
+If you see messages like
+```
+** 5029 printk messages dropped **
+```
+in dmesg, then you typically need to set the option. This is extremely important
+for debug builds producing massive printing.
+
+
 ## Virtual machines
 
 If you use a KVM virtual machine, then it's very straightforward to enable serial
