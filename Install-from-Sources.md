@@ -59,7 +59,10 @@ options must be switched on:
 * CONFIG\_SECURITY\_NETWORK
 * CONFIG\_SECURITY\_TEMPESTA
 * CONFIG\_DEFAULT\_SECURITY\_TEMPESTA
-* CONFIG\_DEFAULT\_SECURITY="tempesta"
+* "tempesta" listed first in CONFIG\_LSM, e.g.
+```
+CONFIG_LSM="tempesta,lockdown,yama,loadpin,safesetid,integrity,selinux,smack,tomoyo,apparmor,bpf"
+```
 
 ![](menuconfig.png)
 
