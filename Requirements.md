@@ -60,7 +60,10 @@ switched on:
 * CONFIG\_SECURITY\_NETWORK
 * CONFIG\_SECURITY\_TEMPESTA
 * CONFIG\_DEFAULT\_SECURITY\_TEMPESTA
-* CONFIG\_DEFAULT\_SECURITY="tempesta"
+* "tempesta" listed first in CONFIG\_LSM, e.g.
+```
+CONFIG_LSM="tempesta,lockdown,yama,loadpin,safesetid,integrity,selinux,smack,tomoyo,apparmor,bpf"
+```
 
 We suggest that CONFIG\_PREEMPT\_NONE is used for better throughput. However,
 please use CONFIG\_PREEMPT\_VOLUNTARY for debugging since this mode causes
@@ -70,6 +73,7 @@ CONFIG\_PREEMPT is not supported at all.
 
 # Prerequisite packages
 
-* [Perl Template-Toolkit](https://metacpan.org/pod/Template::Toolkit)
-  You can find the package as `perl-Template-Toolkit` in Fedora/CentOS or
-  `libtemplate-perl` in Debian-based system.
+* [Boost library](https://www.boost.org/) - install `libboost-all-dev` on
+  Debian-based Linux distributives.
+* [Perl Template-Toolkit](https://metacpan.org/pod/Template::Toolkit) -
+  you can find the package as `libtemplate-perl` in Debian-based system.

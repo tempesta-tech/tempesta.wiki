@@ -6,9 +6,10 @@ distributions.
 
 # Build requirements
 
-* GNU Make 3.82 or higher;
-* GCC and G++ compilers of versions 4.8 or higher;
-* Boost library of version 1.53 or higher.
+* GNU Make 3.82 or higher
+* GCC and G++ compilers of versions 4.8 or higher (`g++` package on Debian)
+* Boost library of version 1.53 or higher (`libboost-all-dev` package on
+  Debian-based systems).
 
 
 # Compiling the patched Kernel
