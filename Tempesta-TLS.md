@@ -1,3 +1,10 @@
+# Table of contents
+1. [Compatibility](#compatibility)
+2. [Performance & security](#performance--security)
+3. [Configuration](#configuration)
+4. [Zero-downtime certificate update with Certbot](#zero-downtime-certificate-update-with-certbot)
+5. [Resources](#resources)
+
 # Compatibility
 
 Tempesta TLS supports TLS 1.2 only and TLS 1.3 is
@@ -58,7 +65,7 @@ Also reference
 from source code.
 
 
-# Configure TLS/SSL
+# Configuration
 
 TempestaFW allows the use of TLS-encrypted HTTP connections (HTTPS).
 HTTPS traffic is terminated on TempestaFW. Backend servers always receive
