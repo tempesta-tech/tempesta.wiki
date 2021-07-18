@@ -479,7 +479,14 @@ Finally, check your certbot configuration with
 ```
 sudo certbot renew --dry-run
 ```
-If it shows no errors, then you did everything right.
+If it shows no errors, then you did everything right. Also check the systemd timers
+to make sure that the
+[certbot automatic renewal](https://certbot.eff.org/docs/using.html?highlight=renew#automated-renewals)
+was configured properly:
+```sh
+# systemctl list-timers |grep certbot
+Mon 2021-07-19 04:17:00 UTC 4h 43min left Sun 2021-07-18 18:34:01 UTC 4h 59min ago snap.certbot.renew.timer     snap.certbot.renew.service
+```
 
 
 # Resources
