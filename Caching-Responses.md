@@ -31,10 +31,20 @@ created (one for each processor package) for the example above:
 ***
 
 `cache_size <SIZE>`: Size of each Tempesta DB file in bytes used as Web cache
-storage.  
-Defaults: `268435456` (256MB).  
+storage.
+Minimum: `16777216` (16MB)
+Maximum: `137438953472` (128GB)
+Defaults: `268435456` (256MB)
 Suffixes like 'MB' are not supported yet. The size must be multiple of 2MB
 (Tempesta DB extent size).
+
+`128GB` is the maximum size of one Tempesta DB table. If the size of isn't enough,
+then consider to use the replicated mode.
+
+The web cache Tempesta DB table can not exceed the size of preserved huge pages
+memory region specified with `tempesta_dbmem`. Please check
+[Prepare to start](https://github.com/tempesta-tech/tempesta/wiki/Run-&-Stop#prepare-to-start)
+chapter.
 
 
 # Caching Policy

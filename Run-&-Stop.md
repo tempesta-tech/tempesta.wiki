@@ -13,6 +13,25 @@ Tempesta database. Huge pages are used if possible. The default value is
 tempesta_dbmem=4
 ```
 
+This memory area is used by Tempesta DB tables, so the size of the area must be
+greater or equal to the sum of sizes of all the tables. At this moment following
+tables are used (this may change with next releases):
+
+* web cache table. If [NUMA replicated mode](https://github.com/tempesta-tech/tempesta/wiki/Caching-Responses#cache-db)
+  is used, then you need to multiply the `cache_size` by the number of NUMA
+  nodes. Default mode is replicated and default size is 256MB, so by default
+  if you run on 2 physical processors, then you need 512MB for web cache.
+
+* [IP filter table](https://github.com/tempesta-tech/tempesta/wiki/Handling-clients#filter-db),
+  defined by `filter_tbl_size`, 16MB by default.
+
+* [HTTP sessions table](https://github.com/tempesta-tech/tempesta/wiki/Sticky-Cookie#sessions-database),
+  controlled with `sessions_tbl_size`, 16MB by default.
+
+* [clients accounting](https://github.com/tempesta-tech/tempesta/wiki/Handling-clients#cache-db),
+  controlled with `client_tbl_size`, 16MB by default.
+
+
 # Startup script
 
 A simple startup provided with TempestaFW sources is able to load TempestaFW

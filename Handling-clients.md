@@ -156,7 +156,28 @@ The PATH must be absolute and the directory must exist. The database file must e
 
 ***
 
-`client_tbl_size <SIZE>`: Size of Tempesta DB file in bytes used as client accounting data storage.
+`client_tbl_size <SIZE>`: Size of the Tempesta DB file in bytes used as client accounting data storage.
 
 Defaults: `16777216` (16MB).
 Suffixes like 'MB' are not supported yet. The size must be multiple of 2MB (Tempesta DB extent size).
+
+# Filter DB
+
+Clients can be permanently blocked according to
+[security limits](https://github.com/tempesta-tech/tempesta/wiki/HTTP-security).
+The blocked client IP addresses are stored in the filter Tempesta DB table.
+
+There are two configuration options for the table:
+
+`filter_db <PATH_TO_DB>`: Path to the database file.
+
+Defaults: `/opt/tempesta/db/filter.tdb`
+The PATH must be absolute and the directory must exist. The database file must end with `.tbd`. 
+
+***
+
+`filter_tbl_size <SIZE>`: Size of the Tempesta DB file in bytes.
+
+Defaults: `16777216` (16MB).
+Suffixes like 'MB' are not supported yet. The size must be multiple of 2MB (Tempesta DB extent size).
+
