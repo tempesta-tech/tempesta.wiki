@@ -65,6 +65,11 @@ options must be switched on:
 CONFIG_LSM="tempesta,lockdown,yama,loadpin,safesetid,integrity,selinux,smack,tomoyo,apparmor,bpf"
 ```
 
+For Linux kernel 5.10.35 and version **0.7** (current) the next config options should be set as well:
+
+* CONFIG\_SOCK\_CGROUP\_DATA
+  (Needs CONFIG\_NET, CONFIG\_CGROUPS and CONFIG\_CGROUP\_NET\_PRIO to be selected)
+
 ![](menuconfig.png)
 
 Ensure that the kernel tree is absolutely clean:
