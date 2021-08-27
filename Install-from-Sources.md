@@ -6,11 +6,15 @@ distributions.
 
 # Build requirements
 
-* GNU Make 3.82 or higher
+* 20-30 GB of free disk space.
+* GNU Make 3.82 or higher.
 * GCC and G++ compilers of versions 4.8 or higher (`g++` package on Debian)
 * Boost library of version 1.53 or higher (`libboost-all-dev` package on
   Debian-based systems).
-
+* fakeroot.
+```sh
+apt-get install gcc g++ libboost-all-dev fakeroot
+```
 
 # Compiling the patched Kernel
 
@@ -52,25 +56,7 @@ to 5.10.35 kernel sources.
 ## Configure Kernel
 
 Before build Linux Kernel must be configured. Recommended way is to reuse
-current kernel's configuration with TempestaFw-specific changes. The next
-options must be switched on:
-
-* CONFIG\_SLUB
-* CONFIG\_SECURITY
-* CONFIG\_SECURITY\_NETWORK
-* CONFIG\_SECURITY\_TEMPESTA
-* CONFIG\_DEFAULT\_SECURITY\_TEMPESTA
-* "tempesta" listed first in CONFIG\_LSM, e.g.
-```
-CONFIG_LSM="tempesta,lockdown,yama,loadpin,safesetid,integrity,selinux,smack,tomoyo,apparmor,bpf"
-```
-
-For Linux kernel 5.10.35 and version **0.7** (current) the next config options should be set as well:
-
-* CONFIG\_SOCK\_CGROUP\_DATA
-  (Needs CONFIG\_NET, CONFIG\_CGROUPS and CONFIG\_CGROUP\_NET\_PRIO to be selected)
-
-![](menuconfig.png)
+current kernel's configuration with TempestaFw-specific changes.
 
 Ensure that the kernel tree is absolutely clean:
 ```sh
@@ -89,14 +75,27 @@ the differences:
 make oldconfig
 ```
 
-Use ncurses or gui tool to configure the kernel and switch on options required
-for TempestaFW. Run any of the next commands:
+Or use default options in these cases:
 ```sh
-make menuconfig
-make nconfig
-make xconfig
-make gconfig
+make olddefconfig
 ```
+
+Use any text editor to set all that options to "y" in `.config` file:
+
+* CONFIG\_SLUB
+* CONFIG\_SECURITY
+* CONFIG\_SECURITY\_NETWORK
+* CONFIG\_SECURITY\_TEMPESTA
+* CONFIG\_DEFAULT\_SECURITY\_TEMPESTA
+* "tempesta" listed first in CONFIG\_LSM, e.g.
+```
+CONFIG_LSM="tempesta,lockdown,yama,loadpin,safesetid,integrity,selinux,smack,tomoyo,apparmor,bpf"
+```
+
+For Linux kernel 5.10.35 and version **0.7** (current) the next config options should be set as well:
+
+* CONFIG\_SOCK\_CGROUP\_DATA
+  (Needs CONFIG\_NET, CONFIG\_CGROUPS and CONFIG\_CGROUP\_NET\_PRIO to be selected)
 
 ## Compile and install Kernel
 
