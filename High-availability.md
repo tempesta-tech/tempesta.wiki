@@ -154,7 +154,7 @@ backup roles to different instances:
             }
         }
 
-Now, let's restart keepalived and ensure that the VIP appears the the first node:
+Now, let's restart keepalived and ensure that the VIP appears in the first node:
 
         # systemctl restart keepalived
         # ip addr show dev eth1

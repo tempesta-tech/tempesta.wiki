@@ -37,7 +37,7 @@ Tests are developed for KUnit/UML as Linux kernel modules (this
 [LWN article](https://lwn.net/Articles/780985/) provides a good intro into the
 framework), which is somewhat close to current `tempesta_fw/t/unit` framework
 operation. As discussed in another
-[LWN article](https://lwn.net/Articles/790235/) the framework emolinated device
+[LWN article](https://lwn.net/Articles/790235/) the framework emulates device
 initialization, making tests (re-)run faster than in KVM, which we use.
 Ext4 tests, as one of the good use case for the framework, require a filesystem
 anyhow and they do required significant underlaying layers (block IO) emulation.

@@ -19,7 +19,7 @@ health_check <name> {
 }
 ```
 * `<name>` is a unique identifier of health monitor.
-* `<req_string>` is a string containing the health monitoring request; default value is "GET / HTTTP/1.0\r\n\r\n".
+* `<req_string>` is a string containing the health monitoring request; default value is "GET / HTTP/1.0\r\n\r\n".
 * `<url_string>` is a string with URL; client requests with this URL will be used as health monitoring requests; default value is "/".
 * `<codes>` is a list of space separated HTTP statuses.
 * `<crc32>` is a hex number - calculated CRC32 checksum for expected response body (the <crc32> value along with <codes> value defines conditions for "good" responses, which will signal that server is alive); also keyword `auto` can be specified instead of hex number - this means that no `crc32` verification is required (the same as the absence of `resp_crc32` directive); user can generate CRC32 checksum via Linux utility `crc32`, which is a part of `libarchive-zip-perl` package.
@@ -28,7 +28,7 @@ health_check <name> {
 Administrator must configure either `resp_code` or `resp_crc32` (or both directives) with explicit values (not `auto`). The `health_check` section may be repeated to configure several health monitors in TempestaFW. Default health monitor with name `auto` is always present in TempestaFW. Its configuration is given below:
 ```
 health_check auto {
-	request		"GET / HTTTP/1.0\r\n\r\n";
+	request		"GET / HTTP/1.0\r\n\r\n";
 	request_url	"/";
 	resp_code	200;
 	resp_crc32	auto;
@@ -50,7 +50,7 @@ server_failover_http 500 300 10;
 server_failover_http 502 100 5;
 
 health_check h_monitor1 {
-	request		"GET / HTTTP/1.0\r\n\r\n";
+	request		"GET / HTTP/1.0\r\n\r\n";
 	request_url	"/root/";
 	resp_code	200;
 	resp_crc32	0x71f21b41;
