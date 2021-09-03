@@ -69,6 +69,11 @@ Copy current kernel's configuration:
 cp /boot/config-$(uname -r) .config
 ```
 
+Comment the following lines in a text editor if set to "y":
+
+* CONFIG_SYSTEM_TRUSTED_KEYRING
+* CONFIG_SYSTEM_TRUSTED_KEYS
+
 Update the configuration to suit the sources, this will interactively ask about
 the differences:
 ```sh
@@ -80,7 +85,7 @@ Or use default options in these cases:
 make olddefconfig
 ```
 
-Use any text editor to set all that options to "y" in `.config` file:
+Use a text editor to set all that options to "y" in `.config` file:
 
 * CONFIG\_SLUB
 * CONFIG\_SECURITY
