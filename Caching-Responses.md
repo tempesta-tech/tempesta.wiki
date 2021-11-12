@@ -129,6 +129,18 @@ just one example:
 curl -X PURGE http://192.168.10.10/
 ```
 
+You also can use `X-Tempesta-Cache: get` header, e.g.
+```
+curl -X PURGE -H 'X-Tempesta-Cache: get' http://192.168.10.10/
+```
+to make Tempesta FW immediately fetch a new version of the resource from the
+upstream server. Once Tempesta FW receives the request it purges the resource
+from the cache and sends a GET request to the upstream. When Tempesta FW receives
+a response for the request, it caches it and any following client request will
+be services immediately right from the cache. Actually, Tempesta FW just rewrites
+the method (from PURGE to GET) in the request, so you can add any other headers,
+which you need to pass to the upstream.
+
 HTTP/1 is only supported for cache entries purging.
 
 ***
@@ -165,17 +177,3 @@ Example:
 ```
 cache_purge_acl 192.168.10.50/24 [::ffff:c0a8:a0a];
 ```
-
-***
-
-You also can use `X-Tempesta-Cache: get` header, e.g.
-```
-curl -X PURGE -H 'X-Tempesta-Cache: get' http://192.168.10.10/
-```
-to make Tempesta FW immediately fetch a new version of the resource from the
-upstream server. Once Tempesta FW receives the request it purges the resource
-from the cache and sends a GET request to the upstream. When Tempesta FW receives
-a response for the request, it caches it and any following client request will
-be services immediately right from the cache. Actually, Tempesta FW just rewrites
-the method (from PURGE to GET) in the request, so you can add any other headers,
-which you need to pass to the upstream.
