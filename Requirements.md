@@ -23,7 +23,8 @@ public cloud environment with switched off
 If you run Tempesta FW on a dedicated hardware server or CPU starting with
 Ice Lake microarchitecture, you don't need to care about the issue.
 
-Currently Debian 9.x and 10.x are the only officially supported GNU/Linux distribution.
+Currently Debian 11 is the preferred build and execution environment.
+You can use other Linux distributions at your own risk.
 
 
 ## Virtualization
