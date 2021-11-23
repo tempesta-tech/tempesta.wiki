@@ -1,7 +1,7 @@
-Instructions below are describes compilation from sources on Debian Stretch
-(Debian 9), which is the only officially supported GNU/Linux distribution for
+Instructions below are describes compilation from sources on Debian Bullseye
+(Debian 11), which is the preffered build and execution environment for
 the moment. But with a bit of changes the instructions can be applied to other
-distributions.
+GNU/Linux distributions.
 
 
 # Build requirements
@@ -28,6 +28,7 @@ Make sure that the line
 ```sh
 deb-src http://deb.debian.org/debian bullseye main
 ```
+(or appropriate line for other Debian version)
 is present in `/etc/apt/sources.list` or add it if it missing.
 
 
