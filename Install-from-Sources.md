@@ -1,5 +1,5 @@
 Instructions below are describes compilation from sources on Debian Bullseye
-(Debian 11), which is the preffered build and execution environment for
+(Debian 11), which is the preferred build and execution environment for
 the moment. But with a bit of changes the instructions can be applied to other
 GNU/Linux distributions.
 
