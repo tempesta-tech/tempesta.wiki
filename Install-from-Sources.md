@@ -7,6 +7,7 @@ distributions.
 # Build requirements
 
 * 20-30 GB of free disk space.
+* At least **2GB RAM**.
 * GNU Make 3.82 or higher.
 * GCC and G++ compilers of versions 4.8 or higher (`g++` package on Debian)
 * Boost library of version 1.53 or higher (`libboost-all-dev` package on
@@ -21,11 +22,14 @@ apt-get install gcc g++ libboost-all-dev fakeroot
 ## Install build dependencies
 
 The easiest way to install all the build dependencies for the Linux kernel is
-to use information from sources repository. Add the next line to 
-`/etc/apt/sources.list`:
+to use information from sources repository.
+
+Make sure that the line
 ```sh
-deb-src http://ftp.debian.org/debian stretch main
+deb-src http://deb.debian.org/debian bullseye main
 ```
+is present in `/etc/apt/sources.list` or add it if it missing.
+
 
 Then all the build dependencies can be simply installed with single command:
 ```sh
