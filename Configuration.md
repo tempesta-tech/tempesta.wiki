@@ -24,6 +24,14 @@ and the brief description is provided as
 
 # Quick start
 
+## Install Tempesta FW
+
+Install Tempesta FW [from sources](https://github.com/tempesta-tech/tempesta/wiki/Install-from-Sources)
+or [binary packages](https://github.com/tempesta-tech/tempesta/wiki/Install-from-Sources).
+Don't forget to check the [system requirements](https://github.com/tempesta-tech/tempesta/wiki/Requirements).
+
+## Configure
+
 You can use this configuration file to quickly start Tempesta FW in a configuration
 like we've showed in the [FOSDEM talk](https://fosdem.org/2021/schedule/event/webperf_fast_tls/):
 ```
@@ -79,3 +87,14 @@ be cached by Tempesta FW. You can find the details how to configure the options
 in the [Caching](https://github.com/tempesta-tech/tempesta/wiki/Caching-Responses)
 chapter.
 
+## Run!
+
+In most of the cases you just need to
+
+```
+tempesta.sh --start
+```
+
+Check [Run & Stop](https://github.com/tempesta-tech/tempesta/wiki/Run-&-Stop)
+page for more instructions about the Linux settings and relative path of the
+startup script.
