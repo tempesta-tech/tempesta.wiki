@@ -65,7 +65,7 @@ Unit and functional tests must be successfully executed by a developer before
 publishing a pull request for a review:
 
         $ cd tempesta && make test
-        $ cd tempesta_fw/t/functional && ./run_tests.py
+        $ cd tempesta-test && ./run_tests.py
 
 You can read more about functional tests in the
 [README](https://github.com/tempesta-tech/tempesta-test/blob/master/README.md).
