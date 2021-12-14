@@ -152,5 +152,5 @@ make
 
 It is also possible to build the module against target kernel sources directory:
 ```sh
-make -C <path-to-kernel> M=<path to module>
+make KERNEL=<path-to-kernel>
 ```
