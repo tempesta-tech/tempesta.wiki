@@ -6,7 +6,7 @@ GNU/Linux distributions.
 
 # Build requirements
 
-* 20-30 GB of free disk space.
+* 35-40 GB of free disk space.
 * At least 2GB RAM.
 * GNU Make 3.82 or higher.
 * GCC and G++ compilers of versions 4.8 or higher (`g++` package on Debian)
