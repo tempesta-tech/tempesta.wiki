@@ -154,7 +154,7 @@ The limits are defined under `frang_limits`
 [section](https://github.com/tempesta-tech/tempesta/wiki/HTTP-security).
 
 Unlike NGINX, Tempesta maintains in-memory database of blocked IP addresses, and
-the blocked addresses are forwarded to iptables to block the malicious clients
+the blocked addresses are forwarded to netfilter to block the malicious clients
 as soon as possible. This is described by `ip_block` directive.
 
 The configuration above can be migrated to the following:

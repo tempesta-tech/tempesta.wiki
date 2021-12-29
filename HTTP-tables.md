@@ -1,10 +1,11 @@
 Tempesta FW's _HTTP tables_ is an extension of standard Linux
-[iptables](https://en.wikipedia.org/wiki/Iptables) and/or
-[nftables](https://wiki.nftables.org) for the network application
-layer, HTTP(S) protocol in particilar. The network layers, layer 7 for the
-HTTP tables and layers 3 & 4 for iptables and nftables, are integrated by
+[iptables](https://en.wikipedia.org/wiki/Iptables),
+[nftables](https://wiki.nftables.org) and/or
+[bpfilter](https://lwn.net/Articles/755919/) for the network application
+layer, HTTP(S) protocol in particular. The network layers, layer 7 for the
+HTTP tables and layers 3 & 4 for iptables/nftables/bpfilter, are integrated by
 [netfilter packets marking](https://www.tldp.org/HOWTO/Adv-Routing-HOWTO/lartc.netfilter.html).
-Using HTTP tables glued with iptables/nftables by _mark_, you can define
+Using HTTP tables glued with iptables/nftables/bpfilter by _mark_, you can define
 complex and efficient multi-layer rules for
 [load balancing](https://github.com/tempesta-tech/tempesta/wiki/Scheduling-and-Load-Balancing),
 [Web security](https://github.com/tempesta-tech/tempesta/wiki/Web-security),
@@ -40,7 +41,7 @@ header field. The Host part in URI takes priority over the Host header field val
 used to specify the name of header; the value of header should be specified in
 ARG. Matching of special headers: "X-Forwarded-For", "If-None-Match", "Referer",
 "Cookie", "User-Agent", "Content-Type", "Connection", "Host" - is accelerated;
-proccessing of other headers may be slow as it requires walking over all headers
+processing of other headers may be slow as it requires walking over all headers
 of an HTTP request. Also, suffix OP is not supported for not special headers.
   * `mark` - the value of netfilter mark of request's skb.
 
@@ -58,7 +59,7 @@ Command specified above means that all `tcp` packets arrived from `192.168.1.1` 
  
 `ARG` is an argument (such as "/foo/bar.html", "example.com", etc.) for comparison
 with `FIELD`. The type of comparison for `FIELD` and `ARG` depends on `==` (`!=`) sign
-and on wildcard existance in `ARG`:
+and on wildcard existence in `ARG`:
   * `==`: "ARG" => `eq`, "ARG\*" => `eq_prefix`, "*ARG" => `eq_suffix`.
   * `!=`: "ARG" => `non_eq`, "ARG\*" => `non_eq_prefix`, "*ARG" => `non_eq_suffix`.
 
@@ -70,7 +71,7 @@ Types of comparison operations:
   * `eq_suffix` - `FIELD` ends with the string specified in `ARG`.
   * `non_eq_suffix` - `FIELD` doesn't ends with the string specified in `ARG`.
 
-Wildcard inside of `ARG` has no any special meaning and is a regular symbol. Backslach can be used in `ARG` - during configuration processing it is just dropped, leaving escaped symbol in `ARG` (e.g. `\\` means regular simple backslash symbol `\`). If wildcard (at the beginning or end of `ARG`) is escaped, then it will not have any special `prefix/suffix` meaning and will be used as a regular symbol. Also HTTP tables cannot match double-wildcard patterns `*ARG*`, so prefix pattern automatically applied in such cases.
+Wildcard inside of `ARG` has no any special meaning and is a regular symbol. Backslash can be used in `ARG` - during configuration processing it is just dropped, leaving escaped symbol in `ARG` (e.g. `\\` means regular simple backslash symbol `\`). If wildcard (at the beginning or end of `ARG`) is escaped, then it will not have any special `prefix/suffix` meaning and will be used as a regular symbol. Also HTTP tables cannot match double-wildcard patterns `*ARG*`, so prefix pattern automatically applied in such cases.
 
 `ACTION` is a rule action with appropriate type; possible types are:
   * `vhost` reference - rule with such action pass the request to specified virtual host (must be defined earlier in configuration file).

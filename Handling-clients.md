@@ -132,7 +132,7 @@ whilelist_mark <marks>
 ```
 * `<marks>` is a list of space separated marks (integers in range from 0 to
 4294967295), which can be set for particular types of network packets via
-nftables/iptables interfaces to designate such packets as allowable to bypass
+nftables, iptables or bpfilter interfaces to designate such packets as allowable to bypass
 [Frang](https://github.com/tempesta-tech/tempesta/wiki/HTTP-security#Frang-security-limits-enforcing-module)
 filtering and Sticky cookies procedures of Tempesta FW.
 
