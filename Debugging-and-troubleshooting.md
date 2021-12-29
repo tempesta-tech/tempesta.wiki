@@ -116,3 +116,37 @@ If you run Tempesta FW on a hardware server and do not have access to IPMI, then
 a `netconsole` can be used to get the output of serial console. You can use the
 [Ubuntu guide](https://wiki.ubuntu.com/Kernel/Netconsole) how to set it up.
 
+# Decoding chashdump and netconsole call traces
+
+Call traces are dumped on kernel crash and on kernel warnings.
+Typical trace consists of entries which looks like
+```
+do_syscall_64+0x33/0x80
+```
+Here are 
+- a function name (do_syscall_64 in the example),
+- an offset from function beginning (0x33 in the example),
+- a function length (/0x80 in the example).
+
+The addr2line utility helps to convert this information into a source file name and line number.
+The call to utility is:
+```
+addr2line -e /PATH/TO/MODULE -i HEX_ADDRESS
+```
+Here:
+- /PATH/TO/MODULE is a path to a module where the function is located.
+In case of kernel built in functions, this should be a path to the kernel.
+Note that the kernel should not be compressed and debug info should not
+be stripped from it.
+- HEX_ADDRESS - an address of the instruction, '0x' prefix is required.
+
+To convert the function name and the offset into the plain hex address,
+a mix from `nm`, `grep`, `perl` & `awk` could be used, so the overal command will be in
+the form
+```
+addr2line -e /PATH/TO/MODULE -i $(perl -e 'printf("%x\n", 0x'$(nm /PATH/TO/MODULE | grep '\<FUNCTION_NAME$' | awk '{print $1}')'+HEX_OFFSET)')
+```
+; for example above it will be
+```
+addr2line -e vmlinux -i $(perl -e 'printf("%x\n", 0x'$(nm vmlinux | grep '\<do_syscall_64$'| awk '{print $1}')'+0x33)')
+```

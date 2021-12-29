@@ -45,3 +45,4 @@
     * [Debugging and troubleshooting](https://github.com/tempesta-tech/tempesta/wiki/Debugging-and-troubleshooting)
     * [Prepare a new release](https://github.com/tempesta-tech/tempesta/wiki/Prepare-a-new-release)
     * [Testing](https://github.com/tempesta-tech/tempesta/wiki/Testing)
+    * [QTCreator project](https://github.com/tempesta-tech/tempesta/wiki/QTCreator-project)
