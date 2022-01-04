@@ -90,7 +90,7 @@ nodes), longer time to run (e.g. tests for memory leaks) and powerful hardware
 
 Each
 [release (or GA)](https://en.wikipedia.org/wiki/Software_release_life_cycle#General_availability_.28GA.29),
-including minor versions (patch leveld) must be tagged, e.g.
+including minor versions (patch level) must be tagged, e.g.
 
         $ git tag
         0.5.0-pre7
@@ -135,6 +135,28 @@ issue.
 
 Users can setup their package managers, e.g. `apt` or `dnf`, to pull the
 pre-built packages from our servers.
+
+
+# Documentation
+
+This Wiki is updated by the code developers. Please consider following tips when
+you update the wiki:
+1. Add 'Available from: VERSION' to a new directive to indicate which minimal
+   version must be used for the directive. E.g. directive vhost was introduced
+   in 0.6 release, but not accessible in 0.5 release.
+1. Deprecated directives and behaviour. As long as some directives are added,
+   others are removed. E.g. `http_sched_rules` directive is deprecated and
+   replaced by `http_chain` in 0.6 release. *(This rule makes sense since 1.0
+   version only - don't bother with it on 0.X versions.)*
+1. Specify the scope for every directive. E.g. `cache_bypass` may be listed out
+   of any directive blocks, inside `vhost` block and inside location block.
+1. Add configuration examples for common presets or common use cases for every
+   directive. Especially implicit directives.
+
+You can edit the wiki using the GitHub web interface or work with it as any
+other repo clonning it from git@github.com:tempesta-tech/tempesta.wiki.git
+
+You can find Markdown syntax guide [here](https://www.markdownguide.org/basic-syntax/).
 
 
 # References
