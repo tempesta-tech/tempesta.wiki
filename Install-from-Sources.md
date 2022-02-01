@@ -99,6 +99,7 @@ Or
 Use a text editor to manually set all that options to "y" in `.config` file:
 
 * CONFIG\_SLUB
+* CONFIG\_HUGETLB\_PAGE
 * CONFIG\_SECURITY
 * CONFIG\_SECURITY\_NETWORK
 * CONFIG\_SECURITY\_TEMPESTA
