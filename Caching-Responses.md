@@ -53,12 +53,12 @@ chapter.
 requests with these methods will be cached. 
 `METHOD LIST` - HTTP methods, separated with spaces, see example below.  
 Defaults: `GET`.  
-Default list of cachable methods can be extended with other methods supported
-by TempestaFW if it is helpful for the application.  Available methods: COPY,
+Default list of cacheable methods can be extended with other methods supported
+by Tempesta FW if it is helpful for the application.  Available methods: COPY,
 DELETE, GET, HEAD, LOCK, MKCOL, MOVE, OPTIONS, PATCH, POST, PROPFIND, PROPPATCH,
 PUT, TRACE, UNLOCK.  
 Note that not all of HTTP request methods are cacheable by the HTTP standards.
-Besides, some request methods may be cachable only when certain additional
+Besides, some request methods may be cacheable only when certain additional
 restrictions are satisfied.  
 Example:
 ```
@@ -114,6 +114,29 @@ prevent
 For example if you specify `cache_fulfill * *` in you configuration, but a
 web server sends a response with `Cache-Control: no-cache`, then the response
 _is not cached_.
+
+***
+
+If a web application is hard to change to set custom `Cache-Control` header values
+for specific resources, then Tempesta FW can be be told to some or all of
+`Cache-Control` directives. This can be done with `cache_control_ignore <argument>...`
+configuration option, e.g.
+```
+cache_control_ignore no-cache public;
+```
+to ignore `no-cache` and `public` directives in the `Cache-Control` header.
+
+***
+
+`cache_resp_hdr_del <list of header names>` removes specified headers from cached
+HTTP responses. For example, if a client requests a resource, which is returned
+with `Set-Cookie` and `X-Client-ID` headers, and Tempesta FW has
+```
+cache_resp_hdr_del Set-Cookie X-Client-ID;
+```
+in the configuration, then the client receives the response *with* the headers.
+However, the response is stored in the cache *without* the headers and all
+following requests will fetch the response from the cache without the headers.
 
 
 # Manual Cache Purging
