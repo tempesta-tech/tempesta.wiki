@@ -79,7 +79,7 @@ Comment the following lines in copied `.config` file in a text editor if set to 
 * CONFIG_SYSTEM_TRUSTED_KEYRING
 * CONFIG_SYSTEM_TRUSTED_KEYS
 
-Comment also the lines if you wish `CONFIG_LSM` option to set it up with `make olddefconfig` automatically:
+Comment also the lines if you wish `CONFIG_LSM` option set with `make olddefconfig` automatically:
 
 * all CONFIG_DEFAULT_SECURITY_* lines
 * CONFIG_LSM line 
