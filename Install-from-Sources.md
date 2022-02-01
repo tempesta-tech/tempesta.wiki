@@ -74,23 +74,29 @@ Copy current kernel's configuration:
 cp /boot/config-$(uname -r) .config
 ```
 
-Comment the following lines in a text editor if set to "y":
+Comment the following lines in copied `.config` file in a text editor if set to "y" before proceed:
 
 * CONFIG_SYSTEM_TRUSTED_KEYRING
 * CONFIG_SYSTEM_TRUSTED_KEYS
 
-Update the configuration to suit the sources, this will interactively ask about
-the differences:
-```sh
-make oldconfig
-```
+Comment also the lines if you wish `CONFIG_LSM` option to set it up with `make olddefconfig` automatically:
 
-Or use default options in these cases:
+* all CONFIG_DEFAULT_SECURITY_* lines
+* CONFIG_LSM line 
+
+Use default options:
 ```sh
 make olddefconfig
 ```
 
-Use a text editor to set all that options to "y" in `.config` file:
+Or update the configuration to suit the sources interactively, this will ask about the differences:
+```sh
+make oldconfig
+```
+
+Or 
+
+Use a text editor to manually set all that options to "y" in `.config` file:
 
 * CONFIG\_SLUB
 * CONFIG\_SECURITY
