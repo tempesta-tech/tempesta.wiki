@@ -74,7 +74,7 @@ Copy current kernel's configuration:
 cp /boot/config-$(uname -r) .config
 ```
 
-Comment the following lines in copied `.config` file in a text editor if set to "y" before proceed:
+Comment the following lines in copied `.config` file in a text editor if set to "y" before proceed. But keep in mind that it prevent using recommended way of building kernel sources with `make deb-pkg`:
 
 * CONFIG_SYSTEM_TRUSTED_KEYRING
 * CONFIG_SYSTEM_TRUSTED_KEYS
