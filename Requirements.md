@@ -12,6 +12,10 @@
   [instructions](https://github.com/tempesta-tech/tempesta/wiki/Install-from-Sources#obtain-kernel-sources)
   to build the patched Linux kernel.
 
+**Notice:** All CPU instructions are *mandatory*, but in some environments (virtual
+machines, VPS) can be unpresented in `/proc/cpuinfo` even if CPU supports it.
+In this case try to comment out all required checks in Makefile and then run unit tests to make sure everything is OK.
+
 **Security warning:** Tempesta TLS uses the CPU hardware random generator, provided by
 the RDRND instruction in x86-64, to speedup the most performance crucial cryptography
 calculations. Some Intel CPUs are
