@@ -139,6 +139,21 @@ Host:
 ```
 That was obsoleted (almost) by RFC7230. Tempesta FW should overall reject messages with such headers or normalise them during parsing before interpreting (already done?).
 
+HTTP verb rewriting. POST requests with payload may leak through WAF if their HTTP method will be replaced with GET, due to no defined semantics of GET messages payload. Citation from [RFC7231#section-4.3](https://datatracker.ietf.org/doc/html/rfc7231#section-4.3):
+ >A payload within a GET request message has no defined semantics;
+   sending a payload body on a GET request might cause some existing
+   implementations to reject the request.
+Example of such requests:
+```
+GET /path/sample.aspx?input0=0 HTTP/1.1
+HOST: victim.com
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 41
+
+input1='union all select * from users--
+```
+Especially this technique exploitable with conjunction with other mentioned or not mentioned here techniqes. As standard let recipients to decide should they reject GET messages with payload it would be standard conforming to reject them. Tempesta FW should reject (already rejects?) it.
+
 
 # HTTP Response Splitting
 
