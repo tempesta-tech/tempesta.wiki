@@ -103,6 +103,8 @@ To mitigate this type of attack Tempesta FW rejects as invalid HTTP messages whi
 have both a `Transfer-Encoding` and a `Content-Length` headers or HTTP messages
 which contain multiple `Content-Length` headers.
 
+HTTP 0.9 conforming requests. Pre-standard HTTP requests can be just one-liner without HTTP-version field in the first line of the message and without headers, may contain absolute URL in GET request with parameters. Pre-standard HTTP requests still supported by some major web servers, and some may support even headers and POST requests in them. Example of pre-standard HTTP request: `GET http://some.site/?param=value`. Tempesta FW rejects these messages.
+
 
 # HTTP Response Splitting
 
