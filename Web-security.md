@@ -105,7 +105,7 @@ which contain multiple `Content-Length` headers.
 
 HTTP 0.9 conforming requests. Pre-standard HTTP requests can be just one-liner without HTTP-version field in the first line of the message and without headers, may contain absolute URL in GET request with parameters. Pre-standard HTTP requests still supported by some major web servers, and some may support even headers and POST requests in them. Example of pre-standard HTTP request: `GET http://some.site/?param=value`. Tempesta FW should rejects (already rejects?) these messages.
 
-HTTP Pipelining. HTTP standard allow reuse connection for multiple messages, for example:
+HTTP Pipelining. HTTP standard allow to reuse connection for multiple messages, for example:
 ```
 GET /sum.jsp?a=1&b=1&c=2&d=2 HTTP/1.0
 Host: asitename.com:8080
