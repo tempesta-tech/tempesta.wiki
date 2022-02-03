@@ -137,7 +137,7 @@ Host:
  www.filtered.com
 
 ```
-That was obsoleted (almost) by RFC7230. Tempesta FW should overall reject messages with such headers or normalize them (already done?).
+That was obsoleted (almost) by RFC7230. Tempesta FW should overall reject messages with such headers or normalise them during parsing before interpreting (already done?).
 
 
 # HTTP Response Splitting
