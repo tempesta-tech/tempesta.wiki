@@ -119,7 +119,7 @@ Content-Length: 7
 
 c=6&d=6
 ```
-WAF should send all requests (aside from some edge cases) to web server. As such there is not any vulnerability but in connection with other techniques (HTTP 0.9) this may prevent WAF from proper filtering of subsequent messages in connection and it will be leaked through. For instance:
+WAF should send all requests (aside from some edge cases) to web server. As such there is no any vulnerability in it, but in connection with other techniques (HTTP 0.9) this may prevent WAF from proper filtering of subsequent messages in connection and it will be leaked through. For instance:
 ```
 GET /index.jsp HTTP/1.1
 Host: victim.com
