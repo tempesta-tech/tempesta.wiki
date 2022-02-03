@@ -117,26 +117,33 @@ _is not cached_.
 
 ***
 
-If a web application is hard to change to set custom `Cache-Control` header values
-for specific resources, then Tempesta FW can be be told to some or all of
-`Cache-Control` directives. This can be done with `cache_control_ignore <argument>...`
-configuration option, e.g.
+Normally, caching behavior of Tempesta FW follows `Cache-Control` directives
+from server's responses. Particularly, server can specify to not store some
+headers in cached responses e.g. for a `Cache-Control: no-cache="set-cookie"`
+response Tempesta FW will send cached responses without `Set-Cookie` header
+for subsequent requests (provided the caching is allowed for those requests).   
+Sometimes it's hard to modify web application's behavior to make it respond
+with a custom `Cache-Control` header values. In this case Tempesta FW can be
+told to ignore some or all of `Cache-Control` directives. This can be done
+with `cache_control_ignore <argument>...` configuration option, e.g.
 ```
 cache_control_ignore no-cache public;
 ```
-to ignore `no-cache` and `public` directives in the `Cache-Control` header.
+to ignore `no-cache` and `public` directives in the response's`Cache-Control`
+header.
 
 ***
 
-`cache_resp_hdr_del <list of header names>` removes specified headers from cached
-HTTP responses. For example, if a client requests a resource, which is returned
+`cache_resp_hdr_del <list of header names>` can also erase specified headers
+in cached HTTP responses. For example, if a client requests a resource returned
 with `Set-Cookie` and `X-Client-ID` headers, and Tempesta FW has
 ```
 cache_resp_hdr_del Set-Cookie X-Client-ID;
 ```
-in the configuration, then the client receives the response *with* the headers.
-However, the response is stored in the cache *without* the headers and all
-following requests will fetch the response from the cache without the headers.
+in the configuration, then the client receives the response *with* the headers
+for the first request. However, the response is stored in the cache *without*
+the headers and all subsequent requests will receive a cached response without
+those headers.
 
 
 # Manual Cache Purging
