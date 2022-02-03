@@ -130,6 +130,15 @@ Content—Length: 10
 ```
 Tempesta FW should properly parse all pipelined messages (already done?).
 
+HTTP headers line folding. In past http standard let headers be multiline extending header that starts with CR/LF followed by a horizontal tab or space character. For example:
+```
+GET /page.do?p1=v1 HTTP/1.1
+Host:   
+ www.filtered.com
+
+```
+That was obsoleted (almost) by RFC7230. Tempesta FW should overall reject messages with such headers or normalize them (already done?).
+
 
 # HTTP Response Splitting
 
