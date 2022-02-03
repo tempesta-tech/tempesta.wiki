@@ -103,7 +103,32 @@ To mitigate this type of attack Tempesta FW rejects as invalid HTTP messages whi
 have both a `Transfer-Encoding` and a `Content-Length` headers or HTTP messages
 which contain multiple `Content-Length` headers.
 
-HTTP 0.9 conforming requests. Pre-standard HTTP requests can be just one-liner without HTTP-version field in the first line of the message and without headers, may contain absolute URL in GET request with parameters. Pre-standard HTTP requests still supported by some major web servers, and some may support even headers and POST requests in them. Example of pre-standard HTTP request: `GET http://some.site/?param=value`. Tempesta FW rejects these messages.
+HTTP 0.9 conforming requests. Pre-standard HTTP requests can be just one-liner without HTTP-version field in the first line of the message and without headers, may contain absolute URL in GET request with parameters. Pre-standard HTTP requests still supported by some major web servers, and some may support even headers and POST requests in them. Example of pre-standard HTTP request: `GET http://some.site/?param=value`. Tempesta FW should rejects (already rejects?) these messages.
+
+HTTP Pipelining. HTTP standard allow reuse connection for multiple messages, for example:
+```
+GET /sum.jsp?a=1&b=1&c=2&d=2 HTTP/1.0
+Host: asitename.com:8080
+Connection: keep-alive
+
+POST /sum.jsp?a=5&b=5 HTTP/1.1
+Host: asitename.com:8080
+Content-Type: application/x-www-form-urlencoded
+
+Content-Length: 7
+
+c=6&d=6
+```
+WAF should send all requests (aside from some edge cases) to web server. As such there is not any vulnerability but in connection with other techniques (HTTP 0.9) this may prevent WAF from proper filtering of subsequent messages in connection and it will be leaked through. For instance:
+```
+GET /index.jsp HTTP/1.1
+Host: victim.com
+Content—Length: 10
+
+1234567890GET https://victim.com/reset.jsp
+
+```
+Tempesta FW should properly parse all pipelined messages (already done?).
 
 
 # HTTP Response Splitting
