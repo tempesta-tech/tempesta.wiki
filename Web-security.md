@@ -90,7 +90,7 @@ responses with codes 401 or 403 within 3 seconds.
 
 # HTTP Request Smuggling
 
-[HTTP Request Smuggling](https://web.archive.org/web/20210206145707/https://securiteam.com/securityreviews/5GP0220G0U/) (or original [article](https://web.archive.org/web/20210818222544/https://doc.lagout.org/Others/EN-HTTP-Request-Smuggling.pdf))
+[HTTP Request Smuggling](https://web.archive.org/web/20210206145707/https://securiteam.com/securityreviews/5GP0220G0U/) (or original [article](https://web.archive.org/web/20210818222544/https://doc.lagout.org/Others/EN-HTTP-Request-Smuggling.pdf) or [slides](https://github.com/tempesta-tech/tempesta/files/7994421/Hacker_WAF-Bypass-Techniques_Soroush-Dalili_AppSecEU2018.pptx))
 attack becomes possible when one or more HTTP entities (e.g. proxy server or web application firewall (WAF)) are
 between the user and the destination web server.
 
