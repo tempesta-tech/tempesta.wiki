@@ -90,13 +90,15 @@ responses with codes 401 or 403 within 3 seconds.
 
 # HTTP Request Smuggling
 
-[HTTP Request Smuggling](http://www.securiteam.com/securityreviews/5GP0220G0U.html)
-attack technique becomes possible when one or more HTTP entities (e.g. proxy server) are
-between the user and the destination web server. The essence of this technique is that
-additional HTTP requests is inserted in the body of the original (enveloping) HTTP request,
-that cause two attacked HTTP entities will see two (or more) different requests. This
-technique can be performed via including double `Content-Length` headers in the request;
-as a result, HTTP entities parsing the request may each use a different header.
+[HTTP Request Smuggling](https://web.archive.org/web/20210206145707/https://securiteam.com/securityreviews/5GP0220G0U/) (or original [article](https://web.archive.org/web/20210818222544/https://doc.lagout.org/Others/EN-HTTP-Request-Smuggling.pdf))
+attack technique becomes possible when one or more HTTP entities (e.g. proxy server or web application firewall (WAF)) are
+between the user and the destination web server.
+
+There are a bunch of techniques, but in the essence this techniques provide a way for an attacker to bypass proxy or WAF's filtering for instance by leaking through them if be blocked otherwise or by presenting different (one or even many at once) request to web server and to proxy or WAF.
+
+Most commonly the techniques rely on a fact that WAF (or proxy) do blacklist, not whitelist filtering. So not known (for example ancient standard conforming), mutated in some way or non-standard requests leak through. Some of the techniques includes:
+
+Doubling `Content-Length` headers in the request. As a result, HTTP entities parsing the request may each use a different header.
 To mitigate this type of attack Tempesta FW rejects as invalid HTTP messages which
 have both a `Transfer-Encoding` and a `Content-Length` headers or HTTP messages
 which contain multiple `Content-Length` headers.
