@@ -143,6 +143,7 @@ HTTP verb rewriting. POST requests with payload may leak through WAF if their HT
  >A payload within a GET request message has no defined semantics;
    sending a payload body on a GET request might cause some existing
    implementations to reject the request.
+
 Example of such requests:
 ```
 GET /path/sample.aspx?input0=0 HTTP/1.1
