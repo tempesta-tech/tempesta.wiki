@@ -342,8 +342,7 @@ client connection will be blocked:
 - Port, requested in authority, must be equal to the TCP port, where request was received;
 - SNI in TLS connection must be equal to the requested authority.
 
-Frang limits are disabled by default.
-
+Frang limits by default are enabled with reasonable defaults.
 
 
 # Required files to reproduce
