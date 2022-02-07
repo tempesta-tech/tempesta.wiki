@@ -35,8 +35,8 @@ location of the vhost will use the last effective set of the limits.
 * inside `location` section - to configure message level limits for the current
 location.
 
-If section `frang_limits` is not stated in the configuration file, the
-whole Frang subsystem is disabled.
+Event if section `frang_limits` is not stated in the configuration file, the
+whole Frang subsystem is enabled with defaults.
 
 The global Frang limits must be specified **before** all vhosts, which must
 inherit the global limits.
@@ -232,10 +232,12 @@ Example: `http_resp_code_block 403 404 502 20 5;`
 `http_method_override_allowed [true|false]`
 The option controls how the requests with method override headers
 (`X-Http-Method`, `X-Method-Override`, `X-Http-Method-Override`) are processed.
+Defaults: false.
 If the option is disabled (defaults) such requests are blocked. If the option
 is enabled, the overridden method is used as primary request method inside
 request processing logic. The overridden method must be allowed by `http_methods`
-directive, otherwise it will be blocked.
+directive, otherwise it will be blocked. Keep in mind that in all cases unsafe
+method cannot override safe method (GET, HEAD, OPTIONS, TRACE, PROPFIND).
 
 
 ### Configuration examples
