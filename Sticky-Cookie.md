@@ -267,7 +267,7 @@ JavaScript challenge and proper configuration of
 [Sticky Cookie rate limits](#sticky-cookie-rate-limits) is required.
 
 Not all requests can be challenged with JavaScript. Browsers don't run
-JavaScript for responses to images, multimedia and non-GET responses. But
+JavaScript for responses to images, multimedia and non-GET requests. But
 when a user loads page in his browser (following a link, opening bookmark
 or manually inputting address in the address bar), the very first request
 is used to get and build DOM. Such request always contain `text/html`
