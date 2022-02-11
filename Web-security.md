@@ -153,7 +153,7 @@ Content-Length: 41
 
 input1='union all select * from users--
 ```
-Especially this technique exploitable with conjunction with other mentioned or not mentioned here techniques. As standard let recipients to decide if they should reject GET messages with payload it would be standard conforming to reject them. Tempesta FW should reject it, but that not implemented yet.
+Especially this technique exploitable with conjunction with other mentioned or not mentioned here techniques. As standard let recipients to decide if they should reject GET messages with payload it would be standard conforming to reject them. Tempesta FW rejects such messages.
 
 
 # HTTP Response Splitting
