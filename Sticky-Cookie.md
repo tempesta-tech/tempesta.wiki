@@ -245,7 +245,7 @@ While the Sticky Cookie option is a good solution to protect backend servers
 from the simplest bots, JavaScript Challenge options enhances the protection
 to filter bots which are capable to follow redirects and support cookies.
 
-When a new client client tries to access the protected resource, Tempesta FW
+When a new client tries to access the protected resource, Tempesta FW
 responds with 503 status code, `Set-Cookie:` header and JavaScript code in
 message body. JavaScript code will force client to reload resource at
 allowed time frame. After the client reloads resource at allowed time frame
@@ -267,7 +267,7 @@ JavaScript challenge and proper configuration of
 [Sticky Cookie rate limits](#sticky-cookie-rate-limits) is required.
 
 Not all requests can be challenged with JavaScript. Browsers don't run
-JavaScript for responses to images, multimedia and non-GET responses. But
+JavaScript for responses to images, multimedia and non-GET requests. But
 when a user loads page in his browser (following a link, opening bookmark
 or manually inputting address in the address bar), the very first request
 is used to get and build DOM. Such request always contain `text/html`

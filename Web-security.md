@@ -137,7 +137,7 @@ Host:
  www.filtered.com
 
 ```
-That was obsoleted (almostly) by RFC7230. Tempesta FW should overall reject message with such headers or normalise them during parsing before interpreting. Tempesta FW does that, but keep in mind that header with line folding stops parsing not only the message but all subsequent messages in connection.
+That was obsoleted (almostly) by RFC7230. Tempesta FW overall rejects message with such headers. Tempesta FW does that, but keep in mind that header with line folding stops parsing not only the message but all subsequent messages in connection.
 
 HTTP verb rewriting. POST requests with payload may leak through WAF if their HTTP method will be replaced with GET due to no defined semantics of GET messages payload. Citation from [RFC7231#section-4.3](https://datatracker.ietf.org/doc/html/rfc7231#section-4.3):
  >A payload within a GET request message has no defined semantics;
@@ -153,7 +153,7 @@ Content-Length: 41
 
 input1='union all select * from users--
 ```
-Especially this technique exploitable with conjunction with other mentioned or not mentioned here techniques. As standard let recipients to decide if they should reject GET messages with payload it would be standard conforming to reject them. Tempesta FW should reject it, but that not implemented yet.
+Especially this technique exploitable with conjunction with other mentioned or not mentioned here techniques. As standard let recipients to decide if they should reject GET messages with payload it would be standard conforming to reject them. Tempesta FW rejects such messages.
 
 
 # HTTP Response Splitting
