@@ -86,7 +86,7 @@ Wildcard inside of `ARG` has no any special meaning and is a regular symbol. Bac
 
 `VAL` is possible value for specified action. Supported:
   * `mark` action is allowed to have unsigned integer value.
-  * `$cache` action is allowed to be `0` (do not cache) or `1` (honour all other configured caching policies). For details on caching look at [Caching-Responses](https://github.com/tempesta-tech/tempesta/wiki/Caching-Responses) page.
+  * `$cache` action is allowed to be `0` (do not cache) or `1` (honour all other configured caching policies). For details on caching look at [Caching-Responses](https://github.com/tempesta-tech/tempesta/wiki/Caching-Responses) wiki page.
 
 > Note: all `http_chain` directives must be defined after definition of all
 virtual hosts; configuration order `srv_groups/servers -> vhosts -> http_chains`
