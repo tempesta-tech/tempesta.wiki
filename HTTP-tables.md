@@ -82,7 +82,7 @@ Wildcard inside of `ARG` has no any special meaning and is a regular symbol. Bac
   * `chain` reference - rule redirects request to other HTTP chain (must be defined earlier and must not be the same as current).
   * `mark` - rule set `netfilter` marks into all skbs for all matched requests.
   * `block` - rule blocks all matched requests.
-  * `$cache` - rule set caching ploicy for matching request. 
+  * `$cache` - rule set caching policy for matching request. 
 
 `VAL` is possible value for specified action. Supported:
   * `mark` action is allowed to have unsigned integer value.
