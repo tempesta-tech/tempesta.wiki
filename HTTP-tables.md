@@ -44,7 +44,7 @@ ARG. Matching of special headers: "X-Forwarded-For", "If-None-Match", "Referer",
 processing of other headers may be slow as it requires walking over all headers
 of an HTTP request. Also, suffix OP is not supported for not special headers.
   * `mark` - the value of netfilter mark of request's skb.
-  * `cookie` - name or value of specific cookie/ In this case FIELD_NAME files is 
+  * `cookie` - name or value of specific cookie. In this case FIELD_NAME files is 
 used to specify cookie name or pattern; the value of the cookie or value pattern
 should be specified in ARG. Supported strict matching (no patter), prefix or suffix
 patterns.
