@@ -22,7 +22,7 @@ rules that map certain header field values to virtual host.
 The full syntax is as follows:
 ```
 http_chain NAME {
-	[ FIELD [HDR_NAME] == (!=) ARG ] -> ACTION [ = VAL];
+	[ FIELD [FIELD_NAME] == (!=) ARG ] -> ACTION [ = VAL];
 	...
 }
 ```
@@ -37,13 +37,17 @@ header field. The Host part in URI takes priority over the Host header field val
   * `method` - HTTP request method. Supported ARG values for this field are: "copy",
 "delete", "get", "head", "lock", "mkcol", "move", "options", "patch", "post",
 "propfind", "proppatch", "put", "trace", "unlock", "purge".
-  * `hdr` - the content of specific HTTP header. In this case HDR_NAME field is
+  * `hdr` - the content of specific HTTP header. In this case FIELD_NAME field is
 used to specify the name of header; the value of header should be specified in
 ARG. Matching of special headers: "X-Forwarded-For", "If-None-Match", "Referer",
 "Cookie", "User-Agent", "Content-Type", "Connection", "Host" - is accelerated;
 processing of other headers may be slow as it requires walking over all headers
 of an HTTP request. Also, suffix OP is not supported for not special headers.
   * `mark` - the value of netfilter mark of request's skb.
+  * `cookie` - name or value of specific cookie/ In this case FIELD_NAME files is 
+used to specify cookie name or pattern; the value of the cookie or value pattern
+should be specified in ARG. Supported strict matching (no patter), prefix or suffix
+patterns.
 
 In configuration example below
 ```
@@ -58,7 +62,7 @@ iptables -t mangle -A PREROUTING -p tcp -s 192.168.1.1 -j MARK --set-mark 1
 Command specified above means that all `tcp` packets arrived from `192.168.1.1` address, must be marked with 1 value (MARK is set in `PREROUTING` netfilter chain).
  
 `ARG` is an argument (such as "/foo/bar.html", "example.com", etc.) for comparison
-with `FIELD`. The type of comparison for `FIELD` and `ARG` depends on `==` (`!=`) sign
+with value extracted for `FIELD_NAME` field. The type of comparison for `FIELD` and `ARG` depends on `==` (`!=`) sign
 and on wildcard existence in `ARG`:
   * `==`: "ARG" => `eq`, "ARG\*" => `eq_prefix`, "*ARG" => `eq_suffix`.
   * `!=`: "ARG" => `non_eq`, "ARG\*" => `non_eq_prefix`, "*ARG" => `non_eq_suffix`.
@@ -78,9 +82,11 @@ Wildcard inside of `ARG` has no any special meaning and is a regular symbol. Bac
   * `chain` reference - rule redirects request to other HTTP chain (must be defined earlier and must not be the same as current).
   * `mark` - rule set `netfilter` marks into all skbs for all matched requests.
   * `block` - rule blocks all matched requests.
+  * `$cache` - rule set caching ploicy for matching request. 
 
-`VAL` is possible value for specified action; only `mark` action is allowed to
-have value (unsigned integer type).
+`VAL` is possible value for specified action. Supported:
+  * `mark` action is allowed to have unsigned integer value.
+  * `$cache` action is allowed to be `0` (do not cache) or `1` (honour all other configured caching policies). For details on caching look at [Caching-Responses](https://github.com/tempesta-tech/tempesta/wiki/Caching-Responses) page
 
 > Note: all `http_chain` directives must be defined after definition of all
 virtual hosts; configuration order `srv_groups/servers -> vhosts -> http_chains`
