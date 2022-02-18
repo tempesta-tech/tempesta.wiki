@@ -145,6 +145,18 @@ for the first request. However, the response is stored in the cache *without*
 the headers and all subsequent requests will receive a cached response without
 those headers.
 
+***
+
+Caching policy can be changed on per request basis with http chain rules. Http chains
+let for `$cache` rules action. For instance:
+```
+cookie "example_site_name*" == "*-do-not-cache" -> $cache = 0;
+```
+The rule prevents caching for requests that contains cookie with name that prefixed (or equal) with
+`example_site_name` and a value for that cookie equal or suffixed with `-do-not-cache`. For more information
+about http chains configuration please see [HTTP Tables](https://github.com/tempesta-tech/tempesta/wiki/HTTP-tables)
+wiki page.
+
 
 # Manual Cache Purging
 
