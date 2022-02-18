@@ -46,7 +46,7 @@ of an HTTP request. Also, suffix OP is not supported for not special headers.
   * `mark` - the value of netfilter mark of request's skb.
   * `cookie` - name or value of specific cookie. In this case FIELD_NAME files is 
 used to specify cookie name or pattern; the value of the cookie or value pattern
-should be specified in ARG. Supported strict matching (no patter), prefix or suffix
+should be specified in ARG. Supported strict matching (no pattern), prefix or suffix
 patterns.
 
 In configuration example below
