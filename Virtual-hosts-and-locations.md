@@ -8,7 +8,7 @@ vhost NAME {
 }
 ```                                                                                                                                                                                                          
 NAME is a unique identifier of virtual host that may be used to refer it from HTTP scheduler
-(see [Scheduling and Load Balancing](https://github.com/tempesta-tech/tempesta/wiki/Scheduling-and-Load-Balancing)).
+(see [Scheduling and Load Balancing](Scheduling-and-Load-Balancing)).
 
 Location is defined by a string and a match operator that are used to match the string against
 URL in requests. The syntax is as follows:
@@ -21,14 +21,14 @@ location <OP> "<string>" {
 ```
 
 `<OP>` and `<string>` are specified the same way as defined in the
-[Caching Policy](https://github.com/tempesta-tech/tempesta/wiki/Caching-Responses#caching-policy) section.
+[Caching Policy](Caching-Responses#caching-policy) section.
 
 Multiple virtual hosts and locations may be defined and are processed strictly in the order they
 are defined in the configuration file. Virtual host directive block can include location directive block. 
 
-[Caching policy](https://github.com/tempesta-tech/tempesta/wiki/Caching-Responses#caching-policy),
-[nonidempotent](https://github.com/tempesta-tech/tempesta/wiki/Non-Idempotent-Requests),
-[headers modification](https://github.com/tempesta-tech/tempesta/wiki/Modify-HTTP-Messages) and
+[Caching policy](Caching-Responses#caching-policy),
+[nonidempotent](Non-Idempotent-Requests),
+[headers modification](Modify-HTTP-Messages) and
 `proxy_pass` (see below) directives can be grouped by the `vhost` and `location` directives.
 
 Below is an example of virtual host and location directive definition:
@@ -127,7 +127,7 @@ to default server group).
 
 # Local HTTP security limits
 
-HTTP limits (see [Frang security limits](https://github.com/tempesta-tech/tempesta/wiki/HTTP-security#frang-security-limits-enforcing-module)) also can be grouped by the `location` directives. If HTTP limit is
+HTTP limits (see [Frang security limits](HTTP-security#frang-security-limits-enforcing-module)) also can be grouped by the `location` directives. If HTTP limit is
 specified inside `location` then this limit (instead of globally defined limit) is used against the
 request of that location. Note, only limits which depend on contents of HTTP request - can be specified
 inside `location` directive; directives for these limits are specified below:
@@ -145,7 +145,7 @@ inside `location` directive; directives for these limits are specified below:
 * http_ct_vals
 * http_methods
 ```
-For details about specified directives see [Frang security limits](https://github.com/tempesta-tech/tempesta/wiki/HTTP-security#frang-security-limits-enforcing-module).  
+For details about specified directives see [Frang security limits](HTTP-security#frang-security-limits-enforcing-module).  
 Example:
 ```
 location prefix "?" {

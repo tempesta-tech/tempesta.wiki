@@ -1,8 +1,8 @@
 # Prepare to Start
 
 TempestaFw requires the patched Linux kernel. It can be 
-[built from sources](https://github.com/tempesta-tech/tempesta/wiki/Install-from-Sources) 
-or [installed from binary packages](https://github.com/tempesta-tech/tempesta/wiki/Install-from-packages).
+[built from sources](Install-from-Sources) 
+or [installed from binary packages](Install-from-packages).
 Boot to the patched kernel before running TempestaFW.
 
 Optionally, add kernel parameter `tempesta_dbmem` to the kernel command line. 
@@ -17,18 +17,18 @@ This memory area is used by Tempesta DB tables, so the size of the area must be
 greater or equal to the sum of sizes of all the tables. At this moment following
 tables are used (this may change with next releases):
 
-* web cache table. If [NUMA replicated mode](https://github.com/tempesta-tech/tempesta/wiki/Caching-Responses#cache-db)
+* web cache table. If [NUMA replicated mode](Caching-Responses#cache-db)
   is used, then you need to multiply the `cache_size` by the number of NUMA
   nodes. Default mode is replicated and default size is 256MB, so by default
   if you run on 2 physical processors, then you need 512MB for web cache.
 
-* [IP filter table](https://github.com/tempesta-tech/tempesta/wiki/Handling-clients#filter-db),
+* [IP filter table](Handling-clients#filter-db),
   defined by `filter_tbl_size`, 16MB by default.
 
-* [HTTP sessions table](https://github.com/tempesta-tech/tempesta/wiki/Sticky-Cookie#sessions-database),
+* [HTTP sessions table](Sticky-Cookie#sessions-database),
   controlled with `sessions_tbl_size`, 16MB by default.
 
-* [clients accounting](https://github.com/tempesta-tech/tempesta/wiki/Handling-clients#cache-db),
+* [clients accounting](Handling-clients#cache-db),
   controlled with `client_tbl_size`, 16MB by default.
 
 
@@ -51,7 +51,7 @@ custom configuration file location:
 $ TFW_CFG_PATH="/opt/tempesta.conf" ${tempesta_src_dir}/scripts/tempesta.sh --start
 ```
 
-[On-the-fly reconfiguration](https://github.com/tempesta-tech/tempesta/wiki/On-the-fly-reconfiguration):
+[On-the-fly reconfiguration](On-the-fly-reconfiguration):
 ```
 $ ${tempesta_src_dir}/scripts/tempesta.sh --reload
 ```
@@ -59,7 +59,7 @@ $ ${tempesta_src_dir}/scripts/tempesta.sh --reload
 
 # Systemd service
 
-TempestaFW [binary packages](https://github.com/tempesta-tech/tempesta/wiki/Install-from-packages)
+TempestaFW [binary packages](Install-from-packages)
 also provide `tempesta-fw.service` systemd unit file for loading TempestaFW
 on system start. Unlike manual start via the startup script the systemd
 unit supports only one location of configuration file: `/etc/tempesta_fw.conf`.
@@ -76,7 +76,7 @@ $ systemctl restart tempesta-fw.service
 $ systemctl enable tempesta-fw.service
 $ systemctl disable tempesta-fw.service
 ```
-* [On-the-fly reconfiguration](https://github.com/tempesta-tech/tempesta/wiki/On-the-fly-reconfiguration):
+* [On-the-fly reconfiguration](On-the-fly-reconfiguration):
 ```
 $ systemctl reload tempesta-fw.service
 ```

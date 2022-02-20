@@ -9,7 +9,7 @@
 * Filesystem with `fallocate(2)` system call (e.g. **ext4**, **btrfs** or 
   **xfs**);
 * Linux Kernel with the small Tempesta FW's patch. Please see
-  [instructions](https://github.com/tempesta-tech/tempesta/wiki/Install-from-Sources#obtain-kernel-sources)
+  [instructions](Install-from-Sources#obtain-kernel-sources)
   to build the patched Linux kernel.
 
 **Notice:** All CPU instructions are *mandatory*, but in some environments (virtual
@@ -33,7 +33,7 @@ You can use other Linux distributions at your own risk.
 
 ## Virtualization
 
-Check [supported virtualization types](https://github.com/tempesta-tech/tempesta/wiki/Clouds)
+Check [supported virtualization types](Clouds)
 if you want to run Tempesta FW inside a virtual machine.
 [QEMU](https://www.qemu.org/) is the most tested VM. There were complains about
 [VirtualBox](https://www.virtualbox.org/) support of necessary CPU flags from
@@ -45,7 +45,7 @@ command line option.
 
 For the best Tempesta FW performance inside a virtual machine, the hardware
 must meet following requirements (plese check the
-[Wiki](https://github.com/tempesta-tech/tempesta/wiki/Hardware-virtualization-performance)
+[Wiki](Hardware-virtualization-performance)
 for details):
 
 * VT-d and VT-x technologies must be supported by the CPU and enabled in BIOS;

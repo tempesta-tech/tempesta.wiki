@@ -61,7 +61,7 @@ server 192.168.1.1 conns_n=344;
 `weight=<N>`: The static weight of the server in range \[1, 100\].  
 Defaults: `50`  
 The option is used only with the static ratio scheduler. See 
-[schedulers page](https://github.com/tempesta-tech/tempesta/wiki/Scheduling-and-Load-Balancing#ratio-scheduler)
+[schedulers page](Scheduling-and-Load-Balancing#ratio-scheduler)
 for more info.  
 Example:
 ```
@@ -76,7 +76,7 @@ _Interchangeable_ backend servers can be grouped together into a single
 control unit called _server group_. Load distribution between
 servers within the group is controlled by _scheduler_ attached to the group.
 To see how different scheduling models affects load distribution refer to
-[schedulers page](https://github.com/tempesta-tech/tempesta/wiki/Scheduling-and-Load-Balancing).
+[schedulers page](Scheduling-and-Load-Balancing).
 
 Each server group can contain up to 65535 servers and the total amount of
 server groups is unlimited.
@@ -220,7 +220,7 @@ srv_group static_storage {
 `sched <SCHED_NAME> [OPTIONS]`: Scheduler used to distribute load within servers
 in group. `SCHED_NAME` - type of scheduler, `OPTIONS` - scheduler-specific options.
 For more information refer to 
-[schedulers page](https://github.com/tempesta-tech/tempesta/wiki/Scheduling-and-Load-Balancing).  
+[schedulers page](Scheduling-and-Load-Balancing).  
 Defaults: `ratio` scheduler with default options.  
 Example:
 ```
@@ -235,7 +235,7 @@ srv_group static_storage {
 
 `health <ID>`: Health monitor with name `ID` to track HTTP availability of servers in server group.
 For more information refer to 
-[health monitor page](https://github.com/tempesta-tech/tempesta/wiki/Health-monitor).  
+[health monitor page](Health-monitor).  
 Defaults: health monitor is disabled for server group.  
 Example:
 ```
@@ -251,7 +251,7 @@ srv_group main {
 
 When the on-the-fly reconfiguration is requested a removed backend server remain 
 used by TempestaFW until there is active sessions pinned to the server. See
-[on-the-fly reconfiguration](https://github.com/tempesta-tech/tempesta/wiki/On-the-fly-reconfiguration) for more details.
+[on-the-fly reconfiguration](On-the-fly-reconfiguration) for more details.
 
 `grace_shutdown_time <LIMIT>`: maximum time limit in seconds to wait before
 all connections to the removed server are terminated. 

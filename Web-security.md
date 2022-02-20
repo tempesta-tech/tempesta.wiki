@@ -3,7 +3,7 @@ Tempesta FW's core works in OS deferred interrupt context (softirq), so only
 quick security checks can be done. More features will come with the
 [Kernel-User Space Transport](https://github.com/tempesta-tech/tempesta/issues/77).
 Nevertheless, Tempesta FW should be considered as a
-[WAF accelerator](https://github.com/tempesta-tech/tempesta/wiki/WAF-acceleration)
+[WAF accelerator](WAF-acceleration)
 which can offload many checks from more advanced WAFs and protect them from DDoS
 attacks or usual overloading.
 
@@ -51,7 +51,7 @@ Tempesta FW's Host header parser.
 
 To restrict allowed characters set in a particular HTTP field, such as URI or
 Cookie value, you can use
-[custom characters sets](https://github.com/tempesta-tech/tempesta/wiki/HTTP-security#custom-character-sets).
+[custom characters sets](HTTP-security#custom-character-sets).
 For example, to limit your URI content to only `[a-zA-Z0-9/-%*]` use following
 configuration option:
 ```
@@ -79,7 +79,7 @@ produce error HTTP responses.
 
 Tempesta FW provides limiting facility for efficient blocking of all types of
 password crackers (read more at
-[Frang configuration page](https://github.com/tempesta-tech/tempesta/wiki/HTTP-security#frang-security-limits-enforcing-module)),
+[Frang configuration page](HTTP-security#frang-security-limits-enforcing-module)),
 e.g.
 
         http_resp_code_block 401 403 10 3
@@ -170,7 +170,7 @@ attack took place.
 Host header must be validated to prevent
 [DNS rebinding](https://en.wikipedia.org/wiki/DNS_rebinding) attack, so it's
 recommended to use
-[HTTP Tables](https://github.com/tempesta-tech/tempesta/wiki/HTTP-tables), e.g.
+[HTTP Tables](HTTP-tables), e.g.
 ```
 listen 192.168.100.4:80;
 
@@ -190,7 +190,7 @@ by Tempesta FW.
 
 Attacks exploiting race conditions in a Web application require many concurrent
 requests, so it's recommended to use
-[rate limiting](https://github.com/tempesta-tech/tempesta/wiki/HTTP-security) to
+[rate limiting](HTTP-security) to
 prevent the attacks.
 
 

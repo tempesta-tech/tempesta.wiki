@@ -35,7 +35,7 @@ The log format is:
 - User-Agent request header value
 
 Some of the headers values can be arbitrarily long if you don't use
-[special limits](https://github.com/tempesta-tech/tempesta/wiki/HTTP-security#message-level-limits),
+[special limits](HTTP-security#message-level-limits),
 so Tempesta FW may truncate the strings for the access log. If the string is
 truncated, then it has `...` suffix.
 
@@ -167,7 +167,7 @@ By default error responses are sent without bodies.
 
 White list marks are intended to designate HTTP requests from particular sources
 as allowable to bypass
-[Frang](https://github.com/tempesta-tech/tempesta/wiki/HTTP-security#Frang-security-limits-enforcing-module) and
+[Frang](HTTP-security#Frang-security-limits-enforcing-module) and
 Sticky cookies modules. The syntax is as follows:
 ```
 whilelist_mark <marks>
@@ -175,7 +175,7 @@ whilelist_mark <marks>
 * `<marks>` is a list of space separated marks (integers in range from 0 to
 4294967295), which can be set for particular types of network packets via
 nftables, iptables or bpfilter interfaces to designate such packets as allowable to bypass
-[Frang](https://github.com/tempesta-tech/tempesta/wiki/HTTP-security#Frang-security-limits-enforcing-module)
+[Frang](HTTP-security#Frang-security-limits-enforcing-module)
 filtering and Sticky cookies procedures of Tempesta FW.
 
 By default white list marks are disabled.  
@@ -186,7 +186,7 @@ whilelist_mark 1 7531 777 11235;
 
 # Client resource accounting
 
-The current accounting data for [HTTP limits](https://github.com/tempesta-tech/tempesta/wiki/HTTP-security#Frang-security-limits-enforcing-module) is stored with the client descruptor. This data is kept for some time after closing all connections for a given client in order to take better account of security restrictions. When the connection is established, the client is determined by the address of the peer from which it is received. When processing requests, the client can be precised using the User-Agent and X-Forwarded-For headers.
+The current accounting data for [HTTP limits](HTTP-security#Frang-security-limits-enforcing-module) is stored with the client descruptor. This data is kept for some time after closing all connections for a given client in order to take better account of security restrictions. When the connection is established, the client is determined by the address of the peer from which it is received. When processing requests, the client can be precised using the User-Agent and X-Forwarded-For headers.
 
 # Cache DB
 During Tempesta work client accounting data is stored in a database that is configured by the following options:
@@ -206,7 +206,7 @@ Suffixes like 'MB' are not supported yet. The size must be multiple of 2MB (Temp
 # Filter DB
 
 Clients can be permanently blocked according to
-[security limits](https://github.com/tempesta-tech/tempesta/wiki/HTTP-security).
+[security limits](HTTP-security).
 The blocked client IP addresses are stored in the filter Tempesta DB table.
 
 There are two configuration options for the table:

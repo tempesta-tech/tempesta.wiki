@@ -5,7 +5,7 @@ unnecessary backend server reconnects, client disconnects, HTTP sessions losses.
 # On-the-fly Configuration possibilities
 
 Tempesta FW allows to update 
-[load balancing rules](https://github.com/tempesta-tech/tempesta/wiki/Scheduling-and-Load-Balancing)
+[load balancing rules](Scheduling-and-Load-Balancing)
 on the fly. It is allowed to:
 - add a new server group;
 - add a new server to a server group;
@@ -13,9 +13,9 @@ on the fly. It is allowed to:
 - remove server from a server group;
 - remove entire server group;
 - change scheduler attached to a server group;
-- modify various [server group options](https://github.com/tempesta-tech/tempesta/wiki/Servers:-Tempesta's-side);
-- modify [virtual hosts, locations and related options](https://github.com/tempesta-tech/tempesta/wiki/Virtual-hosts-and-locations);
-- modify [HTTPtables](https://github.com/tempesta-tech/tempesta/wiki/HTTP-tables)
+- modify various [server group options](Servers:-Tempesta's-side);
+- modify [virtual hosts, locations and related options](Virtual-hosts-and-locations);
+- modify [HTTPtables](HTTP-tables)
   rules to change load distribution across virtual hosts.
 
 The list of available on-the-fly reconfiguration actions may be extended in future versions.
@@ -52,11 +52,11 @@ The grace-shutdown state is a special state of a backend server connection. Simi
 active state connections, TempestaFW will try to reopen failed or closed by backend
 server connections. But unlike active connections, the grace-shutdown are used only to
 serve either already scheduled (and forwarded) requests or to serve any amount of new
-requests from _already pinned_ [HTTP sessions](https://github.com/tempesta-tech/tempesta/wiki/Scheduling-and-Load-Balancing#sticky-sessions-scheduler).
+requests from _already pinned_ [HTTP sessions](Scheduling-and-Load-Balancing#sticky-sessions-scheduler).
 
 HTTP sessions can be almost infinite, thus
 the `grace_shutdown_time` 
-[configuration option](https://github.com/tempesta-tech/tempesta/wiki/Servers:-Tempesta's-side#grace-shutdown) 
+[configuration option](Servers:-Tempesta's-side#grace-shutdown) 
 specifies maximum time limit in seconds to wait for sessions to close before
 all connections to the server are terminated. If the grace timeout is not set (defaults), 
 then all the connections to the removed server are terminated immediately on reconfiguration.

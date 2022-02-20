@@ -36,7 +36,7 @@ Tempesta FW and an accelerated WAF(s) can work on the same physical or virtual
 servers as well as on separate servers. Without loss of generality, let's
 consider a cluster installation depicted on the figure at the below with one
 Tempesta FW instance (note that it's
-[recommended](https://github.com/tempesta-tech/tempesta/wiki/High-availability)
+[recommended](High-availability)
 to use 2 mirrored instances for real life installations), 2 WAF instances
 and 4 backend servers protected by Tempesta FW and the WAFs. Consider also
 that there are 2 types of backend servers: servers with dynamic (and compex)
@@ -73,7 +73,7 @@ Tempesta FW accelerates the WAF(s) in following ways:
    [`exec` action](https://github.com/SpiderLabs/ModSecurity/wiki/Reference-Manual#exec)
    for [ModSecurity](http://www.modsecurity.org/) can be used to add a blocking
    rule to Tempesta FW's
-   [HTTP tables](https://github.com/tempesta-tech/tempesta/wiki/HTTP-tables).
+   [HTTP tables](HTTP-tables).
 
 Our blog article [WAF acceleration](http://tempesta-tech.com/blog/waf-acceleration)
 describes the accleration features in more details.

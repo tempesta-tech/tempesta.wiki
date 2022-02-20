@@ -7,9 +7,9 @@ all this requirements.
 In TempestaFW configuration file all backend servers must be grouped by
 single service principle: each server group must contain sorely interchangeable
 servers. See chapter 
-[Servers: Tempesta's side](https://github.com/tempesta-tech/tempesta/wiki/Servers:-Tempesta's-side)
+[Servers: Tempesta's side](Servers:-Tempesta's-side)
 for more information on syntax. Server groups in turn are linked with particular virtual hosts and
-locations (see [Virtual hosts and locations](https://github.com/tempesta-tech/tempesta/wiki/Virtual-hosts-and-locations) and [Proxy pass](https://github.com/tempesta-tech/tempesta/wiki/Virtual-hosts-and-locations#proxy-pass)). 
+locations (see [Virtual hosts and locations](Virtual-hosts-and-locations) and [Proxy pass](Virtual-hosts-and-locations#proxy-pass)). 
 
 ```
 Fig. 1: General Scheduling routine
@@ -34,7 +34,7 @@ Fig. 1: General Scheduling routine
 
 To forward HTTP request TempestaFW choses an active backend server
 connection. First request pass though
-[HTTP tables](https://github.com/tempesta-tech/tempesta/wiki/HTTP-tables) which
+[HTTP tables](HTTP-tables) which
 analyse an HTTP request to find out the target virtual host and location and
 then the request is passed to corresponding server group.
 Then _Load Balancing Scheduler_ attached to the chosen server group picks the
@@ -301,7 +301,7 @@ session from one server to another actually brakes session persistence, so
 the backend application must support the feature.
 
 > Note, that method does not allow to set different backup server groups for
-> the same primary group in [Proxy pass](https://github.com/tempesta-tech/tempesta/wiki/Virtual-hosts-and-locations#proxy-pass).
+> the same primary group in [Proxy pass](Virtual-hosts-and-locations#proxy-pass).
 
 First request in a client session to the server group will be forwarded to a 
 server chosen by the group's load balances scheduler (_ratio_ or _hash_).

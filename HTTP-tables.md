@@ -7,9 +7,9 @@ HTTP tables and layers 3 & 4 for iptables/nftables/bpfilter, are integrated by
 [netfilter packets marking](https://www.tldp.org/HOWTO/Adv-Routing-HOWTO/lartc.netfilter.html).
 Using HTTP tables glued with iptables/nftables/bpfilter by _mark_, you can define
 complex and efficient multi-layer rules for
-[load balancing](https://github.com/tempesta-tech/tempesta/wiki/Scheduling-and-Load-Balancing),
-[Web security](https://github.com/tempesta-tech/tempesta/wiki/Web-security),
-and [DDoS mitigation](https://github.com/tempesta-tech/tempesta/wiki/DDoS-mitigation).
+[load balancing](Scheduling-and-Load-Balancing),
+[Web security](Web-security),
+and [DDoS mitigation](DDoS-mitigation).
 
 HTTP tables look inside of an HTTP request and examines it's contents such as
 URI and headers to find out the target virtual host. The work of HTTP tables is
@@ -86,7 +86,7 @@ Wildcard inside of `ARG` has no any special meaning and is a regular symbol. Bac
 
 `VAL` is possible value for specified action. Supported:
   * `mark` action is allowed to have unsigned integer value.
-  * `$cache` action is allowed to be `0` (do not cache) or `1` (honour all other configured caching policies). For details on caching look at [Caching-Responses](https://github.com/tempesta-tech/tempesta/wiki/Caching-Responses) wiki page.
+  * `$cache` action is allowed to be `0` (do not cache) or `1` (honour all other configured caching policies). For details on caching look at [Caching-Responses](Caching-Responses) wiki page.
 
 > Note: all `http_chain` directives must be defined after definition of all
 virtual hosts; configuration order `srv_groups/servers -> vhosts -> http_chains`

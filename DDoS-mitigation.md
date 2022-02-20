@@ -46,7 +46,7 @@ malicious connections, the server will start denying service to legitimated
 clients.
 
 This kind of attacks can be mitigated using `concurrent_connections` directive
-in Tempesta FW (see [Frang limit](https://github.com/tempesta-tech/tempesta/wiki/HTTP-security#frang-security-limits-enforcing-module)), which limit maximum number of concurrent connections per
+in Tempesta FW (see [Frang limit](HTTP-security#frang-security-limits-enforcing-module)), which limit maximum number of concurrent connections per
 one client, e.g. 
 ```
 concurrent_connections 10;
@@ -62,14 +62,14 @@ attacks.
 ## HTTP floods
 
 First of all Tempesta FW
-[servers from the cache up to 1.8M HTTP requests per second](https://github.com/tempesta-tech/tempesta/wiki/HTTP-cache-performance)
+[servers from the cache up to 1.8M HTTP requests per second](HTTP-cache-performance)
 on cheapest Xeon CPU, so in most cases you don't need to do any effort to
 protect your backend servers against HTTP floods.
 
 ### HTTP Cookie challenge
 
 However, you can use 
-[Sticky session cookies](https://github.com/tempesta-tech/tempesta/wiki/Sticky-Cookie)
+[Sticky session cookies](Sticky-Cookie)
  to quickly block DDoS bots at IP
 layer. To do so, just use following configuration line to vhost definition:
 
@@ -94,7 +94,7 @@ Cookie challenge.
 
 ### JavaScript challenge
 
-With [JavaScript challenge](https://github.com/tempesta-tech/tempesta/wiki/Sticky-Cookie#javascript-challenge)
+With [JavaScript challenge](Sticky-Cookie#javascript-challenge)
 Tempesta FW sends a JavaScript code to a client.
 The JavaScript script sets cryptographic Cookie, just like the Cookie challenge,
 and pauses a client for a timeout encoded in the Cookie. If a client sends next
@@ -130,7 +130,7 @@ malicious web site.
 
 You can filter HTTP requests with particular value of Referer header using
 following rule for
-[HTTP Tables](https://github.com/tempesta-tech/tempesta/wiki/HTTP-tables):
+[HTTP Tables](HTTP-tables):
 ```
 srv_group backend {
     # put all your servers here
@@ -177,7 +177,7 @@ described in the next section.
 is a popular method to exhaust Web cache by negative cache entries, so valid
 client requests can not be serviced from the cache and cause load onto backed
 servers. The attack is very similar to
-[password crackers](https://github.com/tempesta-tech/tempesta/wiki/Web-security#password-crackers)
+[password crackers](Web-security#password-crackers)
 in producing tons of negative responses (however, the responses in this case are
 usually for the same URI and do not waste Web cache). You can emulate the attack
 with a simple script:
@@ -199,7 +199,7 @@ HTTP request sent, awaiting response... 404 Not Found
 ```
 
 It's recommended to use the same
-[Frang limit](https://github.com/tempesta-tech/tempesta/wiki/HTTP-security#frang-security-limits-enforcing-module)
+[Frang limit](HTTP-security#frang-security-limits-enforcing-module)
 to mitigate such kind of attacks, e.g.
 
 ```
@@ -244,7 +244,7 @@ rate is very low, affected server will fill up its concurrent connections pool a
 begin to deny the legitimate clients.
 
 To mitigate slow HTTP attacks Tempesta FW provides several possibilities via special
-configuration directives (see [Frang limit](https://github.com/tempesta-tech/tempesta/wiki/HTTP-security#frang-security-limits-enforcing-module) and [Keep-alive timeout](https://github.com/tempesta-tech/tempesta/wiki/Handling-clients)):
+configuration directives (see [Frang limit](HTTP-security#frang-security-limits-enforcing-module) and [Keep-alive timeout](Handling-clients)):
 * Limit the chunks count of header and/or body of HTTP message to minimal reasonable
 value: `http_header_chunk_cnt` and `http_body_chunk_cnt` directives respectively are
 intended for this purpose.
@@ -287,5 +287,5 @@ for next 1.0 release.
 Frang and especially Sticky Cookie modules may significantly impact user
 experience and the site availability for search engines, so
 IP addresses which should not be impacted by DDoS protection modules can be
-[whitelisted](https://github.com/tempesta-tech/tempesta/wiki/Handling-clients#whitelist-marks).
+[whitelisted](Handling-clients#whitelist-marks).
 

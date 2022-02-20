@@ -8,7 +8,7 @@ scenario.
 # Keepalive
 
 A high available Tempesta FW cluster in a cloud (see
-[Clouds](https://github.com/tempesta-tech/tempesta/wiki/Clouds) Wiki page for
+[Clouds](Clouds) Wiki page for
 description of using Tempesta FW in different cloud environments) or on bare
 metal machines can be configured using [keepalived](http://www.keepalived.org/).
 This doc describes cluster configuration of two machines. Each machine must run
@@ -217,7 +217,7 @@ There are 2 backend server groups in different subnets, `192.168.100.0/24` and
 servers of both the groups separately. However, you can configure Tempesta FW
 to use other server group if the current server group fails. To do so you can
 use
-[`backup` option](https://github.com/tempesta-tech/tempesta/wiki/Scheduling-and-Load-Balancing),
+[`backup` option](Scheduling-and-Load-Balancing),
 i.e. configuration for the first Tempesta FW instance will look as
 
 ```
@@ -291,7 +291,7 @@ local group, but usually it's hard to say how much. You can configure
 Tempesta FW to automatically estimate the server response time and distribute
 traffic among all servers from both the groups according to their real response
 time. To do so you can use
-[dynamic load balancing](https://github.com/tempesta-tech/tempesta/wiki/Scheduling-and-Load-Balancing#ratio-scheduler).
+[dynamic load balancing](Scheduling-and-Load-Balancing#ratio-scheduler).
 Configuration for the first instance becomes:
 
 ```

@@ -47,4 +47,4 @@ resp_hdr_set Strict-Transport-Security "max-age=31536000; includeSubDomains"
 ```
 
 Up to 64 directives (64 modifications) may be specified for each of request and response. The directives can be grouped by locations as defined in the 
-[Locations](https://github.com/tempesta-tech/tempesta/wiki/Locations) section.
+[Locations](Locations) section.

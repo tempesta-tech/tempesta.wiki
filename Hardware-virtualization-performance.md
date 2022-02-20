@@ -1,4 +1,4 @@
-Read the Tempesta FW [benchmarks in a virtualized environment](https://github.com/tempesta-tech/tempesta/wiki/HTTP-transactions-performance).
+Read the Tempesta FW [benchmarks in a virtualized environment](HTTP-transactions-performance).
 
 ## Networking
 
@@ -251,7 +251,7 @@ Total Samples:501987, Total events handled time:165279040.75us.
 ```
 
 However,
-[massive TCP connections establishings and closings](https://github.com/tempesta-tech/tempesta/wiki/HTTP-transactions-performance)
+[massive TCP connections establishings and closings](HTTP-transactions-performance)
 is characterized by many small TCP segments, which can not be efficiently
 coalesced. The `perf kvm stat` for the case looks like:
 ```

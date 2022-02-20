@@ -2,7 +2,7 @@
 
 HTTP cookies are used as HTTP session identifiers. Tempesta FW reads the `Cookie:`
 request header and matches the cookies to list of known sessions to provide
-[load balancing stickiness](https://github.com/tempesta-tech/tempesta/wiki/Scheduling-and-Load-Balancing#sticky-sessions-scheduler),
+[load balancing stickiness](Scheduling-and-Load-Balancing#sticky-sessions-scheduler),
 i.e. all requests from the same HTTP agent are forwarded to the same backend
 server.
 
@@ -78,7 +78,7 @@ If the `cookie` directive is explicitly set in a vhost, then the `js_challenge`
 directive is not derived.
 
 Detailed description of every directive is at the below, but there is also an article
-on [migration from NGINX](https://github.com/tempesta-tech/tempesta/wiki/Migration-Nginx#Enabling-session-persistence)
+on [migration from NGINX](Migration-Nginx#Enabling-session-persistence)
 in our wiki.
 
 
@@ -338,7 +338,7 @@ Please file us a
 face any issues with the redirection timeouts.
 
 Learn how to configure JavaScrip challenge when
-[migrating from NGINX and testcookie-nginx-module.](https://github.com/tempesta-tech/tempesta/wiki/Migration-Nginx#Migrating-from-testcookie-module)
+[migrating from NGINX and testcookie-nginx-module.](Migration-Nginx#Migrating-from-testcookie-module)
 
 ## Custom JS challenge template
 
@@ -372,7 +372,7 @@ to backend server. `allow_failover` option allows to re-pin session to other
 server, if original goes down.
 
 Learn how to configure session persistence when
-[migrating from NGINX.](https://github.com/tempesta-tech/tempesta/wiki/Migration-Nginx#Enabling-session-persistence)
+[migrating from NGINX.](Migration-Nginx#Enabling-session-persistence)
 
 
 # Learned sessions

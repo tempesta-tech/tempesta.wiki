@@ -60,7 +60,7 @@ Simply install packages one-by-one in the same order as listed above:
 dpkg -i <package-file>
 ```
 
-Refer to [Install from Sources section](https://github.com/tempesta-tech/tempesta/wiki/Install-from-Sources)
+Refer to [Install from Sources section](Install-from-Sources)
 to compile and install custom kernel.
 
 ## Install TempestaFW

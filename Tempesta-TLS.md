@@ -61,7 +61,7 @@ relying on point randomization. To do so, you need to recompile Tempesta with:
 $ CRYPTO_CONST_TIME=1 make
 ```
 Also reference
-[how to build Tempesta FW](https://github.com/tempesta-tech/tempesta/wiki/Install-from-Sources)
+[how to build Tempesta FW](Install-from-Sources)
 from source code.
 
 
@@ -72,7 +72,7 @@ HTTPS traffic is terminated on TempestaFW. Backend servers always receive
 unencrypted traffic.
 
 First configure TLS listening ports by adding `proto=https` option for the `listen`
-[directive](https://github.com/tempesta-tech/tempesta/wiki/Handling-clients#listening-address).
+[directive](Handling-clients#listening-address).
 
 Example:
 ```sh
@@ -443,7 +443,7 @@ ticket issued for one virtual host can't be used to resume session with another
 virtual host.
 
 More information, tips and common mistakes explanation can be found on
-[Virtual host confusion wiki page](https://github.com/tempesta-tech/tempesta/wiki/Vhost-Confusion).
+[Virtual host confusion wiki page](Vhost-Confusion).
 
 
 # Zero-downtime certificate update with Certbot
@@ -470,7 +470,7 @@ tls_certificate_key /etc/letsencrypt/live/your.domain.com/privkey.pem;
 To make certbot reload Tempesta FW configuration on certificate update, add
 following renewal hook to `/etc/letsencrypt/renewal/your.domain.com.conf`
 (supposed that you've installed Tempesta FW from
-[packages](https://github.com/tempesta-tech/tempesta/wiki/Install-from-packages)):
+[packages](Install-from-packages)):
 ```
 renew_hook = systemctl reload tempesta-fw.service
 ```
@@ -493,7 +493,7 @@ Mon 2021-07-19 04:17:00 UTC 4h 43min left Sun 2021-07-18 18:34:01 UTC 4h 59min a
 
 * [Performance study of kernel TLS handshakes (Netdev 0x14)](https://netdevconf.info/0x14/session.html?talk-performance-study-of-kernel-TLS-handshakes)
 * [Kernel TLS handshakes for HTTPS DDoS mitigation (Netdev 0x12)](https://www.netdevconf.org/0x12/session.html?kernel-tls-handshakes-for-https-ddos-mitigation)
-* [Tempesta TLS performance, Wiki](https://github.com/tempesta-tech/tempesta/wiki/HTTPS-performance)
+* [Tempesta TLS performance, Wiki](HTTPS-performance)
 * [Security/Server Side TLS](https://wiki.mozilla.org/Security/Server_Side_TLS),
   Mozilla Wiki.
 

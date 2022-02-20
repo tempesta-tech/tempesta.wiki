@@ -11,7 +11,7 @@ routes, but it supports the rest two methods.
 
 While session persistence in NGINX is configured inside of `upstream` block,
 which defines a server group for load balancing, in Tempesta
-[session persistence](https://github.com/tempesta-tech/tempesta/wiki/Sticky-Cookie)
+[session persistence](Sticky-Cookie)
 is configured as `sticky` block inside of named virtual server (`vhost`) block
 or at top-level for implicit default virtual server.
 
@@ -137,7 +137,7 @@ http {
 }
 ```
 
-Tempesta provides [wider set of limits](https://github.com/tempesta-tech/tempesta/wiki/HTTP-security),
+Tempesta provides [wider set of limits](HTTP-security),
 it supports both connection and request rate limits, but lacks download speed
 limit. The limits in Tempesta are split into two groups: *connection-level* and
 *message-level* limits. Connection-level limits are checked before a target
@@ -151,7 +151,7 @@ target virtual servers and locations.
 Connection-level limits can be defined only at a top-level context, while
 message-level limits can be defined either in a virtual server or in a location context.
 The limits are defined under `frang_limits`
-[section](https://github.com/tempesta-tech/tempesta/wiki/HTTP-security).
+[section](HTTP-security).
 
 Unlike NGINX, Tempesta maintains in-memory database of blocked IP addresses, and
 the blocked addresses are forwarded to netfilter to block the malicious clients
@@ -167,7 +167,7 @@ frang_limits {
 ```
 
 Other examples on Frang limits can be found on
-[corresponding wiki page.](https://github.com/tempesta-tech/tempesta/wiki/HTTP-security#Configuration-examples)
+[corresponding wiki page.](HTTP-security#Configuration-examples)
 
 
 ## Migrating from testcookie module
@@ -184,7 +184,7 @@ With this challenge cookies can be set using different methods:
 
 Tempesta supports both cookie and JavaScript challenges, and it's possible to
 configure custom HTML and JavaScript templates.
-[Sticky cookie](https://github.com/tempesta-tech/tempesta/wiki/Sticky-Cookie)
+[Sticky cookie](Sticky-Cookie)
 can be used as a basic sticky challenge. `js_challenge` directive will harden
 the challenge, so only clients, that support JavaScript, can pass it.
 
@@ -239,7 +239,7 @@ The testcookie-nginx-module can be disabled for selected clients, e.g. Google
 search engine `testcookie_whitelist`, but only IPv4 CIDR addresses can be defined.
 Configuration in Tempesta is different. Instead of defining the list of client
 addresses, that can bypass any checks, Tempesta relies on
-[traffic marks](https://github.com/tempesta-tech/tempesta/wiki/Handling-clients#Whitelist-marks)
+[traffic marks](Handling-clients#Whitelist-marks)
 added by netfilter/iptables or by `http_table` rules. This provides much greater
 flexibility on clients whitelisting.
 
@@ -247,6 +247,6 @@ flexibility on clients whitelisting.
 # Common security misconfigurations
 
 As all flexible servers, Nginx can be configured incorrectly or insecurely.
-A [separate article](https://github.com/tempesta-tech/tempesta/wiki/Vhost-Confusion)
+A [separate article](Vhost-Confusion)
 contains tricky configuration issues and how the same issues are resolved in
 TempestaFW.

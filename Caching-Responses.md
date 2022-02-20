@@ -43,7 +43,7 @@ then consider to use the replicated mode.
 
 The web cache Tempesta DB table can not exceed the size of preserved huge pages
 memory region specified with `tempesta_dbmem`. Please check
-[Prepare to start](https://github.com/tempesta-tech/tempesta/wiki/Run-&-Stop#prepare-to-start)
+[Prepare to start](Run-&-Stop#prepare-to-start)
 chapter.
 
 
@@ -154,7 +154,7 @@ cookie "example_site_name*" == "*-do-not-cache" -> $cache = 0;
 ```
 The rule prevents caching for requests that contains cookie with name that prefixed (or equals to) with
 `example_site_name` and a value for that cookie equals or suffixed with `-do-not-cache`. For more information
-about http chains configuration please see [HTTP Tables](https://github.com/tempesta-tech/tempesta/wiki/HTTP-tables)
+about http chains configuration please see [HTTP Tables](HTTP-tables)
 wiki page.
 
 

@@ -10,7 +10,7 @@ two KVM virtual machines running on a bare metal server in
 active-standby scenario using keepalived.
 
 Tempesta FW
-[significantly outperforms](https://github.com/tempesta-tech/tempesta/wiki/Performance)
+[significantly outperforms](Performance)
 any existing software HTTP accelerator while 2 VMs installation provides the
 whole service availability and maintainability. It has sense to assign all CPU
 cores to both the VMs in active-standby scenario and only half of CPU cores
@@ -30,9 +30,9 @@ The benefits of using the virtualized installation are:
    second one after some time, when you sure that the newest version is stable
    enough.
 
-Read [Clouds](https://github.com/tempesta-tech/tempesta/wiki/Clouds) page for
+Read [Clouds](Clouds) page for
 information about support of different virtualization technologies and
-[High availability](https://github.com/tempesta-tech/tempesta/wiki/High-availability)
+[High availability](High-availability)
 for Tempesta FW with keepliaved configuration guide.
 
 

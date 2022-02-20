@@ -26,13 +26,13 @@ Maximum forwarding queue size   : 1000
         Connection 002 queue size       : 0
 
 ```
-First ten lines of the file display APM stats (see [Application performance monitoring page](https://github.com/tempesta-tech/tempesta/wiki/Application-Performance-Monitoring)).  
+First ten lines of the file display APM stats (see [Application performance monitoring page](Application-Performance-Monitoring)).  
 Next two lines show number of pinned sessions and total schedulable connections count for current server.  
 Next line display server's health monitor. Value `0` means that health monitoring is disabled. If health monitoring is enabled for current server (value `1`) then next several lines are displayed with more detailed health information:
 * HTTP availability of server (`1` - available, `0` - not available).
 * Time in seconds until next monitoring request will be sent to server.
 * Lines for each tracked HTTP status with number of accumulated responses for a certain period.  
 For more information refer to 
-[health monitor page](https://github.com/tempesta-tech/tempesta/wiki/Health-monitor).  
+[health monitor page](Health-monitor).  
 
 And last lines display maximum size of forwarding queue with current size for each server connection.

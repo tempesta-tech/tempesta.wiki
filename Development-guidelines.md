@@ -39,7 +39,7 @@ When the pull request is approved, the developer merges it into the **master**
 branch.
 
 Bug fixes from the **master** branch can be merged to
-[release branches](https://github.com/tempesta-tech/tempesta/wiki/Development-Guidelines#releases)
+[release branches](Development-Guidelines#releases)
 as well. Basically, bug fixes must be applied to all supported releases (not
 reached end of life (EoL) state).
 

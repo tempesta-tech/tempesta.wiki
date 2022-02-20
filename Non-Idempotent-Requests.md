@@ -10,7 +10,7 @@ nonidempotent <METHOD> <OP> <ARG>;
 
 One or more of this directive may be specified. The directives apply to one
 or more locations as defined in the 
-[Locations](https://github.com/tempesta-tech/tempesta/wiki/Locations) section.
+[Locations](Locations) section.
 
 If this directive is not specified, then a non-idempotent request in defined
 as a request that has an unsafe method.

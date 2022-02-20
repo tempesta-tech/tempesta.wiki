@@ -64,7 +64,7 @@ will automatically reboot to 4.1.27+ kernel.
 
 It might be useful to setup automatic storing kernel crash dumps. There are
 plenty of good documentation about kdump & crash utility, please explore the
-links from [references](https://github.com/tempesta-tech/tempesta/wiki/Debugging-and-troubleshooting#crash-dumps#References).
+links from [references](Debugging-and-troubleshooting#crash-dumps#References).
 
 Just some settings for quick start and to fix known issues:
 

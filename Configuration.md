@@ -1,7 +1,7 @@
 Configuration file for TempestaFW is a simple text file. The file location 
 is passed to TempestaFW kernel module as parameter and can't be changed
 until the module is unloaded. See 
-[Run & stop](https://github.com/tempesta-tech/tempesta/wiki/Run-&-Stop)
+[Run & stop](Run-&-Stop)
 for complete instructions.
 
 The configuration file is C-program-like: you must define something before
@@ -26,9 +26,9 @@ and the brief description is provided as
 
 ## Install Tempesta FW
 
-Install Tempesta FW [from sources](https://github.com/tempesta-tech/tempesta/wiki/Install-from-Sources)
-or [binary packages](https://github.com/tempesta-tech/tempesta/wiki/Install-from-Sources).
-Don't forget to check the [system requirements](https://github.com/tempesta-tech/tempesta/wiki/Requirements).
+Install Tempesta FW [from sources](Install-from-Sources)
+or [binary packages](Install-from-Sources).
+Don't forget to check the [system requirements](Requirements).
 
 ## Configure
 
@@ -62,29 +62,29 @@ http_chain {
 
 `192.168.100.4` is the listening IP address for Tempesta FW. Read more about this
 configuration option in the
-[Handling clients](https://github.com/tempesta-tech/tempesta/wiki/Handling-clients)
+[Handling clients](Handling-clients)
 chapter.
 
 This address must be resolved
 from `debian` host name. The host name is important for TLS SNI, so use the real
 name of you machine. You can find the details how to configure Tempesta TLS
-in the [TLS](https://github.com/tempesta-tech/tempesta/wiki/Tempesta-TLS) chapter.
+in the [TLS](Tempesta-TLS) chapter.
 Note that you need to place your certificate and the private key into the 
 Tempesta FW configuration directory. In this case Tempesta FW was
-[built from sources](https://github.com/tempesta-tech/tempesta/wiki/Install-from-Sources),
+[built from sources](Install-from-Sources),
 so the configuration directory is located right in the `tempesta/etc` directory.
 You can generate
-[self-signed certificates with OpenSSL](https://github.com/tempesta-tech/tempesta/wiki/HTTPS-performance#tls-certificates).
+[self-signed certificates with OpenSSL](HTTPS-performance#tls-certificates).
 
 `127.0.0.1:8080` is the address of the backend (upstream) server. Tempesta FW is a
 pure HTTPS accelerator, so it requires some HTTP server to get content from.
 Read more about backend configuration in the
-[Servers](https://github.com/tempesta-tech/tempesta/wiki/Servers:-Tempesta's-side)
+[Servers](Servers:-Tempesta's-side)
 chapter.
 
 The cache options `cache` and `cache_fulfill` specify that all the content will
 be cached by Tempesta FW. You can find the details how to configure the options
-in the [Caching](https://github.com/tempesta-tech/tempesta/wiki/Caching-Responses)
+in the [Caching](Caching-Responses)
 chapter.
 
 ## Run!
@@ -95,6 +95,6 @@ In most of the cases you just need to
 tempesta.sh --start
 ```
 
-Check [Run & Stop](https://github.com/tempesta-tech/tempesta/wiki/Run-&-Stop)
+Check [Run & Stop](Run-&-Stop)
 page for more instructions about the Linux settings and relative path of the
 startup script.

@@ -151,7 +151,7 @@ easier to debug and understand.
 ## HTTP routing rules
 
 Every incoming request is matched against
-[HTTP Tables](https://github.com/tempesta-tech/tempesta/wiki/HTTP-tables).
+[HTTP Tables](HTTP-tables).
 HTTP table rules are very flexible, and multiple sources can be used to provide a
 routing decision: any header content, URI content, NetFilter marks, cookies.
 Since all rules are tried one-by-one, it's recommended to split the rules into
@@ -325,7 +325,7 @@ shared between clients or reused for different TLS server names.
 This option is always on and can't be disabled.
 
 
-The [Frang Tempesta module](https://github.com/tempesta-tech/tempesta/wiki/HTTP-security),
+The [Frang Tempesta module](HTTP-security),
 has a special limit used for block requests, with malicious `host` header content:
 ```
 frang_limits {

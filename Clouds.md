@@ -88,7 +88,7 @@ The popular examples of container virtualization are
 All guest containers and the host system share the same Linux kernel,
 so Tempesta FW must be installed on the host system. In this case Tempesta FW
 can proxy ingress traffic to hosted containers, just like
-[the private cloud case](https://github.com/tempesta-tech/tempesta/wiki/Clouds#private-cloud).
+[the private cloud case](Clouds#private-cloud).
 
 
 # Kubernetes Ingress

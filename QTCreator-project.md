@@ -1,6 +1,6 @@
 To create QTCreator IDE project for the repo, to be able to navigate the code easier, do the following:
 
-Download [file](https://github.com/tempesta-tech/tempesta/wiki/tempesta.tar) to the tempesta root folder
+Download [file](tempesta.tar) to the tempesta root folder
 
 `tar xvf tempesta.tar`
 

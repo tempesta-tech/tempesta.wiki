@@ -22,7 +22,7 @@ packets.
 
 While the most basic VM setup can easily deliver 10Gbps throughput,
 many small packets is a well-known problem for the modern virtualization solutions.
-See [Hardware virtualization performance](https://github.com/tempesta-tech/tempesta/wiki/Hardware-virtualization-performance)
+See [Hardware virtualization performance](Hardware-virtualization-performance)
 wiki page for recommendations how to efficiently set up a virtual machine for such
 workloads.
 
@@ -621,7 +621,7 @@ Transfer/sec:     95.48MB
 
 And here we reach the KVM interruptions bottleneck. Since our hardware doesn't
 support `vAPIC` we had to stop our tests. `perf kvm stat report` (see
-[Interruptions & network performance](https://github.com/tempesta-tech/tempesta/wiki/Hardware-virtualization-performance#interruptions--network-performance) wiki
+[Interruptions & network performance](Hardware-virtualization-performance#interruptions--network-performance) wiki
 for the problem description) is
 ```
              VM-EXIT    Samples  Samples%     Time%    Min Time    Max Time         Avg time

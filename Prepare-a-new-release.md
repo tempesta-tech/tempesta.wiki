@@ -16,7 +16,7 @@ After a new release is build and uploaded the following list of actions **must**
 * [X] Build the package
 * [X] Assure that the package is fully functional: package has the correct version number, it can be successfully installed, and once installed, it normally operates (better is to run functional tests against the built artefact). 
 * [X] Upload the package
-* [X] Assure that the [installer script](https://github.com/tempesta-tech/tempesta/wiki/Install-from-packages) installs the last uploaded version.
+* [X] Assure that the [installer script](Install-from-packages) installs the last uploaded version.
 
 ## Instructions
 
@@ -55,7 +55,7 @@ The binary package will be saved as `tempesta-fw-dkms_<VERSION>_amd64.deb`. Othe
 
 ### Testing the built artefacts
 
-Install clean Debian 9 system and follow the [installation guide](https://github.com/tempesta-tech/tempesta/wiki/Install-from-packages). Assure that the correct version is installed and it's operational.
+Install clean Debian 9 system and follow the [installation guide](Install-from-packages). Assure that the correct version is installed and it's operational.
 
 ### Uploading to GitHub
 

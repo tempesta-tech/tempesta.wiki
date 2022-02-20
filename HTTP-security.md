@@ -8,7 +8,7 @@ The main portion of it's logic is at HTTP layer, so it's recommended that
 at IP layer.
 
 Learn how to configure limits when
-[migrating from NGINX.](https://github.com/tempesta-tech/tempesta/wiki/Migration-Nginx#Limiting-access-to-proxied-http-resources)
+[migrating from NGINX.](Migration-Nginx#Limiting-access-to-proxied-http-resources)
 
 
 Frang limits are split into two parts: connection level limits and message level
@@ -220,7 +220,7 @@ Example: `http_ct_vals "text/plain" "text/html";`
 `http_resp_code_block RESPONSE_CODE [RESPONSE_CODE]... LIMIT TIME_FRAME_IN_SECONDS`  
 Block client if it cause to many errors on backend server in the selected
 time frame (responses from the Tempesta cache is not counted for this limit).
- See [Password crackers section](https://github.com/tempesta-tech/tempesta/wiki/Web-security#password-crackers).  
+ See [Password crackers section](Web-security#password-crackers).  
 `RESPONSE_CODE` - status code in the response from backend server.  
 `LIMIT` - responses count.  
 `TIME_FRAME_IN_SECONDS` - size of sliding window to count the limit.  
