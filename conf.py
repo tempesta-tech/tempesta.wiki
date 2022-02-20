@@ -6,10 +6,11 @@ copyright = " %s, Tempesta Technologies Inc." % datetime.date.today().year
 
 extensions = [
     'myst_parser',
-    'm2r_parse_relative_links'
 ]
 source_suffix = ['.md', '.rst']
 root_doc = 'index'
+
+m2r_parse_relative_links = True
 
 html_theme_options = {
     "collapse_navigation": False,
