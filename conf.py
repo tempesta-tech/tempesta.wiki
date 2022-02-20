@@ -1,12 +1,11 @@
 import datetime
-import m2r2
 
 project = "Tempesta FW"
 copyright = " %s, Tempesta Technologies Inc." % datetime.date.today().year
 
 extensions = [
     'myst_parser',
-    'm2r'
+    'm2r2'
 ]
 source_suffix = ['.md', '.rst']
 root_doc = 'index'
