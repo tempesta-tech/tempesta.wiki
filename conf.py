@@ -1,3 +1,5 @@
+import datetime
+
 project = "Tempesta FW"
 copyright = " %s, Tempesta Technologies Inc." % datetime.date.today().year
 
