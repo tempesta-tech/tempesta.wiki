@@ -4,8 +4,8 @@ server for each HTTP request. I.e. all the HTTP requests contain header
 Connection: close
 ```
 The main purpose of the test is to cause significant load onto the Linux
-TCP/IP stack and check how the stack and Tempesta FW scale. In this test case
-we run Tempesta FW and Nginx inside a virtual machine.
+TCP/IP stack and check how the stack and [Tempesta FW](https://github.com/tempesta-tech/tempesta) scale. In this test case
+we run [Tempesta FW](https://github.com/tempesta-tech/tempesta) and Nginx inside a virtual machine.
 
 **While the Linux TCP/IP stack does scale, it's a real issue to get an appropriate
 hardware setup, which can deliver small enough overhead for the small packets
@@ -115,7 +115,7 @@ The [Apache HTTP server benchmarking tool](https://httpd.apache.org/docs/2.4/pro
 , `ab`, is still a single-threaded tool, which doesn't suite to benchmark
 high performance multi-process/thread HTTP servers.
 Moreover, `ab -n 100000 -c 10000` can't efficiently handle 10K and more connections,
-so Nginx and Tempesta FW are underutilized.
+so Nginx and [Tempesta FW](https://github.com/tempesta-tech/tempesta) are underutilized.
 
 For the non-keepalive test we used [wrk](https://github.com/wg/wrk) with
 `-H 'Connection: close'` command line attribute option.
@@ -200,7 +200,7 @@ http_chain {
     -> default;
 }
 ```
-Tempesta FW fetches the data file from the Nginx and stores it in the cache.
+[Tempesta FW](https://github.com/tempesta-tech/tempesta) fetches the data file from the Nginx and stores it in the cache.
 
 
 # VM-to-VM on the same host

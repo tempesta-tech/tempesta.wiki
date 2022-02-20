@@ -1,10 +1,10 @@
-Tempesta FW dynamically monitors upstream server performance and using machine
+[Tempesta FW](https://github.com/tempesta-tech/tempesta) dynamically monitors upstream server performance and using machine
 learning algorithms predicts how that performance will change in the near
 future. [Adaptive load balancing](Scheduling-and-Load-Balancing#ratio-scheduler)
 leverages that data to forward client requests to the server that has, or is
 expected to have, the smallest workload.
 
-Tempesta FW measures the delays between when client requests are forwarded to the upstream server and the server response. That data is collected and analyzed via Application Performance Monitoring module (APM) which is used to measure turnaround time (to server and back) of HTTP message. Also minimum, maximum, median, and average times are calculated, as well as 50th, 75th, 90th, 95th, and 99th percentiles. APM module has two configuration parameters, which could be specified via following directive:
+[Tempesta FW](https://github.com/tempesta-tech/tempesta) measures the delays between when client requests are forwarded to the upstream server and the server response. That data is collected and analyzed via Application Performance Monitoring module (APM) which is used to measure turnaround time (to server and back) of HTTP message. Also minimum, maximum, median, and average times are calculated, as well as 50th, 75th, 90th, 95th, and 99th percentiles. APM module has two configuration parameters, which could be specified via following directive:
 ```
 apm_stats <timeframe> <scale>;
 ```

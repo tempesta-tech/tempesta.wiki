@@ -1,18 +1,18 @@
 Regardless of how reliable each component is, the whole web resource must be
 built in assumption that each software component, hardware node or upsream link
-can fail any time. We encourage you to install Tempesta FW, as well as other web
+can fail any time. We encourage you to install [Tempesta FW](https://github.com/tempesta-tech/tempesta), as well as other web
 acceleration and protection software, in a setup implying high availability
 scenario.
 
 
 # Keepalive
 
-A high available Tempesta FW cluster in a cloud (see
+A high available [Tempesta FW](https://github.com/tempesta-tech/tempesta) cluster in a cloud (see
 [Clouds](Clouds) Wiki page for
-description of using Tempesta FW in different cloud environments) or on bare
+description of using [Tempesta FW](https://github.com/tempesta-tech/tempesta) in different cloud environments) or on bare
 metal machines can be configured using [keepalived](http://www.keepalived.org/).
 This doc describes cluster configuration of two machines. Each machine must run
-Tempesta FW and keepalived. Each keepalived instance sends periodic heartbeat
+[Tempesta FW](https://github.com/tempesta-tech/tempesta) and keepalived. Each keepalived instance sends periodic heartbeat
 messages to the second instance and run failovering process if the instance
 doesn't respond. It's recommended to use separate network interfaces for ingress
 HTTP traffic and internal keepalived (VRRP) traffic: if the cluster receives
@@ -100,11 +100,11 @@ The first node configuration:
         }
 
 Note that `eth0` is a private network interface for VRRP communications and
-`eth1` is an external interface. It's supposed that Tempesta FW is running at
+`eth1` is an external interface. It's supposed that [Tempesta FW](https://github.com/tempesta-tech/tempesta) is running at
 `0.0.0.0:80` and we use `wget -q -O /dev/null http://127.0.0.1/` to verify that
-if works as expected. `0.0.0.0` should be used to allow Tempesta FW accept
+if works as expected. `0.0.0.0` should be used to allow [Tempesta FW](https://github.com/tempesta-tech/tempesta) accept
 traffic at VIP addresses: if an address appears at the system, then there is
-nothing to be done to make Tempesta FW accept connections at the new address.
+nothing to be done to make [Tempesta FW](https://github.com/tempesta-tech/tempesta) accept connections at the new address.
 We don't use authentication, e-mail notifications, and other nice keepalived
 features in the configuration file for the example brevity. 
 
@@ -167,7 +167,7 @@ Now, let's restart keepalived and ensure that the VIP appears in the first node:
             inet6 fe80::5054:ff:fe12:3456/64 scope link 
                valid_lft forever preferred_lft forever
 
-If we stop Tempesta FW at the second node, then we'll see following in
+If we stop [Tempesta FW](https://github.com/tempesta-tech/tempesta) at the second node, then we'll see following in
 `/var/log/messages`:
 
         Mar  5 23:04:38 localhost Keepalived_vrrp[15199]: VRRP_Instance(TFW_2) Transition to MASTER STATE
@@ -195,7 +195,7 @@ The second VIP appears at the interface:
 If you restart or just switch of the second node, you'll see the same.
 
 You can send an HTTP request to either `172.16.0.5` or `172.16.0.6` and always
-received response from your Tempesta FW cluster. You can stop any of the nodes
+received response from your [Tempesta FW](https://github.com/tempesta-tech/tempesta) cluster. You can stop any of the nodes
 for maintenance and do not care about your site availability, keepalived cares
 about it.
 
@@ -213,12 +213,12 @@ is going to have structure like on the picture at the below.
 ![](tfw_ha_zones.png)
 
 There are 2 backend server groups in different subnets, `192.168.100.0/24` and
-`192.168.200.0/24` correspondingly. Tempesta FW instances balance load among
-servers of both the groups separately. However, you can configure Tempesta FW
+`192.168.200.0/24` correspondingly. [Tempesta FW](https://github.com/tempesta-tech/tempesta) instances balance load among
+servers of both the groups separately. However, you can configure [Tempesta FW](https://github.com/tempesta-tech/tempesta)
 to use other server group if the current server group fails. To do so you can
 use
 [`backup` option](Scheduling-and-Load-Balancing),
-i.e. configuration for the first Tempesta FW instance will look as
+i.e. configuration for the first [Tempesta FW](https://github.com/tempesta-tech/tempesta) instance will look as
 
 ```
 srv_group grp1 {
@@ -237,7 +237,7 @@ sched_http_rules {
 }
 ```
 
-The second Tempesta FW instance can use almost the same configuration, but the
+The second [Tempesta FW](https://github.com/tempesta-tech/tempesta) instance can use almost the same configuration, but the
 last rule points out `grp2` as the main server group and `grp1` as a backup
 server group:
 
@@ -258,7 +258,7 @@ sched_http_rules {
 }
 ```
 
-In this scenario both the Tempesta FW instances sends traffic to their local
+In this scenario both the [Tempesta FW](https://github.com/tempesta-tech/tempesta) instances sends traffic to their local
 server groups and if the local server group fails, then the other one is used.
 This is essentially active-standby scenario and you can make active-active
 scenario by aggregating all the servers into the same group, but set different
@@ -281,14 +281,14 @@ sched_http_rules {
 I.e. the server from the second group will receive 30% of the traffic while
 local group servers will receive 70% of the traffic (given that there are 3
 server from the 2nd group and only 2 from the 1t one). Configuration for the
-second Tempesta FW looks the similar except different weights for the servers.
+second [Tempesta FW](https://github.com/tempesta-tech/tempesta) looks the similar except different weights for the servers.
 Note that there is no `backup` option - the load is automatically redistributes
 if some of the servers are going to die.
 
 The weights `35` and `10` can be considered as something unnatural. Really, it's
 clear that servers from the remote group will reply slower than servers from the
 local group, but usually it's hard to say how much. You can configure
-Tempesta FW to automatically estimate the server response time and distribute
+[Tempesta FW](https://github.com/tempesta-tech/tempesta) to automatically estimate the server response time and distribute
 traffic among all servers from both the groups according to their real response
 time. To do so you can use
 [dynamic load balancing](Scheduling-and-Load-Balancing#ratio-scheduler).

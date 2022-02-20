@@ -10,7 +10,7 @@ which surely not enough in modern Internet, especially with IoT in mind.
 Moreover, due to the low performance, the WAFs are attractive targets for DDoS
 attack. Having the problems in mind we came to
 [**WAF acceleration**](http://tempesta-tech.com/blog/waf-acceleration) conception
-in Tempesta FW design.
+in [Tempesta FW](https://github.com/tempesta-tech/tempesta) design.
 
 
 # WAF performance issues
@@ -32,7 +32,7 @@ Read about more performance issues with modern WAFs in our blog
 
 # WAF acceleration
 
-Tempesta FW and an accelerated WAF(s) can work on the same physical or virtual
+[Tempesta FW](https://github.com/tempesta-tech/tempesta) and an accelerated WAF(s) can work on the same physical or virtual
 servers as well as on separate servers. Without loss of generality, let's
 consider a cluster installation depicted on the figure at the below with one
 Tempesta FW instance (note that it's

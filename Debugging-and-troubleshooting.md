@@ -1,6 +1,6 @@
 If you're developing or debugging Tempesta's code (thanks for that by the way!),
 then you need to make several steps to simplify the process or even save your VM
-in a cloud. Tempesta FW is a Linux kernel extension, so the below are typical
+in a cloud. [Tempesta FW](https://github.com/tempesta-tech/tempesta) is a Linux kernel extension, so the below are typical
 steps helping in Linux kernel development and debugging.
 
 
@@ -112,7 +112,7 @@ console output:
 
 ## Hardware servers
 
-If you run Tempesta FW on a hardware server and do not have access to IPMI, then
+If you run [Tempesta FW](https://github.com/tempesta-tech/tempesta) on a hardware server and do not have access to IPMI, then
 a `netconsole` can be used to get the output of serial console. You can use the
 [Ubuntu guide](https://wiki.ubuntu.com/Kernel/Netconsole) how to set it up.
 

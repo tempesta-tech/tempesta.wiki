@@ -1,4 +1,4 @@
-Temepsta FW implements a lightweight WAF (Web Application Firewall).
+[Tempesta FW](https://github.com/tempesta-tech/tempesta) implements a lightweight WAF (Web Application Firewall).
 Tempesta FW's core works in OS deferred interrupt context (softirq), so only
 quick security checks can be done. More features will come with the
 [Kernel-User Space Transport](https://github.com/tempesta-tech/tempesta/issues/77).

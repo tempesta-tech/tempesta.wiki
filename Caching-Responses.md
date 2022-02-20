@@ -1,4 +1,4 @@
-With caching enabled Tempesta FW saves responses into a database cache to serve
+With caching enabled [Tempesta FW](https://github.com/tempesta-tech/tempesta) saves responses into a database cache to serve
 clients requests without contacting backend servers on each request. Cache
 database and caching policy must be configured to enable caching.
 
@@ -54,7 +54,7 @@ requests with these methods will be cached.
 `METHOD LIST` - HTTP methods, separated with spaces, see example below.  
 Defaults: `GET`.  
 Default list of cacheable methods can be extended with other methods supported
-by Tempesta FW if it is helpful for the application.  Available methods: COPY,
+by [Tempesta FW](https://github.com/tempesta-tech/tempesta) if it is helpful for the application.  Available methods: COPY,
 DELETE, GET, HEAD, LOCK, MKCOL, MOVE, OPTIONS, PATCH, POST, PROPFIND, PROPPATCH,
 PUT, TRACE, UNLOCK.  
 Note that not all of HTTP request methods are cacheable by the HTTP standards.
@@ -108,7 +108,7 @@ cache_fulfill * *;
 cache_bypass * *;
 ```
 
-Note that Tempesta FW always takes priority to `Cache-Control` HTTP header to
+Note that [Tempesta FW](https://github.com/tempesta-tech/tempesta) always takes priority to `Cache-Control` HTTP header to
 prevent
 [web cache deception attack](https://omergil.blogspot.com/2017/02/web-cache-deception-attack.html).
 For example if you specify `cache_fulfill * *` in you configuration, but a
@@ -117,13 +117,13 @@ _is not cached_.
 
 ***
 
-Normally, caching behavior of Tempesta FW follows `Cache-Control` directives
+Normally, caching behavior of [Tempesta FW](https://github.com/tempesta-tech/tempesta) follows `Cache-Control` directives
 from server's responses. Particularly, server can specify to not store some
 headers in cached responses e.g. for a `Cache-Control: no-cache="set-cookie"`
-response Tempesta FW will send cached responses without `Set-Cookie` header
+response [Tempesta FW](https://github.com/tempesta-tech/tempesta) will send cached responses without `Set-Cookie` header
 for subsequent requests (provided the caching is allowed for those requests).   
 Sometimes it's hard to modify web application's behavior to make it respond
-with a custom `Cache-Control` header values. In this case Tempesta FW can be
+with a custom `Cache-Control` header values. In this case [Tempesta FW](https://github.com/tempesta-tech/tempesta) can be
 told to ignore some or all of `Cache-Control` directives. This can be done
 with `cache_control_ignore <argument>...` configuration option, e.g.
 ```
@@ -136,7 +136,7 @@ header.
 
 `cache_resp_hdr_del <list of header names>` can also erase specified headers
 in cached HTTP responses. For example, if a client requests a resource returned
-with `Set-Cookie` and `X-Client-ID` headers, and Tempesta FW has
+with `Set-Cookie` and `X-Client-ID` headers, and [Tempesta FW](https://github.com/tempesta-tech/tempesta) has
 ```
 cache_resp_hdr_del Set-Cookie X-Client-ID;
 ```
@@ -175,13 +175,13 @@ You also can use `X-Tempesta-Cache: get` header, e.g.
 ```
 curl -X PURGE -H 'X-Tempesta-Cache: get' http://192.168.10.10/
 ```
-to make Tempesta FW immediately fetch a new version of the resource from the
-upstream server. Once Tempesta FW receives the request it purges the resource
-from the cache and sends a GET request to the upstream. When Tempesta FW receives
+to make [Tempesta FW](https://github.com/tempesta-tech/tempesta) immediately fetch a new version of the resource from the
+upstream server. Once [Tempesta FW](https://github.com/tempesta-tech/tempesta) receives the request it purges the resource
+from the cache and sends a GET request to the upstream. When [Tempesta FW](https://github.com/tempesta-tech/tempesta) receives
 a response for the request, it caches it and any following client request will
-be serviced immediately right from the cache. Tempesta FW does not include the
+be serviced immediately right from the cache. [Tempesta FW](https://github.com/tempesta-tech/tempesta) does not include the
 response body for the PURGE response to not to overload the client sending PURGE
-request and the network. Actually, Tempesta FW just rewrites the method
+request and the network. Actually, [Tempesta FW](https://github.com/tempesta-tech/tempesta) just rewrites the method
 (from PURGE to GET) in the request, so you can add any other headers,
 which you need to pass to the upstream.
 

@@ -1,6 +1,6 @@
 # Access log
 
-Tempesta FW prints access log to the kernel log. The access log is switched off
+[Tempesta FW](https://github.com/tempesta-tech/tempesta) prints access log to the kernel log. The access log is switched off
 by default, but you can switch it on with teh global configuration option
 ```
 access_log on;
@@ -36,7 +36,7 @@ The log format is:
 
 Some of the headers values can be arbitrarily long if you don't use
 [special limits](HTTP-security#message-level-limits),
-so Tempesta FW may truncate the strings for the access log. If the string is
+so [Tempesta FW](https://github.com/tempesta-tech/tempesta) may truncate the strings for the access log. If the string is
 truncated, then it has `...` suffix.
 
 
@@ -96,7 +96,7 @@ keepalive_timeout 75;
 
 # Error responses
 
-Tempesta FW allows to configure the error response behavior: send HTTP error
+[Tempesta FW](https://github.com/tempesta-tech/tempesta) allows to configure the error response behavior: send HTTP error
 message to a client or just silently block the message (requests and responses).
 This can be configured for malformed and malicious message differently - via
 directive `block_action`:
@@ -130,14 +130,14 @@ block_action attack drop;
 as little spent resources as possible, especially for DDoS, many browsers are
 retrying failed or timed out requests. In practice, `drop` action, even for
 attack message types, may make a regular browser to retry an erroneously blocked
-request, while leads to rate limiting on Tempesta FW side with following banning
+request, while leads to rate limiting on [Tempesta FW](https://github.com/tempesta-tech/tempesta) side with following banning
 of the client. Thus, we recommend to use `reply` action in regular installations.
 
 
 # Custom error pages
 
 Administrator can specify files with page bodies for error responses generated
-by Tempesta FW. The syntax in Tempesta configuration file is as follows:
+by [Tempesta FW](https://github.com/tempesta-tech/tempesta). The syntax in Tempesta configuration file is as follows:
 ```
 response_body <status_code> <file>;
 ```
@@ -176,7 +176,7 @@ whilelist_mark <marks>
 4294967295), which can be set for particular types of network packets via
 nftables, iptables or bpfilter interfaces to designate such packets as allowable to bypass
 [Frang](HTTP-security#Frang-security-limits-enforcing-module)
-filtering and Sticky cookies procedures of Tempesta FW.
+filtering and Sticky cookies procedures of [Tempesta FW](https://github.com/tempesta-tech/tempesta).
 
 By default white list marks are disabled.  
 Example:

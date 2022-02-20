@@ -1,10 +1,10 @@
-Tempesta FW is a hybrid of web accelerator and firewall specially designed
+[Tempesta FW](https://github.com/tempesta-tech/tempesta) is a hybrid of web accelerator and firewall specially designed
 to be resistant to application layer DDoS attacks. High performance architecture
 allows to process usual HTTP floods without any special measures. Meantime,
 we constantly develop new filtering mechanisms helping to filter our complex
 DDoS attacks.
 
-Tempesta FW automatically generates filtering rules on IP layer, which
+[Tempesta FW](https://github.com/tempesta-tech/tempesta) automatically generates filtering rules on IP layer, which
 drop malicious traffic early:
 1. The IP packet is received by the network adapter and quickly verified against
    filtering tables.
@@ -23,9 +23,9 @@ drop malicious traffic early:
 
 # TCP/IP layer DDoS attacks
 
-Tempesta FW extends standard Linux TCP/IP stack, so all well known Linux
+[Tempesta FW](https://github.com/tempesta-tech/tempesta) extends standard Linux TCP/IP stack, so all well known Linux
 solutions to mitigate DDoS attacks such as Netfilter, Synproxy and eBPF can
-be used with Tempesta FW.
+be used with [Tempesta FW](https://github.com/tempesta-tech/tempesta).
 
 
 ## Sockstress
@@ -46,7 +46,7 @@ malicious connections, the server will start denying service to legitimated
 clients.
 
 This kind of attacks can be mitigated using `concurrent_connections` directive
-in Tempesta FW (see [Frang limit](HTTP-security#frang-security-limits-enforcing-module)), which limit maximum number of concurrent connections per
+in [Tempesta FW](https://github.com/tempesta-tech/tempesta) (see [Frang limit](HTTP-security#frang-security-limits-enforcing-module)), which limit maximum number of concurrent connections per
 one client, e.g. 
 ```
 concurrent_connections 10;
@@ -54,14 +54,14 @@ concurrent_connections 10;
 
 # HTTP DDoS attacks
 
-Tempesta FW introduces application layer (HTTP) DDoS protection to web services.
-Following sections describe Tempesta FW use cases for several types for DDoS
+[Tempesta FW](https://github.com/tempesta-tech/tempesta) introduces application layer (HTTP) DDoS protection to web services.
+Following sections describe [Tempesta FW](https://github.com/tempesta-tech/tempesta) use cases for several types for DDoS
 attacks.
 
 
 ## HTTP floods
 
-First of all Tempesta FW
+First of all [Tempesta FW](https://github.com/tempesta-tech/tempesta)
 [servers from the cache up to 1.8M HTTP requests per second](HTTP-cache-performance)
 on cheapest Xeon CPU, so in most cases you don't need to do any effort to
 protect your backend servers against HTTP floods.
@@ -81,8 +81,8 @@ vhost protected {
 }
 ```
 
-With the configuration Tempesta FW generated cryptographically strong Cookie
-value for each client and sends HTTP redirect to the client. Tempesta FW doesn't
+With the configuration [Tempesta FW](https://github.com/tempesta-tech/tempesta) generated cryptographically strong Cookie
+value for each client and sends HTTP redirect to the client. [Tempesta FW](https://github.com/tempesta-tech/tempesta) doesn't
 forward a HTTP request to a backend without proper Cookie value (or without
 Cookie value at all) if `enforce` option is specified. If the amount of HTTP
 requests without Cookie value from separate client will exceed specified number
@@ -95,16 +95,16 @@ Cookie challenge.
 ### JavaScript challenge
 
 With [JavaScript challenge](Sticky-Cookie#javascript-challenge)
-Tempesta FW sends a JavaScript code to a client.
+[Tempesta FW](https://github.com/tempesta-tech/tempesta) sends a JavaScript code to a client.
 The JavaScript script sets cryptographic Cookie, just like the Cookie challenge,
 and pauses a client for a timeout encoded in the Cookie. If a client sends next
 HTTP request before expiration of the timeout, then it's blocked.
 
 In comparison with [traditional JS Challenge]( http://kyprizel.github.io/testcookie-nginx-module/)
-the TempestaFW module have significant improvements:
+the Tempesta FW module have significant improvements:
 - If bot violates timeouts defined in JS Challenge, it's blocked immediately.
   Following timeouts enforce bot to make significant delays between requests.
-  Thus, Tempesta FW enforces a bot *to significantly decrease requests rate
+  Thus, [Tempesta FW](https://github.com/tempesta-tech/tempesta) enforces a bot *to significantly decrease requests rate
   lowering the attack efficiency*.
 - Sticky Cookie includes timestamp in open and encrypted part of Cookie value,
   so it's not possible either to predict and hardcode Sticky Cookie value in bot
@@ -163,9 +163,9 @@ This attack is similar to iFrame attack and can be also mitigated by blocking
 particular Referer HTTP headers.
 
 Such requests can generate many 404 error responses from backend server.
-Tempesta FW caches such error responses as negative cache entries, so only first
+[Tempesta FW](https://github.com/tempesta-tech/tempesta) caches such error responses as negative cache entries, so only first
 client access to the XSS'ed page reaches backend server and all next requests
-are processed on Tempesta FW side, without access to backend server.
+are processed on [Tempesta FW](https://github.com/tempesta-tech/tempesta) side, without access to backend server.
 
 The attack can be efficiently mitigated using `http_resp_code_block` as
 described in the next section.
@@ -218,8 +218,8 @@ their requests to reach the upstream server. Also we used relatively high limit
 of 100 bad requests per 10 seconds to not to false positive on a valid users.
 
 With this configuration the script above will firstly show 403 generated by
-Tempesta FW and next the script hangs on TCP connection, when the IP address
-is blocked by Tempesta FW:
+[Tempesta FW](https://github.com/tempesta-tech/tempesta) and next the script hangs on TCP connection, when the IP address
+is blocked by [Tempesta FW](https://github.com/tempesta-tech/tempesta):
 ```
 --2022-01-19 19:10:43--  https://tempesta-tech.com/91ae5ed6072b4bdaaeb5160534730cb3
 Resolving tempesta-tech.com (tempesta-tech.com)... 93.115.28.125
@@ -243,7 +243,7 @@ open, spending its resources and waiting for the rest of the data. If the transf
 rate is very low, affected server will fill up its concurrent connections pool and
 begin to deny the legitimate clients.
 
-To mitigate slow HTTP attacks Tempesta FW provides several possibilities via special
+To mitigate slow HTTP attacks [Tempesta FW](https://github.com/tempesta-tech/tempesta) provides several possibilities via special
 configuration directives (see [Frang limit](HTTP-security#frang-security-limits-enforcing-module) and [Keep-alive timeout](Handling-clients)):
 * Limit the chunks count of header and/or body of HTTP message to minimal reasonable
 value: `http_header_chunk_cnt` and `http_body_chunk_cnt` directives respectively are
