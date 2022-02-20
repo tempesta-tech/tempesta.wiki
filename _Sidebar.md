@@ -23,7 +23,7 @@
     * [Virtual host confusion](https://github.com/tempesta-tech/tempesta/wiki/Vhost-Confusion)
 * [Run & Stop](https://github.com/tempesta-tech/tempesta/wiki/Run-&-Stop)
 * Migration from other servers
-    * [Migration from Nginx](https://github.com/tempesta-tech/tempesta/wiki/Migration-Nginx)
+    * [Migration from Nginx](Migration-Nginx)
 * [Application Performance Monitoring](https://github.com/tempesta-tech/tempesta/wiki/Application-Performance-Monitoring)
     * [Performance statistics](https://github.com/tempesta-tech/tempesta/wiki/Performance-statistics)
     * [Servers statistics](https://github.com/tempesta-tech/tempesta/wiki/Servers-statistics)
