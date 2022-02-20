@@ -6,6 +6,7 @@ copyright = " %s, Tempesta Technologies Inc." % datetime.date.today().year
 
 extensions = [
     'myst_parser',
+    'm2r_parse_relative_links'
 ]
 source_suffix = ['.md', '.rst']
 root_doc = 'index'
