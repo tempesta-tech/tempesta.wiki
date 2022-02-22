@@ -16,7 +16,7 @@
     * [HTTP Session Management](Sticky-Cookie)
     * [HTTP Tables](HTTP-tables)
     * [HTTP(S) Security](HTTP-security)
-    * [Header Via:](Header-Via:)
+    * [Header Via](Header-Via)
     * [Health monitor](Health-monitor)
     * [TLS](Tempesta-TLS)
 * Best practices and Common mistakes
