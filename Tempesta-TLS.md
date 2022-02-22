@@ -15,7 +15,7 @@ supported. Insecure features commented in
 renegotiations
 ([Triple Handshakes and Cookie Cutters: Breaking andFixing Authentication over TLS](https://hal.inria.fr/hal-01102259/file/triple-handshakes-and-cookie-cutters-oakland14.pdf)
 describes attacks using TLS renegotiations), non-ephemeral key exchanges, weak ciphers
-like RC4 and DES and hashes like MD5 truncated HMAC, and so on.
+like RC4 and DES and hashes like MD5, truncated HMAC, and so on.
 
 ## Supported ciphersuites
 
