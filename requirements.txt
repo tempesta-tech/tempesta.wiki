@@ -1,3 +1,4 @@
 myst-parser
 mistune
 m2r2
+sphinx-ansible-theme

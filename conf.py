@@ -10,6 +10,8 @@ extensions = [
 source_suffix = ['.md', '.rst']
 root_doc = 'index'
 
+html_theme = 'sphinx_ansible_theme'
+html_logo = 'tempesta_technologies_logo_small_inverted.png'
 
 html_theme_options = {
     "collapse_navigation": False,
