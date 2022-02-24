@@ -1,5 +1,5 @@
 import datetime
-import m2r2
+import m2r2 as m2r
 
 project = "Tempesta FW"
 copyright = " %s, Tempesta Technologies Inc." % datetime.date.today().year
@@ -10,7 +10,6 @@ extensions = [
 source_suffix = ['.md', '.rst']
 root_doc = 'index'
 
-m2r_parse_relative_links = True
 
 html_theme_options = {
     "collapse_navigation": False,
@@ -32,16 +31,10 @@ html_theme_options = {
 #html_static_path = ['_static']
 
 
-# Workaround for m2r2 bug, which still happens on rtfd.
-# https://github.com/sphinx-doc/sphinx/issues/8395#issuecomment-725355567
-current_m2r2_setup = m2r2.setup
-def patched_m2r2_setup(app):
-    try:
-        return current_m2r2_setup(app)
-    except (AttributeError):
-        app.add_source_suffix(".md", "markdown")
-        app.add_source_parser(m2r2.M2RParser)
-    return dict(
-        version=m2r2.__version__, parallel_read_safe=True, parallel_write_safe=True,
-    )
-m2r2.setup = patched_m2r2_setup
+def setup(app):
+    app.add_config_value('no_underscore_emphasis', False, 'env')
+    app.add_config_value('m2r_parse_relative_links', True, 'env')
+    app.add_config_value('m2r_anonymous_references', False, 'env')
+    app.add_config_value('m2r_disable_inline_math', False, 'env')
+    app.add_config_value('m2r_use_mermaid', False, 'env')
+    app.add_directive("mdinclude", m2r.MdInclude)
