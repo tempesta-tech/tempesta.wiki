@@ -249,8 +249,10 @@ will be processed on the same session from the very beginning to session
 closing. Backend application may rely on this fact and now special 
 synchronization between backend nodes is needed.
 
-To distinguish client sessions TempestaFW installs session **Sticky Cookies**
-on clients. **Sticky Cookies** must be configured properly to use the feature.
+To distinguish client sessions Tempesta FW sets session
+[Sticky Cookies](Sticky-Cookie). The cookies can be used to schedule client
+requests among backend server. Sticky Cookies must be configured properly to use
+the load balancing algorithm.
 Sticky Sessions Scheduler cannot be used if client doesn't support cookies.
 
 Example:
