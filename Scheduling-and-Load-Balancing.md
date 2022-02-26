@@ -1,13 +1,13 @@
-TempestaFW can work with thousands backend servers. Some of them are
+[Tempesta FW](https://github.com/tempesta-tech/tempesta) can work with thousands backend servers. Some of them are
 interchangeable and proper load balancing is needed. Others provide completely
 different services, so it is important to chose the right server according
-to a client request. TempestaFW supports a set of _schedulers_ to complete
+to a client request. Tempesta FW supports a set of _schedulers_ to complete
 all this requirements.
 
-In TempestaFW configuration file all backend servers must be grouped by
+In Tempesta FW configuration file all backend servers must be grouped by
 single service principle: each server group must contain sorely interchangeable
 servers. See chapter 
-[Servers: Tempesta's side](Servers:-Tempesta's-side)
+[backend servers](Backend-servers)
 for more information on syntax. Server groups in turn are linked with particular virtual hosts and
 locations (see [Virtual hosts and locations](Virtual-hosts-and-locations) and [Proxy pass](Virtual-hosts-and-locations#proxy-pass)). 
 
@@ -32,7 +32,7 @@ Fig. 1: General Scheduling routine
                Backend Server Connection
 ```
 
-To forward HTTP request TempestaFW choses an active backend server
+To forward HTTP request Tempesta FW choses an active backend server
 connection. First request pass though
 [HTTP tables](HTTP-tables) which
 analyse an HTTP request to find out the target virtual host and location and
@@ -59,7 +59,7 @@ Defaults: `ratio` scheduler with default options.
 sched <SCHED_NAME> [OPTIONS];
 ```
 
-`SCHED_NAME`: The name of a scheduler available in Tempesta.  
+`SCHED_NAME`: The name of a scheduler available in Tempesta FW.
 `OPTIONS`: Optional parameters. Not all schedulers have additional options.
 
 Only one `sched` directive is allowed per explicit or implicit group.

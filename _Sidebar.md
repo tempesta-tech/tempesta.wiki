@@ -6,8 +6,7 @@
 * [Configuration](Configuration)
     * [On-the-fly reconfiguration](On-the-fly-Reconfiguration)
     * [Handling clients](Handling-clients)
-    * [Servers: Tempesta's side](Servers:-Tempesta's-side)
-    * [Servers: backend side](Servers:-backend-side)
+    * [Backend servers](Backend-servers)
     * [Load Balancing](Scheduling-and-Load-Balancing)
     * [Caching Responses](Caching-Responses)
     * [Non-Idempotent Requests](Non-Idempotent-Requests)
@@ -20,6 +19,7 @@
     * [Health monitor](Health-monitor)
     * [TLS](Tempesta-TLS)
 * Best practices and Common mistakes
+    * [Managing servers behind Tempesta FW](Managing-servers-behind-tempesta)
     * [Virtual host confusion](Vhost-Confusion)
 * [Run & Stop](Run-&-Stop)
 * Migration from other servers

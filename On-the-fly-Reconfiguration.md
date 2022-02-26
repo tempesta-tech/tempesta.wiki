@@ -1,5 +1,5 @@
 On-the-fly reconfiguration, or live reconfiguration, or in-service configuration
-update, can be used to change TempestaFW configuration without stopping,
+update, can be used to change [Tempesta FW](https://github.com/tempesta-tech/tempesta) configuration without stopping,
 unnecessary backend server reconnects, client disconnects, HTTP sessions losses.
 
 # On-the-fly Configuration possibilities
@@ -13,7 +13,7 @@ on the fly. It is allowed to:
 - remove server from a server group;
 - remove entire server group;
 - change scheduler attached to a server group;
-- modify various [server group options](Servers:-Tempesta's-side);
+- modify various [server group options](Backend-servers);
 - modify [virtual hosts, locations and related options](Virtual-hosts-and-locations);
 - modify [HTTPtables](HTTP-tables)
   rules to change load distribution across virtual hosts.
@@ -31,32 +31,32 @@ $ ${tempesta_src_dir}/scripts/tempesta.sh --reload
 systemctl reload tempesta-fw.service
 ```
 
-After reconfiguration is requested TempestaFW will parse the updated configuration
+After reconfiguration is requested Tempesta FW will parse the updated configuration
 file and apply it. If the updated configuration is not valid it won't be applied
-and TempestaFW will continue to use last valid configuration.
+and Tempesta FW will continue to use last valid configuration.
 
 Make sure there is enough free memory space to use the updated configuration.
 Otherwise critical errors may happen during applying of
-the updated configuration and TempestaFW will be fully stopped since it's effective
+the updated configuration and Tempesta FW will be fully stopped since it's effective
 configuration will be far away from both original and updated configurations.
 
 
 # Graceful Server Shutdown
 
-TempestaFW supports graceful server removal. After a server is removed from its
+Tempesta FW supports graceful server removal. After a server is removed from its
 server group, the server connections are moved from active to grace-shutdown state,
 and only after the grace shutdown timeout runs out the connections are permanently
 closed and removed from the configuration.
 
 The grace-shutdown state is a special state of a backend server connection. Similarly to
-active state connections, TempestaFW will try to reopen failed or closed by backend
+active state connections, Tempesta FW will try to reopen failed or closed by backend
 server connections. But unlike active connections, the grace-shutdown are used only to
 serve either already scheduled (and forwarded) requests or to serve any amount of new
 requests from _already pinned_ [HTTP sessions](Scheduling-and-Load-Balancing#sticky-sessions-scheduler).
 
 HTTP sessions can be almost infinite, thus
 the `grace_shutdown_time` 
-[configuration option](Servers:-Tempesta's-side#grace-shutdown) 
+[configuration option](Backend-servers#grace-shutdown) 
 specifies maximum time limit in seconds to wait for sessions to close before
 all connections to the server are terminated. If the grace timeout is not set (defaults), 
 then all the connections to the removed server are terminated immediately on reconfiguration.
@@ -83,6 +83,6 @@ configuration even if both configurations are semantically valid and correct.
 E.g. The same vhost name or is configured to handle completely
 different HTTP application after reconfiguration. Or HTTP tables has changed
 significantly so the same requests will be forwarded to different vhosts. Since
-TempestaFW doen't break existent user sessions, clients may receive
-unexpected content. Such changes defines application logic, which TempestaFW
+Tempesta FW doesn't break existent user sessions, clients may receive
+unexpected content. Such changes defines application logic, which Tempesta FW
 is not aware of, so such transition issues can't be spotted and reported.
