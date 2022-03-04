@@ -1,6 +1,6 @@
-Debian 9 Stretch is the only officially supported Linux distribution for the 
+Ubuntu 20.04 is the only officially supported Linux distribution for the 
 moment. Prebuilt packages are available for both patched kernel and TempestaFW.
-Kernel package is build with patches from Debian maintainers and kernel
+Kernel package is build with patches from Ubuntu maintainers and kernel
 configuration.
 
 Since TempestaFW is implemented as in-kernel module and it is under development,
@@ -25,8 +25,8 @@ sudo ./tempesta_installer.sh --install
 ```
 
 Once installation is completed reboot to a freshly installed kernel is required.
-Choose entry `Debian GNU/Linux, with Linux 4.14.0-tempesta-amd64` in 
-`Advanced options for Debian GNU/Linux` submenu to load the patched kernel.
+Choose entry `Ubuntu, with Linux 5.10.35+` in 
+`Advanced options for Ubuntu` submenu to load the patched kernel.
 See section [Running TempestaFW](#running-tempestafw) for further instructions.
 
 

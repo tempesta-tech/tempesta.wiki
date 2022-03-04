@@ -58,4 +58,4 @@ many guides about the Linux kernel boot process speedup. Consider these links
 as a starting point:
 
 * https://wiki.debian.org/BootProcessSpeedup
-* https://debian-administration.org/article/620/Booting_Debian_in_14_seconds
+

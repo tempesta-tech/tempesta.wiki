@@ -1,5 +1,4 @@
-Instructions below are describes compilation from sources on Debian Bullseye
-(Debian 11), which is the preferred build and execution environment for
+Instructions below are describes compilation from sources on Ubuntu 20.04, which is the preferred build and execution environment for
 the moment. But with a bit of changes the instructions can be applied to other
 GNU/Linux distributions.
 
@@ -9,7 +8,7 @@ GNU/Linux distributions.
 * 35-40 GB of free disk space.
 * At least 2GB RAM.
 * GNU Make 3.82 or higher.
-* GCC and G++ compilers of versions 4.8 or higher (`g++` package on Debian)
+* GCC and G++ compilers of versions 4.8 or higher (`g++` package on Ubuntu)
 * Boost library of version 1.53 or higher (`libboost-all-dev` package on
   Debian-based systems).
 * fakeroot.
@@ -26,9 +25,9 @@ to use information from sources repository.
 
 Make sure that the line
 ```sh
-deb-src http://deb.debian.org/debian bullseye main
+deb-src http://ru.archive.ubuntu.com/ubuntu focal main restricted
 ```
-(or appropriate line for other Debian version)
+
 is present in `/etc/apt/sources.list` or add it if it missing.
 
 
@@ -39,15 +38,6 @@ apt-get build-dep linux
 ```
 
 ## Obtain kernel sources
-
-To build **release-0.6** (stable), get Linux kernel 4.14.32 with Tempesta
-patches:
-```sh
-git clone https://github.com/tempesta-tech/linux-4.14.32-tfw
-```
-
-Or apply [the patch set](https://github.com/tempesta-tech/tempesta/blob/release-0.6/linux-4.14.32.patch)
-to 4.14.32 kernel sources.
 
 For the build of **0.7** (current), get Linux kernel 5.10.35 with Tempesta-Tech
 patches:

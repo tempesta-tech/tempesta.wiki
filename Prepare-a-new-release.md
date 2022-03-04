@@ -22,7 +22,7 @@ After a new release is build and uploaded the following list of actions **must**
 
 ### Prerequisites
 
-Install clean Debian 9 and update to the last version.
+Install clean Ubuntu 20.04 LTS and update to the last version.
 
 Configure packager information:
 ```sh
@@ -69,7 +69,7 @@ git push --tags
 
 Once package is built and tested, create [a new release on GitHub](https://help.github.com/articles/creating-releases/), tag, used to publish the release must follow the scheme: `<distro-version>/<release_version>`:
 ```sh
-debian-9/0.5.4
+ubuntu-20/0.6.8
 ```
 
 Tick `Pre-Release` gauge for alpha releases.
