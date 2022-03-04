@@ -136,24 +136,24 @@ configuration file, e.g.
 ```
 http_chain l7_rules {
 	hdr "Referer" == "http://badhost.com*" -> block;
-	-> debian;
+	-> my_hostname;
 }
 
 http_chain {
 	mark == 1 -> l7_rules;
-	-> debian;
+	-> my_hostname;
 }
 ```
 The example of a **wrong configuration**:
 ```
 http_chain {
 	mark == 1 -> l7_rules;
-	-> debian;
+	-> my_hostname;
 }
 
 http_chain l7_rules {
 	hdr "Referer" == "http://badhost.com*" -> block;
-	-> debian;
+	-> my_hostname;
 }
 ```
 
