@@ -55,7 +55,7 @@ The binary package will be saved as `tempesta-fw-dkms_<VERSION>_amd64.deb`. Othe
 
 ### Testing the built artefacts
 
-Install clean Debian 9 system and follow the [installation guide](Install-from-packages). Assure that the correct version is installed and it's operational.
+Install clean Ubuntu 20.04 system and follow the [installation guide](Install-from-packages). Assure that the correct version is installed and it's operational.
 
 ### Uploading to GitHub
 

@@ -31,7 +31,7 @@ to install it in CentOS or
 
         # apt-get install keepalived
 
-to install it in Debian.
+to install it in Ubuntu.
 
 If a server fails, then it must restart all required services. Thus, add
 keepalived to bootup process by:

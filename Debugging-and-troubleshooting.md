@@ -38,8 +38,8 @@ sysctl. To apply the changes run
 
        # update-grub
 
-for Debian or Ubuntu. Now let's list all installed kernels in the system.
-For Debian or Ubuntu you might see following:
+for Ubuntu. Now let's list all installed kernels in the system.
+For Ubuntu you might see following:
 
         # grep 'menuentry\>' /boot/grub/grub.cfg
         menuentry 'Ubuntu' --class ubuntu --class gnu-linux --class gnu --class os $menuentry_id_option 'gnulinux-simple-cfda0544-9803-41e7-badb-43563085ff3a' {

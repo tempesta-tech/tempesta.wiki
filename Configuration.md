@@ -43,7 +43,7 @@ srv_group default {
     server 127.0.0.1:8080 conns_n=4;
 }
 
-vhost debian {
+vhost my_hostname {
     tls_certificate /root/tempesta/etc/tfw-root.crt;
     tls_certificate_key /root/tempesta/etc/tfw-root.key;
 
@@ -56,7 +56,7 @@ cache_fulfill * *;
 block_action attack reply;
 
 http_chain {
-    -> debian;
+    -> my_hostname;
 }
 ```
 
@@ -66,7 +66,7 @@ configuration option in the
 chapter.
 
 This address must be resolved
-from `debian` host name. The host name is important for TLS SNI, so use the real
+from `my_hostname` host name. The host name is important for TLS SNI, so use the real
 name of you machine. You can find the details how to configure Tempesta TLS
 in the [TLS](Tempesta-TLS) chapter.
 Note that you need to place your certificate and the private key into the 
