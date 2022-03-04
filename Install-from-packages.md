@@ -43,17 +43,14 @@ sudo ./tempesta_installer.sh --purge
 
 ## Install patched Kernel
 
-Download Debian packages from
-[the patched kernel repository releases page](https://github.com/tempesta-tech/linux-4.14.32-tfw/releases).
+Download Ubuntu packages from
+[the patched kernel repository releases page](https://github.com/tempesta-tech/linux-5.10.35-tfw/releases).
 Release page contains all packages built from `linux` source package. But the
 minimum set of packages to run TempestaFW is relatively small:
 
-* linux-image-4.14.0-tempesta-amd64\_4.14.32-tfw6-1\_amd64.deb
-* linux-kbuild-4.14\_4.14.32-tfw6-1\_amd64.deb
-* linux-headers-4.14.0-tempesta-common\_4.14.32-tfw6-1\_all.deb
-* linux-headers-4.14.0-tempesta-amd64\_4.14.32-tfw6-1\_amd64.deb
-* linux-headers-4.14.0-tempesta-all-amd64\_4.14.32-tfw6-1\_amd64.deb
-* linux-headers-4.14.0-tempesta-all\_4.14.32-tfw6-1\_amd64.deb
+* linux-headers-5.10.35+\_5.10.35+-1\_amd64.deb
+* linux-image-5.10.35+\_5.10.35+-1\_amd64.deb
+* linux-libc-dev\_5.10.35+-1\_amd64.deb
 
 Simply install packages one-by-one in the same order as listed above:
 ```sh
