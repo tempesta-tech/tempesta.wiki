@@ -1,7 +1,8 @@
 # Access log
 
-[Tempesta FW](https://github.com/tempesta-tech/tempesta) prints access log to the kernel log. The access log is switched off
-by default, but you can switch it on with teh global configuration option
+[Tempesta FW](https://github.com/tempesta-tech/tempesta) prints access log to the kernel log.
+The access log is switched off by default, but you can switch it on with the global
+configuration option
 ```
 access_log on;
 ```
