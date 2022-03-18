@@ -39,6 +39,9 @@ like we've showed in the [FOSDEM talk](https://fosdem.org/2021/schedule/event/we
 listen 192.168.100.4:443 proto=https;
 listen 192.168.100.4:80;
 
+# Example include usage
+# !include /etc/tempesta/sites/*
+
 srv_group default {
     server 127.0.0.1:8080 conns_n=4;
 }
@@ -59,6 +62,9 @@ http_chain {
     -> my_hostname;
 }
 ```
+
+`!include /etc/tempesta/sites/*` - You can use !include directive to use all Tempesta config files with match the pattern (/etc/tempesta/sites/*) and its subdirectories
+
 
 `192.168.100.4` is the listening IP address for Tempesta FW. Read more about this
 configuration option in the
