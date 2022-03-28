@@ -24,7 +24,8 @@ branches. There are 3 types of branches:
 1. **release** (e.g. **release-0.5.0**) - quite stable branches. Only bugfixes
    (issues labeled as `bug`) are here. All bugs found in the branches get the
    **crucial** label and must be fixed ASAP.
-1. **development** (e.g. **ak-47** or **ak-tdb**) - a personal developer
+1. **development** (named with a developer initials, the issue number and short
+   description, e.g. **ak-1377-h2-fixes**) - a personal developer
    branches, which at some point are merged into **master**.
 
 **master** and **release** branches are protected, so a pull request must pass
