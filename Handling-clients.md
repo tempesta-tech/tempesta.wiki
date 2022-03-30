@@ -95,6 +95,13 @@ Below are examples of `keepalive_timeout` directive:
 keepalive_timeout 75;
 ```
 
+Tempesta FW supports proxying HTTP/1 websocket clients. For it there is separate option:
+```
+client_ws_timeout <TIMEOUT>;
+```
+`TIMEOUT` is a timeout in seconds between consequtive messages on websocket level. If none messages arrives in it
+then Tempesat FW closes websocket connection. Default value is 3600 seconds. This option ovverides `keepalive_timeout`.
+
 # Error responses
 
 [Tempesta FW](https://github.com/tempesta-tech/tempesta) allows to configure the error response behavior: send HTTP error
