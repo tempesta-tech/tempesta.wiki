@@ -7,13 +7,15 @@ GNU/Linux distributions.
 
 * 35-40 GB of free disk space.
 * At least 2GB RAM.
-* GNU Make 3.82 or higher.
+* GNU Make 3.82 or higher with Flex and Bison.
 * GCC and G++ compilers of versions 4.8 or higher (`g++` package on Ubuntu)
 * Boost library of version 1.53 or higher (`libboost-all-dev` package on
   Debian-based systems).
+* OpenSSL development library
+* bc
 * fakeroot.
 ```sh
-apt-get install gcc g++ libboost-all-dev fakeroot
+apt-get install make flex bison gcc g++ libboost-all-dev libssl-dev bc fakeroot
 ```
 
 # Compiling the patched Kernel
