@@ -182,10 +182,16 @@ header. In HTTP/2 requests at least one of headers `:authority` or `host:`
 must be provided, the headers must have the same values, if both are provided
 simultaneously.  
 Port, requested in authority, must be equal to the TCP port, where request was
-received. SNI in TLS connection must be equal to the requested authority.
-The only exception is the protocols below HTTP/1.1, since an authority is not
+received. The only exception is the protocols below HTTP/1.1, since an authority is not
 defined for them, they must not provide authority headers.  
 Defaults: `true`.
+
+*Notice* While mismatching of SNI and virtual host names is the common source
+of [vhost confusion](https://github.com/tempesta-tech/tempesta/wiki/Vhost-Confusion)
+Tempesta FW does not validate SNI against virtual host name in run time. Instead,
+it validates Subject Alternative Names (SAN) on certificate loading for the vhost
+and later, in run time, validates SNI against the available SANs.
+
 
 ***
 
