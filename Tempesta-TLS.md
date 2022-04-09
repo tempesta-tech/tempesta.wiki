@@ -105,10 +105,10 @@ vhost tempesta-tech.com {
 }
 ```
 Directive `tls_certificate` must be always followed by `tls_certificate_key`
-directive. If the confition is broken the syntax error will be thrown. Once both
+directive. If the condition is broken the syntax error will be thrown. Once both
 are described, certificate is parsed and loaded into Tempesta. If an error
 happens, configuration process will be aborted and line number of the
-certificate coused error will be printed in the error message.
+certificate caused error will be printed in the error message.
 
 Same syntax is used to describe certificates at the top level of the
 configuration file, the certificates will be applied to implicit `default` vhost
