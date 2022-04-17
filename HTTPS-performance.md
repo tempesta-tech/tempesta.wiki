@@ -1,5 +1,10 @@
 The following document describes HTTPS performance analysis and benchmark.
 
+***NOTE** since we're still
+[in progress of TLS performance optimization work](https://github.com/tempesta-tech/tempesta/issues/1064)
+the page is under construction. Check our [FOSDEM'21 talk](https://archive.fosdem.org/2021/schedule/event/webperf_fast_tls/)
+for demo and performance comparison with Nginx/OpenSSL and Nginx/WolfSSL.*
+
 
 # Hardware
 

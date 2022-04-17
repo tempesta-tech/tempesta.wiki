@@ -1,5 +1,12 @@
-The chapter descibes performance benchmarks, the results itself as well as
+The chapter describes performance benchmarks, the results itself as well as
 scenarios to reproduce the results.
+
+# Benchmarks
+
+1. [HTTP cache performance](https://github.com/tempesta-tech/tempesta/wiki/HTTP-cache-performance)
+2. [Tempesta TLS handshakes performance](https://github.com/tempesta-tech/tempesta/wiki/HTTPS-performance)
+3. [HTTP transactions performance](https://github.com/tempesta-tech/tempesta/wiki/HTTP-transactions-performance)
+   under [KVM with no vAPIC](https://github.com/tempesta-tech/tempesta/wiki/Hardware-virtualization-performance)
 
 
 # Intelpocalypse
