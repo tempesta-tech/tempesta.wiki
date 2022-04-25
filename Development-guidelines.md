@@ -160,6 +160,18 @@ other repo clonning it from git@github.com:tempesta-tech/tempesta.wiki.git
 You can find Markdown syntax guide [here](https://www.markdownguide.org/basic-syntax/).
 
 
+# Technical debt documentation
+
+If changes made to code left place for further improvements, 'to do' mark should be left in code in format:
+
+```
+/* TODO #3456: Short description of planned improvements */
+```
+
+For the improvement should be created issue and its number should be referred in the `TODO` comment along with
+short description of it. Please do not use `FIXME` for that purpose, so it can be left for private use in drafts by developers.
+
+
 # References
 
 1. [Continuous Integration](https://martinfowler.com/articles/continuousIntegration.html) by Martin Fowler.
