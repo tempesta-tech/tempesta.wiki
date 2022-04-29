@@ -13,7 +13,7 @@ scenarios to reproduce the results.
 
 Opposite to traditional user-space HTTP proxies like HAproxy or Nginx,
 Tempesta FW works in kernel space, so it doesn't pay the price for heavyweight
-prevention of [Metdown](https://meltdownattack.com/meltdown.pdf) and
+prevention of [Meltdown](https://meltdownattack.com/meltdown.pdf) and
 [MDS (aka ZombieLoad)](https://www.intel.com/content/www/us/en/architecture-and-technology/mds.html)
 Intel vulnerabilities.
 
