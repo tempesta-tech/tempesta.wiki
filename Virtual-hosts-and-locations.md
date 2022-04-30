@@ -170,3 +170,70 @@ vhost primary {
 	...
 }
 ```
+
+# Virtual hosts listening on different IP addresses and ports
+
+When you have several vhosts and several `listen` addresses, e.g.
+```
+listen 192.168.100.4:443 proto=h2;
+listen 192.168.100.6:443 proto=https;
+
+srv_group site1 {
+	server 192.168.100.4:8000;
+}
+
+vhost site1 {
+	proxy_pass ubuntu;
+}
+
+srv_group site2 {
+	server 1.1.1.1:80;
+}
+
+vhost site2 {
+	proxy_pass site2;
+}
+```
+
+Then both the vhosts (`site1` and `site2` in this example) will be available
+on both of the addresses.
+
+
+If you need to make different vhosts to listen on different addresses and
+ports, then this can be achieved with adding following [HTTPtables](HTTP-tables)
+rules to the Tempesta FW configuration:
+
+```
+http_chain site1_chain {
+	hdr "Host" == "*site1.org" -> site1;
+}
+
+http_chain site2_chain {
+	hdr "Host" == "*site2.org" -> site2;
+}
+
+http_chain {
+	mark == 1 -> site1_chain;
+	mark == 2 -> site2_chain;
+}
+```
+
+Here we use `mark`s from the IP layer to distribute traffic among two HTTP
+chains for both the sites. The IP marks can be set with `iptables`:
+
+```
+# iptables -t mangle -A PREROUTING -p tcp -d 192.168.100.4 -j MARK --set-mark 2
+# iptables -t mangle -A PREROUTING -p tcp -d 192.168.100.6 -j MARK --set-mark 1
+```
+
+With this configuration `site1` will be available on 192.168.100.4 by HTTP/2 only
+and `site2` is only on 192.168.100.6 HTTPS. If you try to make a request to a wrong
+site on a wrong address
+```
+curl -k --connect-to site1.org:443:192.168.100.6:443 https://site1.org
+```
+, then `curl` can't fetch the requested resource and the Tempesta FW log contains
+```
+[tempesta fw] Warning: request dropped: cannot find appropriate virtual host: 192.168.100.1
+[tempesta fw] 192.168.100.1 "-" "GET / HTTP/1.1" 403 0 "-" "curl/7.74.0"
+```
