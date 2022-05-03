@@ -83,10 +83,30 @@ Wildcard inside of `ARG` has no any special meaning and is a regular symbol. Bac
   * `mark` - rule set `netfilter` marks into all skbs for all matched requests.
   * `block` - rule blocks all matched requests.
   * `$cache` - rule set caching policy for matching request. 
+  * a redirection status code (301, 302, 303, 307, 308).
 
 `VAL` is possible value for specified action. Supported:
   * `mark` action is allowed to have unsigned integer value.
-  * `$cache` action is allowed to be `0` (do not cache) or `1` (honour all other configured caching policies). For details on caching look at [Caching-Responses](Caching-Responses) wiki page.
+  * `$cache` action is allowed to be `0` (do not cache) or `1` (honour all other
+    configured caching policies). For details on caching look at
+    [Caching-Responses](Caching-Responses) wiki page.
+  * redirection action must have a target URI as a value.
+
+An example of a redirection rule (note usage of `$host` and `$request_uri` variables):
+```
+http_chain redirects {
+	# Absolute path
+        uri == "/company.html" -> 301 = https://tempesta-tech.com/company;
+
+        # Use variables
+        uri == "/blog/" -> 308 = https://$host/$request_uri/;
+
+        # Relative path
+        uri == "*/services.html" -> 303 = /services;
+
+        # Temporal redirection for the default index page only to a temporal landing page.
+        uri == "/" -> 307 = /c++-services;
+```
 
 > Note: all `http_chain` directives must be defined after definition of all
 virtual hosts; configuration order `srv_groups/servers -> vhosts -> http_chains`
