@@ -106,6 +106,7 @@ http_chain redirects {
 
         # Temporal redirection for the default index page only to a temporal landing page.
         uri == "/" -> 307 = /c++-services;
+}
 ```
 
 > Note: all `http_chain` directives must be defined after definition of all
