@@ -98,6 +98,12 @@ If you see messages like
 in dmesg, then you typically need to set the option. This is extremely important
 for debug builds producing massive printing.
 
+You also might need to update your `/etc/sysctl.conf` with
+```
+kernel.printk = 8 4 1 8
+```
+to make the kernel to send even debug messages to the console.
+
 
 ## Virtual machines
 
