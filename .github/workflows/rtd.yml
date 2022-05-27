@@ -10,5 +10,6 @@ jobs:
     - name: Trigger RTDs build
         uses: dfm/rtds-action@v1
         with:
-          webhook_url: https://readthedocs.org/api/v2/webhook/tempesta-fw/192029/
+          webhook_url: https://readthedocs.org/api/v2/webhook/tempesta-fw/201953/
+          webhook_token: f1b9ee2bfe4e71e11edf65beaac59dad5819079b
           commit_ref: ${{ github.ref }}
