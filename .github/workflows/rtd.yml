@@ -1,0 +1,14 @@
+name: Rebuild RTD pages on push to master
+
+on:
+  gollum:
+
+jobs:
+  rebuild-docs:
+    runs-on: ubuntu-latest
+  steps:
+    - name: Trigger RTDs build
+        uses: dfm/rtds-action@v1
+        with:
+          webhook_url: https://readthedocs.org/api/v2/webhook/tempesta-fw/192029/
+          commit_ref: ${{ github.ref }}
