@@ -13,7 +13,7 @@ Learn how to configure limits when
 
 Frang limits are split into two parts: connection level limits and message level
 limits. Connection level limits are applied at very early processing stages,
-when there is no enough data to determine target vhost. E.g. when client
+when there is not enough data to determine target vhost. E.g. when client
 establish connections or until full set of request headers is received.
 Thus connection level limits are configured only _globally_.
 
