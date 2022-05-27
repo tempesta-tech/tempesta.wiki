@@ -21,7 +21,7 @@ Message level limits are accounted on later processing stages when
 target vhost and location are already known. Such request can be configured
 _globally_ as defaults, _per vhost_ and _per location_.
 
-The limits are described inside section `frang_limits`. The section may apper:
+The limits are described inside section `frang_limits`. The section may appear:
 
 * at top level - to configure connection level limits and to override default
 values for message level limits for vhosts below this directive section.
