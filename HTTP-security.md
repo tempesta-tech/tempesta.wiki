@@ -35,7 +35,7 @@ location of the vhost will use the last effective set of the limits.
 * inside `location` section - to configure message level limits for the current
 location.
 
-Event if section `frang_limits` is not stated in the configuration file, the
+Even if section `frang_limits` is not stated in the configuration file, the
 whole Frang subsystem is enabled with defaults.
 
 The global Frang limits must be specified **before** all vhosts, which must
