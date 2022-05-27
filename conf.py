@@ -18,7 +18,7 @@ html_theme_options = {
     "collapse_navigation": False,
     "style_nav_header_background": "#08604d",
     "style_external_links": True,
-    'vcs_pageview_mode': 'edit',
+    'vcs_pageview_mode': 'blob',
     "navigation_depth": 3,
     'topbar_links': {
         'Tempesta FW': 'https://tempesta-tech.com',
@@ -26,6 +26,12 @@ html_theme_options = {
         'Blog': 'https://tempesta-tech.com/blog/',
         'Tempesta Technologies': 'https://tempesta-tech.com/company',
     },
+}
+
+html_context = {
+"display_github": False, # Add 'Edit on Github' link instead of 'View page source'
+"last_updated": True,
+"commit": False,
 }
 
 # Add any paths that contain custom static files (such as style sheets) here,
