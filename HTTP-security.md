@@ -44,7 +44,7 @@ inherit the global limits.
 See examples below how the limits can be configured and overridden.
 
 The Frang limits are calculated inside sliding windows, mostly window size
-equals to 1 second, but some limits has configurable window size.
+equals to 1 second, but some limits have configurable window size.
 
 
 ### Connection level limits
