@@ -1,0 +1,173 @@
+#!/usr/bin/env python3
+# vim: set syntax=python:
+
+from typer import Typer, Argument, Option, Exit, secho, colors, confirm
+import git
+import requests
+from requests.exceptions import HTTPError
+
+from pathlib import Path
+import os
+import time
+
+
+class Docs:
+    rtd_build_trigger_url_template: str = (
+        "https://readthedocs.org/api/v3/projects/{}/versions/{}/builds/"
+    )
+
+    def __init__(
+        self,
+        rtd_token: str,
+        project_slug: str,
+        version_slug: str,
+        repo_path: str,
+        gh_ref: str,
+        dispatch_interval: int,
+    ):
+        self._rtd_token = rtd_token
+        self._rtd_build_trigger_url = self.rtd_build_trigger_url_template.format(
+            project_slug, version_slug
+        )
+        self._gh_ref = gh_ref
+        self._dispatch_interval = dispatch_interval
+
+        self._fix_path()
+        self._repo = git.Repo(repo_path)
+        self._change_ref(gh_ref)
+        self._previous_commit_hash = (
+            hash
+            if (hash := self._load_previous_commit_hash())
+            else self._lastest_commit_hash
+        )
+
+    def _fix_path(self):
+        if Path(".").absolute().name.endswith("scripts"):
+            os.chdir("..")
+
+    def _change_ref(self, ref):
+        try:
+            self._repo.git.checkout(ref)
+        except git.exc.GitCommandError:
+            secho(f"Specified ref {ref} doesn't exist.", fg=colors.RED)
+            raise Exit(1)
+
+    def _load_previous_commit_hash(self):
+        try:
+            with open("previous_commit_hash") as f:
+                return f.read()
+        except:
+            return
+
+    def _save_previous_commit_hash(self, hash):
+        with open("previous_commit_hash", "w") as f:
+            f.write(hash)
+
+    def _fetch_updates(self):
+        remote = self._repo.remote()
+        try:
+            for update in remote.pull(self._gh_ref):
+                secho(f"{update.ref} ⇒ {update.commit}.")
+        except:
+            secho("Failed to pull the repo", fg=colors.RED)
+            raise Exit(1)
+        if self._previous_commit_hash != self._lastest_commit_hash:
+            self._previous_commit_hash = self._lastest_commit_hash
+            self._save_previous_commit_hash(self._lastest_commit_hash)
+            return True
+
+    @property
+    def _lastest_commit_hash(self):
+        return self._repo.head.commit.hexsha
+
+    def rebuild(self):
+        try:
+            print("query: ", self._rtd_build_trigger_url)
+            response = requests.post(
+                self._rtd_build_trigger_url,
+                headers={"Authorization": f"Token {self._rtd_token}"},
+            )
+        except HTTPError as error:
+            secho(
+                f"Failed to perform REST API call to ReadTheDocs: {error}",
+                fg=colors.RED,
+                err=True,
+            )
+            raise Exit(1)
+        if response.status_code == 202:
+            secho("A build has been triggered!")
+        else:
+            secho(f"Got an error from ReadTheDocs' side: {response.text[:1024]}")
+            raise Exit(1)
+
+    def wait_for_updates_and_rebuild(self):
+        while True:
+            t1 = time.perf_counter()
+            if self._fetch_updates():
+                self.rebuild()
+            else:
+                secho("No updates.")
+            delta = time.perf_counter() - t1
+            sec_to_sleep = (
+                sec_to_sleep
+                if (sec_to_sleep := self._dispatch_interval - time.perf_counter() + t1)
+                > 0
+                else 0
+            )
+            secho(f"Waiting for {sec_to_sleep:.2f} sec.")
+            time.sleep(sec_to_sleep)
+
+
+def main(
+    rtd_token: str = Argument(
+        ...,
+        help="A token that you have to issue here https://readthedocs.org/accounts/tokens/",
+    ),
+    rtd_project_slug: str = Option("tempesta-fw", "--rtd-project-slug", "-p"),
+    rtd_version_slug: str = Option("latest", "--rtd-version-slug", "-v"),
+    repo_path: str = Option(".", "--repo-path", "-r"),
+    gh_ref: str = Option("master", "--gh-ref", "-b"),
+    confirmed: bool = Option(
+        False, "--confirmed", "-y", help="Don't ask for confirmation."
+    ),
+    dispatch: bool = Option(
+        False,
+        "--dispatch",
+        "-d",
+        help="This option enables dispatching mode. "
+        "It will be continuously fetching the repository "
+        "and cause rebuilding of the docs on new commits.",
+    ),
+    dispatch_interval: int = Option(
+        600,
+        "--dispatch-interval",
+        "-i",
+        help="The interval between repository fetching events in dispatching mode.",
+    ),
+):
+    """
+    Instantly triggers ReadTheDocs build upon execution.
+    Except for `rtd_token` value, it has meaningful defaults that just work.
+
+    WARNING: please, use this responsibly and don't clog up the builds log.
+    """
+    docs = Docs(
+        rtd_token,
+        rtd_project_slug,
+        rtd_version_slug,
+        repo_path,
+        gh_ref,
+        dispatch_interval,
+    )
+    if dispatch:
+        docs.wait_for_updates_and_rebuild()
+    else:
+        confirmed = confirm("Trigger a build?") if not confirmed else True
+        if confirmed:
+            docs.rebuild()
+
+
+if __name__ == "__main__":
+    app = Typer(add_completion=False)
+    app.command()(main)
+    app()
