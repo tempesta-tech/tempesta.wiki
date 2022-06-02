@@ -1,0 +1,11 @@
+[Unit]
+Description=Triggers ReadTheDocs build on Wiki updates.
+After=multi-user.target
+[Service]
+Type=simple
+Restart=off
+User=rtd
+WorkingDirectory=/home/rtd/tempesta.wiki/
+ExecStart=/home/rtd/tempesta.wiki/venv/bin/python ./scripts/trigger_build -d $RTD_TOKEN
+[Install]
+WantedBy=multi-user.target
