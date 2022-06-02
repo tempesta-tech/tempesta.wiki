@@ -121,7 +121,7 @@ Defaults: `0` (disabled).
 ***
 
 `tls_connection_rate [NUM]`  
-Maximum number of new TLS sessions established witha single client per second.
+Maximum number of new TLS sessions established with a single client per second.
 Establishing a new TLS connection (handshake
 processing) requires much more computations on server side than on resuming a
 previous one. Malicious clients can DDoS server constantly establishing
