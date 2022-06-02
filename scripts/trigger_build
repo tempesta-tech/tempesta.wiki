@@ -82,7 +82,6 @@ class Docs:
 
     def rebuild(self):
         try:
-            print("query: ", self._rtd_build_trigger_url)
             response = requests.post(
                 self._rtd_build_trigger_url,
                 headers={"Authorization": f"Token {self._rtd_token}"},
@@ -97,7 +96,8 @@ class Docs:
         if response.status_code == 202:
             secho("A build has been triggered!")
         else:
-            secho(f"Got an error from ReadTheDocs' side: {response.text[:1024]}")
+            secho(
+                f"Got an error from ReadTheDocs' side: {response.text[:1024]}")
             raise Exit(1)
 
     def wait_for_updates_and_rebuild(self):
