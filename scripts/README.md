@@ -5,6 +5,7 @@
 As root:
 ```bash
 adduser rtd
+apt-get install python3-venv
 su - rtd
 git clone https://github.com/tempesta-tech/tempesta.wiki.git
 cd tempesta.wiki
@@ -50,7 +51,8 @@ After that do:
 ```bash
 systemctl edit trigger_rtd_build
 ```
-You will be prompted to edit a file, add there an environment variable with RTD_TOKEN:
+You will be prompted to edit a file, add there an environment variable with RTD_TOKEN
+(you can get the token at https://readthedocs.org/accounts/tokens/):
 ```
 Environment="RTD_TOKEN=your_token_value"
 ```
