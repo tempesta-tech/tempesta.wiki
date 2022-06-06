@@ -97,6 +97,79 @@ client_ws_timeout <TIMEOUT>;
 `TIMEOUT` is a timeout in seconds between consequtive messages on websocket level. If none messages arrives in it
 then Tempesat FW closes websocket connection. Default value is 3600 seconds. This option ovverides `keepalive_timeout`.
 
+
+# Websockets
+
+Tempesta FW supports Webosckets over HTTP/1.1 (`ws://`) and HTTPS (`wss://`).
+We do not support Webosockets over HTTP/2 as specified in [RFC 8441](https://datatracker.ietf.org/doc/html/rfc8441)
+because:
+- for HTTP/2 [Server-Sent Events](https://www.mnot.net/blog/2022/02/20/websockets) are mostly used;
+- the major client libraries (e.g. [SockJS](https://github.com/sockjs/sockjs-client) and
+  [Socket.io](https://socket.io/)) do not support RFC 8441
+- [Node.js WS also doesn't implement websockets over HTTP/2](https://github.com/websockets/ws/issues/1458),
+  but [Node.js do implement necessary core logic to support RFC 8441](https://github.com/nodejs/node/pull/23284)
+- Besides official supporting of RFC 8441 for [Chrome](https://chromestatus.com/feature/6251293127475200)
+  and [Firefox](https://bugzilla.mozilla.org/show_bug.cgi?id=1434137) it's quite hard in practice to make
+  browsers to do HTTP/2 websocket request from HTTP/2 loaded page and regardless announcing
+  `SETTINGS_MAX_CONCURRENT_STREAMS` option
+
+However, we have implemented Websockets over HTTP/2 and the implementation draft is available
+in the in [pull request](https://github.com/tempesta-tech/tempesta/pull/1625/) - if you do need
+Websockets over HTTP/2, then feel free to reopen the pull request to create new issue for the feature.
+
+Basically, you don't need any specific configuration to make Websockets work through Tempesta FW.
+You can find several use cases in the
+[functional test](https://github.com/tempesta-tech/tempesta-test/blob/master/ws/test_ws_ping.py).
+
+WebSockets use separate TCP backend connection (i.e. a connection isn't used to send websocket
+frames from other client and/or HTTP messages from the same or other clients). The same backend
+connection, used for previous client requests, is upgraded to websocket, meaning that a new TCP
+connection is established (provisioned) with the backend to satisfy upcoming HTTP client requests.
+You can find more technical detail in the [implementation issue](https://github.com/tempesta-tech/tempesta/issues/755).
+
+A configuration example to process Websockets over TLS on a designated server:
+```
+listen 192.168.100.4:443 proto=https;
+
+block_action attack reply;
+block_action error reply;
+
+srv_group default {
+        server 192.168.100.4:8000;
+}
+
+srv_group websocket {
+	# Dummy connection: new connections will be established.
+        server 127.0.0.1:8080 conns_n=1;
+}
+
+vhost default {
+        resp_hdr_set Content-Security-Policy "upgrade-insecure-requests";
+        resp_hdr_set Strict-Transport-Security "max-age=31536000; includeSubDomains";
+
+        proxy_pass default;
+}
+
+vhost websocket {
+        proxy_pass websocket;
+}
+
+tls_match_any_server_name;
+tls_certificate /root/tempesta/etc/tfw-root.crt;
+tls_certificate_key /root/tempesta/etc/tfw-root.key;
+
+cache 1;
+cache_fulfill * *;
+
+access_log on;
+
+http_chain {
+        uri == "/ws" -> websocket;
+        -> default;
+}
+```
+
+
 # Error responses
 
 [Tempesta FW](https://github.com/tempesta-tech/tempesta) allows to configure the error response behavior: send HTTP error
