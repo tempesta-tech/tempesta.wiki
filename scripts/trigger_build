@@ -68,7 +68,6 @@ class Docs:
         try:
             for update in remote.pull(self._gh_ref):
                 secho(f"{update.ref} => {update.commit}.")
-        except
         except Exception as error:
             secho(f"Failed to pull the repo: {error}", fg=colors.RED)
             raise Exit(1)
