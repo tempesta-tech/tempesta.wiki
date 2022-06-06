@@ -51,9 +51,10 @@ After that do:
 ```bash
 systemctl edit trigger_rtd_build
 ```
-You will be prompted to edit a file, add there an environment variable with RTD_TOKEN
-(you can get the token at https://readthedocs.org/accounts/tokens/):
+You will be prompted to edit a file, add `[Service]` line and add an environment
+variable with RTD_TOKEN (you can get the token at https://readthedocs.org/accounts/tokens/):
 ```
+[Service]
 Environment="RTD_TOKEN=your_token_value"
 ```
 Now you're ready to go:

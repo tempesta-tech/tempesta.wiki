@@ -67,9 +67,10 @@ class Docs:
         remote = self._repo.remote()
         try:
             for update in remote.pull(self._gh_ref):
-                secho(f"{update.ref} ⇒ {update.commit}.")
-        except:
-            secho("Failed to pull the repo", fg=colors.RED)
+                secho(f"{update.ref} => {update.commit}.")
+        except
+        except Exception as error:
+            secho(f"Failed to pull the repo: {error}", fg=colors.RED)
             raise Exit(1)
         if self._previous_commit_hash != self._lastest_commit_hash:
             self._previous_commit_hash = self._lastest_commit_hash
