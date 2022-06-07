@@ -1,3 +1,4 @@
+# Performance Statistics
 TempestaFW has a set of performance statistics counters that show various
 aspects of TempestaFW operation. The counters and their values are
 self-explanatory. Performance statistics can be shown when TempestaFW is loaded

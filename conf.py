@@ -12,10 +12,15 @@ extensions = [
 exclude_patterns = ["venv"]
 source_suffix = [".md", ".rst"]
 root_doc = "index"
+templates_path = ["./_templates/"]
 
 html_theme = "sphinx_ansible_theme"
-html_logo = "tempesta_technologies_logo_small_inverted.png"
+html_logo = "tempesta_technologies_logo_small_colored.png"
 html_favicon = "favicon.ico"
+html_static_path = ['_static']
+html_css_files = [
+    'css/custom.css',
+]
 
 html_theme_options = {
     "collapse_navigation": False,

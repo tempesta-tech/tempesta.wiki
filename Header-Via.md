@@ -1,3 +1,4 @@
+# Header Via
 As an intermediary between a client and a back end
 server, TempestaFW adds HTTP `Via:` header field to each message. 
 

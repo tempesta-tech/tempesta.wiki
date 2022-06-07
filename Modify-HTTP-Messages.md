@@ -1,3 +1,5 @@
+# Modify HTTP Messages
+
 TempestaFW can modify, add and remove HTTP headers before forwarding messages to recipient. Both request and response messages can be modified. User is responsible for correctness of HTTP message after the modifications. Although it's possible to modify any header, the modification took place just before transmitting and no additional HTTP headers validation happen.
 
 Directives for modifying responses and requests have the same syntax which is described below.

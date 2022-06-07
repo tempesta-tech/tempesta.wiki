@@ -77,7 +77,122 @@ Publications
 
 .. |image0| image:: tempesta_technologies_logo_small.png
 
+.. Hidden TOCs
+
 .. toctree::
-   Home.md
-   _Sidebar.md
+   :maxdepth: 2
+   :hidden:
+   :caption: Home
+
+   About <Home.md>
+
+.. toctree::
+   :maxdepth: 2
+   :hidden:
+   :caption: Requirements
+
+   Requirements <Requirements.md>
+
+.. toctree::
+   :maxdepth: 2
+   :hidden:
+   :caption: Installation
+
+   Methods <Installation.md>
+
+.. toctree::
+   :maxdepth: 2
+   :hidden:
+   :caption: Run-&-Stop
+
+   Run-&-Stop <Run-&-Stop.md>
+
+.. toctree::
+   :maxdepth: 2
+   :hidden:
+   :caption: Configuration
+
+   Getting started <Configuration.md>
+   On-the-fly-Reconfiguration <On-the-fly-Reconfiguration.md>
+   Handling clients <Handling-clients.md>
+   Backend servers <Backend-servers.md>
+   Load Balancing  <Scheduling-and-Load-Balancing.md>
+   Caching Responses <Caching-Responses.md>
+   Non-Idempotent Requests <Non-Idempotent-Requests.md>
+   Modify HTTP Messages <Modify-HTTP-Messages.md>
+   Virtual hosts and locations <Virtual-hosts-and-locations.md>
+   HTTP Session Management <Sticky-Cookie.md>
+   HTTP Tables <HTTP-tables.md>
+   HTTP(S) Security <HTTP-security.md>
+   Header Via <Header-Via.md>
+   Health monitor <Health-monitor.md>
+
+.. toctree::
+   :maxdepth: 2
+   :hidden:
+   :caption: Tempesta TLS
+
+   Tempesta TLS <Tempesta-TLS.md>
+
+.. toctree::
+   :maxdepth: 2
+   :hidden:
+   :caption: Best practices
+
+   Managing servers behind Tempesta FW <Managing-servers-behind-tempesta.md>
+   Virtual host confusion <Vhost-Confusion.md>
+
+.. toctree::
+   :maxdepth: 2
+   :hidden:
+   :caption: Migration
+
+   Migration from Nginx <Migration-Nginx.md>
+
+.. toctree::
+   :maxdepth: 2
+   :hidden:
+   :caption: Application Performance Monitoring
+
+   Application Performance Monitoring <Application Performance Monitoring.md>
+   Performance statistics <Performance-statistics.md>
+   Servers statistics <Servers-statistics.md>
+
+.. toctree::
+   :maxdepth: 2
+   :hidden:
+   :caption: Use Cases
+
+   Use cases <Use-cases.md>
+   Clouds <Clouds.md>
+   High availability <High-availability.md>
+   DDoS mitigation <DDoS-mitigation.md>
+   Web security <Web-security.md>
+   WAF acceleration <WAF-acceleration.md>
+   Best practices <Best-practices.md>
+
+.. toctree::
+   :maxdepth: 2
+   :hidden:
+   :caption: Performance
+
+   Performance <Performance.md>
+   Virtualization <Hardware-virtualization-performance.md>
+   HTTP cache <HTTP-cache-performance.md>
+   HTTP transactions <HTTP-transactions-performance.md>
+   HTTPS <HTTPS-performance.md>
+
+.. toctree::
+   :maxdepth: 2
+   :hidden:
+   :caption: Contributing
+
+   Report issues and send patches <Report-issues-and-send-patches.md>
+   Development guidelines <Development-Guidelines.md>
+   Debugging and troubleshooting <Debugging-and-troubleshooting.md>
+   Prepare a new release <Prepare-a-new-release.md>
+   Testing <Testing.md>
+   QTCreator project <QTCreator-project.md>
+
+
 

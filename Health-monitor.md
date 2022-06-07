@@ -1,3 +1,4 @@
+# Health Monitor
 TempestaFW has health monitoring ability, which allows to measure the health of backend servers in sense of HTTP availability. If health monitor is enabled for the server and such server produces a large number of "bad" responses (with undesirable HTTP statuses) beyond a given limit in certain timeout, it will be excluded from scheduling of client requests until new "good" responses (with separately specified conditions) will be received from it. Limits, timeouts and "bad" HTTP statuses are set via special directive. The syntax is as follows:
 ```
 server_failover_http <status> <count> <timeout>;
@@ -35,7 +36,7 @@ health_check auto {
 	timeout		10;
 }
 ```
-`Auto` monitor can be explicitly redefined (with name `auto`) by administrator with custom settings - in this case default `auto` monitor is not created. It is also important to note that keyword `auto` in `resp_crc32` directive has special meaning for `auto` monitor (implicitly or explicitly defined): it means that the `crc32` value will be generated on the fly from the first received response and used to verify the `crc32` values of subsequent responses.   
+`Auto` monitor can be explicitly redefined (with name `auto`) by administrator with custom settings - in this case default `auto` monitor is not created. It is also important to note that keyword `auto` in `resp_crc32` directive has special meaning for `auto` monitor (implicitly or explicitly defined): it means that the `crc32` value will be generated on the fly from the first received response and used to verify the `crc32` values of subsequent responses.
 Health monitor is specified for separate server groups (explicit or implicit), and for such groups a monitor with specific ID is enabled. This means, that for servers from such groups - all directives 'server_failover_http' and section 'health_check' (with corresponding ID) are applied.
 To specify particular health monitor for server group - special directive exists inside `srv_group` section:
 ```
