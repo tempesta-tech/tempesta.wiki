@@ -1,3 +1,4 @@
+# Installation
 Tempesta FW can be installed from:
 
 * [packages](Install-from-packages) -
