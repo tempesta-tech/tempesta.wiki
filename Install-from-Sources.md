@@ -15,7 +15,7 @@ GNU/Linux distributions.
 * bc
 * fakeroot.
 ```sh
-apt-get install make flex bison gcc g++ libboost-all-dev libssl-dev bc fakeroot
+apt-get install make flex bison gcc g++ libboost-all-dev libssl-dev bc fakeroot dwarves
 ```
 
 # Compiling the patched Kernel
