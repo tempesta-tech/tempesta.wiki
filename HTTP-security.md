@@ -180,7 +180,10 @@ address. `Host:` header is a mandatory for HTTP/1.1 requests, but if the URI
 has a full form with authority provided, it must have the same value as `Host:`
 header. In HTTP/2 requests at least one of headers `:authority` or `host:`
 must be provided, the headers must have the same values, if both are provided
-simultaneously.  
+simultaneously. Also when `Forwarded:` header with `host` parameter is provided,
+it also must be the same as `:authority` and `host:`. In case of multiple `Forwarded:`
+headers were provided, only first header need to match.
+
 Port, requested in authority, must be equal to the TCP port, where request was
 received. The only exception is the protocols below HTTP/1.1, since an authority is not
 defined for them, they must not provide authority headers.  
