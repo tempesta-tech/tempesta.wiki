@@ -190,7 +190,7 @@ defined for them, they must not provide authority headers.
 Defaults: `true`.
 
 *Notice* While mismatching of SNI and virtual host names is the common source
-of [vhost confusion](https://github.com/tempesta-tech/tempesta/wiki/Vhost-Confusion)
+of [vhost confusion](Vhost-Confusion)
 Tempesta FW does not validate SNI against virtual host name in run time. Instead,
 it validates Subject Alternative Names (SAN) on certificate loading for the vhost
 and later, in run time, validates SNI against the available SANs.
