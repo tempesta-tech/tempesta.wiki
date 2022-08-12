@@ -33,7 +33,9 @@ Supported `FIELD` keywords:
   * `uri` - only a part of URI is looked at that contains the path and the query
 string if any (e.g. "/abs/path.html?query&key=val#fragment").
   * `host` - the host part from URI in HTTP request line, or the value of "Host"
-header field. The Host part in URI takes priority over the Host header field value.
+header field or value of "host" parameter from "Forwarded" header field.
+The Host part in URI takes priority over the Host header field value and "host" parameter
+from "Forwarded" header.
   * `method` - HTTP request method. Supported ARG values for this field are: "copy",
 "delete", "get", "head", "lock", "mkcol", "move", "options", "patch", "post",
 "propfind", "proppatch", "put", "trace", "unlock", "purge".
