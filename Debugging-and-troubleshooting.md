@@ -116,6 +116,13 @@ console output:
    device.
 3. update the grub as in the instructions above and reboot your VM.
 
+If you use a VMware virtual machine:
+1. add `serial port` in virtual machine settings: **Virtual Machine** -> **Settings** (Ctrl+D) -> **Hardware** tab -> **Add...** -> select **Serial port** -> **Finish** -> select **Use output file**. Or use [official documentation](https://docs.vmware.com/en/VMware-Workstation-Pro/16.0/com.vmware.ws.using.doc/GUID-70C25BED-6791-4AF2-B530-8030E39ED749.html).
+2. add `console=tty0 console=ttyS0,115200n8` to `GRUB_CMDLINE_LINUX` line in
+   `/etc/default/grub` to let the kernel forward the console output to the tty
+   device. You may need to use `console=tty1 console=ttyS1,115200n8'.
+3. update the grub as in the instructions above and reboot your VM.
+
 ## Hardware servers
 
 If you run [Tempesta FW](https://github.com/tempesta-tech/tempesta) on a hardware server and do not have access to IPMI, then
