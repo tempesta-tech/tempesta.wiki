@@ -220,7 +220,10 @@ Example: `http_methods get post head;`
 ***
 
 `http_ct_vals ["CONTENT_TYPE"]...`  
-The list of accepted values for `Content-Type` header  
+The list of accepted values for `Content-Type` header. Note that the full types must
+be specified, i.e. if you need to allow `text/html` and `text/plain`, then you
+should specify `http_ct_vals "text/plain" "text/html"`, `http_ct_vals "text/*"`
+**won't** match the required values.
 Defaults: limit disabled (all values are allowed).  
 Example: `http_ct_vals "text/plain" "text/html";`
 
