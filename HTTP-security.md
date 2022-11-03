@@ -78,7 +78,7 @@ Defaults: `0` (disabled).
 ***
 
 `connection_burst [NUM]`  
-Maximum burst of new connection openings rate on short periods of time (125 ms).
+Maximum burst of new connection openings rate on short periods of time (125 ms) from a single client.
 The option can be used independently from `connection_rate` limit. `0` to disable
 the limit.  
 Defaults: `0` (disabled).
@@ -133,7 +133,7 @@ Defaults: `0` (disabled).
 
 `tls_connection_burst [NUM]`  
 disable the limit.  
-Maximum burst of new TLS sessions rate on short periods of time (125 ms).
+Maximum burst of new TLS sessions rate on short periods of time (125 ms) from a single client.
 The option can be used independently from `tls_connection_rate` limit. `0` to
 Defaults: `0` (disabled).
 
