@@ -246,7 +246,7 @@ as allowable to bypass
 [Frang](HTTP-security#Frang-security-limits-enforcing-module) and
 Sticky cookies modules. The syntax is as follows:
 ```
-whilelist_mark <marks>
+whitelist_mark <marks>
 ```
 * `<marks>` is a list of space separated marks (integers in range from 0 to
 4294967295), which can be set for particular types of network packets via
@@ -257,7 +257,7 @@ filtering and Sticky cookies procedures of [Tempesta FW](https://github.com/temp
 By default white list marks are disabled.  
 Example:
 ```
-whilelist_mark 1 7531 777 11235;
+whitelist_mark 1 7531 777 11235;
 ```
 
 # Client resource accounting
