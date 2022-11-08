@@ -291,20 +291,32 @@ sticky {
 }
 ```
 
-`delay_min`: Start of allowed time frame -  delay before client is allowed to
+`delay_min` - milliseconds, the minimum delay when a client is allowed to
 repeat it's request with Sticky Cookie set. Value is used in JS challenge code
 and to be sent to client.
-`delay_range`: Duration of allowed time frame - maximum delay when client is
+
+`delay_range` - milliseconds, the period of time during which a client is
 allowed to send request with Sticky Cookie set. Value is used in JS challenge
 code and to be sent to client.
-`delay_limit`:  Maximum difference between current time on evaluation client's
-request and Sticky Cookie generation time. Optional parameter.
-`resp_code`: Status code for response with JS challenge. Optional parameter,
+
+`delay_limit` - milliseconds, the maximum difference between current time on the
+Tempesta FW side during the Sticky Cookie validation and the cookie generation time.
+Optional parameter.
+
+When a client receives the JS challenge it must waits (delays) for
+`delay_min + <random>` milliseconds (`<random>` is between `0` and `delay_range`)
+and send the redirected request. When Tempesta FW receives the redirected request
+it ensures that it is received not earlier than `delay_min` (to mitigate a DDoS
+attack by slowing down the request rate) and not later than `delay_min + delay_limit`
+(to make a scripted attack harder).
+
+`resp_code` - status code for response with JS challenge. Optional parameter,
 default is `503`.
-`<SCRIPT_TEMPLATE>`: Path to response template with JS challenge script.
+
+`<SCRIPT_TEMPLATE>` - path to response template with JS challenge script.
 Optional parameter, default is `/etc/tempesta/js_challenge.html`, see
 [Custom JS challenge template chapter](#custom-js-challenge-template).
-`<TIME>`: time in usecs.
+
 
 > NOTE: During start process `tempesta.sh` uses `grep` to update
 <SCRIPT_TEMPLATE> file with values described in `js_challenge` directive, so
