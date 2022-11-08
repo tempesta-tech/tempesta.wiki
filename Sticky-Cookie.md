@@ -310,6 +310,10 @@ it ensures that it is received not earlier than `delay_min` (to mitigate a DDoS
 attack by slowing down the request rate) and not later than `delay_min + delay_limit`
 (to make a scripted attack harder).
 
+> If you see messages like
+`Warning: http_sess: jsch redirect received outside allowed time range`
+in `dmesg`, then typically `delay_limit` must be increased.
+
 `resp_code` - status code for response with JS challenge. Optional parameter,
 default is `503`.
 
