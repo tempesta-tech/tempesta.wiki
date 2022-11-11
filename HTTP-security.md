@@ -3,23 +3,19 @@
 **Frang** is an internal Tempesta module for enforcing security limits to
 prevent Web attacks and mitigate HTTP(S) (D)DoS attacks. It uses static
 limiting and checking of ingress HTTP requests.
-The main portion of it's logic is at HTTP layer, so it's recommended that
-*ip_block* option (enabled by default) is used to block malicious users
-at IP layer.
 
 Learn how to configure limits when
 [migrating from NGINX.](Migration-Nginx#Limiting-access-to-proxied-http-resources)
 
 
-Frang limits are split into two parts: connection level limits and message level
-limits. Connection level limits are applied at very early processing stages,
-when there is not enough data to determine target vhost. E.g. when client
-establish connections or until full set of request headers is received.
-Thus connection level limits are configured only _globally_.
+Frang limits are split into two parts: *connection level* limits and *message level*
+limits. The rules how the limits can be defined and the ways how malicious traffic
+can be blocked differ for both of the types.
 
-Message level limits are accounted on later processing stages when
-target vhost and location are already known. Such request can be configured
-_globally_ as defaults, _per vhost_ and _per location_.
+The main portion of it's logic is on the HTTP layer, so it's recommended that
+`ip_block` option (enabled by default) is used to block malicious users
+at IP layer.
+
 
 The limits are described inside section `frang_limits`. The section may appear:
 
@@ -47,134 +43,196 @@ The Frang limits are calculated inside sliding windows, mostly window size
 equals to 1 second, but some limits have configurable window size.
 
 
-### Connection level limits
+## Accounting history
 
-`ip_block [off|on]`  
+Some of the limits (all `*_burst` limits and `request_rate`) work using a
+history ring buffer of 8 slots each of 125ms, so the tracking history is
+1 second. This implies the property of amnesia: if a client has issued say
+1000 requests immediately with only 10 requests per second in a rate limit,
+then after 1 second it still can be normally serviced unless `ip_block on`
+was specified.
+
+Minor bursts also can actually exceed the specified limit, but not more than
+2 times. This may happen if the actual burst is tracked in 2 consequent
+slots in the history buffer instead of one. Keep this in mind during configuration
+and troubleshooting.
+
+
+## Connection level limits
+
+Connection level limits are applied at very early processing stages,
+when there is not enough data to determine target vhost. E.g. when a client
+establishes connections or until full set of request headers is received.
+Thus connection level limits are configured only _globally_.
+
+Limits of this type can not work with
+[`block_action`](https://github.com/tempesta-tech/tempesta/wiki/Handling-clients#error-responses),
+which sends HTTP error messages, since a connection under inspection of
+a limit from this section is either not yet established or is going to be
+terminated, i.e. there is nowhere to send an error message.
+
+If the limit is reached, then Tempesta FW resets a connection (sends TCP `RST`
+segment). A client can try to reestablish a connection and it can be serviced
+if it satisfies all the limits this time and unless the `ip_block on` is specified.
+
+***
+
+`ip_block [off|on]`
 If disabled client connection(-s) are closed of security events. If enabled
-client connections are closed and client will be blocked by it's IP address.  
+client connections are closed and client will be blocked by it's IP address.
 Defaults: `off` - disabled.
 
 ***
 
-`request_rate [NUM]`  
+`request_rate [NUM]`
 Maximum number of requests per second from a single client across all it's
-connections. `0` to disable the limit.  
+connections. `0` to disable the limit.
 Defaults: `0` (disabled).
 
 ***
 
-`request_burst [NUM]`  
+`request_burst [NUM]`
 Maximum burst of request rate on short periods of time (125 ms). The option
-can be used independedly from `request_rate` limit. `0` to disable the limit.  
+can be used independently from `request_rate` limit. `0` to disable the limit.
 Defaults: `0` (disabled).
 
 ***
 
-`connection_rate [NUM]`  
+`connection_rate [NUM]`
 Maximum number of new connection openings per second from a single client.
-`0` to disable the limit.  
+`0` to disable the limit.
 Defaults: `0` (disabled).
 
 ***
 
-`connection_burst [NUM]`  
-Maximum burst of new connection openings rate on short periods of time (125 ms) from a single client.
-The option can be used independently from `connection_rate` limit. `0` to disable
-the limit.  
+`connection_burst [NUM]`
+Maximum burst of new connection openings rate on short periods of time (125 ms)
+from a single client.
+Having that browsers may issue about 6 connections simultaneously to a host,
+a reasonable value for the limit is `10-20`.
+The option can be used independently from `connection_rate` limit.
+`0` to disable the limit.
 Defaults: `0` (disabled).
 
 ***
 
-`concurrent_connections [NUM]`  
+`concurrent_connections [NUM]`
 Maximum number of new concurrent connections from a single client.
-`0` to disable the limit.  
+`0` to disable the limit.
 Defaults: `0` (disabled).
 
 ***
 
-`client_header_timeout [TIME]`  
+`client_header_timeout [TIME]`
 Maximum time in seconds to receive the whole HTTP headers set of incoming
-request.`0` to disable the limit.  
+request.`0` to disable the limit.
 Defaults: `0` (disabled).
 
 ***
 
-`client_body_timeout [TIME]`  
+`client_body_timeout [TIME]`
 Maximum time in seconds to receive the whole HTTP body of incoming
-request.`0` to disable the limit.  
+request.`0` to disable the limit.
 Defaults: `0` (disabled).
 
 ***
 
-`http_header_chunk_cnt [NUM]`  
+`http_header_chunk_cnt [NUM]`
 HTTP messages can be sent by parts. The option controls maximum number of parts
-(chunks) in the request header part.`0` to disable the limit.  
+(chunks) in the request header part.`0` to disable the limit.
 Defaults: `0` (disabled).
 
 ***
 
-`http_body_chunk_cnt [NUM]`  
+`http_body_chunk_cnt [NUM]`
 HTTP messages can be sent by parts. The option controls maximum number of parts
-(chunks) in the request body part.`0` to disable the limit.  
+(chunks) in the request body part.`0` to disable the limit.
 Defaults: `0` (disabled).
 
 ***
 
-`tls_connection_rate [NUM]`  
+`tls_connection_rate [NUM]`
 Maximum number of new TLS sessions established with a single client per second.
 Establishing a new TLS connection (handshake
 processing) requires much more computations on server side than on resuming a
 previous one. Malicious clients can DDoS server constantly establishing
 thousands new TLS connection. With the option Tempesta blocks new connections
-with a client, if it establishes new TLS connections too often.  
+with a client, if it establishes new TLS connections too often.
 Defaults: `0` (disabled).
 
 ***
 
-`tls_connection_burst [NUM]`  
-disable the limit.  
+`tls_connection_burst [NUM]`
+disable the limit.
 Maximum burst of new TLS sessions rate on short periods of time (125 ms) from a single client.
 The option can be used independently from `tls_connection_rate` limit. `0` to
 Defaults: `0` (disabled).
 
 ***
 
-`tls_incomplete_connection_rate [NUM]`  
-Block client if it fails more than `NUM` TLS handshakes per second.  
+`tls_incomplete_connection_rate [NUM]`
+Block client if it fails more than `NUM` TLS handshakes per second.
 Defaults: `0` (disabled).
 
 
-### Message level limits
+## Message level limits
 
-`http_uri_len [NUM]`  
-Maximum length of URI part in a request.`0` to disable the limit.  
+Message level limits are accounted on later processing stages when
+target vhost and location are already known. Such request can be configured
+_globally_ as defaults, _per vhost_ and _per location_.
+
+These limits can trigger both the blocking on the IP layer (with `ip_block` option)
+or sending an HTTP error message (with
+[`block_action`](https://github.com/tempesta-tech/tempesta/wiki/Handling-clients#error-responses)).
+However, bear in mind how both of the options interact with each other, i.e. if both
+of them are enabled like in the **wrong** configuration:
+```
+frang_limits {
+    ip_block on;
+    http_ct_required true;
+}
+block_action attack reply;
+```
+If the `http_ct_required` rule is triggered, then Frang immediately calls the
+IP filter, which
+1. resets the client TCP connection with `RST` segment and
+2. blocks the client IP on the Netfilter layer.
+This means that we can not send any data, including an error HTTP response,
+to the client. In other words, in this configuration `block_action` statement
+for triggered `http_ct_required` rule is just *ignored*.
+
+
+***
+
+`http_uri_len [NUM]`
+Maximum length of URI part in a request.`0` to disable the limit.
 Defaults: `0` (disabled).
 
 ***
 
-`http_field_len [NUM]`  
+`http_field_len [NUM]`
 Maximum length of a single HTTP header field in an incoming request. This limit
 is helpful to prevent
 [HTTP Response Splitting](http://projects.webappsec.org/w/page/13246931/HTTP-Response-Splitting)
 and other attacks using arbitrary injections in HTTP headers.
-`0` to disable the limit.  
+`0` to disable the limit.
 Defaults: `0` (disabled).
 
 ***
 
-`http_body_len [NUM]`  
-Maximum length of HTTP message body of incoming request. `0` to disable the limit.  
+`http_body_len [NUM]`
+Maximum length of HTTP message body of incoming request. `0` to disable the limit.
 Defaults: `1073741824` (1 Gb).
 
 ***
 
-`http_header_cnt [NUM]`  
-Maximum number of HTTP headers in a HTTP message. `0` to disable the limit.  
+`http_header_cnt [NUM]`
+Maximum number of HTTP headers in a HTTP message. `0` to disable the limit.
 Defaults: `0` (disabled).
 
 ***
 
-`http_host_required [true|false]`  
+`http_host_required [true|false]`
 A request has an explicit authority declaration. The authority must not be an IP
 address. `Host:` header is a mandatory for HTTP/1.1 requests, but if the URI
 has a full form with authority provided, it must have the same value as `Host:`
@@ -186,7 +244,7 @@ headers were provided, only first header need to match.
 
 Port, requested in authority, must be equal to the TCP port, where request was
 received. The only exception is the protocols below HTTP/1.1, since an authority is not
-defined for them, they must not provide authority headers.  
+defined for them, they must not provide authority headers.
 Defaults: `true`.
 
 *Notice* While mismatching of SNI and virtual host names is the common source
@@ -198,45 +256,45 @@ and later, in run time, validates SNI against the available SANs.
 
 ***
 
-`http_ct_required [true|false]`  
-Require presence of `Content-Type` header in a request.  
+`http_ct_required [true|false]`
+Require presence of `Content-Type` header in a request.
 Defaults: `false`.
 
 ***
 
-`http_trailer_split_allowed [true|false]`  
+`http_trailer_split_allowed [true|false]`
 Allow the same header appear in both request header part and chunked trailer
-part.  
+part.
 Defaults: `false`.
 
 ***
 
-`http_methods METHOD [METHOD]...`  
+`http_methods METHOD [METHOD]...`
 The list of accepted HTTP methods (see
-[OWASP recommendations](https://www.owasp.org/index.php/Test_HTTP_Methods_%28OTG-CONFIG-006%29#Summary)).  
-Defaults: limit disabled (all methods are allowed).  
+[OWASP recommendations](https://www.owasp.org/index.php/Test_HTTP_Methods_%28OTG-CONFIG-006%29#Summary)).
+Defaults: limit disabled (all methods are allowed).
 Example: `http_methods get post head;`
 
 ***
 
-`http_ct_vals ["CONTENT_TYPE"]...`  
+`http_ct_vals ["CONTENT_TYPE"]...`
 The list of accepted values for `Content-Type` header. Note that the full types must
 be specified, i.e. if you need to allow `text/html` and `text/plain`, then you
 should specify `http_ct_vals "text/plain" "text/html"`, `http_ct_vals "text/*"`
 **won't** match the required values.
-Defaults: limit disabled (all values are allowed).  
+Defaults: limit disabled (all values are allowed).
 Example: `http_ct_vals "text/plain" "text/html";`
 
 ***
 
-`http_resp_code_block RESPONSE_CODE [RESPONSE_CODE]... LIMIT TIME_FRAME_IN_SECONDS`  
+`http_resp_code_block RESPONSE_CODE [RESPONSE_CODE]... LIMIT TIME_FRAME_IN_SECONDS`
 Block client if it cause to many errors on backend server in the selected
 time frame (responses from the Tempesta cache is not counted for this limit).
- See [Password crackers section](Web-security#password-crackers).  
-`RESPONSE_CODE` - status code in the response from backend server.  
-`LIMIT` - responses count.  
-`TIME_FRAME_IN_SECONDS` - size of sliding window to count the limit.  
-Defaults: limit disabled.  
+ See [Password crackers section](Web-security#password-crackers).
+`RESPONSE_CODE` - status code in the response from backend server.
+`LIMIT` - responses count.
+`TIME_FRAME_IN_SECONDS` - size of sliding window to count the limit.
+Defaults: limit disabled.
 Example: `http_resp_code_block 403 404 502 20 5;`
 
 ***
@@ -252,7 +310,7 @@ directive, otherwise it will be blocked. Keep in mind that in all cases unsafe
 method cannot override safe method (GET, HEAD, OPTIONS, TRACE, PROPFIND).
 
 
-### Configuration examples
+## Configuration examples
 
 **Example 1.** Configure all Frang limits globally for all vhosts.
 ```sh
