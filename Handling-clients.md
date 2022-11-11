@@ -172,8 +172,9 @@ http_chain {
 
 # Error responses
 
-[Tempesta FW](https://github.com/tempesta-tech/tempesta) allows to configure the error response behavior: send HTTP error
-message to a client or just silently block the message (requests and responses).
+[Tempesta FW](https://github.com/tempesta-tech/tempesta) allows to configure the error
+response behavior: send HTTP error message to a client or just silently block the message
+(requests and responses).
 This can be configured for malformed and malicious message differently - via
 directive `block_action`:
 ```
@@ -181,17 +182,20 @@ block_action <MSG_TYPE> <ACTION> [OPTIONS];
 ```
 `MSG_TYPE`: type of incoming message (e.g. malicious).
 
-`ACTION`: operation which Tempesta must perform with specified message type.
+`ACTION`: operation which Tempesta FW must perform with specified message type.
 
 `OPTIONS`: currently only **nolog** option is supported.
 
 The following `MSG_TYPE` keywords are supported:
-* **error** Means that action must be applied only to malformed messages.
-* **attack** Action must be applied only to malicious (attack) messages.
+* **error** - Means that action must be applied only to malformed messages.
+* **attack** - Action must be applied only to malicious (attack) messages.
 
 The following `ACTION` keywords are supported:
-* **drop** Tempesta must block message silently (response won't be generated).
-* **reply** Response with appropriate error status will be sent to client.
+* **drop** - Tempesta FW must block message silently (response won't be generated)
+  and reset (with TCP `RST`) the client connection.
+* **reply** - Response with appropriate error status will be sent to client, a
+  TCP connection remains open or closed according to the normal HTTP connection
+  handling rules.
 
 The **nolog** option stated that information about error/attack situation must
 not be logged (by default logging is enabled).
@@ -202,7 +206,7 @@ block_action error reply;
 block_action attack drop;
 ```
 
-**NOTE** While it makes senese to drop an attack as early as possible and with
+**NOTE** While it makes sense to drop an attack as early as possible and with
 as little spent resources as possible, especially for DDoS, many browsers are
 retrying failed or timed out requests. In practice, `drop` action, even for
 attack message types, may make a regular browser to retry an erroneously blocked
