@@ -75,6 +75,18 @@ If the limit is reached, then Tempesta FW resets a connection (sends TCP `RST`
 segment). A client can try to reestablish a connection and it can be serviced
 if it satisfies all the limits this time and unless the `ip_block on` is specified.
 
+I.e. with **wrong** configuration:
+```
+frang_limits {
+    ip_block off;
+    connection_burst 2;
+}
+block_action attack reply;
+```
+all the rate limited connections are just reset with TCP `RST` and the `block_action`
+statement is just ignored.
+
+
 ***
 
 `ip_block [off|on]`
