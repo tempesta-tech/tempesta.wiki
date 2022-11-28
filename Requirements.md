@@ -4,7 +4,7 @@
   (Intel Broadwell, AMD Zen, or later microarchitectures). Tempesta DB also requires
   **2MB huge pages** enabled. Check **sse4_2**, **pse**, **avx2**, **bmi2**,
   and **adx** flags respectively in your /proc/cpuinfo;
-* At least **2GB RAM**;
+* At least **4GB RAM**;
 * **RSS** capable network adapter;
 * Filesystem with `fallocate(2)` system call (e.g. **ext4**, **btrfs** or 
   **xfs**);
