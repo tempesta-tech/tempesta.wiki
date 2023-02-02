@@ -48,3 +48,4 @@ Metdown and MDS safe.
 * [Optimizing web servers for high throughput and low latency](https://blogs.dropbox.com/tech/2017/09/optimizing-web-servers-for-high-throughput-and-low-latency/),
   Dropbox, 2017.
 * [Intelpocalypse: goodbye fast system calls](https://medium.com/@krizhanovsky/intelpocalypse-goodbye-fast-system-calls-a0824683d67e)
+* [Benchmarking Methodology for Network Security Device Performance](https://datatracker.ietf.org/doc/html/draft-ietf-bmwg-ngfw-performance) (an RFC draft).
