@@ -445,3 +445,307 @@ Memory state around the buggy address:
 ==================================================================
 Disabling lock debugging due to kernel taint
 ```
+
+# SystemTap
+
+Source code: https://sourceware.org/git/?p=systemtap.git;a=summary
+
+> SystemTap is a tracing and probing tool that allows users to study and monitor the activities of the operating system (particularly, the kernel) in fine detail
+
+This tool is quite useful for non-intrusive debugging/tracing. One can trace nearly any part of the running kernel and/or module without any explicit modifications to the source code. Systemtap can do a lot of things ranging from simple `printk()` insertion at arbitrary place in code to on-the-fly data structres modification, thus allowing to perform some sort of `fault injection` to test the code. 
+
+Scripting language reference: https://sourceware.org/systemtap/langref/
+
+Beginners guide: https://sourceware.org/systemtap/SystemTap_Beginners_Guide/
+
+Tutorial: https://sourceware.org/systemtap/tutorial/
+
+It is usually available as a package in your distro of choice.
+* Debian/Ubuntu: `apt-get install -y systemtap`
+* Fedora: `dnf install systemtap`
+
+In order to perform instrumentation, systemtap needs some information about the running kernel:
+1. For packaged kernel, one might need to install `kernel-debuginfo kernel-debuginfo-common kernel-devel` additional packages.
+2. If the kernel was build from source, we would need an access to the folder containing the built kernel:
+   ```
+   f35tfw :: ~ » l /lib/modules/5.10.35perf+ 
+   total 2.6M
+   drwxr-xr-x   4 root root 4.0K Feb  1 04:42 .
+   drwxr-xr-x.  6 root root 4.0K Feb  1 04:20 ..
+   lrwxrwxrwx   1 root root   27 Feb  1 04:20 build -> /root/host/linux-stable-tfw
+   drwxr-xr-x   2 root root 4.0K Feb  1 04:42 extra
+   drwxr-xr-x  11 root root 4.0K Feb  1 04:21 kernel
+   -rw-r--r--   1 root root 681K Feb  1 04:26 modules.alias
+   -rw-r--r--   1 root root 658K Feb  1 04:26 modules.alias.bin
+   -rw-r--r--   1 root root  11K Feb  1 04:20 modules.builtin
+   -rw-r--r--   1 root root  29K Feb  1 04:26 modules.builtin.alias.bin
+   -rw-r--r--   1 root root  13K Feb  1 04:26 modules.builtin.bin
+   -rw-r--r--   1 root root  82K Feb  1 04:20 modules.builtin.modinfo
+   -rw-r--r--   1 root root 161K Feb  1 04:26 modules.dep
+   -rw-r--r--   1 root root 254K Feb  1 04:26 modules.dep.bin
+   -rw-r--r--   1 root root  280 Feb  1 04:26 modules.devname
+   -rw-r--r--   1 root root  82K Feb  1 04:20 modules.order
+   -rw-r--r--   1 root root  572 Feb  1 04:26 modules.softdep
+   -rw-r--r--   1 root root 248K Feb  1 04:26 modules.symbols
+   -rw-r--r--   1 root root 300K Feb  1 04:26 modules.symbols.bin
+   lrwxrwxrwx   1 root root   27 Feb  1 04:20 source -> /root/host/linux-stable-tfw
+
+   build/source symlinks point to the sources
+   ```
+3. In order to be able to probe the code in out-of-tree modules like `tempesta_fw`,
+   one should create symlinks to the these modules inside `extra` folder in `/lib/modules/<kernel>/`.
+   E.g:
+   ```
+   f35tfw :: ~ » l /lib/modules/5.10.35perf+/extra/         
+   total 8.0K
+   drwxr-xr-x 2 root root 4.0K Feb  1 04:42 .
+   drwxr-xr-x 4 root root 4.0K Feb  1 04:42 ..
+   lrwxrwxrwx 1 root root   42 Feb  1 04:42 tempesta_db.ko -> /root/host/tempesta/db/core/tempesta_db.ko
+   lrwxrwxrwx 1 root root   37 Feb  1 04:42 tempesta_fw.ko -> /root/host/tempesta/fw/tempesta_fw.ko
+   lrwxrwxrwx 1 root root   39 Feb  1 04:42 tempesta_lib.ko -> /root/host/tempesta/lib/tempesta_lib.ko
+   lrwxrwxrwx 1 root root   39 Feb  1 04:42 tempesta_tls.ko -> /root/host/tempesta/tls/tempesta_tls.ko
+   ```
+
+Run the script: `stap -g -v ~/my_script.stp`
+
+Sample output:
+```
+f35tfw :: ~ » 
+Pass 1: parsed user script and 500 library scripts using 227748virt/202296res/14656shr/187828data kb, in 250usr/100sys/340real ms.
+Pass 2: analyzed script: 10 probes, 17 functions, 1 embed, 1 global using 692748virt/636244res/15892shr/652828data kb, in 2720usr/180sys/3164real ms.
+Pass 3: translated to C into "/tmp/stapYCj74o/stap_066522e114f6510efc1fcfdfd1c92da5_8418_src.c" using 692748virt/636432res/16080shr/652828data kb, in 550usr/20sys/572real ms.
+Pass 4: compiled C into "stap_066522e114f6510efc1fcfdfd1c92da5_8418.ko" in 1280usr/370sys/1958real ms.
+Pass 5: starting run. <--- success!
+```
+
+Here are some simple examples of what can be done inside the script.
+1. Print `softIRQ` `NET_TX_ACTION / NET_RX_ACTION` invocations count every 1s on VM with 4 vCPUs.
+```
+f35tfw :: ~ » cat tfw_softirq_rx2_tx3.stp 
+global t_si_arr_rx[4]
+global t_si_arr_tx[4]
+
+probe timer.ms(1000) {
+        printf("CPU:    [0]             [1]             [2]             [3]             \n")
+        printf("==========================================================================\n")
+        printf("RX =>   %d              |%d             |%d             |%d\n",
+                t_si_arr_rx[0], t_si_arr_rx[1], t_si_arr_rx[2], t_si_arr_rx[3])
+        printf("--------------------------------------------------------------------------\n")
+        printf("TX =>   %d              |%d             |%d             |%d\n",
+                t_si_arr_tx[0], t_si_arr_tx[1], t_si_arr_tx[2], t_si_arr_tx[3])
+        printf("\n")
+}
+
+probe kernel.statement("__do_softirq@kernel/softirq.c:303") {
+        if ($vec_nr == 3) {
+                t_si_arr_tx[cpu()] ++
+        }
+
+        if ($vec_nr == 2) {
+                t_si_arr_rx[cpu()] ++
+        }
+}
+```
+
+2. A little bit more complicated example, which uses embedded C code to dump `sk_buff`.
+   `skb_dump()` function has been 'enhanced' and several probes are attached in the datapath.
+```
+%{
+#include <include/net/sock.h>
+
+#include <linux/net.h>
+#include <linux/netdevice.h>
+#include <linux/skbuff.h>
+#include <linux/smp.h>
+%}
+
+function tfw_tls_skb_type:long (sk_buff:long)
+{
+	dev = @cast(sk_buff, "sk_buff")->dev
+	
+	if (!(dev & 1))
+		return 0
+	return dev >> 1
+}
+
+function should_check_skb:long (sk:long, sk_buff:long)
+{
+	return (@cast(sk, "sock")->sk_write_xmit != NULL) && tfw_tls_skb_type(sk_buff)
+}
+
+function skb_dump_msg(sk:long, sk_buff:long, msg:string, full:long)
+%{
+	pr_warn("[%d] sk %px skb %px: %s\n", smp_processor_id(),
+		(struct sock *)STAP_ARG_sk, (struct sk_buff *)STAP_ARG_sk_buff,
+		(const char *)STAP_ARG_msg);
+	skb_dump(KERN_WARNING, (struct sk_buff *)STAP_ARG_sk_buff,
+		 (long)STAP_ARG_full ? true : false);
+%}
+
+function __tcp_dump(sk:long, sk_buff:long, lim:long, msg:string)
+%{
+	pr_warn("[%d] %s sk %px skb %px limit %lu\n", smp_processor_id(), (const char*)STAP_ARG_msg,
+		(struct sock *)STAP_ARG_sk, (struct sk_buff *)STAP_ARG_sk_buff,
+		(long)STAP_ARG_lim);
+%}
+
+function __tcp_tskb_info(sk:long, sk_buff:long, thdr_size:long, topt_size:long)
+%{
+	pr_warn("[%d] sk %px skb %px thdr_size %lu topt_size %lu\n", smp_processor_id(),
+		(struct sock *)STAP_ARG_sk, (struct sk_buff *)STAP_ARG_sk_buff,
+		(long)STAP_ARG_thdr_size, (long)STAP_ARG_topt_size);
+%}
+
+function __skb_dump_ext(sk_buff:long, msg:string, full:long)
+%{
+	bool full = (bool)STAP_ARG_full;
+	struct sk_buff *skb = (struct sk_buff *)STAP_ARG_sk_buff;
+
+	struct skb_shared_info *sh = skb_shinfo(skb);
+	struct net_device *dev = skb->dev;
+	struct sock *sk = skb->sk;
+	struct sk_buff *list_skb;
+	bool has_mac, has_trans;
+	int headroom, tailroom;
+	int i, len, seg_len;
+
+	if (full)
+		len = skb->len;
+	else
+		len = min_t(int, skb->len, MAX_HEADER + 128);
+
+	headroom = skb_headroom(skb);
+	tailroom = skb_tailroom(skb);
+
+	has_mac = skb_mac_header_was_set(skb);
+	has_trans = skb_transport_header_was_set(skb);
+
+	pr_warn("[%d] %s skb %px\n", smp_processor_id(),
+		(const char *)STAP_ARG_msg, (struct sk_buff *)STAP_ARG_sk_buff);
+
+	printk("%sskb len=%u headroom=%u headlen=%u tailroom=%u\n"
+	       "mac=(%d,%d) net=(%d,%d) trans=%d\n"
+	       "shinfo(txflags=%u nr_frags=%u gso(size=%hu type=%u segs=%hu))\n"
+	       "csum(0x%x ip_summed=%u complete_sw=%u valid=%u level=%u)\n"
+	       "hash(0x%x sw=%u l4=%u) proto=0x%04x pkttype=%u iif=%d\n",
+	       KERN_WARNING, skb->len, headroom, skb_headlen(skb), tailroom,
+	       has_mac ? skb->mac_header : -1,
+	       has_mac ? skb_mac_header_len(skb) : -1,
+	       skb->network_header,
+	       has_trans ? skb_network_header_len(skb) : -1,
+	       has_trans ? skb->transport_header : -1,
+	       sh->tx_flags, sh->nr_frags,
+	       sh->gso_size, sh->gso_type, sh->gso_segs,
+	       skb->csum, skb->ip_summed, skb->csum_complete_sw,
+	       skb->csum_valid, skb->csum_level,
+	       skb->hash, skb->sw_hash, skb->l4_hash,
+	       ntohs(skb->protocol), skb->pkt_type, skb->skb_iif);
+
+	if (dev)
+		printk("%sdev name=%s feat=0x%pNF\n",
+		       KERN_WARNING, dev->name, &dev->features);
+	if (sk)
+		printk("%ssk family=%hu type=%u proto=%u\n",
+		       KERN_WARNING, sk->sk_family, sk->sk_type, sk->sk_protocol);
+
+	if (full && headroom)
+		print_hex_dump(KERN_WARNING, "skb headroom: ", DUMP_PREFIX_OFFSET,
+			       16, 1, skb->head, headroom, true);
+
+	seg_len = min_t(int, skb_headlen(skb), len);
+	if (seg_len)
+		print_hex_dump(KERN_WARNING, "skb linear:   ", DUMP_PREFIX_OFFSET,
+			       16, 1, skb->data, seg_len, true);
+	len -= seg_len;
+
+	if (full && tailroom)
+		print_hex_dump(KERN_WARNING, "skb tailroom: ", DUMP_PREFIX_OFFSET,
+			       16, 1, skb_tail_pointer(skb), tailroom, true);
+
+	for (i = 0; len && i < skb_shinfo(skb)->nr_frags; i++) {
+		skb_frag_t *frag = &skb_shinfo(skb)->frags[i];
+		u32 p_off, p_len, copied;
+		struct page *p;
+		u8 *vaddr;
+
+		skb_frag_foreach_page(frag, skb_frag_off(frag),
+				      skb_frag_size(frag), p, p_off, p_len,
+				      copied) {
+			seg_len = min_t(int, p_len, len);
+			vaddr = kmap_atomic(p);
+			print_hex_dump(KERN_WARNING, "skb frag:     ",
+				       DUMP_PREFIX_OFFSET,
+				       16, 1, vaddr + p_off, seg_len, true);
+			kunmap_atomic(vaddr);
+			len -= seg_len;
+			if (!len)
+				break;
+		}
+	}
+
+	if (full && skb_has_frag_list(skb)) {
+		printk("skb fraglist:\n");
+		skb_walk_frags(skb, list_skb)
+			skb_dump(KERN_WARNING, list_skb, true);
+	}
+%}
+
+probe kernel.statement("tcp_write_xmit@net/ipv4/tcp_output.c:2663") {
+	if (should_check_skb($sk, $skb)) {
+		__skb_dump_ext($skb, "RIGHT AFTER WHILE", 1)
+	}
+}
+
+probe kernel.statement("tcp_write_xmit@net/ipv4/tcp_output.c:2696") {
+	if (should_check_skb($sk, $skb))
+		__tcp_dump($sk, $skb, $limit, "FIRST LIMIT")
+}
+
+probe kernel.statement("tcp_write_xmit@net/ipv4/tcp_output.c:2703") {
+	if (should_check_skb($sk, $skb))
+		__tcp_dump($sk, $skb, $limit, "SECOND LIMIT")
+}
+
+probe kernel.statement("tcp_write_xmit@net/ipv4/tcp_output.c:2716") {
+	if (should_check_skb($sk, $skb)) {
+		__tcp_dump($sk, $skb, $limit, "AFTER ADJUST")
+		__skb_dump_ext($skb, "BEFORE FRAGMENT", 1)
+	}
+}
+
+probe kernel.statement("tcp_write_xmit@net/ipv4/tcp_output.c:2744") {
+	__skb_dump_ext($skb, "BEFORE ENCRYPT", 1)
+}
+
+probe kernel.statement("tcp_write_xmit@net/ipv4/tcp_output.c:2745") {
+	skb_dump_msg($sk, $skb, "AFTER ENCRYPT", 1)
+	/* __skb_dump_ext($skb, "AFTER ENCRYPT", 1) */
+}
+
+probe kernel.statement("__tcp_transmit_skb@net/ipv4/tcp_output.c:1259") {
+	skb_dump_msg($sk, $skb, "OSKB PRE CLONE", 1)
+	/* __skb_dump_ext($skb, "OSKB PRE CLONE", 1) */
+}
+
+probe kernel.statement("__tcp_transmit_skb@net/ipv4/tcp_output.c:1312") {
+	__tcp_tskb_info($sk, $skb, $tcp_header_size, $tcp_options_size)
+	skb_dump_msg($sk, $skb, "SKB AFTER CLONE", 1)
+	/* __skb_dump_ext($skb, "SKB AFTER CLONE", 1) */
+}
+
+probe kernel.function("skb_panic") {
+	__skb_dump_ext($skb, "PANIC SKB", 0)
+}
+
+
+function __skb_alloc_trace(sk_buff:long)
+%{
+	pr_warn("[%d] got new skb %px\n", smp_processor_id(), (struct sk_buff *)STAP_ARG_sk_buff);
+	dump_stack();
+%}
+
+
+probe module("tempesta_fw").statement("tfw_h2_resp_adjust_fwd@fw/http.c:5367") {
+	skb_dump_msg(NULL, $sk_head, "BEFORE MSG TRANS", 1)
+}
+```
