@@ -239,7 +239,7 @@ Defaults: `1073741824` (1 Gb).
 ***
 
 `http_header_cnt [NUM]`
-Maximum number of HTTP headers in a HTTP message. `0` to disable the limit.
+Maximum number of HTTP headers in a HTTP message. `0` to disable the limit. Pseudo header from HTTP2 are ignored.
 Defaults: `0` (disabled).
 
 ***
