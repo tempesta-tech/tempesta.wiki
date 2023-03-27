@@ -34,6 +34,7 @@
     * [Web security](Web-security)
     * [WAF acceleration](WAF-acceleration)
     * [Best practices](Best-practices)
+    * [WordPress tips & tricks](WordPress-tips-and-tricks)
 * [Performance](Performance)
     * [Virtualization](Hardware-virtualization-performance)
     * [HTTP cache](HTTP-cache-performance)
