@@ -1,0 +1,23 @@
+# Content caching issues
+
+If tempesta-fw is serving WordPress backend with caching enabled, make sure you've added `Cache-Control: max-age=X` headers to upstream responses, where X is recommended to be
+- X=1 for dynamic content
+- X=60 for content that changes relatively rare (few times per day)
+- X=3600 for content that never changes (static resources with unique names)
+
+# Square braces in cookie names
+
+Web standards disallow ["separator" symbols](https://www.rfc-editor.org/rfc/rfc2616#section-2.2)
+in [cookie names](https://www.rfc-editor.org/rfc/rfc6265.html#section-4.1.1), but WordPress
+may produce cookies with square braces in their names.
+
+In default configuration tempesta-fw will reject requests with such cookie names
+with `HTTP 400 Bad Request` response. However this can be adjusted by setting custom
+cookie name [character set](HTTP-security#custom-character-sets).
+
+Here is an example of cookie names with RFC-compliant token character set extended
+by `[]` symbols:
+
+```
+http_cookie_name_brange 0x21 0x23-0x27 0x2a-0x2b 0x2d-0x2e 0x30-0x39 0x41-0x5b 0x5d-0x7a 0x7c 0x7e
+```

@@ -10,3 +10,4 @@ Web attacks.
 * [Web security](Web-security)
 * [WAF acceleration](WAF-acceleration)
 * [Best practices](Best-practices)
+* [WordPress tips & tricks](WordPress-tips-and-tricks)
