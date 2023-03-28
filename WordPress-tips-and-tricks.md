@@ -16,8 +16,10 @@ with `HTTP 400 Bad Request` response. However this can be adjusted by setting cu
 cookie name [character set](HTTP-security#custom-character-sets).
 
 Here is an example of cookie names with RFC-compliant token character set extended
-by `[]` symbols:
+by `[]` symbols (Note: this would also affect other places that rely on "token" symbol set
+like including HTTP method name, header values and many more that are referred as `token`
+in HTTP specification):
 
 ```
-http_cookie_name_brange 0x21 0x23-0x27 0x2a-0x2b 0x2d-0x2e 0x30-0x39 0x41-0x5b 0x5d-0x7a 0x7c 0x7e
+http_token_brange 0x21 0x23-0x27 0x2a-0x2b 0x2d-0x2e 0x30-0x39 0x41-0x5b 0x5d-0x7a 0x7c 0x7e
 ```
