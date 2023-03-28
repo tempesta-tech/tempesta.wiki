@@ -23,3 +23,11 @@ in HTTP specification):
 ```
 http_token_brange 0x21 0x23-0x27 0x2a-0x2b 0x2d-0x2e 0x30-0x39 0x41-0x5b 0x5d-0x7a 0x7c 0x7e
 ```
+
+# Force https proto
+To avoid problem with mixed content you need to force WP work over https protocol. 
+To ensure WP will work over https just add line to config:
+
+```
+req_hdr_add X-Forwarded-Proto "https";
+```
