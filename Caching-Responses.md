@@ -148,14 +148,29 @@ those headers.
 ***
 
 Caching policy can be changed on per request basis with http chain rules. Http chains
-let for `$cache` rules action. For instance:
+let for `cache_disable` rules action. For instance:
 ```
-cookie "example_site_name*" == "*-do-not-cache" -> $cache = 0;
+cookie "example_site_name*" == "*-do-not-cache" -> cache_disable;
 ```
 The rule prevents caching for requests that contains cookie with name that prefixed (or equals to) with
 `example_site_name` and a value for that cookie equals or suffixed with `-do-not-cache`. For more information
 about http chains configuration please see [HTTP Tables](HTTP-tables)
 wiki page.
+
+Note that `cache_disable` comes in two forms:
+- `cache_disable` or `cache_disable = 1` — this enforces tempesta to ignore
+  upstream headers and do not cache response.
+- `cache_disable = 0` — this only cancels effect of previously matched
+  `cache_disabled = 1` directive (ie no caching is enforced). This could
+  be useful if you specify a wider range of cache-disabling rules and
+  then a set of fine-grained rules that cancel out some of previously defined
+  cache-disabling rules.
+
+***
+
+`cache_ttl <SECONDS>`: sets default lifetime of the response in the cache in
+case response didn't contain any cache-related headers. This global value can be
+overriden by `cache_ttl = <SECONDS>` action of the HTTP tables mechanism.
 
 
 # Manual Cache Purging

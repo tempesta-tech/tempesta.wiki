@@ -84,14 +84,20 @@ Wildcard inside of `ARG` has no any special meaning and is a regular symbol. Bac
   * `chain` reference - rule redirects request to other HTTP chain (must be defined earlier and must not be the same as current).
   * `mark` - rule set `netfilter` marks into all skbs for all matched requests.
   * `block` - rule blocks all matched requests.
-  * `$cache` - rule set caching policy for matching request. 
+  * `cache_disable` - rule set caching policy for matching request. 
+  * `cache_ttl` - rule to modify default TTL for a reponse in the cachedb.
   * a redirection status code (301, 302, 303, 307, 308).
 
 `VAL` is possible value for specified action. Supported:
   * `mark` action is allowed to have unsigned integer value.
-  * `$cache` action is allowed to be `0` (do not cache) or `1` (honour all other
-    configured caching policies). For details on caching look at
-    [Caching-Responses](Caching-Responses) wiki page.
+  * `cache_disable` action is allowed to be `1` (do not cache) or `0` (honour all other
+    configured caching policies, efficiently cancelling out effect of previously matched
+    `cache_disable` directive). For details on caching look at
+    [Caching-Responses](Caching-Responses) wiki page. **Note**: `cache_disable = 1` can
+    be abbreviated to just `cache_disable`.
+  * `cache_ttl` default cache ttl for the matched rule in seconds (overrides effect of the
+    global `cache_ttl` directive) ONLY when upstream hasn't explicitly specified
+    lifetime of an item.
   * redirection action must have a target URI as a value.
 
 An example of a redirection rule (note usage of `$host` and `$request_uri` variables):
