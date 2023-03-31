@@ -164,7 +164,13 @@ Note that `cache_disable` comes in two forms:
   `cache_disabled = 1` directive (ie no caching is enforced). This could
   be useful if you specify a wider range of cache-disabling rules and
   then a set of fine-grained rules that cancel out some of previously defined
-  cache-disabling rules.
+  cache-disabling rules. Check following example for more detail:
+
+```
+cookie "foo_items_in_cert*" == "*" -> cache_disable;
+# allow caching of "*.png" urls, because this rule is applied after first one
+uri == "*.png" -> cache_disable = 0;
+```
 
 ***
 
