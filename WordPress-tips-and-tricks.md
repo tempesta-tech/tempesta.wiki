@@ -31,3 +31,13 @@ To ensure WP will work over https just add line to config:
 ```
 req_hdr_add X-Forwarded-Proto "https";
 ```
+
+# HTTP Method Override
+To allow overriding HTTP methods for Wordpress must be used`http_method_override_allowed`
+directive (can be found on [HTTP-security](https://github.com/tempesta-tech/tempesta/wiki/HTTP-security) wiki page):
+```
+frang_limits {
+        http_method_override_allowed true;
+        http_methods POST GET PUT;
+}
+```
