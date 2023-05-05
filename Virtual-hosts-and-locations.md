@@ -140,7 +140,7 @@ inside `location` directive; directives for these limits are specified below:
 * http_header_cnt
 * http_header_chunk_cnt
 * http_body_chunk_cnt
-* http_host_required
+* http_strict_host_checking
 * http_ct_required
 * http_ct_vals
 * http_methods

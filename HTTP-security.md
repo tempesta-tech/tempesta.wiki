@@ -244,24 +244,17 @@ Defaults: `0` (disabled).
 
 ***
 
-`http_host_required [true|false]`
-A request has an explicit authority declaration. The authority must not be an IP
-address. `Host:` header is a mandatory for HTTP/1.1 requests, but if the URI
-has a full form with authority provided, it must have the same value as `Host:`
-header. In HTTP/2 requests at least one of headers `:authority` or `host:`
-must be provided, the headers must have the same values, if both are provided
-simultaneously. Also when `Forwarded:` header with `host` parameter is provided,
-it also must be the same as `:authority` and `host:`. In case of multiple `Forwarded:`
-headers were provided, only first header need to match.
+`http_strict_host_checking [true|false]`
+Apply additional "SHOULD" conditions to authority information from RFC 9112/9113:
+- Enforce `Host` and `:authority` equality (HTTP/2)
+- Enforce equality `host=...` part of `Forwarded` header and authority information (HTTP/1.1, HTTP/2)
+- Enforce equality of absoluteURI host part and `Host` header (HTTP/1.1)
 
-Port, requested in authority, must be equal to the TCP port, where request was
-received. The only exception is the protocols below HTTP/1.1, since an authority is not
-defined for them, they must not provide authority headers.
-Defaults: `true`.
+Defaults: `false`.
 
 *Notice* While mismatching of SNI and virtual host names is the common source
 of [vhost confusion](Vhost-Confusion)
-Tempesta FW does not validate SNI against virtual host name in run time. Instead,
+Tempesta FW does not validate SNI against virtual host name at run time. Instead,
 it validates Subject Alternative Names (SAN) on certificate loading for the vhost
 and later, in run time, validates SNI against the available SANs.
 

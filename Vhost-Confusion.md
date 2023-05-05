@@ -329,7 +329,7 @@ The [Frang Tempesta module](HTTP-security),
 has a special limit used for block requests, with malicious `host` header content:
 ```
 frang_limits {
-    http_host_required;
+    http_strict_host_checking;
 }
 ```
 
