@@ -258,6 +258,59 @@ server group was assigned to its connection. With this in mind an attacker may
 force a client to make requests to attackers content in the same security context
 as requests to the origin backend server.
 
+## SNI validation with http\_strict\_host\_checking
+
+SNI paired with HTTP tables-based routing also could be misconfigured if
+`http_strict_host_checking` is enabled in the frang layer.
+This comes from Tempesta vhost selection mechanism:
+1. Virtual host is choosen by matching SNI from TLS handshake sent by client
+with CN/SAN records from all certificates. Information about picked vhost
+is stored in the connection structure.
+2. When actual request arrives, routing based on HTTP tables rules is applied
+to select appropriate virtual host.
+3. If `http_strict_host_checking` is enabled, then Tempesta ensures among other
+things that virtual hosts selected in steps 1 and 2 are the same. If this
+condition is not satisfied, the request is rejected (based on `block_action attack`
+directive) and warning abount mismatching vhost appears in the log:
+```
+vhost by SNI doesn't match vhost by authority $CLIENT_IP ('$TLS_VHOST_ID' vs '$HTTP_VHOST_ID`)
+```
+
+Here is the example of such inheritly broken configuration:
+```
+tls_certificate /www/cert/my-site.com.crt;
+tls_certificate /www/cert/my-site.com.key;
+
+vhost static {
+	...
+}
+
+vhost dynamic {
+	...
+}
+
+http_tables {
+	uri == "*.php" -> dynamic;
+	-> static;
+}
+```
+
+In this example `dynamic` and `static` virtual hosts share the same TLS certificate
+and one of them (currently — depending on order of appearance in config file) is
+chosen during TLS handshake by SNI `my-site.com`. Then HTTP tables come into play
+and choose vhost based on request URI.
+
+This is where things become broken: for either `static` or `dynamic` vhost this selection
+will always mismatch SNI vhost.
+
+Advised workaround use distinct hostnames and certificates (i.e.
+`CN=my-site.com` for `dynamic`, and `SAN=*.my-site.com` for `static.my-site.com` name).
+
+**Important note on wildcard certificates**: if wildcard certificate can't distinguish
+between two vhosts (let's say `SAN=*.my-site.com` and vhosts `css.my-site.com` and
+`images.my-site.com`), then the same problem will arise because single SNI could match
+more than one certificate.
+
 
 ## Confusion on Nginx
 
@@ -336,11 +389,13 @@ frang_limits {
 The limit provides the following restriction, if some of them doesn't meet, then
 client connection will be blocked:
 - every HTTP request must declare requested `host` (authority). A header `Host`
-  in HTTP/1 and both `:authority` and `Host` in HTTP/2 can be used for that;
+  in HTTP/1 and both `:authority` and `Host` in HTTP/2 can be used for that.
+  If HTTP/2 sends both `Host` and `:authority`, they must be equal.
 - Requested authority must not be an IP v4/v6 address;
-- Authority can also be listed inside uri, in this case, it must be equal to the header;
+- Authority can also be listed inside uri, in this case, it must be equal to the header (HTTP/1.x only);
 - Port, requested in authority, must be equal to the TCP port, where request was received;
-- SNI in TLS connection must be equal to the requested authority.
+- SNI in TLS connection must resolve to the same vhost as the requested authority. This mean that
+  HTTP tables rules must be consistent with certificates declared inside vhosts.
 
 Frang limits by default are enabled with reasonable defaults.
 
