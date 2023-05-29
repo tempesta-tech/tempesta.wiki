@@ -106,6 +106,12 @@ For Linux kernel 5.10.35 and version **0.7** (current) the next config options s
 * CONFIG\_SOCK\_CGROUP\_DATA
   (Needs CONFIG\_NET, CONFIG\_CGROUPS and CONFIG\_CGROUP\_NET\_PRIO to be selected)
 
+For integration of [HTTP tables](https://github.com/tempesta-tech/tempesta/wiki/HTTP-tables) with `iptables` and `nftables` the next config options should be set as well (Tempesta works without these options):
+
+* CONFIG_NF_TABLES_IPV4, CONFIG_NF_TABLES_IPV6 and CONFIG_NF_TABLES.
+
+
+
 ## Compile and install Kernel
 
 The recommended way is to compile the kernel and prepare packages to be
