@@ -4,6 +4,7 @@
     * [From packages](Install-from-packages)
     * [From Sources](Install-from-Sources)
 * [Configuration](Configuration)
+    * [Migration from Nginx](Migration-Nginx)
     * [On-the-fly reconfiguration](On-the-fly-Reconfiguration)
     * [Handling clients](Handling-clients)
     * [Backend servers](Backend-servers)
@@ -18,12 +19,8 @@
     * [Header Via](Header-Via)
     * [Health monitor](Health-monitor)
     * [TLS](Tempesta-TLS)
-* Best practices and Common mistakes
-    * [Managing servers behind Tempesta FW](Managing-servers-behind-tempesta)
     * [Virtual host confusion](Vhost-Confusion)
-* [Run & Stop](Run-&-Stop)
-* Migration from other servers
-    * [Migration from Nginx](Migration-Nginx)
+* [Run & Stop](Run-and-stop)
 * [Application Performance Monitoring](Application-Performance-Monitoring)
     * [Performance statistics](Performance-statistics)
     * [Servers statistics](Servers-statistics)
@@ -40,7 +37,7 @@
     * [HTTP cache](HTTP-cache-performance)
     * [HTTP transactions](HTTP-transactions-performance)
     * [HTTPS](HTTPS-performance)
-* Contributing
+* [Contributing](Contributing)
     * [Report issues and send patches](Report-issues-and-send-patches)
     * [Development guidelines](Development-Guidelines)
     * [Debugging and troubleshooting](Debugging-and-troubleshooting)

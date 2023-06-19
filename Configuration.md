@@ -1,7 +1,7 @@
 Configuration file for [Tempesta FW](https://github.com/tempesta-tech/tempesta) is a simple text file. The file location 
 is passed to [Tempesta FW](https://github.com/tempesta-tech/tempesta) kernel module as parameter and can't be changed
 until the module is unloaded. See 
-[Run & stop](Run-&-Stop)
+[Run & stop](Run-and-stop)
 for complete instructions.
 
 The configuration file is C-program-like: you must define something before
@@ -101,6 +101,6 @@ In most of the cases you just need to
 tempesta.sh --start
 ```
 
-Check [Run & Stop](Run-&-Stop)
+Check [Run & Stop](Run-and-stop)
 page for more instructions about the Linux settings and relative path of the
 startup script.

@@ -43,7 +43,7 @@ then consider to use the replicated mode.
 
 The web cache Tempesta DB table can not exceed the size of preserved huge pages
 memory region specified with `tempesta_dbmem`. Please check
-[Prepare to start](Run-&-Stop#prepare-to-start)
+[Prepare to start](Run-and-stop#prepare-to-start)
 chapter.
 
 
