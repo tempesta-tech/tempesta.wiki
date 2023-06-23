@@ -340,7 +340,7 @@ sticky {
 }
 ```
 
-> Note that browswers automatically retry error responses such as 3xx or 5xx.
+> Note that browsers automatically retry error responses such as 3xx or 5xx.
 It's recommended to use `resp_code=503` with the JavaScript challenge since
 a browser should display a 5xx response body by RFC 7231 6.6 (i.e. don't ignore
 the response body). The retry timeout is crucial for the JavaScript challenge,
