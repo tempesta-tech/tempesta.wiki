@@ -762,5 +762,10 @@ if (!skb)
     return NULL;
 ERROR_INJECT(ERRINJ_SS_SKB_ALLOC_FAIL, { kfree_skb(skb); return NULL; })
 ```
+4. By default `ERRINJ_SS_SKB_ALLOC_FAIL` is false, so ERROR_INJECT doesn't work, but it is possible to change it's value from bash
+```
+sysctl -w net.tempesta.errinj=ERRINJ_SS_SKB_ALLOC_FAIL=1
+```
+5. Examples of usage error injection you can find in tempesta-test/errinj folder.
 
 
