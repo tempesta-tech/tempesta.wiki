@@ -754,12 +754,16 @@ probe module("tempesta_fw").statement("tfw_h2_resp_adjust_fwd@fw/http.c:5367") {
 
 There is an error injetion library in tempesta sources, which can be used to test difficult cases, which can't be simulated by usual python tests (for example change return code of some function in C code). How to use:
 1. Tempesta should be build with DBG_ERRINJ=1.
-2. First of all add new error injection in ERRINJ_LIST in lib/errinj.h like this _(ERRINJ_SS_SKB_ALLOC_FAIL, ERRINJ_BOOL, {.bparam = false})
-3. To change code executon, using error injection.
+2. First of all add new error injection in ERRINJ_LIST in lib/errinj.h like this:
+```
+_(ERRINJ_SS_SKB_ALLOC_FAIL, ERRINJ_BOOL, {.bparam = false})
+```
+3. How to change code executon, using error injection.
 ```
 skb = ss_skb_alloc(..)
 if (!skb)
     return NULL;
+/* If ERRINJ_SS_SKB_ALLOC_FAIL is true, then code in {} will be executed. */
 ERROR_INJECT(ERRINJ_SS_SKB_ALLOC_FAIL, { kfree_skb(skb); return NULL; })
 ```
 4. By default `ERRINJ_SS_SKB_ALLOC_FAIL` is false, so ERROR_INJECT doesn't work, but it is possible to change it's value from bash
