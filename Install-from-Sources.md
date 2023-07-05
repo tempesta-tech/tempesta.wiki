@@ -1,4 +1,4 @@
-Instructions below are describes compilation from sources on Ubuntu 20.04, which is the preferred build and execution environment for
+Instructions below are describes compilation from sources on Ubuntu 22.04, which is the preferred build and execution environment for
 the moment. But with a bit of changes the instructions can be applied to other
 GNU/Linux distributions.
 
