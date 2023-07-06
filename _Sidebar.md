@@ -1,5 +1,5 @@
 # Contents
-* [Home]
+* [Home](Home)
 * [Requirements](Requirements)
 * [Installation](Installation)
     * [From packages](Install-from-packages)
