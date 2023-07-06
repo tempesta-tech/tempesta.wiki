@@ -105,12 +105,14 @@ More information about configuration is available in
 Finally, systemd unit files can be used for convenient management of Tempesta FW.
 To start and stop Tempesta FW use the next commands:
 ```sh
-systemctl start tempesta-fw.service
-systemctl stop tempesta-fw.service
+systemctl start tempesta-fw
+systemctl stop tempesta-fw
 ```
 
 To add or remove Tempesta FW from bootup process, use:
 ```sh
-systemctl enable tempesta-fw.service
-systemctl disable tempesta-fw.service
+systemctl enable tempesta-fw
+systemctl disable tempesta-fw
 ```
+
+See also [Run & stop](Run-and-stop) for more systemd calls.
