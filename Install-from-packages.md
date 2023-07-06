@@ -97,7 +97,7 @@ patched kernel [as default](https://wiki.debian.org/GrubReboot).
 
 Then, edit Tempesta FW configuration file:
 ```sh
-sudo vim /etc/tempesta_fw.conf
+sudo vim /etc/tempesta/tempesta_fw.conf
 ```
 More information about configuration is available in 
 [Readme](https://github.com/tempesta-tech/tempesta/blob/master/README.md).
