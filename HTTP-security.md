@@ -79,7 +79,7 @@ I.e. with **wrong** configuration:
 ```
 frang_limits {
     ip_block off;
-    connection_burst 2;
+    tcp_connection_burst 2;
 }
 block_action attack reply;
 ```
@@ -110,25 +110,25 @@ Defaults: `0` (disabled).
 
 ***
 
-`connection_rate [NUM]`
+`tcp_connection_rate [NUM]`
 Maximum number of new connection openings per second from a single client.
 `0` to disable the limit.
 Defaults: `0` (disabled).
 
 ***
 
-`connection_burst [NUM]`
+`tcp_connection_burst [NUM]`
 Maximum burst of new connection openings rate on short periods of time (125 ms)
 from a single client.
 Having that browsers may issue about 6 connections simultaneously to a host,
 a reasonable value for the limit is `10-20`.
-The option can be used independently from `connection_rate` limit.
+The option can be used independently from `tcp_connection_rate` limit.
 `0` to disable the limit.
 Defaults: `0` (disabled).
 
 ***
 
-`concurrent_connections [NUM]`
+`concurrent_tcp_connections [NUM]`
 Maximum number of new concurrent connections from a single client.
 `0` to disable the limit.
 Defaults: `0` (disabled).
@@ -322,9 +322,9 @@ method cannot override safe method (GET, HEAD, OPTIONS, TRACE, PROPFIND).
 frang_limits {
     request_rate 20;
     request_burst 15;
-    connection_rate 8;
-    connection_burst 6;
-    concurrent_connections 8;
+    tcp_connection_rate 8;
+    tcp_connection_burst 6;
+    concurrent_tcp_connections 8;
     client_header_timeout 20;
     client_body_timeout 10;
     http_uri_len 1024;

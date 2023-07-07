@@ -45,11 +45,11 @@ a limited queue of connections. If the entire queue is occupied by such
 malicious connections, the server will start denying service to legitimated
 clients.
 
-This kind of attacks can be mitigated using `concurrent_connections` directive
+This kind of attacks can be mitigated using `concurrent_tcp_connections` directive
 in [Tempesta FW](https://github.com/tempesta-tech/tempesta) (see [Frang limit](HTTP-security#frang-security-limits-enforcing-module)), which limit maximum number of concurrent connections per
 one client, e.g. 
 ```
-concurrent_connections 10;
+concurrent_tcp_connections 10;
 ```
 
 # HTTP DDoS attacks

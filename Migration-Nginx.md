@@ -160,7 +160,7 @@ as soon as possible. This is described by `ip_block` directive.
 The configuration above can be migrated to the following:
 ```
 frang_limits {
-    concurrent_connections 1000;
+    concurrent_tcp_connections 1000;
     request_rate 1;
     ip_block;
 }
