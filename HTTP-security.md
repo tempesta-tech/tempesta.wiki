@@ -39,24 +39,6 @@ inherit the global limits.
 
 See examples below how the limits can be configured and overridden.
 
-The Frang limits are calculated inside sliding windows, mostly window size
-equals to 1 second, but some limits have configurable window size.
-
-
-## Accounting history
-
-Some of the limits (all `*_burst` limits and `request_rate`) work using a
-history ring buffer of 8 slots each of 125ms, so the tracking history is
-1 second. This implies the property of amnesia: if a client has issued say
-1000 requests immediately with only 10 requests per second in a rate limit,
-then after 1 second it still can be normally serviced unless `ip_block on`
-was specified.
-
-Minor bursts also can actually exceed the specified limit, but not more than
-2 times. This may happen if the actual burst is tracked in 2 consequent
-slots in the history buffer instead of one. Keep this in mind during configuration
-and troubleshooting.
-
 
 ## Connection level limits
 
@@ -105,61 +87,58 @@ Defaults: `0` (disabled).
 
 `request_burst [NUM]`
 Maximum burst of request rate on short periods of time (125 ms). The option
-can be used independently from `request_rate` limit. `0` to disable the limit.
-Defaults: `0` (disabled).
+can be used independently from `request_rate` limit.
+`0` to disable the limit. Defaults: `0` (disabled).
 
 ***
 
 `tcp_connection_rate [NUM]`
-Maximum number of new connection openings per second from a single client.
-`0` to disable the limit.
-Defaults: `0` (disabled).
+Maximum number of new connection openings (both TLS and non TLS) per second from a single client.
+Sends `RST` when triggered. `0` to disable the limit. Defaults: `0` (disabled).
 
 ***
 
 `tcp_connection_burst [NUM]`
-Maximum burst of new connection openings rate on short periods of time (125 ms)
-from a single client.
+Maximum burst of new connection openings rate (both TLS and non TLS) on short periods 
+of time (125 ms) from a single client.
 Having that browsers may issue about 6 connections simultaneously to a host,
 a reasonable value for the limit is `10-20`.
 The option can be used independently from `tcp_connection_rate` limit.
-`0` to disable the limit.
-Defaults: `0` (disabled).
+Sends `RST` when triggered. `0` to disable the limit. Defaults: `0` (disabled).
 
 ***
 
 `concurrent_tcp_connections [NUM]`
-Maximum number of new concurrent connections from a single client.
-`0` to disable the limit.
-Defaults: `0` (disabled).
+Maximum number of new concurrent connections (both TLS and non TLS) from a single client.
+Sends `RST` when triggered. `0` to disable the limit. Defaults: `0` (disabled).
 
 ***
 
 `client_header_timeout [TIME]`
 Maximum time in seconds to receive the whole HTTP headers set of incoming
-request.`0` to disable the limit.
-Defaults: `0` (disabled).
+request.
+`0` to disable the limit. Defaults: `0` (disabled).
 
 ***
 
 `client_body_timeout [TIME]`
 Maximum time in seconds to receive the whole HTTP body of incoming
-request.`0` to disable the limit.
-Defaults: `0` (disabled).
+request.
+`0` to disable the limit. Defaults: `0` (disabled).
 
 ***
 
 `http_header_chunk_cnt [NUM]`
 HTTP messages can be sent by parts. The option controls maximum number of parts
-(chunks) in the request header part.`0` to disable the limit.
-Defaults: `0` (disabled).
+(chunks) in the request header part.
+`0` to disable the limit. Defaults: `0` (disabled).
 
 ***
 
 `http_body_chunk_cnt [NUM]`
 HTTP messages can be sent by parts. The option controls maximum number of parts
-(chunks) in the request body part.`0` to disable the limit.
-Defaults: `0` (disabled).
+(chunks) in the request body part.
+`0` to disable the limit. Defaults: `0` (disabled).
 
 ***
 
@@ -170,20 +149,35 @@ processing) requires much more computations on server side than on resuming a
 previous one. Malicious clients can DDoS server constantly establishing
 thousands new TLS connection. With the option Tempesta blocks new connections
 with a client, if it establishes new TLS connections too often.
-Defaults: `0` (disabled).
+Sends `RST` when triggered. `0` to disable the limit. Defaults: `0` (disabled).
 
 ***
 
 `tls_connection_burst [NUM]`
 Maximum burst of new TLS sessions rate on short periods of time (125 ms) from a single client.
-The option can be used independently from `tls_connection_rate` limit. `0` to disable the limit.
-Defaults: `0` (disabled).
+The option can be used independently from `tls_connection_rate` limit.
+Sends `RST` when triggered. `0` to disable the limit. Defaults: `0` (disabled).
 
 ***
 
 `tls_incomplete_connection_rate [NUM]`
 Block client if it fails more than `NUM` TLS handshakes per second.
-Defaults: `0` (disabled).
+Sends `RST` when triggered. `0` to disable the limit. Defaults: `0` (disabled).
+
+
+## Accounting history
+
+Some of the limits (all `*_burst` and `*_rate` limits) work using a
+history ring buffer of 8 slots each of 125ms, so the tracking history is
+1 second. This implies the property of amnesia: if a client has issued say
+1000 requests immediately with only 10 requests per second in a rate limit,
+then after 1 second it still can be normally serviced unless `ip_block on`
+was specified.
+
+Minor bursts also can actually exceed the specified limit, but not more than
+2 times. This may happen if the actual burst is tracked in 2 consequent
+slots in the history buffer instead of one. Keep this in mind during configuration
+and troubleshooting.
 
 
 ## Message level limits
