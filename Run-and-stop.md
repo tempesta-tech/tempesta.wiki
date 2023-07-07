@@ -81,10 +81,10 @@ $ journalctl -u tempesta-fw
 ```
 * run Tempesta FW on system start:
 ```
-$ systemctl enable tempesta-fw.service
-$ systemctl disable tempesta-fw.service
+$ systemctl enable tempesta-fw
+$ systemctl disable tempesta-fw
 ```
 * [On-the-fly reconfiguration](On-the-fly-reconfiguration):
 ```
-$ systemctl reload tempesta-fw.service
+$ systemctl reload tempesta-fw
 ```
