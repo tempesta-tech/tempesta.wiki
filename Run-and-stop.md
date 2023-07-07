@@ -79,6 +79,10 @@ $ systemctl status tempesta-fw
 ```
 $ journalctl -u tempesta-fw
 ```
+* or use `-f` to watch new logs in real time:
+```
+$ journalctl -u tempesta-fw -f
+```
 * run Tempesta FW on system start:
 ```
 $ systemctl enable tempesta-fw
