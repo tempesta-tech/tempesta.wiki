@@ -54,19 +54,9 @@ a limit from this section is either not yet established or is going to be
 terminated, i.e. there is nowhere to send an error message.
 
 If the limit is reached, then Tempesta FW resets a connection (sends TCP `RST`
-segment). A client can try to reestablish a connection and it can be serviced
+segment) - this is true for all connection level limits.
+A client can try to reestablish a connection and it can be serviced
 if it satisfies all the limits this time and unless the `ip_block on` is specified.
-
-I.e. with **wrong** configuration:
-```
-frang_limits {
-    ip_block off;
-    tcp_connection_burst 2;
-}
-block_action attack reply;
-```
-all the rate limited connections are just reset with TCP `RST` and the `block_action`
-statement is just ignored.
 
 
 ***
@@ -94,7 +84,7 @@ can be used independently from `request_rate` limit.
 
 `tcp_connection_rate [NUM]`
 Maximum number of new connection openings (both TLS and non TLS) per second from a single client.
-Sends `RST` when triggered. `0` to disable the limit. Defaults: `0` (disabled).
+`0` to disable the limit. Defaults: `0` (disabled).
 
 ***
 
@@ -104,13 +94,13 @@ of time (125 ms) from a single client.
 Having that browsers may issue about 6 connections simultaneously to a host,
 a reasonable value for the limit is `10-20`.
 The option can be used independently from `tcp_connection_rate` limit.
-Sends `RST` when triggered. `0` to disable the limit. Defaults: `0` (disabled).
+`0` to disable the limit. Defaults: `0` (disabled).
 
 ***
 
 `concurrent_tcp_connections [NUM]`
 Maximum number of new concurrent connections (both TLS and non TLS) from a single client.
-Sends `RST` when triggered. `0` to disable the limit. Defaults: `0` (disabled).
+`0` to disable the limit. Defaults: `0` (disabled).
 
 ***
 
@@ -149,20 +139,20 @@ processing) requires much more computations on server side than on resuming a
 previous one. Malicious clients can DDoS server constantly establishing
 thousands new TLS connection. With the option Tempesta blocks new connections
 with a client, if it establishes new TLS connections too often.
-Sends `RST` when triggered. `0` to disable the limit. Defaults: `0` (disabled).
+`0` to disable the limit. Defaults: `0` (disabled).
 
 ***
 
 `tls_connection_burst [NUM]`
 Maximum burst of new TLS sessions rate on short periods of time (125 ms) from a single client.
 The option can be used independently from `tls_connection_rate` limit.
-Sends `RST` when triggered. `0` to disable the limit. Defaults: `0` (disabled).
+`0` to disable the limit. Defaults: `0` (disabled).
 
 ***
 
 `tls_incomplete_connection_rate [NUM]`
 Block client if it fails more than `NUM` TLS handshakes per second.
-Sends `RST` when triggered. `0` to disable the limit. Defaults: `0` (disabled).
+`0` to disable the limit. Defaults: `0` (disabled).
 
 
 ## Accounting history
@@ -307,6 +297,26 @@ is enabled, the overridden method is used as primary request method inside
 request processing logic. The overridden method must be allowed by `http_methods`
 directive, otherwise it will be blocked. Keep in mind that in all cases unsafe
 method cannot override safe method (GET, HEAD, OPTIONS, TRACE, PROPFIND).
+
+
+## Combinations with `block_action` and `ip_block`
+
+To clarify let's describe all configuration combinations:
+
+* `ip_block off`, `block_action attack reply`, connection level limit triggered:
+misconfiguration, reply doesn't work for connection level.
+
+* `ip_block off`, `block_action attack reply`, message level:
+TCP connection closed gracefully (`FIN`), HTTP response with error.
+
+* `ip_block off`, `block_action attack drop`, any level:
+TCP connection reset (`RST`), no responses.
+
+* `ip_block on`, `block_action attack drop`, any level:
+TCP connection reset (`RST`), IP blocked, no responses.
+
+* `ip_block on`, `block_action attack reply`, any level:
+misconfiguration, reply doesn't work together with blocking IP.
 
 
 ## Configuration examples
