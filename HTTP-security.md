@@ -301,22 +301,25 @@ method cannot override safe method (GET, HEAD, OPTIONS, TRACE, PROPFIND).
 
 ## Combinations with `block_action` and `ip_block`
 
-To clarify let's describe all configuration combinations:
+To clarify possible combinations of `block_action` and `ip_block` let's
+consider all the combinations:
 
-* `ip_block off`, `block_action attack reply`, connection level limit triggered:
-misconfiguration, reply doesn't work for connection level.
+* `ip_block off`, `block_action attack reply`: this configuration doesn't impact
+   connection level limits, so if such a limit is triggered, then just TCP `RST`
+   is sent to a malicious client. If a message level limit is triggered, then
+   a TCP connection closed gracefully (`FIN`) and HTTP error response is sent.
 
-* `ip_block off`, `block_action attack reply`, message level:
-TCP connection closed gracefully (`FIN`), HTTP response with error.
+* `ip_block off`, `block_action attack drop`: triggering a limit on any level
+   leads to a TCP connection reset (`RST`) and no HTTP responses.
 
-* `ip_block off`, `block_action attack drop`, any level:
-TCP connection reset (`RST`), no responses.
+* `ip_block on`, `block_action attack drop`: triggering a limit on any level
+   leads to a TCP connection reset (`RST`), client IP blocking and no HTTP responses.
 
-* `ip_block on`, `block_action attack drop`, any level:
-TCP connection reset (`RST`), IP blocked, no responses.
-
-* `ip_block on`, `block_action attack reply`, any level:
-misconfiguration, reply doesn't work together with blocking IP.
+* `ip_block on`, `block_action attack reply`: this is equivalent to the previous one
+   for connection level limits (TCP `RST`, IP blocking and no HTTP responses), but
+   for the message level limits this is a *misconfiguration* since `reply` doesn't
+   work together with blocking IP (TCP can not operate with a blocked peer on the IP
+   layer).
 
 
 ## Configuration examples
