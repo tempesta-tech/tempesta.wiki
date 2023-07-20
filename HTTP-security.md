@@ -62,8 +62,9 @@ if it satisfies all the limits this time and unless the `ip_block on` is specifi
 ***
 
 `ip_block [off|on]`
-If disabled client connection(-s) are closed of security events. If enabled
-client connections are closed and client will be blocked by it's IP address.
+If disabled, client connection(-s) are closed of security events (the way of closing
+depends on `block_action attack` section). If enabled, all client connections with
+this IP are aborted (with RST packet) and new clients will be blocked by it's IP address.
 Defaults: `off` - disabled.
 
 ***
@@ -233,7 +234,7 @@ Apply additional "SHOULD" conditions to authority information from RFC 9112/9113
 - Enforce equality `host=...` part of `Forwarded` header and authority information (HTTP/1.1, HTTP/2)
 - Enforce equality of absoluteURI host part and `Host` header (HTTP/1.1)
 
-Defaults: `false`.
+Defaults: `true`.
 
 *Notice* While mismatching of SNI and virtual host names is the common source
 of [vhost confusion](Vhost-Confusion)
