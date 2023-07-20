@@ -95,13 +95,13 @@ Tempesta FW supports proxying HTTP/1 websocket clients. For it there is separate
 client_ws_timeout <TIMEOUT>;
 ```
 `TIMEOUT` is a timeout in seconds between consequtive messages on websocket level. If none messages arrives in it
-then Tempesat FW closes websocket connection. Default value is 3600 seconds. This option ovverides `keepalive_timeout`.
+then Tempesta FW closes websocket connection. Default value is 3600 seconds. This option overrides `keepalive_timeout`.
 
 
 # Websockets
 
-Tempesta FW supports Webosckets over HTTP/1.1 (`ws://`) and HTTPS (`wss://`).
-We do not support Webosockets over HTTP/2 as specified in [RFC 8441](https://datatracker.ietf.org/doc/html/rfc8441)
+Tempesta FW supports Websockets over HTTP/1.1 (`ws://`) and HTTPS (`wss://`).
+We do not support Websockets over HTTP/2 as specified in [RFC 8441](https://datatracker.ietf.org/doc/html/rfc8441)
 because:
 - for HTTP/2 [Server-Sent Events](https://www.mnot.net/blog/2022/02/20/websockets) are mostly used;
 - the major client libraries (e.g. [SockJS](https://github.com/sockjs/sockjs-client) and
