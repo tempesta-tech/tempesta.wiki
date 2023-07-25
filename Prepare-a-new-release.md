@@ -4,7 +4,7 @@ Continuous Delivery can complete the current manual from beginning to end, but i
 
 After a new release is build and uploaded the following list of actions **must** be performed to assure the the uploaded release is fully functional.
 
-* [X] Only release branch are packaged, not bugfix or feature branch. Currently only one release branch exists: `release-0.5`
+* [X] Only release branch are packaged, not bugfix or feature branch. Currently only one release branch exists: `release-0.7`
 * [X] [Release](https://github.com/tempesta-tech/tempesta/blob/871200e5c64c1016dfe4891f365bc78d910cb97c/tempesta_fw/tempesta_fw.h#L34) version must be bumped.
 * [X] [Changelog](https://github.com/tempesta-tech/tempesta/blob/master/pkg/debian/changelog#L1) must be updated.
 * [X] Actual commit in the release branch used to build the package must be marked by a git tag with name equal to release version.
