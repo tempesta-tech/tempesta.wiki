@@ -114,7 +114,7 @@ Check is tempesta-fw working fine
 
 ```
      root@tempesta:/home/user# systemctl start tempesta-fw
-     root@tempesta:/home/user# ystemctl status tempesta-fw
+     root@tempesta:/home/user# systemctl status tempesta-fw
 ```
 
 <details>
