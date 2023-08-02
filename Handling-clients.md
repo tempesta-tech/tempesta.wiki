@@ -192,7 +192,10 @@ The following `MSG_TYPE` keywords are supported:
 
 The following `ACTION` keywords are supported:
 * **drop** - Tempesta FW must block message silently (response won't be generated)
-  and reset (with TCP `RST`) the client connection.
+  and reset (with TCP `RST`) the client connection. This action is typically used
+  when administrator want to save resources in case of attack or a lot of errors
+  which can be treated as attack. So Tempesta FW immediately close the connection
+  with TCP RST both for HTTP1 and for HTTP2 connections.
 * **reply** - Response with appropriate error status will be sent to client, a
   TCP connection remains open or closed according to the normal HTTP connection
   handling rules.
