@@ -90,6 +90,9 @@ It's extremely important for the kernel debugging to get output of the serial
 console (`dmesg`), which contains call stacks and necessary system output just
 before a problem occurred.
 
+Check that `CONFIG_SERIAL_8250_CONSOLE` is enabled in your kernel config
+(this is default for Ubuntu).
+
 Add `printk.synchronous=1` to the kernel cmdline to get all `printk()` messages.
 If you see messages like
 ```
