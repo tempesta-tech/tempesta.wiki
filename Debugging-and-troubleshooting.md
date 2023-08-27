@@ -6,18 +6,21 @@ steps helping in Linux kernel development and debugging.
 
 # Automatic reboot to safe kernel
 
+Instructions at the below are for Ubuntu 22.
+
 If a kernel crash occurs, then the system may hang, so it has a sense to setup
 automatic reboot. Normally your Linux should reboot automatically on kernel
 panic. You can check it by
-
-        # cat /proc/sys/kernel/panic
-        1
+```
+$ cat /proc/sys/kernel/panic
+1
+```
 
 `1` means 1 second before reboot on system panic. You can access and set the
 setting by sysctl `kernel.panic`. Next, you can emulate the panic by
-
-        # echo c > /proc/sysrq-trigger
-
+```
+$ echo c > /proc/sysrq-trigger
+```
 and see that the system reboots in 1 second. One more important setting is
 sysctl `kernel.panic_on_oops` (you can find it also in
 `/proc/sys/kernel/panic_on_oops`). Usually it's set to `1`, i.e. reboot on any
@@ -27,37 +30,49 @@ to use it.
 Next, you need to reboot to *testing* kernel but make the system reboot
 automatically to *safe* kernel if the first one occasionally crashes. You can do
 this using
-
-        GRUB_DEFAULT=saved
-        GRUB_CMDLINE_LINUX_DEFAULT="panic=1"
+```
+GRUB_DEFAULT=saved
+GRUB_CMDLINE_LINUX_DEFAULT="panic=1"
+```
 
 in `/etc/default/grub`. The settings allow you to set a kernel as *safe*, i.e.
 booted by default, and add the kernel parameter to reboot automatically in 1
 second after panic. The kernel parameter automatically sets `kernel.panic`
 sysctl. To apply the changes run
+```
+# update-grub
+```
 
-       # update-grub
+Now let's determine the menu and submenu IDs for grub:
+```
+$ grep 'submenu' /boot/grub/grub.cfg
+submenu 'Advanced options for Ubuntu' $menuentry_id_option 'gnulinux-advanced-d466b9e4-cf98-4174-a7b8-ee1a9d100741' {
 
-for Ubuntu. Now let's list all installed kernels in the system.
-For Ubuntu you might see following:
+$ grep 'menuentry\>' /boot/grub/grub.cfg
+menuentry 'Ubuntu' --class ubuntu --class gnu-linux --class gnu --class os $menuentry_id_op tion 'gnulinux-simple-d466b9e4-cf98-4174-a7b8-ee1a9d100741' {
+	menuentry 'Ubuntu, with Linux 5.15.0-79-generic' --class ubuntu --class gnu-linux --class gnu --class os $menuentry_id_option 'gnulinux-5.15.0-79-generic-advanced-d466b9e4-cf98-4174-a7b8-ee1a9d100741' {
+	menuentry 'Ubuntu, with Linux 5.15.0-79-generic (recovery mode)' --class ubuntu --class gnu-linux --class gnu --class os $menuentry_id_option 'gnulinux-5.15.0-79-generic-recovery-d466b9e4-cf98-4174-a7b8-ee1a9d100741' {
+	menuentry 'Ubuntu, with Linux 5.15.0-78-generic' --class ubuntu --class gnu-linux --class gnu --class os $menuentry_id_option 'gnulinux-5.15.0-78-generic-advanced-d466b9e4-cf98-4174-a7b8-ee1a9d100741' {
+	menuentry 'Ubuntu, with Linux 5.15.0-78-generic (recovery mode)' --class ubuntu --class gnu-linux --class gnu --class os $menuentry_id_option 'gnulinux-5.15.0-78-generic-recovery-d466b9e4-cf98-4174-a7b8-ee1a9d100741' {
+	menuentry 'Ubuntu, with Linux 5.10.35-tfw-secperf+' --class ubuntu --class gnu-linux --class gnu --class os $menuentry_id_option 'gnulinux-5.10.35-tfw-secperf+-advanced-d466b9e4-cf98-4174-a7b8-ee1a9d100741' {
+	menuentry 'Ubuntu, with Linux 5.10.35-tfw-secperf+ (recovery mode)' --class ubuntu--class gnu-linux --class gnu --class os $menuentry_id_option 'gnulinux-5.10.35-tfw-secperf+-recovery-d466b9e4-cf98-4174-a7b8-ee1a9d100741' {
+	menuentry 'Ubuntu, with Linux 5.10.35-tfw-secperf+.old' --class ubuntu --class gnu-linux --class gnu --class os $menuentry_id_option 'gnulinux-5.10.35-tfw-secperf+.old-advanced-d466b9e4-cf98-4174-a7b8-ee1a9d100741' {
+	menuentry 'Ubuntu, with Linux 5.10.35-tfw-secperf+.old (recovery mode)' --class ubuntu --class gnu-linux --class gnu --class os $menuentry_id_option 'gnulinux-5.10.35-tfw-secperf+.old-recovery-d466b9e4-cf98-4174-a7b8-ee1a9d100741' {
+```
 
-        # grep 'menuentry\>' /boot/grub/grub.cfg
-        menuentry 'Ubuntu' --class ubuntu --class gnu-linux --class gnu --class os $menuentry_id_option 'gnulinux-simple-cfda0544-9803-41e7-badb-43563085ff3a' {
-	        menuentry 'Ubuntu, with Linux 4.8.15+' --class ubuntu --class gnu-linux --class gnu --class os $menuentry_id_option 'gnulinux-4.8.15+-advanced-cfda0544-9803-41e7-badb-43563085ff3a' {
-        	menuentry 'Ubuntu, with Linux 4.8.15+ (recovery mode)' --class ubuntu --class gnu-linux --class gnu --class os $menuentry_id_option 'gnulinux-4.8.15+-recovery-cfda0544-9803-41e7-badb-43563085ff3a' {
-	        menuentry 'Ubuntu, with Linux 4.4.0-75-generic' --class ubuntu --class gnu-linux --class gnu --class os $menuentry_id_option 'gnulinux-4.4.0-75-generic-advanced-cfda0544-9803-41e7-badb-43563085ff3a' {
-        	menuentry 'Ubuntu, with Linux 4.4.0-75-generic (recovery mode)' --class ubuntu --class gnu-linux --class gnu --class os $menuentry_id_option 'gnulinux-4.4.0-75-generic-recovery-cfda0544-9803-41e7-badb-43563085ff3a' {
-	        menuentry 'Ubuntu, with Linux 4.4.0-45-generic' --class ubuntu --class gnu-linux --class gnu --class os $menuentry_id_option 'gnulinux-4.4.0-45-generic-advanced-cfda0544-9803-41e7-badb-43563085ff3a' {
-        	menuentry 'Ubuntu, with Linux 4.4.0-45-generic (recovery mode)' --class ubuntu --class gnu-linux --class gnu --class os $menuentry_id_option 'gnulinux-4.4.0-45-generic-recovery-cfda0544-9803-41e7-badb-43563085ff3a' {
+To boot the `Ubuntu, with Linux 5.10.35-tfw-secperf+` kernel you should specify
+```
+GRUB_DEFAULT='gnulinux-advanced-d466b9e4-cf98-4174-a7b8-ee1a9d100741>gnulinux-5.10.35-tfw-secperf+-advanced-d466b9e4-cf98-4174-a7b8-ee1a9d100741'
+```
+in `/etc/default/grub`.
 
-I.e. the new kernel is listed in *submenu*. However, we can
-choose the first kernel as *testing* and the second one as *safe*:
-
-       # grub-set-default 'Ubuntu, with Linux 4.4.0-75-generic'
-       # grub-reboot 'Ubuntu, with Linux 4.8.15+'
-
-After the system reboot it will boot into 4.8.15-tfw kernel, but if it fails it
-will automatically reboot to 4.1.27+ kernel.
+Also you can choose the default Ubuntu kernel as *safe* and the Tempesta kernel as *testing*:
+```
+$ grub-set-default 'gnulinux-advanced-d466b9e4-cf98-4174-a7b8-ee1a9d100741>gnulinux-5.15.0-71-generic-advanced-660909d3-a156-4a05-9647-5d3f40a6543c'
+$ grub-reboot 'gnulinux-advanced-d466b9e4-cf98-4174-a7b8-ee1a9d100741>gnulinux-5.10.35-tfw-secperf+-advanced-d466b9e4-cf98-4174-a7b8-ee1a9d100741'
+```
+After the system reboot it will boot into the `5.10.35-tfw-secperf+` (Tempesta) kernel,
+but if it fails the system will automatically reboot to the standard Ubuntu kernel.
 
 
 # Crash dumps
@@ -125,6 +140,25 @@ If you use a VMware virtual machine:
    `/etc/default/grub` to let the kernel forward the console output to the tty
    device. You may need to use `console=tty1 console=ttyS1,115200n8'.
 3. update the grub as in the instructions above and reboot your VM.
+
+There might be issues with serial console redirection into a file with `libvirt`
+of version 8 (check with `libvirtd --version`) and the file isn't written at all.
+In this case try to use `log file` eliment as described in the
+[official guide](https://libvirt.org/formatdomain.html#consoles-serial-parallel-channel-devices),
+e.g.
+```
+   <serial type='pty'>
+      <target type='isa-serial' port='0'>
+        <model name='isa-serial'/>
+      </target>
+      <log file="/var/log/vm-logs/tempesta-1.1.log" append="on"/>
+      <alias name='serial0'/>
+    </serial>
+```
+Restart the libvirt services after the changes:
+```
+systemctl restart libvirtd; systemctl restart virtlogd
+```
 
 ## Hardware servers
 
