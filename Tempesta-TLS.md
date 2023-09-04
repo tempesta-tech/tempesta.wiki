@@ -441,8 +441,16 @@ More information, tips and common mistakes explanation can be found on
 
 # Zero-downtime certificate update with Certbot
 
-[Certbot](https://certbot.eff.org/) provides API to automatically get free
+[Certbot](https://certbot.eff.org/instructions?ws=nginx&os=ubuntufocal) provides API to automatically get free
 certificates from [Let's Encrypt](https://letsencrypt.org/) service.
+
+There is no official documentation to configure `certbot` with Tempesta FW, so
+we use Nginx script to initialize configs:
+```
+# apt install nginx
+# certbot --nginx
+# apt purge nginx
+```
 
 We recommend to use [webroot](https://letsencrypt.readthedocs.io/en/latest/using.html#webroot)
 plugin with Tempesta FW, for example:
