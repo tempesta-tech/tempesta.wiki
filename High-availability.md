@@ -20,6 +20,18 @@ enormous ingress traffic and uses the same interfaces to process ingress traffic
 and VRRP, then VRRP messages can be dropped by an interfaces and keepalived
 won't be able to manage possible server failures.
 
+Add an additional network interface to the VM configuration for the VRRP internal
+networking. If you use `libvirt`, then following XML an be used for this (don't forget
+to use different physical NIC addresses for all VMs):
+```xml
+    <interface type='network'>
+      <mac address='52:54:00:87:e1:ba'/>
+      <source network='vrrp0'/>
+      <model type='virtio'/>
+      <address type='pci' domain='0x0000' bus='0x00' slot='0x08' function='0x0'/>
+    </interface>
+```
+
 ![](tfw_ha.png)
 
 Keepalived is usually available through standard Linux distribution packages.
