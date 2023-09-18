@@ -240,3 +240,37 @@
 * [  968.200925] [tempesta fw] Warning: tfw_h2_stream_create id 155 pri id 0 exclusive 1 weight 256
 * [  968.321381] [tempesta fw] Warning: tfw_h2_stream_create id 157 pri id 0 exclusive 1 weight 256
 * [  968.476485] [tempesta fw] Warning: tfw_h2_stream_create id 159 pri id 0 exclusive 1 weight 256
+
+### facebook.com
+## Chromium (Chromium 116.0.5845.187)
+
+## Firefox (Mozilla Firefox 117.0)
+* [ 1597.002710] [tempesta fw] Warning: tfw_h2_stream_create id 3 pri id 0 exclusive 0 weight 0
+* [ 1597.002717] [tempesta fw] Warning: tfw_h2_stream_create id 5 pri id 0 exclusive 0 weight 0
+* [ 1597.003383] [tempesta fw] Warning: tfw_h2_stream_create id 7 pri id 0 exclusive 0 weight 0
+* [ 1597.004073] [tempesta fw] Warning: tfw_h2_stream_create id 9 pri id 0 exclusive 0 weight 0
+* [ 1597.005170] [tempesta fw] Warning: tfw_h2_stream_create id 11 pri id 0 exclusive 0 weight 0
+* [ 1597.007892] [tempesta fw] Warning: tfw_h2_stream_create id 13 pri id 0 exclusive 0 weight 0
+* [ 1597.008807] [tempesta fw] Warning: tfw_h2_stream_create id 15 pri id 13 exclusive 0 weight 42
+* [ 1597.083968] [tempesta fw] Warning: tfw_h2_stream_create id 17 pri id 13 exclusive 0 weight 42
+* [ 1597.141999] [tempesta fw] Warning: tfw_h2_stream_create id 19 pri id 13 exclusive 0 weight 42
+* [ 1597.195652] [tempesta fw] Warning: tfw_h2_stream_create id 21 pri id 13 exclusive 0 weight 42
+* [ 1597.264874] [tempesta fw] Warning: tfw_h2_stream_create id 23 pri id 13 exclusive 0 weight 42
+* [ 1597.311427] [tempesta fw] Warning: tfw_h2_stream_create id 25 pri id 13 exclusive 0 weight 42
+* [ 1597.366805] [tempesta fw] Warning: tfw_h2_stream_create id 27 pri id 13 exclusive 0 weight 42
+* [ 1597.422680] [tempesta fw] Warning: tfw_h2_stream_create id 29 pri id 13 exclusive 0 weight 42
+* [ 1597.531726] [tempesta fw] Warning: tfw_h2_stream_create id 31 pri id 13 exclusive 0 weight 42
+* [ 1597.578079] [tempesta fw] Warning: tfw_h2_stream_create id 33 pri id 13 exclusive 0 weight 42
+* [ 1597.621886] [tempesta fw] Warning: tfw_h2_stream_create id 35 pri id 13 exclusive 0 weight 42
+* [ 1597.671179] [tempesta fw] Warning: tfw_h2_stream_create id 37 pri id 13 exclusive 0 weight 42
+* [ 1597.719907] [tempesta fw] Warning: tfw_h2_stream_create id 39 pri id 13 exclusive 0 weight 42
+* [ 1597.774393] [tempesta fw] Warning: tfw_h2_stream_create id 41 pri id 13 exclusive 0 weight 42
+* [ 1597.827204] [tempesta fw] Warning: tfw_h2_stream_create id 43 pri id 13 exclusive 0 weight 42
+* [ 1597.906075] [tempesta fw] Warning: tfw_h2_stream_create id 45 pri id 13 exclusive 0 weight 42
+* [ 1597.968612] [tempesta fw] Warning: tfw_h2_stream_create id 47 pri id 13 exclusive 0 weight 42
+* [ 1598.024830] [tempesta fw] Warning: tfw_h2_stream_create id 49 pri id 13 exclusive 0 weight 42
+* [ 1598.086839] [tempesta fw] Warning: tfw_h2_stream_create id 51 pri id 13 exclusive 0 weight 42
+* [ 1598.145976] [tempesta fw] Warning: tfw_h2_stream_create id 53 pri id 13 exclusive 0 weight 42
+
+## Opera (102.0.4880.56)
+
