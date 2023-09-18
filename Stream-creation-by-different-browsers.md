@@ -243,6 +243,8 @@
 
 ### facebook.com
 ## Chromium (Chromium 116.0.5845.187)
+* [ 5243.961151] [tempesta fw] Warning: tfw_h2_stream_create id 5 pri id 0 exclusive 1 weight 147
+* [ 5570.805569] [tempesta fw] Warning: tfw_h2_stream_create id 1 pri id 0 exclusive 1 weight 256
 
 ## Firefox (Mozilla Firefox 117.0)
 * [ 1597.002710] [tempesta fw] Warning: tfw_h2_stream_create id 3 pri id 0 exclusive 0 weight 0
