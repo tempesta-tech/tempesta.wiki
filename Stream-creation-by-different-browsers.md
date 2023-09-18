@@ -41,3 +41,5 @@
 * [ 2979.295287] [tempesta fw] Warning: tfw_h2_stream_create id 73 pri id 11 exclusive 0 weight 13
 * [ 2979.381473] [tempesta fw] Warning: tfw_h2_stream_create id 75 pri id 5 exclusive 0 weight 22
 * [ 2981.433340] [tempesta fw] Warning: tfw_h2_stream_create id 77 pri id 11 exclusive 0 weight 22
+
+## Opera (102.0.4880.56)
