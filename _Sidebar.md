@@ -45,6 +45,3 @@
     * [Prepare a new release](Prepare-a-new-release)
     * [Testing](Testing)
     * [QTCreator project](QTCreator-project)
-* [Browsers](stream creation for tempesta-tech.com)
-    * [Chromium](
-    * [Firefox](Mozilla Firefox 117.0)
