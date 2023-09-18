@@ -86,6 +86,47 @@ that origins can require complex environment setups (e.g. managing cluster
 nodes), longer time to run (e.g. tests for memory leaks) and powerful hardware
 (e.g. for performance testing).
 
+### Current CI jobs from Jenkins:
+
+#### (PR)tempesta 
+1. Tempesta branch - branch from PR merged with `master` (or `release-x.x.x` branch); 
+2. Test branch - branch from PR (if this branch exists in Tempesta-test repo or `master`);
+3. Stages: 
+   - kernel_build (optional);
+   - Tempesta build;
+   - Unit tests;
+   - TLS tests;
+   - python local tests;
+   - python local tests with TCP segmentation 1;
+   - python remote tests;
+4. [Link](http://tempesta-vm.cloud.cherryservers.net:8080/job/(PR)tempesta/).
+
+It jobs works for release branch. This job just use `release-x.x.x` test branch if PR is created for release Tempesta branch.
+
+#### (PR)Tempesta-test
+1. Tempesta branch - branch from PR (if this branch exists in Tempesta repo or `master`);
+2. Test branch - branch from PR merged with `master`;
+3. Stages: 
+   - kernel_build (optional);
+   - Tempesta build;
+   - python local tests;
+   - python local tests with TCP segmentation 1;
+   - python remote tests;
+4. [Link](http://tempesta-vm.cloud.cherryservers.net:8080/job/(PR)tempesta-test/).
+
+#### Daily tests
+1. Tempesta branch - master;
+2. Test branch - master;
+3. Stages: as in (PR)Tempesta;
+4. [Link](http://tempesta-vm.cloud.cherryservers.net:8080/job/Daily_remote_tests/).
+
+#### Jobs with manual control
+
+You can run tests on CI for various Tempesta and Tempesta-test branches. And also you can change tests params, MTU and remote/local setup.
+[Link](http://tempesta-vm.cloud.cherryservers.net:8080/job/Run_remote_tests/build?delay=0sec)
+
+See [tempesta-ci](https://github.com/tempesta-tech/tempesta-ci) repo for more info.
+
 
 # Releases
 
