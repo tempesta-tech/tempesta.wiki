@@ -1,5 +1,28 @@
 ## Chromium (Chromium 116.0.5845.187)
-
+* [ 3979.625138] [tempesta fw] Warning: tfw_h2_stream_create id 1 pri id 0 exclusive 1 weight 256
+* [ 3980.137771] [tempesta fw] Warning: tfw_h2_stream_create id 3 pri id 0 exclusive 1 weight 256
+* [ 3980.138641] [tempesta fw] Warning: tfw_h2_stream_create id 5 pri id 3 exclusive 1 weight 256
+* [ 3980.657392] [tempesta fw] Warning: tfw_h2_stream_create id 7 pri id 0 exclusive 1 weight 183
+* [ 3980.665287] [tempesta fw] Warning: tfw_h2_stream_create id 9 pri id 7 exclusive 1 weight 183
+* [ 3980.666567] [tempesta fw] Warning: tfw_h2_stream_create id 11 pri id 9 exclusive 1 weight 147
+* [ 3980.667286] [tempesta fw] Warning: tfw_h2_stream_create id 13 pri id 11 exclusive 1 weight 147
+* [ 3980.668334] [tempesta fw] Warning: tfw_h2_stream_create id 15 pri id 13 exclusive 1 weight 147
+* [ 3980.669549] [tempesta fw] Warning: tfw_h2_stream_create id 17 pri id 15 exclusive 1 weight 147
+* [ 3980.670213] [tempesta fw] Warning: tfw_h2_stream_create id 19 pri id 17 exclusive 1 weight 147
+* [ 3980.670933] [tempesta fw] Warning: tfw_h2_stream_create id 21 pri id 19 exclusive 1 weight 147
+* [ 3980.671674] [tempesta fw] Warning: tfw_h2_stream_create id 23 pri id 21 exclusive 1 weight 147
+* [ 3980.672358] [tempesta fw] Warning: tfw_h2_stream_create id 25 pri id 23 exclusive 1 weight 147
+* [ 3980.673031] [tempesta fw] Warning: tfw_h2_stream_create id 27 pri id 25 exclusive 1 weight 147
+* [ 3980.673900] [tempesta fw] Warning: tfw_h2_stream_create id 29 pri id 27 exclusive 1 weight 147
+* [ 3980.674598] [tempesta fw] Warning: tfw_h2_stream_create id 31 pri id 29 exclusive 1 weight 147
+* [ 3980.675822] [tempesta fw] Warning: tfw_h2_stream_create id 33 pri id 31 exclusive 1 weight 147
+* [ 3980.677179] [tempesta fw] Warning: tfw_h2_stream_create id 35 pri id 33 exclusive 1 weight 147
+* [ 3980.680238] [tempesta fw] Warning: tfw_h2_stream_create id 37 pri id 35 exclusive 1 weight 147
+* [ 3980.681583] [tempesta fw] Warning: tfw_h2_stream_create id 39 pri id 37 exclusive 1 weight 147
+* [ 3980.682814] [tempesta fw] Warning: tfw_h2_stream_create id 41 pri id 39 exclusive 1 weight 147
+* [ 3980.683971] [tempesta fw] Warning: tfw_h2_stream_create id 43 pri id 41 exclusive 1 weight 147
+* [ 3980.685084] [tempesta fw] Warning: tfw_h2_stream_create id 45 pri id 43 exclusive 1 weight 147
+* [ 3980.686230] [tempesta fw] Warning: tfw_h2_stream_create id 47 pri id 45 exclusive 1 weight 14
 
 ## Firefox (Mozilla Firefox 117.0)
 * [ 2622.948523] [tempesta fw] Warning: tfw_h2_stream_create id 77 pri id 11 exclusive 0 weight 12
