@@ -273,4 +273,10 @@
 * [ 1598.145976] [tempesta fw] Warning: tfw_h2_stream_create id 53 pri id 13 exclusive 0 weight 42
 
 ## Opera (102.0.4880.56)
+* [ 5110.668815] [tempesta fw] Warning: tfw_h2_stream_create id 1 pri id 0 exclusive 1 weight 147
+* [ 5160.591772] [tempesta fw] Warning: tfw_h2_stream_create id 3 pri id 0 exclusive 1 weight 147
+* [ 5160.794809] [tempesta fw] Warning: tfw_h2_stream_create id 3 pri id 0 exclusive 1 weight 147
+* [ 5170.931826] [tempesta fw] Warning: tfw_h2_stream_create id 5 pri id 0 exclusive 1 weight 147
+* [ 5171.138060] [tempesta fw] Warning: tfw_h2_stream_create id 5 pri id 0 exclusive 1 weight 147
+* [ 5207.127453] [tempesta fw] Warning: tfw_h2_stream_create id 1 pri id 0 exclusive 1 weight 147
 
