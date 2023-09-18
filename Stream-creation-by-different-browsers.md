@@ -1,13 +1,13 @@
 ## Chromium
 
 ## Firefox (Mozilla Firefox 117.0)
-[ 2622.948523] [tempesta fw] Warning: tfw_h2_stream_create id 77 pri id 11 exclusive 0 weight 12
-[ 2977.393243] [tempesta fw] Warning: tfw_h2_stream_create id 3 pri id 0 exclusive 0 weight 0
-[ 2977.393800] [tempesta fw] Warning: tfw_h2_stream_create id 5 pri id 0 exclusive 0 weight 0
-[ 2977.394299] [tempesta fw] Warning: tfw_h2_stream_create id 7 pri id 0 exclusive 0 weight 0
-[ 2977.394815] [tempesta fw] Warning: tfw_h2_stream_create id 9 pri id 0 exclusive 0 weight 0
-[ 2977.395322] [tempesta fw] Warning: tfw_h2_stream_create id 11 pri id 0 exclusive 0 weight 0
-[ 2977.395824] [tempesta fw] Warning: tfw_h2_stream_create id 13 pri id 0 exclusive 0 weight 0
+* [ 2622.948523] [tempesta fw] Warning: tfw_h2_stream_create id 77 pri id 11 exclusive 0 weight 12
+* [ 2977.393243] [tempesta fw] Warning: tfw_h2_stream_create id 3 pri id 0 exclusive 0 weight 0
+* [ 2977.393800] [tempesta fw] Warning: tfw_h2_stream_create id 5 pri id 0 exclusive 0 weight 0
+* [ 2977.394299] [tempesta fw] Warning: tfw_h2_stream_create id 7 pri id 0 exclusive 0 weight 0
+* [ 2977.394815] [tempesta fw] Warning: tfw_h2_stream_create id 9 pri id 0 exclusive 0 weight 0
+* [ 2977.395322] [tempesta fw] Warning: tfw_h2_stream_create id 11 pri id 0 exclusive 0 weight 0
+*[ 2977.395824] [tempesta fw] Warning: tfw_h2_stream_create id 13 pri id 0 exclusive 0 weight 0
 [ 2977.396373] [tempesta fw] Warning: tfw_h2_stream_create id 15 pri id 13 exclusive 0 weight 42
 [ 2977.959632] [tempesta fw] Warning: tfw_h2_stream_create id 17 pri id 3 exclusive 0 weight 42
 [ 2977.962213] [tempesta fw] Warning: tfw_h2_stream_create id 19 pri id 3 exclusive 0 weight 22
