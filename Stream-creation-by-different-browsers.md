@@ -220,3 +220,23 @@
 * [11547.592594] [tempesta fw] Warning: tfw_h2_stream_create id 93 pri id 13 exclusive 0 weight 42
 
 ## Opera (102.0.4880.56)
+* [  950.721292] [tempesta fw] Warning: tfw_h2_stream_create id 121 pri id 0 exclusive 1 weight 256
+* [  966.100169] [tempesta fw] Warning: tfw_h2_stream_create id 123 pri id 0 exclusive 1 weight 256
+* [  966.241415] [tempesta fw] Warning: tfw_h2_stream_create id 125 pri id 0 exclusive 1 weight 256
+* [  966.383832] [tempesta fw] Warning: tfw_h2_stream_create id 127 pri id 0 exclusive 1 weight 256
+* [  966.500794] [tempesta fw] Warning: tfw_h2_stream_create id 129 pri id 0 exclusive 1 weight 256
+* [  966.628593] [tempesta fw] Warning: tfw_h2_stream_create id 131 pri id 0 exclusive 1 weight 256
+* [  966.788628] [tempesta fw] Warning: tfw_h2_stream_create id 133 pri id 0 exclusive 1 weight 256
+* [  966.931214] [tempesta fw] Warning: tfw_h2_stream_create id 135 pri id 0 exclusive 1 weight 256
+* [  967.061612] [tempesta fw] Warning: tfw_h2_stream_create id 137 pri id 0 exclusive 1 weight 256
+* [  967.181342] [tempesta fw] Warning: tfw_h2_stream_create id 139 pri id 0 exclusive 1 weight 256
+* [  967.299023] [tempesta fw] Warning: tfw_h2_stream_create id 141 pri id 0 exclusive 1 weight 256
+* [  967.420500] [tempesta fw] Warning: tfw_h2_stream_create id 143 pri id 0 exclusive 1 weight 256
+* [  967.538983] [tempesta fw] Warning: tfw_h2_stream_create id 145 pri id 0 exclusive 1 weight 256
+* [  967.660867] [tempesta fw] Warning: tfw_h2_stream_create id 147 pri id 0 exclusive 1 weight 256
+* [  967.783382] [tempesta fw] Warning: tfw_h2_stream_create id 149 pri id 0 exclusive 1 weight 256
+* [  967.929288] [tempesta fw] Warning: tfw_h2_stream_create id 151 pri id 0 exclusive 1 weight 256
+* [  968.056585] [tempesta fw] Warning: tfw_h2_stream_create id 153 pri id 0 exclusive 1 weight 256
+* [  968.200925] [tempesta fw] Warning: tfw_h2_stream_create id 155 pri id 0 exclusive 1 weight 256
+* [  968.321381] [tempesta fw] Warning: tfw_h2_stream_create id 157 pri id 0 exclusive 1 weight 256
+* [  968.476485] [tempesta fw] Warning: tfw_h2_stream_create id 159 pri id 0 exclusive 1 weight 256
