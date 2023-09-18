@@ -1,4 +1,5 @@
-## Chromium
+## Chromium (Chromium 116.0.5845.187)
+
 
 ## Firefox (Mozilla Firefox 117.0)
 * [ 2622.948523] [tempesta fw] Warning: tfw_h2_stream_create id 77 pri id 11 exclusive 0 weight 12
