@@ -161,6 +161,16 @@
 
 ### app.slack.com
 ## Chromium (Chromium 116.0.5845.187)
+* [  763.762628] [tempesta fw] Warning: tfw_h2_stream_create id 1 pri id 0 exclusive 1 weight 256
+* [  763.907139] [tempesta fw] Warning: tfw_h2_stream_create id 3 pri id 0 exclusive 1 weight 256
+* [  764.017603] [tempesta fw] Warning: tfw_h2_stream_create id 5 pri id 0 exclusive 1 weight 256
+* [  764.151165] [tempesta fw] Warning: tfw_h2_stream_create id 7 pri id 0 exclusive 1 weight 256
+* [  764.237825] [tempesta fw] Warning: tfw_h2_stream_create id 9 pri id 0 exclusive 1 weight 256
+* [  764.376802] [tempesta fw] Warning: tfw_h2_stream_create id 11 pri id 0 exclusive 1 weight 256
+* [  764.491133] [tempesta fw] Warning: tfw_h2_stream_create id 13 pri id 0 exclusive 1 weight 256
+* [  764.614033] [tempesta fw] Warning: tfw_h2_stream_create id 15 pri id 0 exclusive 1 weight 256
+* [  764.740005] [tempesta fw] Warning: tfw_h2_stream_create id 17 pri id 0 exclusive 1 weight 256
+
 ## Firefox (Mozilla Firefox 117.0)
 * [11537.984290] [tempesta fw] Warning: tfw_h2_stream_create id 3 pri id 0 exclusive 0 weight 0
 * [11537.984305] [tempesta fw] Warning: tfw_h2_stream_create id 5 pri id 0 exclusive 0 weight 0
