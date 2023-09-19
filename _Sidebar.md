@@ -40,7 +40,7 @@
     * [HTTPS](HTTPS-performance)
 * [Contributing](Contributing)
     * [Report issues and send patches](Report-issues-and-send-patches)
-    * [Development guidelines](Development-Guidelines)
+    * [Development guidelines](Development-guidelines)
     * [Debugging and troubleshooting](Debugging-and-troubleshooting)
     * [Prepare a new release](Prepare-a-new-release)
     * [Testing](Testing)
