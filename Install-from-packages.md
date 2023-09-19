@@ -10,7 +10,7 @@ save crash dump information to `/var/crash/%Date%` and reboot system after the
 crash. It is highly recommended to enable `kdump` during install of 
 `kdump-tools` package. `kdump` requires system reboot after installation.
 
-# Using Installer script
+## Using Installer script
 
 Installer script allows to install latest Tempesta FW release by single command.
 It installs all the required packages, downloads latest Tempesta FW and patched
@@ -39,9 +39,9 @@ sudo ./tempesta_installer.sh --purge
 ```
 
 
-# Manual installation of prebuilt packages
+## Manual installation of prebuilt packages
 
-## Install patched Kernel
+### Install patched Kernel
 
 Download Ubuntu packages from
 [the patched kernel repository releases page](https://github.com/tempesta-tech/linux-5.10.35-tfw/releases).
@@ -60,7 +60,7 @@ dpkg -i <package-file>
 Refer to [Install from Sources section](Install-from-Sources)
 to compile and install custom kernel.
 
-## Install Tempesta FW
+### Install Tempesta FW
 
 Tepmesta FW is available as a
 [DKMS](https://en.wikipedia.org/wiki/Dynamic_Kernel_Module_Support) module from
@@ -90,7 +90,7 @@ Installation of a new version of Tempesta FW package will not stop or reload
 running Tempesta FW instance. Manual restart is required.
 
 
-# Running Tempesta FW
+## Running Tempesta FW
 
 First, reboot to tempesta-patched kernel. You may want to set the
 patched kernel [as default](https://wiki.debian.org/GrubReboot).
