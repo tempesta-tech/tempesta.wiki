@@ -1,4 +1,4 @@
-# Report an incident
+## Report an incident
 
 Preferred way to report incident is to use 
 [the issues pane on project's Github page](https://github.com/tempesta-tech/tempesta/issues).
@@ -15,7 +15,7 @@ Please, add as much as possible information about incident:
 * Contact e-mail for faster cooperation.
 
 
-# Send patches
+## Send patches
 
 Patches are welcomed through
 [Pull requests on the project page](https://github.com/tempesta-tech/tempesta/pulls).
