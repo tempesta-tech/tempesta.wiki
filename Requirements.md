@@ -1,4 +1,4 @@
-# Common requirements
+## Common requirements
 
 * x86-64 CPU with **SSE 4.2**, **AVX2**, **ADX** and **BMI2** support
   (Intel Broadwell, AMD Zen, or later microarchitectures). Tempesta DB also requires
@@ -31,7 +31,7 @@ Currently Ubuntu 22.04 is the preferred build and execution environment.
 You can use other Linux distributions at your own risk.
 
 
-## Virtualization
+### Virtualization
 
 Check [supported virtualization types](Clouds)
 if you want to run Tempesta FW inside a virtual machine.
@@ -55,7 +55,7 @@ for details):
 * SR-IOV support in the network adapter.
 
 
-# Kernel Configuration
+## Kernel Configuration
 
 Tempesta requires that the following Linux kernel configuration options are
 switched on:
@@ -76,7 +76,7 @@ additional stress to synchronization of several algorithms. Also note that
 CONFIG\_PREEMPT is not supported at all.
 
 
-# Prerequisite packages
+## Prerequisite packages
 
 * [Boost library](https://www.boost.org/) - install `libboost-all-dev` on
   Debian-based Linux distributives.
