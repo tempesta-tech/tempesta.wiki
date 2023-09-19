@@ -5,7 +5,7 @@
     * [From packages](Install-from-packages)
     * [From Sources](Install-from-Sources)
 * [Configuration](Configuration)
-    * [Migration from Nginx](Migration-Nginx)
+    * [Migration from Nginx](Migration-from-Nginx)
     * [On-the-fly reconfiguration](On-the-fly-Reconfiguration)
     * [Handling clients](Handling-clients)
     * [Backend servers](Backend-servers)
