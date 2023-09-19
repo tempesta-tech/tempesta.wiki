@@ -39,7 +39,7 @@ Tempesta FW instance (note that it's
 [recommended](High-availability)
 to use 2 mirrored instances for real life installations), 2 WAF instances
 and 4 backend servers protected by Tempesta FW and the WAFs. Consider also
-that there are 2 types of backend servers: servers with dynamic (and compex)
+that there are 2 types of backend servers: servers with dynamic (and complex)
 logic, probably having wide attack surface, and servers with static content,
 having minimal attack surface thanks to simplicity (or absence) of application
 logic.

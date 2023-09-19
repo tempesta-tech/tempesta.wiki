@@ -1,4 +1,5 @@
-# Converting NGINX configuration to Tempesta configuration
+This article describes gotchas on converting an Nginx configuration to
+Tempesta FW's one.
 
 
 ## Enabling Session Persistence
