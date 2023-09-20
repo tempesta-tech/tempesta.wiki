@@ -1,3 +1,6 @@
+This page shows how different browsers create streams for different sites.
+
+
 ### tempesta-tech.com
 ## Chromium (Chromium 116.0.5845.187)
 * [ 3979.625138] [tempesta fw] Warning: tfw_h2_stream_create id 1 pri id 0 exclusive 1 weight 256
