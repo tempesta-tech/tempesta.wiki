@@ -220,5 +220,5 @@ This page shows how different browsers create streams for different sites.
 1. First of all we can see that Chromium and Opera browsers use exclusive flag for every new created stream. So stream priority tree is a list of streams for this browsers, so the weight of streams doesn't have matter.
 2. Secondly we can see, that quite often we send responses out of priority, since responses for lower priority streams arrive earlier from the backend.
 3. Firefox build complex priority tree, without exclusive flag and use weights to prioritize streams. Css and Javascript code have greater priority than pictures.
-
+4. Chromium and Opera use priority frames to change stream dependency (don't print this information previously).
 
