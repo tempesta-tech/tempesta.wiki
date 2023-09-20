@@ -177,6 +177,8 @@ This page shows how different browsers create streams for different sites.
 * Create new stream (id 45 weight 147 exclusive 1 depends from stream with id 43 connection ffff8be8eb760000) (picture *.svg format, h_len 32 b_len 1087)
 * Create new stream (id 47 weight 147 exclusive 1 depends from stream with id 45 connection ffff8be8eb760000) (picture *.svg format, h_len 32 b_len 2865)
 * Create new stream (id 49 weight 147 exclusive 1 depends from stream with id 47 connection ffff8be8eb760000) (picture *.svg format, h_len 32 b_len 2143)
+* Change stream dep (id 13 new dep 9)
+* Change stream dep (id 11 new dep 0)
 * Create new stream (id 51 weight 147 exclusive 1 depends from stream with id 49 connection ffff8be8eb760000) (picture *.png format, h_len 75 b_len 376863)
 * Create new stream (id 53 weight 147 exclusive 1 depends from stream with id 51 connection ffff8be8eb760000) (picture *.JFIF format, h_len 72 b_len 30950)
 * Create new stream (id 55 weight 147 exclusive 1 depends from stream with id 53 connection ffff8be8eb760000) (picture *.png format, h_len 35 b_len 4604)
