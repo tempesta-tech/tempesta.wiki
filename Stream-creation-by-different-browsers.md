@@ -148,3 +148,11 @@ This page shows how different browsers create streams for different sites.
 * Create new stream (id 81 weight 13 exclusive 0 depends from stream with id 11 connection ffff893da77f3fa8) (picture *.png format,  h_len 69 b_len 384)
 * finished to send data for stream with id 81
 
+## Opera (102.0.4880.56)
+
+## Summary
+1. First of all we can see that Chromium and Opera browsers use exclusive flag for every new created stream. So stream priority tree is a list of streams for this browsers, so the weight of streams doesn't have matter.
+2. Secondly we can see, that quite often we send responses out of priority, since responses for lower priority streams arrive earlier from the backend.
+3. Firefox build complex priority tree, without exclusive flag and use weights to prioritize streams.
+
+
