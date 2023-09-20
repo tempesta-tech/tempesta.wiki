@@ -78,5 +78,6 @@ This page shows how different browsers create streams for different sites.
 * finished to send data for stream with id 65
 * finished to send data for stream with id 77
 * finished to send data for stream with id 79
-
+* Create new stream (id 81 weight 13 exclusive 0 depends from stream with id 11 connection ffff893da77f3fa8 (picture *.png format,  h_len 69 b_len 384)
+* finished to send data for stream with id 81
 
