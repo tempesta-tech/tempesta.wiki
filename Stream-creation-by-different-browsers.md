@@ -149,6 +149,52 @@ This page shows how different browsers create streams for different sites.
 * finished to send data for stream with id 81
 
 ## Opera (102.0.4880.56)
+* Create new stream (id 1 weight 256 exclusive 1 depends from stream with id 0 connection ffff8be8eb760000) (The HTML file for the page itself, h_len 244 b_len 25865)
+* finished to send data for stream with id 1
+* Create new stream (id 3 weight 256 exclusive 1 depends from stream with id 0 connection ffff8be8eb760000) (css, h_len 33 b_len 8550)
+* Create new stream (id 5 weight 256 exclusive 1 depends from stream with id 3 connection ffff8be8eb760000) (css, h_len 79 b_len 2436)
+* finished to send data for stream with id 5
+* finished to send data for stream with id 3
+* Create new stream (id 7 weight 183 exclusive 1 depends from stream with id 0 connection ffff8be8eb760000)
+* Create new stream (id 9 weight 183 exclusive 1 depends from stream with id 7 connection ffff8be8eb760000) (css, h_len 56 b_len 4354)
+* Create new stream (id 11 weight 147 exclusive 1 depends from stream with id 9 connection ffff8be8eb760000) (picture *.png format, h_len 41 b_len 6040)
+* Create new stream (id 13 weight 147 exclusive 1 depends from stream with id 11 connection ffff8be8eb760000)
+* Create new stream (id 15 weight 147 exclusive 1 depends from stream with id 13 connection ffff8be8eb760000) (picture *.png format, h_len 70 b_len 3547)
+* Create new stream (id 17 weight 147 exclusive 1 depends from stream with id 15 connection ffff8be8eb760000) (picture *.png format, h_len 62 b_len 2505)
+* Create new stream (id 19 weight 147 exclusive 1 depends from stream with id 17 connection ffff8be8eb760000) (picture *.png format, h_len 32 b_len 1776)
+* Create new stream (id 21 weight 147 exclusive 1 depends from stream with id 19 connection ffff8be8eb760000) (picture *.png format, h_len 80 b_len 2023)
+* Create new stream (id 23 weight 147 exclusive 1 depends from stream with id 21 connection ffff8be8eb760000) (picture *.png format, h_len 32 b_len 2892)
+* Create new stream (id 25 weight 147 exclusive 1 depends from stream with id 23 connection ffff8be8eb760000) (picture *.png format, h_len 33 b_len 4451)
+* Create new stream (id 27 weight 147 exclusive 1 depends from stream with id 25 connection ffff8be8eb760000) (picture *.png format, h_len 70 b_len 3469)
+* Create new stream (id 29 weight 147 exclusive 1 depends from stream with id 27 connection ffff8be8eb760000)
+* Create new stream (id 31 weight 147 exclusive 1 depends from stream with id 29 connection ffff8be8eb760000) (picture *.png format, h_len 70 b_len 3962)
+* Create new stream (id 33 weight 147 exclusive 1 depends from stream with id 31 connection ffff8be8eb760000) (picture *.png format, h_len 70 b_len 2682)
+* Create new stream (id 35 weight 147 exclusive 1 depends from stream with id 33 connection ffff8be8eb760000)
+* Create new stream (id 37 weight 147 exclusive 1 depends from stream with id 35 connection ffff8be8eb760000)
+* Create new stream (id 39 weight 147 exclusive 1 depends from stream with id 37 connection ffff8be8eb760000) (picture *.png format, h_len 33 b_len 4462)
+* Create new stream (id 41 weight 147 exclusive 1 depends from stream with id 39 connection ffff8be8eb760000)
+* Create new stream (id 43 weight 147 exclusive 1 depends from stream with id 41 connection ffff8be8eb760000)
+* Create new stream (id 45 weight 147 exclusive 1 depends from stream with id 43 connection ffff8be8eb760000)
+* Create new stream (id 47 weight 147 exclusive 1 depends from stream with id 45 connection ffff8be8eb760000)
+* Create new stream (id 49 weight 147 exclusive 1 depends from stream with id 47 connection ffff8be8eb760000)
+* Create new stream (id 51 weight 147 exclusive 1 depends from stream with id 49 connection ffff8be8eb760000)
+* Create new stream (id 53 weight 147 exclusive 1 depends from stream with id 51 connection ffff8be8eb760000)
+* Create new stream (id 55 weight 147 exclusive 1 depends from stream with id 53 connection ffff8be8eb760000)
+* Create new stream (id 57 weight 147 exclusive 1 depends from stream with id 55 connection ffff8be8eb760000)
+* Create new stream (id 59 weight 147 exclusive 1 depends from stream with id 57 connection ffff8be8eb760000)
+* finished to send data for stream with id 21
+* finished to send data for stream with id 27
+* finished to send data for stream with id 33
+* finished to send data for stream with id 15
+* finished to send data for stream with id 17
+* finished to send data for stream with id 19
+* finished to send data for stream with id 11
+* finished to send data for stream with id 9
+* finished to send data for stream with id 23
+* finished to send data for stream with id 25
+* finished to send data for stream with id 31
+* finished to send data for stream with id 37
+
 
 ## Summary
 1. First of all we can see that Chromium and Opera browsers use exclusive flag for every new created stream. So stream priority tree is a list of streams for this browsers, so the weight of streams doesn't have matter.
