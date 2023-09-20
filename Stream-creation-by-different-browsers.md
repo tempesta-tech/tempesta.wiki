@@ -35,7 +35,7 @@ This page shows how different browsers create streams for different sites.
 * Create new stream (id 9 weight 0 exclusive 0 depends from stream with id 0 connection ffff893da78054e0
 * Create new stream (id 11 weight 0 exclusive 0 depends from stream with id 0 connection ffff893da78054e0
 * Create new stream (id 13 weight 0 exclusive 0 depends from stream with id 0 connection ffff893da78054e0
-* Create new stream (id 15 weight 42 exclusive 0 depends from stream with id 13 connection ffff893da78054e0
+* Create new stream (id 15 weight 42 exclusive 0 depends from stream with id 13 connection ffff893da78054e0 (The HTML file for the page itself)
 * finished to send data for stream with id 15
 * Create new stream (id 17 weight 42 exclusive 0 depends from stream with id 3 connection ffff893da78054e0
 * Create new stream (id 19 weight 22 exclusive 0 depends from stream with id 3 connection ffff893da78054e0
