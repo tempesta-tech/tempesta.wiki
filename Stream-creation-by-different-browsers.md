@@ -42,7 +42,7 @@ This page shows how different browsers create streams for different sites.
 * Create new stream (id 21 weight 12 exclusive 0 depends from stream with id 11 connection ffff893da78054e0
 * Create new stream (id 23 weight 12 exclusive 0 depends from stream with id 11 connection ffff893da78054e0
 * Create new stream (id 25 weight 12 exclusive 0 depends from stream with id 11 connection ffff893da78054e0
-* Create new stream (id 27 weight 12 exclusive 0 depends from stream with id 11 connection ffff893da78054e0
+* Create new stream (id 27 weight 12 exclusive 0 depends from stream with id 11 connection ffff893da78054e0 (picture *.png format)
 * Create new stream (id 29 weight 12 exclusive 0 depends from stream with id 11 connection ffff893da78054e0
 * Create new stream (id 31 weight 12 exclusive 0 depends from stream with id 11 connection ffff893da78054e0
 * Create new stream (id 33 weight 12 exclusive 0 depends from stream with id 11 connection ffff893da78054e0
@@ -58,11 +58,11 @@ This page shows how different browsers create streams for different sites.
 * Create new stream (id 53 weight 12 exclusive 0 depends from stream with id 11 connection ffff893da78054e0
 * Create new stream (id 55 weight 12 exclusive 0 depends from stream with id 11 connection ffff893da78054e0
 * Create new stream (id 57 weight 12 exclusive 0 depends from stream with id 11 connection ffff893da78054e0
-* Create new stream (id 59 weight 12 exclusive 0 depends from stream with id 11 connection ffff893da78054e0
+* Create new stream (id 59 weight 12 exclusive 0 depends from stream with id 11 connection ffff893da78054e0 (picture *.svg format)
 * Create new stream (id 61 weight 22 exclusive 0 depends from stream with id 5 connection ffff893da78054e0
 * Create new stream (id 63 weight 22 exclusive 0 depends from stream with id 5 connection ffff893da78054e0
-* finished to send data for stream with id 17
-* finished to send data for stream with id 19
+* finished to send data for stream with id 27
+* finished to send data for stream with id 59
 * finished to send data for stream with id 23
 * finished to send data for stream with id 21
 * finished to send data for stream with id 25
