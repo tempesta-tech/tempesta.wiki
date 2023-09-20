@@ -1,4 +1,4 @@
-# Access log
+## Access log
 
 [Tempesta FW](https://github.com/tempesta-tech/tempesta) prints access log to the kernel log.
 The access log is switched off by default, but you can switch it on with the global
@@ -41,7 +41,7 @@ so [Tempesta FW](https://github.com/tempesta-tech/tempesta) may truncate the str
 truncated, then it has `...` suffix.
 
 
-# Listening address
+## Listening address
 
 Tempesta listens to incoming connections on specified address and port.
 The syntax is as follows:
@@ -74,7 +74,7 @@ HTTP/1.1 over TCP), `https` (means HTTP/1.1 over TLS) and `h2` (means HTTP/2
 over TLS). If `proto` option is absent, then `proto=http` is supposed by default.  
 
 
-# Keep-alive timeout
+## Keep-alive timeout
 
 Tempesta may use a single TCP connection to send and receive multiple HTTP
 requests/responses. The syntax is as follows:
@@ -98,7 +98,7 @@ client_ws_timeout <TIMEOUT>;
 then Tempesta FW closes websocket connection. Default value is 3600 seconds. This option overrides `keepalive_timeout`.
 
 
-# Websockets
+## Websockets
 
 Tempesta FW supports Websockets over HTTP/1.1 (`ws://`) and HTTPS (`wss://`).
 We do not support Websockets over HTTP/2 as specified in [RFC 8441](https://datatracker.ietf.org/doc/html/rfc8441)
@@ -170,7 +170,7 @@ http_chain {
 ```
 
 
-# Error responses
+## Error responses
 
 [Tempesta FW](https://github.com/tempesta-tech/tempesta) allows to configure the error
 response behavior: send HTTP error message to a client or just silently block the message
@@ -217,7 +217,7 @@ request, while leads to rate limiting on [Tempesta FW](https://github.com/tempes
 of the client. Thus, we recommend to use `reply` action in regular installations.
 
 
-# Custom error pages
+## Custom error pages
 
 Administrator can specify files with page bodies for error responses generated
 by [Tempesta FW](https://github.com/tempesta-tech/tempesta). The syntax in Tempesta configuration file is as follows:
@@ -246,7 +246,7 @@ of codes.
 By default error responses are sent without bodies.
 
 
-# Whitelist marks
+## Whitelist marks
 
 White list marks are intended to designate HTTP requests from particular sources
 as allowable to bypass
@@ -267,11 +267,11 @@ Example:
 whitelist_mark 1 7531 777 11235;
 ```
 
-# Client resource accounting
+## Client resource accounting
 
 The current accounting data for [HTTP limits](HTTP-security#Frang-security-limits-enforcing-module) is stored with the client descruptor. This data is kept for some time after closing all connections for a given client in order to take better account of security restrictions. When the connection is established, the client is determined by the address of the peer from which it is received. When processing requests, the client can be precised using the User-Agent and X-Forwarded-For headers.
 
-# Cache DB
+## Cache DB
 During Tempesta work client accounting data is stored in a database that is configured by the following options:
 
 `сlient_db <PATH_TO_DB>`: Path to a client database file used as a storage for clients info.
@@ -286,7 +286,7 @@ The PATH must be absolute and the directory must exist. The database file must e
 Defaults: `16777216` (16MB).
 Suffixes like 'MB' are not supported yet. The size must be multiple of 2MB (Tempesta DB extent size).
 
-# Filter DB
+## Filter DB
 
 Clients can be permanently blocked according to
 [security limits](HTTP-security).
