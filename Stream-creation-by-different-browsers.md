@@ -32,6 +32,10 @@ This page shows how different browsers create streams for different sites.
 * Create new stream (id 47 weight 147 exclusive 1 depends from stream with id 45 connection ffff8be8e3869538) (picture *.svg format, h_len 32 b_len 2865)
 * Create new stream (id 49 weight 147 exclusive 1 depends from stream with id 47 connection ffff8be8e3869538) (picture *.svg format, h_len 32 b_len 2143)
 * Create new stream (id 51 weight 147 exclusive 1 depends from stream with id 49 connection ffff8be8e3869538) (picture *.png format, h_len 84 b_len 376863)
+* Change stream dep (id 13 new dep 9)
+* Change stream dep (id 11 new dep 0)
+* Change stream dep (id 51 new dep 47)
+* Change stream dep (id 49 new dep 11)
 * Create new stream (id 53 weight 147 exclusive 1 depends from stream with id 51 connection ffff8be8e3869538) (picture *.JFIF format, h_len 78 b_len 30950)
 * Create new stream (id 55 weight 147 exclusive 1 depends from stream with id 53 connection ffff8be8e3869538) (picture *.png format, h_len 35 b_len 4604)
 * Create new stream (id 57 weight 147 exclusive 1 depends from stream with id 55 connection ffff8be8e3869538) (picture *.JFIF format, h_len 49 b_len 11986)
@@ -59,7 +63,7 @@ This page shows how different browsers create streams for different sites.
 * finished to send data for stream with id 53
 * finished to send data for stream with id 7
 * finished to send data for stream with id 13
-* finished to send data for stream with id 29
+* finished to send data for stream with id 29Chan
 * finished to send data for stream with id 33
 * finished to send data for stream with id 35
 * finished to send data for stream with id 51
