@@ -1,4 +1,4 @@
-# Coding style
+## Coding style
 
 Tempesta uses C, C++ and Python programming languages and all the code must obey
 the same coding style. We use the same
@@ -12,7 +12,7 @@ Don't forget to check your code against
 before a commit.
 
 
-# Development branches
+## Development branches
 
 We don't use standard
 [Git branching workflow](https://git-scm.com/book/en/v2/Git-Branching-Branching-Workflows).
@@ -45,9 +45,9 @@ as well. Basically, bug fixes must be applied to all supported releases (not
 reached end of life (EoL) state).
 
 
-# Versioning
+## Versioning
 
-Tempesta uses [Semantic versioning](http://semver.org/). If you prepare a pull
+Tempesta uses [Semantic versioning](https://semver.org/). If you prepare a pull
 request with some fixes to release branch, e.g. `release-0.5.0`, please update
 the minor version in `TFW_VERSION` in `tempesta/tempesta_fw/tempesta_fw.h`,
 e.g. update it from `"0.5.0"` to `"0.5.1"`.
@@ -58,9 +58,9 @@ Thus, in the branch `release-0.5.0` we'll have many tags for minor versions
 (patch levels): `0.5.1`, `0.5.2` etc.
 
 
-# Testing
+## Testing
 
-## Developer testing
+### Developer testing
 
 Unit and functional tests must be successfully executed by a developer before
 publishing a pull request for a review:
@@ -74,7 +74,7 @@ You can read more about functional tests in the
 A developer must create a new test or an appropriate issue for the test for
 each bug fix, which wasn't found by the testing system, or a new feature.
 
-## Continuous integration (CI)
+### Continuous integration (CI)
 
 Continuous integration is closely linked with
 [continuous testing](https://en.wikipedia.org/wiki/Continuous_testing), the
@@ -86,9 +86,9 @@ that origins can require complex environment setups (e.g. managing cluster
 nodes), longer time to run (e.g. tests for memory leaks) and powerful hardware
 (e.g. for performance testing).
 
-### Current CI jobs from Jenkins:
+#### Current CI jobs from Jenkins:
 
-#### (PR)tempesta 
+##### (PR)tempesta 
 1. Tempesta branch - branch from PR merged with `master` (or `release-x.x.x` branch); 
 2. Test branch - branch from PR (if this branch exists in Tempesta-test repo or `master`);
 3. Stages: 
@@ -103,7 +103,7 @@ nodes), longer time to run (e.g. tests for memory leaks) and powerful hardware
 
 It jobs works for release branch. This job just use `release-x.x.x` test branch if PR is created for release Tempesta branch.
 
-#### (PR)Tempesta-test
+##### (PR)Tempesta-test
 1. Tempesta branch - branch from PR (if this branch exists in Tempesta repo or `master`);
 2. Test branch - branch from PR merged with `master`;
 3. Stages: 
@@ -114,13 +114,13 @@ It jobs works for release branch. This job just use `release-x.x.x` test branch 
    - python remote tests;
 4. [Link](http://tempesta-vm.cloud.cherryservers.net:8080/job/(PR)tempesta-test/).
 
-#### Daily tests
+##### Daily tests
 1. Tempesta branch - master;
 2. Test branch - master;
 3. Stages: as in (PR)Tempesta;
 4. [Link](http://tempesta-vm.cloud.cherryservers.net:8080/job/Daily_remote_tests/).
 
-#### Jobs with manual control
+##### Jobs with manual control
 
 You can run tests on CI for various Tempesta and Tempesta-test branches. And also you can change tests params, MTU and remote/local setup.
 [Link](http://tempesta-vm.cloud.cherryservers.net:8080/job/Run_remote_tests/build?delay=0sec)
@@ -128,7 +128,7 @@ You can run tests on CI for various Tempesta and Tempesta-test branches. And als
 See [tempesta-ci](https://github.com/tempesta-tech/tempesta-ci) repo for more info.
 
 
-# Releases
+## Releases
 
 Each
 [release (or GA)](https://en.wikipedia.org/wiki/Software_release_life_cycle#General_availability_.28GA.29),
@@ -144,7 +144,7 @@ branches as tags.
 Each release (e.g. 0.5 aka 0.5.0) and a patch of a release (e.g. 0.5.1) must be
 issued as a set of operating system packages.
 
-## Release procedure
+### Release procedure
 
 Releases are issues in following steps:
 1. all the issues from current
@@ -160,7 +160,7 @@ Releases are issues in following steps:
 1. new branch and tag are created for the release.
 
 
-# Continuous delivery (CD)
+## Continuous delivery (CD)
 
 The **master** branch is assumed to provide new functionality to users on a
 continuous basis, while release branches provide _stable_ versions ready for
@@ -179,7 +179,7 @@ Users can setup their package managers, e.g. `apt` or `dnf`, to pull the
 pre-built packages from our servers.
 
 
-# Documentation
+## Documentation
 
 This Wiki is updated by the code developers. Please consider following tips when
 you update the wiki:
@@ -198,10 +198,11 @@ you update the wiki:
 You can edit the wiki using the GitHub web interface or work with it as any
 other repo clonning it from git@github.com:tempesta-tech/tempesta.wiki.git
 
-You can find Markdown syntax guide [here](https://www.markdownguide.org/basic-syntax/).
+We maintain the Wiki in a GitHub [repository](https://github.com/tempesta-tech/tempesta/wiki),
+so a GitHub Flavored Markdown [extension](https://github.github.com/gfm/) (a.k.a. GFM)is used.
 
 
-# Technical debt documentation
+## Technical debt documentation
 
 If changes made to code left place for further improvements, 'to do' mark should be left in code in format:
 
@@ -213,7 +214,7 @@ For the improvement should be created issue and its number should be referred in
 short description of it. Please do not use `FIXME` for that purpose, so it can be left for private use in drafts by developers.
 
 
-# References
+## References
 
 1. [Continuous Integration](https://martinfowler.com/articles/continuousIntegration.html) by Martin Fowler.
 1. [Continuous integration essentials](https://codeship.com/continuous-integration-essentials) by Codeship.
