@@ -17,13 +17,13 @@ represented by a list of linked HTTP chains. Each chain contains pattern-matchin
 rules that map certain header field values to virtual host.
 
 
-# The syntax for rule chains
+## The syntax for rule chains
 
 The full syntax is as follows:
 ```
 http_chain NAME {
-	[ FIELD [FIELD_NAME] == (!=) ARG ] -> ACTION [ = VAL];
-	...
+    [ FIELD [FIELD_NAME] == (!=) ARG ] -> ACTION [ = VAL];
+    ...
 }
 ```
 `NAME`: Unique identifier of HTTP chain
@@ -54,8 +54,8 @@ patterns.
 In configuration example below
 ```
 http_chain {
-	mark == 1 -> app;
-	...
+    mark == 1 -> app;
+    ...
 ```
 means that all requests with `netfilter` MARK set to 1 must be passed to virtual host `app`. Netfilter MARK can be set via `iptables` command line interface:
 ```
@@ -103,17 +103,17 @@ Wildcard inside of `ARG` has no any special meaning and is a regular symbol. Bac
 An example of a redirection rule (note usage of `$host` and `$request_uri` variables):
 ```
 http_chain redirects {
-	# Absolute path
-        uri == "/company.html" -> 301 = https://tempesta-tech.com/company;
+    # Absolute path
+    uri == "/company.html" -> 301 = https://tempesta-tech.com/company;
 
-        # Use variables
-        uri == "/blog/" -> 308 = https://$host/$request_uri/;
+    # Use variables
+    uri == "/blog/" -> 308 = https://$host/$request_uri/;
 
-        # Relative path
-        uri == "*/services.html" -> 303 = /services;
+    # Relative path
+    uri == "*/services.html" -> 303 = /services;
 
-        # Temporal redirection for the default index page only to a temporal landing page.
-        uri == "/" -> 307 = /c++-services;
+    # Temporal redirection for the default index page only to a temporal landing page.
+    uri == "/" -> 307 = /c++-services;
 }
 ```
 
@@ -126,9 +126,9 @@ of http request, compare it with `ARG`. If they match, then apply rule `ACTION`
 (with possible `VAL`) to that request.
 
 
-# The chains and rules
+## The chains and rules
 
-## The rules processing
+### The rules processing
 
 For every HTTP request, HTTP table executes all rule instructions in all
 linked HTTP chains (beginning from the main chain) sequentially until it finds
@@ -139,13 +139,13 @@ before any other rules in each configured HTTP chain. So, even if user placed
 such rules in the end of HTTP chain - they nevertheless will be processed at
 the beginning of that chain.
 
-# Default rules and chains
+## Default rules and chains
 
 If during a chain processing no matching rule is found for a request, then the
 request is dropped. For example, any request passing through the chain
 ```
 http_chain strict_match {
-	hdr "referer" == "http://good.com" -> some_host;
+    hdr "referer" == "http://good.com" -> some_host;
 }
 ```
 and having `Referer` header not equal to `good.com` or not having the header
@@ -153,7 +153,7 @@ at all, will be **blocked**.
 
 A default match rule can be specified. Its syntax looks like this:
 ```
-	-> ACTION;
+    -> ACTION;
 ```
 This rule works as last resort option, and, if specified, it applies designated
 action to requests that didn't match any more specific rule. As all match
@@ -164,25 +164,25 @@ One main HTTP chain (without name) must be specified after all other chains in
 configuration file, e.g.
 ```
 http_chain l7_rules {
-	hdr "Referer" == "http://badhost.com*" -> block;
-	-> my_hostname;
+    hdr "Referer" == "http://badhost.com*" -> block;
+    -> my_hostname;
 }
 
 http_chain {
-	mark == 1 -> l7_rules;
-	-> my_hostname;
+    mark == 1 -> l7_rules;
+    -> my_hostname;
 }
 ```
 The example of a **wrong configuration**:
 ```
 http_chain {
-	mark == 1 -> l7_rules;
-	-> my_hostname;
+    mark == 1 -> l7_rules;
+    -> my_hostname;
 }
 
 http_chain l7_rules {
-	hdr "Referer" == "http://badhost.com*" -> block;
-	-> my_hostname;
+    hdr "Referer" == "http://badhost.com*" -> block;
+    -> my_hostname;
 }
 ```
 
@@ -196,17 +196,17 @@ configuration with an implicit main chain:
 listen 192.168.100.4:80;
 
 srv_group default {
-	server 127.0.0.1:9090;
+    server 127.0.0.1:9090;
 }
 
 vhost default {
-	proxy_pass default;
+    proxy_pass default;
 }
 ```
 In this example the implicitly created the main chain looks as
 ```
 http_chain {
-	-> default;
+    -> default;
 }
 ```
 
@@ -217,11 +217,11 @@ in such configuration, i.e. in this configuration:
 listen 192.168.100.4:80;
 
 srv_group default {
-	server 127.0.0.1:9090;
+    server 127.0.0.1:9090;
 }
 
 vhost default {
-	proxy_pass default;
+    proxy_pass default;
 }
 
 http_chain {
@@ -238,57 +238,57 @@ srv_group bar_app { ... }
 srv_group default { ... }
 
 vhost base {
-	proxy_pass static;
-	...
+    proxy_pass static;
+    ...
 }
 vhost app {
-	proxy_pass default;
-	location prefix "?" {
-		proxy_pass foo_app;
-		...
-	}
-	location prefix "/static/" {
-		proxy_pass static;
-		...
-	}
-	...
+    proxy_pass default;
+    location prefix "?" {
+        proxy_pass foo_app;
+        ...
+    }
+    location prefix "/static/" {
+        proxy_pass static;
+        ...
+    }
+    ...
 }
 vhost heavy {
-	proxy_pass bar_app backup=foo_app;
-	...
+    proxy_pass bar_app backup=foo_app;
+    ...
 }
 vhost nts {
-	proxy_pass nts_app backup=bar_app;
-	...
+    proxy_pass nts_app backup=bar_app;
+    ...
 }
 
 http_chain {
-	-> mark = 7;
-	-> heavy;
+    -> mark = 7;
+    -> heavy;
 }
 http_chain stat {
-	-> mark = 6;
-	-> base;
+    -> mark = 6;
+    -> base;
 }
 http_chain natsys {
-	host == "static.*"	-> stat;
-	host == "*.example.com" -> example;
-				-> mark = 5;
-				-> nts;
+    host == "static.*"    -> stat;
+    host == "*.example.com" -> example;
+    -> mark = 5;
+    -> nts;
 }
 http_chain {
-	mark                    == 1                     -> app;
-	mark                    == 2                     -> block;
-	hdr "Connection"        == "keep-alive"          -> heavy;
-	hdr "Host"              == "bar.*"               -> heavy;
-	hdr "Host"              == "*natsys-lab.com"     -> natsys;
-	hdr "Host"              == "bar.natsys-lab.com"  -> mark = 3;
-	hdr "X-Custom-Bar-Hdr"  == "*"                   -> mark = 4;
-	uri                     == "*.php"               -> app;
-	host                    == "static.*"            -> app;
-	host                    == "*tempesta-tech.com"  -> base;
-	host                    == "foo.example.com"     -> base;
-	                                                 -> app;
+    mark                    == 1                     -> app;
+    mark                    == 2                     -> block;
+    hdr "Connection"        == "keep-alive"          -> heavy;
+    hdr "Host"              == "bar.*"               -> heavy;
+    hdr "Host"              == "*natsys-lab.com"     -> natsys;
+    hdr "Host"              == "bar.natsys-lab.com"  -> mark = 3;
+    hdr "X-Custom-Bar-Hdr"  == "*"                   -> mark = 4;
+    uri                     == "*.php"               -> app;
+    host                    == "static.*"            -> app;
+    host                    == "*tempesta-tech.com"  -> base;
+    host                    == "foo.example.com"     -> base;
+                                                     -> app;
 }
 ```
 
