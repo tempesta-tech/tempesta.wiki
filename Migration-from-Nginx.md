@@ -245,7 +245,7 @@ added by netfilter/iptables or by `http_table` rules. This provides much greater
 flexibility on clients whitelisting.
 
 
-# Common security misconfigurations
+## Common security misconfigurations
 
 As all flexible servers, Nginx can be configured incorrectly or insecurely.
 A [separate article](Vhost-Confusion)
