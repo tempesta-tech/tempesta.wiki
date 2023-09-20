@@ -26,45 +26,78 @@
 * [ 3980.686230] [tempesta fw] Warning: tfw_h2_stream_create id 47 pri id 45 exclusive 1 weight 14
 
 ## Firefox (Mozilla Firefox 117.0)
-* [ 2622.948523] [tempesta fw] Warning: tfw_h2_stream_create id 77 pri id 11 exclusive 0 weight 12
-* [ 2977.393243] [tempesta fw] Warning: tfw_h2_stream_create id 3 pri id 0 exclusive 0 weight 0
-* [ 2977.393800] [tempesta fw] Warning: tfw_h2_stream_create id 5 pri id 0 exclusive 0 weight 0
-* [ 2977.394299] [tempesta fw] Warning: tfw_h2_stream_create id 7 pri id 0 exclusive 0 weight 0
-* [ 2977.394815] [tempesta fw] Warning: tfw_h2_stream_create id 9 pri id 0 exclusive 0 weight 0
-* [ 2977.395322] [tempesta fw] Warning: tfw_h2_stream_create id 11 pri id 0 exclusive 0 weight 0
-* [ 2977.395824] [tempesta fw] Warning: tfw_h2_stream_create id 13 pri id 0 exclusive 0 weight 0
-* [ 2977.396373] [tempesta fw] Warning: tfw_h2_stream_create id 15 pri id 13 exclusive 0 weight 42
-* [ 2977.959632] [tempesta fw] Warning: tfw_h2_stream_create id 17 pri id 3 exclusive 0 weight 42
-* [ 2977.962213] [tempesta fw] Warning: tfw_h2_stream_create id 19 pri id 3 exclusive 0 weight 22
-* [ 2977.963464] [tempesta fw] Warning: tfw_h2_stream_create id 21 pri id 11 exclusive 0 weight 12
-* [ 2977.966589] [tempesta fw] Warning: tfw_h2_stream_create id 23 pri id 11 exclusive 0 weight 12
-* [ 2977.967424] [tempesta fw] Warning: tfw_h2_stream_create id 25 pri id 11 exclusive 0 weight 12
-* [ 2977.968317] [tempesta fw] Warning: tfw_h2_stream_create id 27 pri id 11 exclusive 0 weight 12
-* [ 2977.969378] [tempesta fw] Warning: tfw_h2_stream_create id 29 pri id 11 exclusive 0 weight 12
-* [ 2977.970274] [tempesta fw] Warning: tfw_h2_stream_create id 31 pri id 11 exclusive 0 weight 12
-* [ 2977.971590] [tempesta fw] Warning: tfw_h2_stream_create id 33 pri id 11 exclusive 0 weight 12
-* [ 2977.972854] [tempesta fw] Warning: tfw_h2_stream_create id 35 pri id 11 exclusive 0 weight 12
-* [ 2977.973604] [tempesta fw] Warning: tfw_h2_stream_create id 37 pri id 11 exclusive 0 weight 12
-* [ 2977.974306] [tempesta fw] Warning: tfw_h2_stream_create id 39 pri id 11 exclusive 0 weight 12
-* [ 2977.975232] [tempesta fw] Warning: tfw_h2_stream_create id 41 pri id 11 exclusive 0 weight 12
-* [ 2977.976032] [tempesta fw] Warning: tfw_h2_stream_create id 43 pri id 11 exclusive 0 weight 12
-* [ 2977.976738] [tempesta fw] Warning: tfw_h2_stream_create id 45 pri id 11 exclusive 0 weight 12
-* [ 2977.977697] [tempesta fw] Warning: tfw_h2_stream_create id 47 pri id 11 exclusive 0 weight 12
-* [ 2977.978502] [tempesta fw] Warning: tfw_h2_stream_create id 49 pri id 11 exclusive 0 weight 12
-* [ 2977.979202] [tempesta fw] Warning: tfw_h2_stream_create id 51 pri id 11 exclusive 0 weight 12
-* [ 2977.979863] [tempesta fw] Warning: tfw_h2_stream_create id 53 pri id 11 exclusive 0 weight 12
-* [ 2977.980575] [tempesta fw] Warning: tfw_h2_stream_create id 55 pri id 11 exclusive 0 weight 12
-* [ 2977.981306] [tempesta fw] Warning: tfw_h2_stream_create id 57 pri id 11 exclusive 0 weight 12
-* [ 2977.985780] [tempesta fw] Warning: tfw_h2_stream_create id 59 pri id 11 exclusive 0 weight 12
-* [ 2977.986651] [tempesta fw] Warning: tfw_h2_stream_create id 61 pri id 5 exclusive 0 weight 22
-* [ 2977.987313] [tempesta fw] Warning: tfw_h2_stream_create id 63 pri id 5 exclusive 0 weight 22
-* [ 2979.287266] [tempesta fw] Warning: tfw_h2_stream_create id 65 pri id 11 exclusive 0 weight 13
-* [ 2979.292437] [tempesta fw] Warning: tfw_h2_stream_create id 67 pri id 11 exclusive 0 weight 13
-* [ 2979.293676] [tempesta fw] Warning: tfw_h2_stream_create id 69 pri id 11 exclusive 0 weight 13
-* [ 2979.294502] [tempesta fw] Warning: tfw_h2_stream_create id 71 pri id 11 exclusive 0 weight 13
-* [ 2979.295287] [tempesta fw] Warning: tfw_h2_stream_create id 73 pri id 11 exclusive 0 weight 13
-* [ 2979.381473] [tempesta fw] Warning: tfw_h2_stream_create id 75 pri id 5 exclusive 0 weight 22
-* [ 2981.433340] [tempesta fw] Warning: tfw_h2_stream_create id 77 pri id 11 exclusive 0 weight 22
+* Create new stream (id 3 weight 0 exclusive 0 depends from stream with id 0 connection ffff893da78054e0
+* Create new stream (id 5 weight 0 exclusive 0 depends from stream with id 0 connection ffff893da78054e0
+* Create new stream (id 7 weight 0 exclusive 0 depends from stream with id 0 connection ffff893da78054e0
+* Create new stream (id 9 weight 0 exclusive 0 depends from stream with id 0 connection ffff893da78054e0
+* Create new stream (id 11 weight 0 exclusive 0 depends from stream with id 0 connection ffff893da78054e0
+* Create new stream (id 13 weight 0 exclusive 0 depends from stream with id 0 connection ffff893da78054e0
+* Create new stream (id 15 weight 42 exclusive 0 depends from stream with id 13 connection ffff893da78054e0
+* finished to send data for stream with id 15
+* Create new stream (id 17 weight 42 exclusive 0 depends from stream with id 3 connection ffff893da78054e0
+* Create new stream (id 19 weight 22 exclusive 0 depends from stream with id 3 connection ffff893da78054e0
+* Create new stream (id 21 weight 12 exclusive 0 depends from stream with id 11 connection ffff893da78054e0
+* Create new stream (id 23 weight 12 exclusive 0 depends from stream with id 11 connection ffff893da78054e0
+* Create new stream (id 25 weight 12 exclusive 0 depends from stream with id 11 connection ffff893da78054e0
+* Create new stream (id 27 weight 12 exclusive 0 depends from stream with id 11 connection ffff893da78054e0
+* Create new stream (id 29 weight 12 exclusive 0 depends from stream with id 11 connection ffff893da78054e0
+* Create new stream (id 31 weight 12 exclusive 0 depends from stream with id 11 connection ffff893da78054e0
+* Create new stream (id 33 weight 12 exclusive 0 depends from stream with id 11 connection ffff893da78054e0
+* Create new stream (id 35 weight 12 exclusive 0 depends from stream with id 11 connection ffff893da78054e0
+* Create new stream (id 37 weight 12 exclusive 0 depends from stream with id 11 connection ffff893da78054e0
+* Create new stream (id 39 weight 12 exclusive 0 depends from stream with id 11 connection ffff893da78054e0
+* Create new stream (id 41 weight 12 exclusive 0 depends from stream with id 11 connection ffff893da78054e0
+* Create new stream (id 43 weight 12 exclusive 0 depends from stream with id 11 connection ffff893da78054e0
+* Create new stream (id 45 weight 12 exclusive 0 depends from stream with id 11 connection ffff893da78054e0
+* Create new stream (id 47 weight 12 exclusive 0 depends from stream with id 11 connection ffff893da78054e0
+* Create new stream (id 49 weight 12 exclusive 0 depends from stream with id 11 connection ffff893da78054e0
+* Create new stream (id 51 weight 12 exclusive 0 depends from stream with id 11 connection ffff893da78054e0
+* Create new stream (id 53 weight 12 exclusive 0 depends from stream with id 11 connection ffff893da78054e0
+* Create new stream (id 55 weight 12 exclusive 0 depends from stream with id 11 connection ffff893da78054e0
+* Create new stream (id 57 weight 12 exclusive 0 depends from stream with id 11 connection ffff893da78054e0
+* Create new stream (id 59 weight 12 exclusive 0 depends from stream with id 11 connection ffff893da78054e0
+* Create new stream (id 61 weight 22 exclusive 0 depends from stream with id 5 connection ffff893da78054e0
+* Create new stream (id 63 weight 22 exclusive 0 depends from stream with id 5 connection ffff893da78054e0
+* finished to send data for stream with id 17
+* finished to send data for stream with id 19
+* finished to send data for stream with id 23
+* finished to send data for stream with id 21
+* finished to send data for stream with id 25
+* finished to send data for stream with id 33
+* finished to send data for stream with id 37
+* finished to send data for stream with id 27
+* finished to send data for stream with id 31
+* finished to send data for stream with id 43
+* finished to send data for stream with id 35
+* finished to send data for stream with id 29
+* finished to send data for stream with id 41
+* finished to send data for stream with id 39
+* finished to send data for stream with id 51
+* finished to send data for stream with id 57
+* finished to send data for stream with id 55
+* finished to send data for stream with id 49
+* finished to send data for stream with id 45
+* finished to send data for stream with id 59
+* finished to send data for stream with id 53
+* finished to send data for stream with id 63
+* finished to send data for stream with id 47
+* finished to send data for stream with id 61
+* Create new stream (id 65 weight 13 exclusive 0 depends from stream with id 11 connection ffff893da78054e0
+* Create new stream (id 67 weight 13 exclusive 0 depends from stream with id 11 connection ffff893da78054e0
+* Create new stream (id 69 weight 13 exclusive 0 depends from stream with id 11 connection ffff893da78054e0
+* Create new stream (id 71 weight 13 exclusive 0 depends from stream with id 11 connection ffff893da78054e0
+* Create new stream (id 73 weight 13 exclusive 0 depends from stream with id 11 connection ffff893da78054e0
+* Create new stream (id 75 weight 22 exclusive 0 depends from stream with id 5 connection ffff893da78054e0
+* finished to send data for stream with id 73
+* finished to send data for stream with id 69
+* finished to send data for stream with id 65
+* finished to send data for stream with id 71
+* finished to send data for stream with id 75
+* finished to send data for stream with id 67
+* Create new stream (id 77 weight 23 exclusive 0 depends from stream with id 11 connection ffff893da78054e0
+* finished to send data for stream with id 77
+* Create new stream (id 79 weight 23 exclusive 0 depends from stream with id 11 connection ffff893da78054e0
+* finished to send data for stream with id 79
 
 ## Opera (102.0.4880.56)
 * [ 4133.877306] [tempesta fw] Warning: tfw_h2_stream_create id 65 pri id 0 exclusive 1 weight 220
