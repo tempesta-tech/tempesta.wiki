@@ -170,18 +170,18 @@ This page shows how different browsers create streams for different sites.
 * Create new stream (id 31 weight 147 exclusive 1 depends from stream with id 29 connection ffff8be8eb760000) (picture *.png format, h_len 70 b_len 3962)
 * Create new stream (id 33 weight 147 exclusive 1 depends from stream with id 31 connection ffff8be8eb760000) (picture *.png format, h_len 70 b_len 2682)
 * Create new stream (id 35 weight 147 exclusive 1 depends from stream with id 33 connection ffff8be8eb760000)
-* Create new stream (id 37 weight 147 exclusive 1 depends from stream with id 35 connection ffff8be8eb760000)
-* Create new stream (id 39 weight 147 exclusive 1 depends from stream with id 37 connection ffff8be8eb760000) (picture *.png format, h_len 33 b_len 4462)
-* Create new stream (id 41 weight 147 exclusive 1 depends from stream with id 39 connection ffff8be8eb760000)
-* Create new stream (id 43 weight 147 exclusive 1 depends from stream with id 41 connection ffff8be8eb760000)
-* Create new stream (id 45 weight 147 exclusive 1 depends from stream with id 43 connection ffff8be8eb760000)
-* Create new stream (id 47 weight 147 exclusive 1 depends from stream with id 45 connection ffff8be8eb760000)
-* Create new stream (id 49 weight 147 exclusive 1 depends from stream with id 47 connection ffff8be8eb760000)
+* Create new stream (id 37 weight 147 exclusive 1 depends from stream with id 35 connection ffff8be8eb760000) (picture *.png format, h_len 33 b_len 4462)
+* Create new stream (id 39 weight 147 exclusive 1 depends from stream with id 37 connection ffff8be8eb760000) (picture *.png format, h_len 33 b_len 7344)
+* Create new stream (id 41 weight 147 exclusive 1 depends from stream with id 39 connection ffff8be8eb760000) (picture *.svg format, h_len 46 b_len 3861)
+* Create new stream (id 43 weight 147 exclusive 1 depends from stream with id 41 connection ffff8be8eb760000) (picture *.svg format, h_len 32 b_len 1057)
+* Create new stream (id 45 weight 147 exclusive 1 depends from stream with id 43 connection ffff8be8eb760000) (picture *.svg format, h_len 32 b_len 1087)
+* Create new stream (id 47 weight 147 exclusive 1 depends from stream with id 45 connection ffff8be8eb760000) 
+* Create new stream (id 49 weight 147 exclusive 1 depends from stream with id 47 connection ffff8be8eb760000) (picture *.svg format, h_len 32 b_len 2143)
 * Create new stream (id 51 weight 147 exclusive 1 depends from stream with id 49 connection ffff8be8eb760000)
 * Create new stream (id 53 weight 147 exclusive 1 depends from stream with id 51 connection ffff8be8eb760000)
 * Create new stream (id 55 weight 147 exclusive 1 depends from stream with id 53 connection ffff8be8eb760000)
 * Create new stream (id 57 weight 147 exclusive 1 depends from stream with id 55 connection ffff8be8eb760000)
-* Create new stream (id 59 weight 147 exclusive 1 depends from stream with id 57 connection ffff8be8eb760000)
+* Create new stream (id 59 weight 147 exclusive 1 depends from stream with id 57 connection ffff8be8eb760000) (picture *.png format, h_len 32 b_len 1574)
 * finished to send data for stream with id 21
 * finished to send data for stream with id 27
 * finished to send data for stream with id 33
@@ -194,6 +194,12 @@ This page shows how different browsers create streams for different sites.
 * finished to send data for stream with id 25
 * finished to send data for stream with id 31
 * finished to send data for stream with id 37
+* finished to send data for stream with id 39
+* finished to send data for stream with id 41
+* finished to send data for stream with id 43
+* finished to send data for stream with id 45
+* finished to send data for stream with id 49
+* finished to send data for stream with id 59
 
 
 ## Summary
