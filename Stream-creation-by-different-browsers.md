@@ -12,38 +12,40 @@ This page shows how different browsers create streams for different sites.
 * Create new stream (id 9 weight 0 exclusive 0 depends from stream with id 0 connection ffff893da78054e0
 * Create new stream (id 11 weight 0 exclusive 0 depends from stream with id 0 connection ffff893da78054e0
 * Create new stream (id 13 weight 0 exclusive 0 depends from stream with id 0 connection ffff893da78054e0
-* Create new stream (id 15 weight 42 exclusive 0 depends from stream with id 13 connection ffff893da78054e0 (The HTML file for the page itself)
+* Create new stream (id 15 weight 42 exclusive 0 depends from stream with id 13 connection ffff893da78054e0 (The HTML file for the page itself, h_len 244 b_len 25865)
 * finished to send data for stream with id 15
 * Create new stream (id 17 weight 42 exclusive 0 depends from stream with id 3 connection ffff893da78054e0
 * Create new stream (id 19 weight 22 exclusive 0 depends from stream with id 3 connection ffff893da78054e0 (css)
 * Create new stream (id 21 weight 12 exclusive 0 depends from stream with id 11 connection ffff893da78054e0
 * Create new stream (id 23 weight 12 exclusive 0 depends from stream with id 11 connection ffff893da78054e0
-* Create new stream (id 25 weight 12 exclusive 0 depends from stream with id 11 connection ffff893da78054e0 (picture *.png format)
+* Create new stream (id 25 weight 12 exclusive 0 depends from stream with id 11 connection ffff893da78054e0 (picture *.png format, h_len 70 b_len 3547)
 * Create new stream (id 27 weight 12 exclusive 0 depends from stream with id 11 connection ffff893da78054e0 (picture *.png format)
-* Create new stream (id 29 weight 12 exclusive 0 depends from stream with id 11 connection ffff893da78054e0 (picture *.png format)
-* Create new stream (id 31 weight 12 exclusive 0 depends from stream with id 11 connection ffff893da78054e0
+* Create new stream (id 29 weight 12 exclusive 0 depends from stream with id 11 connection ffff893da78054e0 (picture *.png format, h_len 70 b_len 1776)
+* Create new stream (id 31 weight 12 exclusive 0 depends from stream with id 11 connection ffff893da78054e0 (picture *.png format, h_len 80 b_len 2023)
 * Create new stream (id 33 weight 12 exclusive 0 depends from stream with id 11 connection ffff893da78054e0
 * Create new stream (id 35 weight 12 exclusive 0 depends from stream with id 11 connection ffff893da78054e0
-* Create new stream (id 37 weight 12 exclusive 0 depends from stream with id 11 connection ffff893da78054e0
+* Create new stream (id 37 weight 12 exclusive 0 depends from stream with id 11 connection ffff893da78054e0 (picture *.png format, h_len 70 b_len 3469)
 * Create new stream (id 39 weight 12 exclusive 0 depends from stream with id 11 connection ffff893da78054e0
 * Create new stream (id 41 weight 12 exclusive 0 depends from stream with id 11 connection ffff893da78054e0
-* Create new stream (id 43 weight 12 exclusive 0 depends from stream with id 11 connection ffff893da78054e0
+* Create new stream (id 43 weight 12 exclusive 0 depends from stream with id 11 connection ffff893da78054e0 (picture *.png format, h_len 32 b_len 2682)
 * Create new stream (id 45 weight 12 exclusive 0 depends from stream with id 11 connection ffff893da78054e0
 * Create new stream (id 47 weight 12 exclusive 0 depends from stream with id 11 connection ffff893da78054e0
 * Create new stream (id 49 weight 12 exclusive 0 depends from stream with id 11 connection ffff893da78054e0
 * Create new stream (id 51 weight 12 exclusive 0 depends from stream with id 11 connection ffff893da78054e0
-* Create new stream (id 53 weight 12 exclusive 0 depends from stream with id 11 connection ffff893da78054e0
-* Create new stream (id 55 weight 12 exclusive 0 depends from stream with id 11 connection ffff893da78054e0 (picture *.svg format)
+* Create new stream (id 53 weight 12 exclusive 0 depends from stream with id 11 connection ffff893da78054e0 (picture *.svg format, h_len 46 b_len 1057)
+* Create new stream (id 55 weight 12 exclusive 0 depends from stream with id 11 connection ffff893da78054e0 (picture *.svg format, h_len 32 b_len 1087)
 * Create new stream (id 57 weight 12 exclusive 0 depends from stream with id 11 connection ffff893da78054e0
-* Create new stream (id 59 weight 12 exclusive 0 depends from stream with id 11 connection ffff893da78054e0 (picture *.svg format)
+* Create new stream (id 59 weight 12 exclusive 0 depends from stream with id 11 connection ffff893da78054e0 (picture *.svg format, h_len 70 b_len 2143)
 * Create new stream (id 61 weight 22 exclusive 0 depends from stream with id 5 connection ffff893da78054e0
 * Create new stream (id 63 weight 22 exclusive 0 depends from stream with id 5 connection ffff893da78054e0
-* finished to send data for stream with id 27
-* finished to send data for stream with id 59
-* finished to send data for stream with id 25
-* finished to send data for stream with id 55
+* finished to send data for stream with id 31
 * finished to send data for stream with id 29
-* finished to send data for stream with id 19
+* finished to send data for stream with id 25
+* finished to send data for stream with id 53
+* finished to send data for stream with id 59
+* finished to send data for stream with id 55
+* finished to send data for stream with id 37
+* finished to send data for stream with id 43
 
 * finished to send data for stream with id 25
 * finished to send data for stream with id 33
