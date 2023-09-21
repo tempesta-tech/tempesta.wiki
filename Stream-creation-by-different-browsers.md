@@ -222,3 +222,8 @@ This page shows how different browsers create streams for different sites.
 3. Firefox build complex priority tree, without exclusive flag and use weights to prioritize streams. Css and Javascript code have greater priority than pictures.
 4. Chromium and Opera use priority frames to change stream dependency (don't print this information previously).
 
+## TODO
+1. Use https://neerc.ifmo.ru/wiki/index.php?title=%D0%A4%D0%B8%D0%B1%D0%BE%D0%BD%D0%B0%D1%87%D1%87%D0%B8%D0%B5%D0%B2%D0%B0_%D0%BA%D1%83%D1%87%D0%B0 Fibonacci heap as a data structure for the weighted fair queue.
+2. Send resources with the same priority (except JPEG) one by one (as it is implemented by Cloudfare).
+
+
