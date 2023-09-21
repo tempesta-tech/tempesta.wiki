@@ -27,7 +27,7 @@ and the brief description is provided as
 ### Install Tempesta FW
 
 Install Tempesta FW [from sources](Install-from-Sources)
-or [binary packages](Install-from-Sources).
+or [binary packages](Install-from-packages).
 Don't forget to check the [system requirements](Requirements).
 
 ### Configure
