@@ -22,15 +22,15 @@ and the brief description is provided as
 [a sample configration file](https://github.com/tempesta-tech/tempesta/blob/master/etc/tempesta_fw.conf).
 
 
-# Quick start
+## Quick start
 
-## Install Tempesta FW
+### Install Tempesta FW
 
 Install Tempesta FW [from sources](Install-from-Sources)
-or [binary packages](Install-from-Sources).
+or [binary packages](Install-from-packages).
 Don't forget to check the [system requirements](Requirements).
 
-## Configure
+### Configure
 
 You can use this configuration file to quickly start Tempesta FW in a configuration
 like we've showed in the [FOSDEM talk](https://fosdem.org/2021/schedule/event/webperf_fast_tls/):
@@ -93,7 +93,7 @@ be cached by Tempesta FW. You can find the details how to configure the options
 in the [Caching](Caching-Responses)
 chapter.
 
-## Run!
+### Run!
 
 In most of the cases you just need to
 

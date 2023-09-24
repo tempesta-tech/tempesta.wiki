@@ -1,4 +1,5 @@
-# Converting NGINX configuration to Tempesta configuration
+This article describes gotchas on converting an Nginx configuration to
+Tempesta FW's one.
 
 
 ## Enabling Session Persistence
@@ -244,7 +245,7 @@ added by netfilter/iptables or by `http_table` rules. This provides much greater
 flexibility on clients whitelisting.
 
 
-# Common security misconfigurations
+## Common security misconfigurations
 
 As all flexible servers, Nginx can be configured incorrectly or insecurely.
 A [separate article](Vhost-Confusion)

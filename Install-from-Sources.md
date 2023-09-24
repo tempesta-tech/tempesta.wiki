@@ -3,7 +3,7 @@ the moment. But with a bit of changes the instructions can be applied to other
 GNU/Linux distributions.
 
 
-# Build requirements
+## Build requirements
 
 * 35-40 GB of free disk space.
 * At least 2GB RAM.
@@ -18,9 +18,9 @@ GNU/Linux distributions.
 apt-get install make flex bison gcc g++ libboost-all-dev libssl-dev bc fakeroot dwarves libelf-dev
 ```
 
-# Compiling the patched Kernel
+## Compiling the patched Kernel
 
-## Install build dependencies
+### Install build dependencies
 
 The easiest way to install all the build dependencies for the Linux kernel is
 to use information from sources repository.
@@ -39,7 +39,7 @@ apt-get update
 apt-get build-dep linux
 ```
 
-## Obtain kernel sources
+### Obtain kernel sources
 
 For the build of **0.7** (current), get Linux kernel 5.10.35 with Tempesta-Tech
 patches:
@@ -50,7 +50,7 @@ git clone https://github.com/tempesta-tech/linux-5.10.35-tfw
 Or apply [the patch set](https://github.com/tempesta-tech/tempesta/blob/master/linux-5.10.35.patch)
 to 5.10.35 kernel sources.
 
-## Configure Kernel
+### Configure Kernel
 
 Before build Linux Kernel must be configured. Recommended way is to reuse
 current kernel's configuration with TempestaFw-specific changes.
@@ -112,7 +112,7 @@ For integration of [HTTP tables](https://github.com/tempesta-tech/tempesta/wiki/
 
 
 
-## Compile and install Kernel
+### Compile and install Kernel
 
 The recommended way is to compile the kernel and prepare packages to be
 installed via package manager:
@@ -129,16 +129,16 @@ make modules_install
 make install
 ```
 
-# Compiling TempestaFW
+## Compiling TempestaFW
 
-## Install build dependencies
+### Install build dependencies
 
 Install build dependencies by calling the next command:
 ```sh
 apt-get install build-essential libboost-dev libboost-program-options-dev
 ```
 
-## Obtain sources
+### Obtain sources
 
 Get TempestaFW from Github repository:
 ```sh
@@ -146,7 +146,7 @@ git clone https://github.com/tempesta-tech/tempesta
 cd tempesta
 ```
 
-## Compile TempestaFW
+### Compile TempestaFW
 
 TempestaFW is out-of-tree kernel module. It is recommended to reboot into
 Tempesta's patched kernel and install kernel headers before building the module.

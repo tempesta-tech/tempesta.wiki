@@ -1,5 +1,5 @@
 We've been developing a
-[quite advanced WAF](http://tempesta-tech.com/services.html#net)
+[quite advanced WAF](https://tempesta-tech.com/development-services/#networking)
 ([Web Application Firewall](https://en.wikipedia.org/wiki/Web_application_firewall))
 since 2013. When the first version of the WAF was released, we learnt an
 important lesson: *there is an inevitable trade-off - WAFs are either accurate in
@@ -9,7 +9,7 @@ So it's not rare to see peak performance for strong WAFs as just like 50Mbps,
 which surely not enough in modern Internet, especially with IoT in mind.
 Moreover, due to the low performance, the WAFs are attractive targets for DDoS
 attack. Having the problems in mind we came to
-[**WAF acceleration**](http://tempesta-tech.com/blog/waf-acceleration) conception
+[**WAF acceleration**](https://tempesta-tech.com/blog/waf-acceleration) conception
 in [Tempesta FW](https://github.com/tempesta-tech/tempesta) design.
 
 
@@ -27,7 +27,7 @@ requests per second on 24 cores, which wasn't good of course.
 ![](regex_perf.png)
 
 Read about more performance issues with modern WAFs in our blog
-[post](http://tempesta-tech.com/blog/waf-acceleration).
+[post](https://tempesta-tech.com/blog/waf-acceleration).
 
 
 # WAF acceleration
@@ -39,7 +39,7 @@ Tempesta FW instance (note that it's
 [recommended](High-availability)
 to use 2 mirrored instances for real life installations), 2 WAF instances
 and 4 backend servers protected by Tempesta FW and the WAFs. Consider also
-that there are 2 types of backend servers: servers with dynamic (and compex)
+that there are 2 types of backend servers: servers with dynamic (and complex)
 logic, probably having wide attack surface, and servers with static content,
 having minimal attack surface thanks to simplicity (or absence) of application
 logic.
@@ -71,11 +71,11 @@ Tempesta FW accelerates the WAF(s) in following ways:
 1. **HTTP rules offloading** - WAF(s) can offload complex
    blocking rules using TCP/IP as well as HTTP rules to Tempesta FW, e.g.
    [`exec` action](https://github.com/SpiderLabs/ModSecurity/wiki/Reference-Manual#exec)
-   for [ModSecurity](http://www.modsecurity.org/) can be used to add a blocking
+   for [ModSecurity](https://github.com/SpiderLabs/ModSecurity) can be used to add a blocking
    rule to Tempesta FW's
    [HTTP tables](HTTP-tables).
 
-Our blog article [WAF acceleration](http://tempesta-tech.com/blog/waf-acceleration)
+Our blog article [WAF acceleration](https://tempesta-tech.com/blog/waf-acceleration)
 describes the accleration features in more details.
 
 Note that since WAF(s) receive client requests from Tempesta FW, not the

@@ -1,6 +1,3 @@
-# Home
-![](tempesta_technologies_logo_small.png)
-
 [**Tempesta FW**](https://github.com/tempesta-tech/tempesta) is an open-source application delivery controller (ADC) built
 into Linux that provides fast web content acceleration and web application
 protection. It is built into the Linux TCP/IP stack for better and more stable

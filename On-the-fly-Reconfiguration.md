@@ -2,7 +2,7 @@ On-the-fly reconfiguration, or live reconfiguration, or in-service configuration
 update, can be used to change [Tempesta FW](https://github.com/tempesta-tech/tempesta) configuration without stopping,
 unnecessary backend server reconnects, client disconnects, HTTP sessions losses.
 
-# On-the-fly Configuration possibilities
+## On-the-fly Configuration possibilities
 
 Tempesta FW allows to update 
 [load balancing rules](Scheduling-and-Load-Balancing)
@@ -22,7 +22,7 @@ on the fly. It is allowed to:
 The list of available on-the-fly reconfiguration actions may be extended in future versions.
 
 
-# Request On-the-fly Reconfiguration
+## Request On-the-fly Reconfiguration
 
 Using on-the-fly reconfiguration is simple:
 - update configuration file;
@@ -42,7 +42,7 @@ the updated configuration and Tempesta FW will be fully stopped since it's effec
 configuration will be far away from both original and updated configurations.
 
 
-# Graceful Server Shutdown
+## Graceful Server Shutdown
 
 Tempesta FW supports graceful server removal. After a server is removed from its
 server group, the server connections are moved from active to grace-shutdown state,
@@ -69,7 +69,7 @@ and the removed server groups. The newly reconfigured `http_chains` are matched 
 HTTP sessions are identified. Usually the new rules blocks the requests to removed server groups and vhosts.
 
 
-# Restart vs On-the-fly Reconfiguration
+## Restart vs On-the-fly Reconfiguration
 
 On-the-fly reconfiguration is not applicable for some cases and the full restart
 is required.
