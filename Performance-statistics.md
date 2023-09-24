@@ -33,4 +33,6 @@ Server established connections          : 8896
 Server connections active               : 32
 Server connections schedulable          : 32
 Server RX bytes                         : 11494813434
+Server successful TLS handshakes	    : 1012
+Server failed TLS handshakes		    : 12
 ```
