@@ -1,3 +1,4 @@
+# Summary
 1. First of all we explored how the different browsers create streams.
 * As can be seen below Chromium and Opera browsers use exclusive flag for every new created stream. So stream priority tree is a list of streams for this browser and the weight of streams doesn't have matter.
 * Firefox build complex priority tree, without exclusive flag and use weights to prioritize streams. CSS and JavaScript code have greater priority than pictures.
@@ -10,9 +11,8 @@
 Benchmark                        Time             CPU   Iterations
 ------------------------------------------------------------------
 BM_ebtree_insert_delete       51.1 ns         51.1 ns     13222080
-BM_fheap_insert_delete         148 ns          148 ns      3486749
+BM_fibonacci_heap_insert_delete         148 ns          148 ns      3486749
 """
-
 
 3. We send resources with the same priority one by one (except JPEG images), because they have benefit from sequentially sending.
 
