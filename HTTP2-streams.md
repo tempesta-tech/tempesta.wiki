@@ -1,16 +1,17 @@
-First of all we explored how the different browsers create streams.
+1. First of all we explored how the different browsers create streams.
 * As can be seen below Chromium and Opera browsers use exclusive flag for every new created stream. So stream priority tree is a list of streams for this browser and the weight of streams doesn't have matter.
 * Firefox build complex priority tree, without exclusive flag and use weights to prioritize streams. CSS and JavaScript code have greater priority than pictures.
 * Quite often we send responses out of priority, since responses for lower priority streams arrive earlier from the back-end server.
 * Chromium and Opera use priority frames to change stream dependency on fly.
-Secondly we choose data structure to implement stream priority queue. We use [WFQ](https://www.mew.org/~kazu/material/2015-http2-priority2.pdf) (page 7) because fairness is proved already for this queue. There are a lot of data structures which can be used to implement WFQ (list, different types of heaps and different types of trees). We use google benchmark to compare them. As can be seen below [ebtree](http://wtarreau.blogspot.com/2011/12/elastic-binary-trees-ebtree.html) is the best choice (for example nginx uses linked list, which is much worse):
+
+2. Secondly we choose data structure to implement stream priority queue. We use [WFQ](https://www.mew.org/~kazu/material/2015-http2-priority2.pdf) (page 7) because fairness is proved already for this queue. There are a lot of data structures which can be used to implement WFQ (list, different types of heaps and different types of trees). We use google benchmark to compare them. As can be seen below [ebtree](http://wtarreau.blogspot.com/2011/12/elastic-binary-trees-ebtree.html) is the best choice (for example nginx uses linked list, which is much worse):
 ------------------------------------------------------------------
 Benchmark                        Time             CPU   Iterations
 ------------------------------------------------------------------
 BM_ebtree_insert_delete       51.1 ns         51.1 ns     13222080
 BM_fheap_insert_delete         148 ns          148 ns      3486749
 
-We send resources with the same priority one by one (except JPEG images), because they have benefit from sequentially sending.
+3. We send resources with the same priority one by one (except JPEG images), because they have benefit from sequentially sending.
 
 ## Chromium (Chromium 116.0.5845.187)
 * Create new stream (id 1 weight 256 exclusive 1 depends from stream with id 0 connection ffff8be8e3869538) (The HTML file for the page itself, h_len 244 b_len 25865)
