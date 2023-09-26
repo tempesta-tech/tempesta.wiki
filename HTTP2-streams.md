@@ -1,0 +1,1 @@
+First of all we explored how the different browsers create streams. As can be seen below Chromium and Opera browsers use  
