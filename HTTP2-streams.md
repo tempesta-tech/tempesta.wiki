@@ -226,8 +226,3 @@ We send resources with the same priority one by one (except JPEG images), becaus
 * finished to send data for stream with id 63
 * Create new stream (id 65 weight 220 exclusive 1 depends from stream with id 0 connection ffff8be8eb760000 (h_len 35 b_len 0, text)
 * finished to send data for stream with id 65
-
-
-## TODO
-1. Use https://neerc.ifmo.ru/wiki/index.php?title=%D0%A4%D0%B8%D0%B1%D0%BE%D0%BD%D0%B0%D1%87%D1%87%D0%B8%D0%B5%D0%B2%D0%B0_%D0%BA%D1%83%D1%87%D0%B0 Fibonacci heap as a data structure for the weighted fair queue.
-2. Send resources with the same priority (except JPEG) one by one (as it is implemented by Cloudfare).
