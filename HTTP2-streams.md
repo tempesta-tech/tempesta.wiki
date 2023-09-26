@@ -6,6 +6,7 @@
 * Chromium and Opera use priority frames to change stream dependency on fly.
 
 2. Secondly we choose data structure to implement stream priority queue. We use [WFQ](https://www.mew.org/~kazu/material/2015-http2-priority2.pdf) (page 7) because fairness is proved already for this queue. There are a lot of data structures which can be used to implement WFQ (list, different types of heaps and different types of trees). We use google benchmark to compare them. As can be seen below [ebtree](http://wtarreau.blogspot.com/2011/12/elastic-binary-trees-ebtree.html) is the best choice (for example nginx uses linked list, which is much worse):
+
 """
 ------------------------------------------------------------------
 Benchmark                        Time             CPU   Iterations
