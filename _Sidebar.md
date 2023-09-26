@@ -38,6 +38,7 @@
     * [HTTP cache](HTTP-cache-performance)
     * [HTTP transactions](HTTP-transactions-performance)
     * [HTTPS](HTTPS-performance)
+    * [HTTP2](HTTP2-streams)
 * [Contributing](Contributing)
     * [Report issues and send patches](Report-issues-and-send-patches)
     * [Development guidelines](Development-guidelines)
