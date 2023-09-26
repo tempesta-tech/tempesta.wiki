@@ -9,10 +9,9 @@
 
 ------------------------------------------------------------------
 Benchmark                        Time             CPU   Iterations
-------------------------------------------------------------------
 BM_ebtree_insert_delete       51.1 ns         51.1 ns     13222080
-------------------------------------------------------------------
 BM_fheap_insert_delete         148 ns          148 ns      3486749
+------------------------------------------------------------------
 
 3. We send resources with the same priority one by one (except JPEG images), because they have benefit from sequentially sending.
 
