@@ -101,7 +101,7 @@ Wildcard inside of `ARG` has no any special meaning and is a regular symbol. Bac
   * redirection action must have a target URI as a value.
 
 An example of a redirection rule (note usage of `$host` and `$request_uri` variables):
-```
+```--shell
 http_chain redirects {
     # Absolute path
     uri == "/company.html" -> 301 = https://tempesta-tech.com/company;
