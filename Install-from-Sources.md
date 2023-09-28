@@ -1,19 +1,11 @@
-Instructions below are describes compilation from sources on Ubuntu 22.04, which is the preferred build and execution environment for
-the moment. But with a bit of changes the instructions can be applied to other
-GNU/Linux distributions.
-
+Instructions below describe compilation from sources on Ubuntu 22.04, which is the preferred
+build and execution environment for the moment. With small changes the instruction can be applied
+to other GNU/Linux distributions.
 
 ## Build requirements
 
+* [common requirements](Requirements) 
 * 35-40 GB of free disk space.
-* At least 2GB RAM.
-* GNU Make 3.82 or higher with Flex and Bison.
-* GCC and G++ compilers of versions 4.8 or higher (`g++` package on Ubuntu)
-* Boost library of version 1.53 or higher (`libboost-all-dev` package on
-  Debian-based systems).
-* OpenSSL development library
-* bc
-* fakeroot.
 ```sh
 apt-get install make flex bison gcc g++ libboost-all-dev libssl-dev bc fakeroot dwarves libelf-dev
 ```
@@ -25,15 +17,12 @@ apt-get install make flex bison gcc g++ libboost-all-dev libssl-dev bc fakeroot 
 The easiest way to install all the build dependencies for the Linux kernel is
 to use information from sources repository.
 
-Make sure that the line
+Make sure that the line **deb-src** is present and uncommented in `/etc/apt/sources.list`
 ```sh
-deb-src http://ru.archive.ubuntu.com/ubuntu focal main restricted
+deb-src http://archive.ubuntu.com/ubuntu jammy main restricted
 ```
 
-is present in `/etc/apt/sources.list` or add it if it missing.
-
-
-Then all the build dependencies can be simply installed with single command:
+Then all the build dependencies can be simply installed:
 ```sh
 apt-get update
 apt-get build-dep linux
@@ -57,7 +46,7 @@ current kernel's configuration with TempestaFw-specific changes.
 
 Ensure that the kernel tree is absolutely clean:
 ```sh
-cd <path-to-tempesta-patched-kernel>
+cd linux-5.10.35-tfw
 make clean && make mrproper
 ```
 
@@ -71,7 +60,7 @@ Comment the following lines in copied `.config` file in a text editor if set to 
 * CONFIG_SYSTEM_TRUSTED_KEYRING
 * CONFIG_SYSTEM_TRUSTED_KEYS
 
-Comment also the lines if you wish `CONFIG_LSM` option set with `make olddefconfig` automatically:
+Also comment these lines if you wish `make olddefconfig` to automatically set `CONFIG_LSM` option:
 
 * all CONFIG_DEFAULT_SECURITY_* lines
 * CONFIG_LSM line 
@@ -86,9 +75,9 @@ Or update the configuration to suit the sources interactively, this will ask abo
 make oldconfig
 ```
 
-Or 
+#### Or 
 
-Use a text editor to manually set all that options to "y" in `.config` file:
+Use a text editor to manually set all these options to "y" in `.config` file:
 
 * CONFIG\_SLUB
 * CONFIG\_HUGETLB\_PAGE
@@ -101,12 +90,14 @@ Use a text editor to manually set all that options to "y" in `.config` file:
 CONFIG_LSM="tempesta,lockdown,yama,loadpin,safesetid,integrity,selinux,smack,tomoyo,apparmor,bpf"
 ```
 
-For Linux kernel 5.10.35 and version **0.7** (current) the next config options should be set as well:
+For Linux kernel 5.10.35 and version **0.7** (current) the following config options should be set as well:
 
 * CONFIG\_SOCK\_CGROUP\_DATA
   (Needs CONFIG\_NET, CONFIG\_CGROUPS and CONFIG\_CGROUP\_NET\_PRIO to be selected)
 
-For integration of [HTTP tables](https://github.com/tempesta-tech/tempesta/wiki/HTTP-tables) with `iptables` and `nftables` the next config options should be set as well (Tempesta works without these options):
+For integration of [HTTP tables](https://github.com/tempesta-tech/tempesta/wiki/HTTP-tables)
+with `iptables` and `nftables` the following config options should be set
+as well (Tempesta works without these options):
 
 * CONFIG_NF_TABLES_IPV4, CONFIG_NF_TABLES_IPV6 and CONFIG_NF_TABLES.
 
