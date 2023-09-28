@@ -267,8 +267,8 @@ not only fast, but also fair. We chose to use WFQ, like nghttp2, to get fairness
 better data structure for the priority queues used by the algorithm.
 There are a lot of data structures which can be used for this
 (list, different types of heaps and different types of trees).
-We analyzed some of them (e.f. Fibonacci heap, RB-tree, insertion sorted array etc) and
-found that the HAproxy's [ebtree](http://wtarreau.blogspot.com/2011/12/elastic-binary-trees-ebtree.html))
+We analyzed some of them (e.g. Fibonacci heap, RB-tree, insertion sorted array etc) and
+found that the HAproxy's [ebtree](http://wtarreau.blogspot.com/2011/12/elastic-binary-trees-ebtree.html)
 provides the best performance (at least x2 faster than the closest in performance Fibonacci heap)
 on small data (about 100 to 1000 streams in a queue) to pick a minimum item and reinsert it.
 
