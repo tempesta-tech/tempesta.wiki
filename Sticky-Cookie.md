@@ -6,8 +6,8 @@ request header and matches the cookies to list of known sessions to provide
 i.e. all requests from the same HTTP agent are forwarded to the same backend
 server.
 
-There is two ways to set the session cookie ether learn the cookies advertised
-by backend servers or create them on Tempesta FW's side. While learned cookies are
+There is two ways to set the session cookie ether learn the cookies advertised by
+backend servers or create them on Tempesta FW's side. While learned cookies are
 good for load balancing stickiness, the own Tempesta FW's cookies can provide extra
 DDoS mitigation possibilities.
 
