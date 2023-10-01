@@ -1,9 +1,18 @@
 ## Content caching issues
 
-If Tempesta FW serves a WordPress backend with caching enabled, make sure you've added `Cache-Control: max-age=X` headers to upstream responses, where X is recommended to be
-- X=1 for dynamic content
-- X=60 for content that changes relatively rare (few times per day)
-- X=3600 for content that never changes (static resources with unique names)
+If Tempesta FW serves a WordPress backend with caching enabled, make sure you've added
+```
+cache 2;
+cache_fulfill * *;
+cache_methods GET HEAD;
+
+cache_purge;
+# Allow purging from the container (upstream), localhost (VM) and the host.
+cache_purge_acl 192.168.122.1 127.0.0.1 192.168.122.1;
+```
+The last two lines allow to [PURGE](/Caching-Responses) invalid cache content on CMS updates
+(requires an extension on the WordPress side).
+
 
 ## Square braces in cookie names
 
