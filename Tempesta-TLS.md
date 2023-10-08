@@ -1,4 +1,4 @@
-# Compatibility
+## Compatibility
 
 Tempesta TLS supports TLS 1.2 only and TLS 1.3 is
 [going](https://github.com/tempesta-tech/tempesta/issues/1031) to be implemented
@@ -10,7 +10,7 @@ renegotiations
 describes attacks using TLS renegotiations), non-ephemeral key exchanges, weak ciphers
 like RC4 and DES and hashes like MD5, truncated HMAC, and so on.
 
-## Supported ciphersuites
+### Supported ciphersuites
 
 * ECDHE-ECDSA-WITH-AES-128-GCM-SHA256
 * ECDHE-ECDSA-WITH-AES-256-GCM-SHA384
@@ -31,7 +31,7 @@ ECDHE and ECDSA algorithms are the most optimized, so we recommend to use
 optimized, so we recommend to avoid it (RSA is the subject for performance
 optimization is task https://github.com/tempesta-tech/tempesta/issues/1335).
 
-## Supported elliptic curves
+### Supported elliptic curves
 
 At the moment we support only 1 NIST curve (short Weierstrass): secp256r1 (prime256v1).
 
@@ -39,7 +39,7 @@ Support of `Curve25519` (Montgomery) is the subject for the task
 https://github.com/tempesta-tech/tempesta/issues/1335 .
 
 
-# Performance & security
+## Performance & security
 
 By default Tempesta TLS uses point randomization to prevent side channel attacks
 (read [our Netdev 0x14 paper](https://netdevconf.info/0x14/session.html?talk-performance-study-of-kernel-TLS-handshakes) for details). This configuration provide the best performance
@@ -58,7 +58,7 @@ Also reference
 from source code.
 
 
-# Configuration
+## Configuration
 
 TempestaFW allows the use of TLS-encrypted HTTP connections (HTTPS).
 HTTPS traffic is terminated on TempestaFW. Backend servers always receive
@@ -150,7 +150,7 @@ tls_match_any_server_name;
 ```
 
 
-## Example configurations
+### Example configurations
 
 **Example 1.** Multiple vhosts are defined in the configuration, each has its
 own certificate. If a client requests server names `example.com`, `library.com`
@@ -277,8 +277,6 @@ http_chain {
 relies on global certificate. Clients with no SNI extension are allowed to
 open TLS connection using global certificate.
 
-
-
 ```bash
 # Normal clients: Vhost names - domain names. No TLS certificates are configured
 # global certificates will be used.
@@ -356,7 +354,7 @@ http_chain {
 }
 ```
 
-## Certificate chains
+### Certificate chains
 
 If the server certificate is issued by Authority not known by the clients,
 chain of intermediate certificates up to root CA should be sent to clients
@@ -368,7 +366,7 @@ cat server.crt intermediate1_cart.crt intermediate1_cart.crt > server_chained.cr
 ```
 
 
-## TLS Session Resumption
+### TLS Session Resumption
 
 TempestaFW can resume previously established TLS sessions without storing
 session state as described in [RFC 5077](https://tools.ietf.org/html/rfc5077).
@@ -421,7 +419,7 @@ vhost example.com {
 ```
 
 
-## Avoiding Virtual Host Confusion
+### Avoiding Virtual Host Confusion
 
 The [Virtual Host Confusion article](http://bh.ht.vc/vhost_confusion.pdf)
 from The Black Hat conference shows that use of shared TLS session caches
@@ -439,7 +437,7 @@ More information, tips and common mistakes explanation can be found on
 [Virtual host confusion wiki page](Vhost-Confusion).
 
 
-# Zero-downtime certificate update with Certbot
+## Zero-downtime certificate update with Certbot
 
 [Certbot](https://certbot.eff.org/instructions?ws=nginx&os=ubuntufocal) provides API to automatically get free
 certificates from [Let's Encrypt](https://letsencrypt.org/) service.
@@ -452,7 +450,7 @@ we use Nginx script to initialize configs:
 # apt purge nginx
 ```
 
-We recommend to use [webroot](https://letsencrypt.readthedocs.io/en/latest/using.html#webroot)
+We recommend to use [webroot](https://github.com/certbot/certbot/blob/master/certbot/docs/using.rst#webroot)
 plugin with Tempesta FW, for example:
 ```
 # certbot certonly --key-type ecdsa --elliptic-curve secp256r1 --webroot -w /your/site/root/ --preferred-challenges http -d your.domain.com
@@ -490,7 +488,7 @@ Mon 2021-07-19 04:17:00 UTC 4h 43min left Sun 2021-07-18 18:34:01 UTC 4h 59min a
 ```
 
 
-# Resources
+## Resources
 
 * [Performance study of kernel TLS handshakes (Netdev 0x14)](https://netdevconf.info/0x14/session.html?talk-performance-study-of-kernel-TLS-handshakes)
 * [Kernel TLS handshakes for HTTPS DDoS mitigation (Netdev 0x12)](https://www.netdevconf.org/0x12/session.html?kernel-tls-handshakes-for-https-ddos-mitigation)
