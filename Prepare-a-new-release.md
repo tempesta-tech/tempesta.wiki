@@ -21,7 +21,7 @@ After a new release is build and uploaded the following list of actions **must**
 Install clean Ubuntu 22.04 LTS and update to the last version.
 
 Configure packager information:
-```sh
+```bash
 export DEBEMAIL="info@tempesta-tech.com"
 export DEBFULLNAME="Tempesta Technologies, Inc."
 ```
@@ -29,7 +29,7 @@ export DEBFULLNAME="Tempesta Technologies, Inc."
 **[TODO]:** Configure digital signatures to sign packages after build. At the moment packages are unsigned.
 
 Install all packages required for packaging: 
-```sh
+```bash
 sudo apt-get install devscripts build-essential lintian debhelper dkms -y
 ```
 
@@ -40,7 +40,7 @@ sudo apt-get install devscripts build-essential lintian debhelper dkms -y
 ### Packaging Tempesta
 
 It's much simpler:
-```sh
+```bash
 git clone https://github.com/tempesta-tech/tempesta.git -b release-0.5
 cd tempesta
 ln -s pkg/debian/ debian
@@ -158,13 +158,13 @@ Install clean Ubuntu 22.04 system and follow the [installation guide](Install-fr
 Imagine, that version `0.5.4` is build for `release-0.7` branch.
 
 Mark the commit used for the build and build the package.
-```sh
+```bash
 git tag 0.7.0
 git push --tags 
 ```
 
 Once package is built and tested, create [a new release on GitHub](https://help.github.com/articles/creating-releases/), tag, used to publish the release must follow the scheme: `<distro-version>/<release_version>`:
-```sh
+```bash
 ubuntu-22/0.7.0
 ```
 

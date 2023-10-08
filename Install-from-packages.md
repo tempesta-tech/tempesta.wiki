@@ -18,7 +18,7 @@ kernel releases (~50MB) to the working directory into `tfw_downloads` directory
 and installs them.
 
 Run the next commands to automatically install or update Tempesta FW:
-```sh
+```bash
 wget https://raw.githubusercontent.com/tempesta-tech/tempesta/master/pkg/scripts/tempesta_installer.sh
 chmod +x tempesta_installer.sh
 sudo ./tempesta_installer.sh --install
@@ -33,7 +33,7 @@ See section [Running Tempesta FW](#running-tempestafw) for further instructions.
 The same script can be used to remove Tempesta FW. `--remove` option will hold
 configuration file on server, while `--purge` completely removes Tempesta FW and
 all configuration files:
-```sh
+```bash
 sudo ./tempesta_installer.sh --remove
 sudo ./tempesta_installer.sh --purge
 ```
@@ -53,7 +53,7 @@ minimum set of packages to run Tempesta FW is relatively small:
 * linux-libc-dev\_5.10.35+-1\_amd64.deb
 
 Simply install packages one-by-one in the same order as listed above:
-```sh
+```bash
 dpkg -i <package-file>
 ```
 
@@ -72,17 +72,17 @@ compile-time dependencies.
 First, install Tempesta FW package dependencies. This step can be skipped
 if `gdebi` is used to install packages from `.deb` files, since it
 can download required packages automatically.
-```sh
+```bash
 apt-get install dkms libboost-dev libboost-program-options-dev kdump-tools
 ```
 Configure DKMS to build installed modules against all kernels, not only
 the running one. Append line below to `/etc/dkms/framework.conf`:
-```sh
+```bash
 autoinstall_all_kernels="yes"
 ```
 Finally, install Tempesta FW:
 
-```sh
+```bash
 dpkg -i tempesta-fw-dkms*
 ```
 Once package is installed it will be build against all supported kernels.
@@ -96,7 +96,7 @@ First, reboot to tempesta-patched kernel. You may want to set the
 patched kernel [as default](https://wiki.debian.org/GrubReboot).
 
 Then, edit Tempesta FW configuration file:
-```sh
+```bash
 sudo vim /etc/tempesta/tempesta_fw.conf
 ```
 More information about configuration is available in 
@@ -104,13 +104,13 @@ More information about configuration is available in
 
 Finally, systemd unit files can be used for convenient management of Tempesta FW.
 To start and stop Tempesta FW use the next commands:
-```sh
+```bash
 systemctl start tempesta-fw
 systemctl stop tempesta-fw
 ```
 
 To add or remove Tempesta FW from bootup process, use:
-```sh
+```bash
 systemctl enable tempesta-fw
 systemctl disable tempesta-fw
 ```

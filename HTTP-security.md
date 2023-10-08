@@ -326,7 +326,7 @@ consider all the combinations:
 ## Configuration examples
 
 **Example 1.** Configure all Frang limits globally for all vhosts.
-```sh
+```bash
 frang_limits {
     request_rate 20;
     request_burst 15;
@@ -357,7 +357,7 @@ vhost example.com {
 ```
 
 **Example 2.** Global/connection-level vs per-vhost/message limits.
-```sh
+```bash
 listen 192.168.100.4:443 proto=https;
 
 srv_group default {
@@ -397,7 +397,7 @@ http_chain {
 
 **Example 3.** Overriding Frang limits default values.
 
-```sh
+```bash
 # Any limits can be overridden, update just one to keep the example short.
 frang_limits {
     http_uri_len 1024;

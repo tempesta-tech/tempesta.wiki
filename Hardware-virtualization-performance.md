@@ -9,7 +9,7 @@ The most basic setup is `virtio-net` networking for a VM running Tempesta FW.
 [paravirtualization solution](https://www.redhat.com/en/blog/introduction-virtio-networking-and-vhost-net),
 which is faster than default emulation of `e1000` network adapter.
 You can check that `virtio-net` was correctly setup by `ethtool -i`, e.g.
-```shell
+```bash
 # ethtool -i ens2 | grep driver
 driver: virtio_net
 ```

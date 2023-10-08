@@ -68,7 +68,7 @@ First configure TLS listening ports by adding `proto=https` option for the `list
 [directive](Handling-clients#listening-address).
 
 Example:
-```sh
+```bash
 listen 443 proto=https;
 ```
 
@@ -88,7 +88,7 @@ multiple possible certificates. Note, that certificates based on elliptic curves
 provide better performance and less CPU consumption that RSA ones. It is
 recommended to place certificates based on elliptic curves before RSA ones in
 certificate list, because certificates are tried one-by-one.
-```sh
+```bash
 vhost tempesta-tech.com {
     tls_certificate /path/to/tfw-root.crt;
     tls_certificate_key /path/to/tfw-root.key;
@@ -106,7 +106,7 @@ certificate caused error will be printed in the error message.
 Same syntax is used to describe certificates at the top level of the
 configuration file, the certificates will be applied to implicit `default` vhost
 then:
-```sh
+```bash
 tls_certificate /path/to/tfw-root.crt;
 tls_certificate_key /path/to/tfw-root.key;
 
@@ -145,7 +145,7 @@ it doesn't affect request distribution and doesn't replace `http_chain` directiv
 
 The `tls_match_any_server_name` directive can be defined for the `default`
 vhost to match unknown server names to `default` vhost:
-```sh
+```bash
 tls_match_any_server_name;
 ```
 
@@ -157,7 +157,7 @@ own certificate. If a client requests server names `example.com`, `library.com`
 or `store.com`, TLS connection is established. If client doesn't send SNI
 extension, TLS connection is rejected.
 
-```sh
+```bash
 listen 443 proto=https;
 listen 80;
 
@@ -198,7 +198,7 @@ http_chain {
 **Example 2.** Two vhosts, but only one supports TLS connections.
 If a client requests server names `library.com`, TLS connection is established.
 If client doesn't send SNI extension, TLS connection is rejected.
-```sh
+```bash
 listen 443 proto=https;
 listen 80;
 
@@ -234,7 +234,7 @@ it's own certificate. If a client requests server names `example.com`,
 is established  using `/root/certbot/cert.pem` certificate.
 If a client requests server name `store.com`, TLS connection is established
 using `/root/certbot/store/cert.pem` certificate.
-```sh
+```bash
 listen 443 proto=https;
 listen 80;
 
@@ -279,7 +279,7 @@ open TLS connection using global certificate.
 
 
 
-```sh
+```bash
 # Normal clients: Vhost names - domain names. No TLS certificates are configured
 # global certificates will be used.
 vhost baloons-for-sale.com {
@@ -363,7 +363,7 @@ chain of intermediate certificates up to root CA should be sent to clients
 in addition to server certificate.
 
 To do so, just append intermediate certificates to file with server certificate.
-```sh
+```bash
 cat server.crt intermediate1_cart.crt intermediate1_cart.crt > server_chained.crt
 ```
 
@@ -398,7 +398,7 @@ to resume session created on another TempestaFW node. No shared cache is require
 all the necessary information is stored inside TLS session ticket.
 
 TLS tickets can be configured in vhost context with the following syntax:
-```sh
+```bash
 tls_tickets secret="SECRET" lifetime=SECS;
 ```
 where `secret` - secret string, used to synchronize key rotation between multiple
@@ -484,7 +484,7 @@ If it shows no errors, then you did everything right. Also check the systemd tim
 to make sure that the
 [certbot automatic renewal](https://certbot.eff.org/docs/using.html?highlight=renew#automated-renewals)
 was configured properly:
-```sh
+```bash
 # systemctl list-timers |grep certbot
 Mon 2021-07-19 04:17:00 UTC 4h 43min left Sun 2021-07-18 18:34:01 UTC 4h 59min ago snap.certbot.renew.timer     snap.certbot.renew.service
 ```

@@ -87,7 +87,7 @@ spends a lot of time for looping in `__inet_check_established()`
 [Poor \_\_inet\_check\_established() implementation](https://github.com/tempesta-tech/tempesta/issues/1419)).
 
 Plus to these settings, Tempesta FW's start script implies following `sysctl`'s:
-```shell
+```bash
 # Tempesta builds socket buffers by itself, don't cork TCP segments.
 sysctl -w net.ipv4.tcp_autocorking=0 >/dev/null
 # Sotfirqs are doing more work, so increase input queues.

@@ -201,7 +201,7 @@ if __name__ == "__main__":
         print(f'{counters[d]} streams sent {d} less frames ({round(counters[d] * d * 100 / skew[d])}% inaccuracy)')
 ```
 For 1,000 frames (`TOTAL_FRAMES` in the code) or only about 4 frames in each of the stream
-```sh
+```bash
 $ ./h2_stream_prio.py # 1,000 frames
 122 streams sent the same amounts
 126 streams sent 1 less frames (23% inaccuracy)
@@ -209,7 +209,7 @@ $ ./h2_stream_prio.py # 1,000 frames
 ```
 bit less than 50% of streams were scheduled ideally and about 3% of streams were 76% imbalanced.
 For 10,000 frames we see worse statistic:
-```sh
+```bash
 $ ./h2_stream_prio.py # 10,000 frames
 2 streams sent the same amounts
 34 streams sent 1 less frames (3% inaccuracy)

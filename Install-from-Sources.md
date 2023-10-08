@@ -6,7 +6,7 @@ to other GNU/Linux distributions.
 
 * [common requirements](Requirements) 
 * 35-40 GB of free disk space.
-```sh
+```bash
 apt-get install make flex bison gcc g++ libboost-all-dev libssl-dev bc fakeroot dwarves libelf-dev
 ```
 
@@ -18,12 +18,12 @@ The easiest way to install all the build dependencies for the Linux kernel is
 to use information from sources repository.
 
 Make sure that the line **deb-src** is present and uncommented in `/etc/apt/sources.list`
-```sh
+```bash
 deb-src http://archive.ubuntu.com/ubuntu jammy main restricted
 ```
 
 Then all the build dependencies can be simply installed:
-```sh
+```bash
 apt-get update
 apt-get build-dep linux
 ```
@@ -32,7 +32,7 @@ apt-get build-dep linux
 
 For the build of **0.7** (current), get Linux kernel 5.10.35 with Tempesta-Tech
 patches:
-```sh
+```bash
 git clone https://github.com/tempesta-tech/linux-5.10.35-tfw
 ```
 
@@ -45,13 +45,13 @@ Before build Linux Kernel must be configured. Recommended way is to reuse
 current kernel's configuration with TempestaFw-specific changes.
 
 Ensure that the kernel tree is absolutely clean:
-```sh
+```bash
 cd linux-5.10.35-tfw
 make clean && make mrproper
 ```
 
 Copy current kernel's configuration:
-```sh
+```bash
 cp /boot/config-$(uname -r) .config
 ```
 
@@ -66,12 +66,12 @@ Also comment these lines if you wish `make olddefconfig` to automatically set `C
 * CONFIG_LSM line 
 
 Use default options:
-```sh
+```bash
 make olddefconfig
 ```
 
 Or update the configuration to suit the sources interactively, this will ask about the differences:
-```sh
+```bash
 make oldconfig
 ```
 
@@ -107,14 +107,14 @@ as well (Tempesta works without these options):
 
 The recommended way is to compile the kernel and prepare packages to be
 installed via package manager:
-```sh
+```bash
 make deb-pkg -j$(nproc)
 dpkg -i ../linux-headers-* ../linux-image-*
 ```
 
 Traditional way is to compile the kernel and manually install modules and
 kernel image:
-```sh
+```bash
 make -j$(nproc)
 make modules_install
 make install
@@ -125,14 +125,14 @@ make install
 ### Install build dependencies
 
 Install build dependencies by calling the next command:
-```sh
+```bash
 apt-get install build-essential libboost-dev libboost-program-options-dev
 ```
 
 ### Obtain sources
 
 Get TempestaFW from Github repository:
-```sh
+```bash
 git clone https://github.com/tempesta-tech/tempesta
 cd tempesta
 ```
@@ -142,11 +142,11 @@ cd tempesta
 TempestaFW is out-of-tree kernel module. It is recommended to reboot into
 Tempesta's patched kernel and install kernel headers before building the module.
 Simply run `make` to prepare the module:
-```sh
+```bash
 make
 ```
 
 It is also possible to build the module against target kernel sources directory:
-```sh
+```bash
 make KERNEL=<path-to-kernel>
 ```
