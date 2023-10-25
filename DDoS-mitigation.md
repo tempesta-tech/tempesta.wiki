@@ -277,7 +277,7 @@ an attacking client cancels each request immediately.
 
 Tempesta FW provides options to protect against such an attack via special 
 configuration directives: `request_rate` and `request_burst` (see a corresponding
-[Frang limit](https://github.com/tempesta-tech/tempesta/wiki/HTTP-security#connection-level-limits))
+[Frang limit](HTTP-security#connection-level-limits))
 - the rate limit accounts even reset streams (requests), so it's efficient against
 the attack (see an appropriate
 [functional test](https://github.com/tempesta-tech/tempesta-test/blob/master/t_frang/test_request_rate_burst.py#L305)).
@@ -292,8 +292,8 @@ frang_limits {
 block_action attack drop;
 ```
 in this case, all the attacker's client connections will be blocked via RST TCP 
-(see [block_action](https://github.com/tempesta-tech/tempesta/wiki/Handling-clients#error-responses)) 
-and new connections cannot be opened for this IP (see [ip_block](https://github.com/tempesta-tech/tempesta/wiki/HTTP-security#connection-level-limits))
+(see [block_action](Handling-clients#error-responses)) 
+and new connections cannot be opened for this IP (see [ip_block](HTTP-security#connection-level-limits))
 
 
 ## Targeted DDoS attacks

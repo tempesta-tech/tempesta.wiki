@@ -10,7 +10,7 @@ cache_purge;
 # Allow purging from the container (upstream), localhost (VM) and the host.
 cache_purge_acl 192.168.122.1 127.0.0.1 192.168.122.1;
 ```
-The last two lines allow to [PURGE](/Caching-Responses) invalid cache content on CMS updates
+The last two lines allow to [PURGE](Caching-Responses) invalid cache content on CMS updates
 (requires an extension on the WordPress side).
 
 
