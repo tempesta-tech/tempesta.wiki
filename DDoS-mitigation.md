@@ -1,4 +1,4 @@
-[[Tempesta FW](https://github.com/tempesta-tech/tempesta) is a hybrid of web accelerator and firewall specially designed
+[Tempesta FW](https://github.com/tempesta-tech/tempesta) is a hybrid of web accelerator and firewall specially designed
 to be resistant to application layer DDoS attacks. High performance architecture
 allows to process usual HTTP floods without any special measures. Meantime,
 we constantly develop new filtering mechanisms helping to filter our complex
@@ -277,8 +277,8 @@ an attacking client cancels each request immediately.
 
 Tempesta FW provides options to protect against such an attack via special 
 configuration directives: `request_rate` and `request_burst` (see a corresponding
-[Frang limit](HTTP-security#connection-level-limits))
-- the rate limit accounts even reset streams (requests), so it's efficient against
+[Frang limit](HTTP-security#connection-level-limits)) - the rate limit accounts
+even reset streams (requests), so it's efficient against
 the attack (see an appropriate
 [functional test](https://github.com/tempesta-tech/tempesta-test/blob/master/t_frang/test_request_rate_burst.py#L305)).
 
