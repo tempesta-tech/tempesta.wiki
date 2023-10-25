@@ -71,14 +71,19 @@ Defaults: `off` - disabled.
 
 `request_rate [NUM]`
 Maximum number of requests per second from a single client across all it's
-connections. `0` to disable the limit.
-Defaults: `0` (disabled).
+connections. This directive can be used against DDoS 
+[HTTP/2 Rapid Reset](https://github.com/tempesta-tech/tempesta/wiki/DDoS-mitigation#http2-rapid-reset). 
+In HTTP/2 counts the number of HEADERS frames (with and without END_STREAM, END_HEADERS flags).
+The option can be used independently from `request_burst` limit. 
+`0` to disable the limit. Defaults: `0` (disabled).
 
 ***
 
 `request_burst [NUM]`
-Maximum burst of request rate on short periods of time (125 ms). The option
-can be used independently from `request_rate` limit.
+Maximum burst of request rate on short periods of time (125 ms). This directive can be 
+used against DDoS [HTTP/2 Rapid Reset](https://github.com/tempesta-tech/tempesta/wiki/DDoS-mitigation#http2-rapid-reset).
+In HTTP/2 counts the number of HEADERS frames (with and without END_STREAM, END_HEADERS flags).
+The option can be used independently from `request_rate` limit. 
 `0` to disable the limit. Defaults: `0` (disabled).
 
 ***
