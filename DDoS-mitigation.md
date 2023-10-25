@@ -21,14 +21,14 @@ drop malicious traffic early:
 ![](tfw_arch.png)
 
 
-# TCP/IP layer DDoS attacks
+## TCP/IP layer DDoS attacks
 
 [Tempesta FW](https://github.com/tempesta-tech/tempesta) extends standard Linux TCP/IP stack, so all well known Linux
 solutions to mitigate DDoS attacks such as Netfilter, Synproxy and eBPF can
 be used with [Tempesta FW](https://github.com/tempesta-tech/tempesta).
 
 
-## Sockstress
+### Sockstress
 
 This type of attack uses vulnerabilities in TCP protocol implementation to
 utilize network resources of targeted server in attempt to prevent some or
@@ -52,21 +52,21 @@ one client, e.g.
 concurrent_tcp_connections 10;
 ```
 
-# HTTP DDoS attacks
+## HTTP DDoS attacks
 
 [Tempesta FW](https://github.com/tempesta-tech/tempesta) introduces application layer (HTTP) DDoS protection to web services.
 Following sections describe [Tempesta FW](https://github.com/tempesta-tech/tempesta) use cases for several types for DDoS
 attacks.
 
 
-## HTTP floods
+### HTTP floods
 
 First of all [Tempesta FW](https://github.com/tempesta-tech/tempesta)
 [servers from the cache up to 1.8M HTTP requests per second](HTTP-cache-performance)
 on cheapest Xeon CPU, so in most cases you don't need to do any effort to
 protect your backend servers against HTTP floods.
 
-### HTTP Cookie challenge
+#### HTTP Cookie challenge
 
 However, you can use 
 [Sticky session cookies](Sticky-Cookie)
@@ -92,7 +92,7 @@ not to spend system resources on malicious traffic. Note that several bot nets, 
 Cookie challenge.
 
 
-### JavaScript challenge
+#### JavaScript challenge
 
 With [JavaScript challenge](Sticky-Cookie#javascript-challenge)
 [Tempesta FW](https://github.com/tempesta-tech/tempesta) sends a JavaScript code to a client.
@@ -120,7 +120,7 @@ The module with the Sticky Cookie rate limiting
 planned for upcoming 0.6 release) can block requests from full web stack
 botnets.
 
-## iFrames on a busy site
+### iFrames on a busy site
 
 In this type of DDoS attacks an attacker places an iFrame referring to a victim
 site on some quite busy resource (the resource can be even from the Top 100).
@@ -146,7 +146,7 @@ Such configuration drops all malicious requests in `black_hole` while all
 other requests are processed by servers from `backend` group.
 
 
-## XSS'ed 3rd-party site
+### XSS'ed 3rd-party site
 
 An attacker can use an XSS injection against some 3rd-party web site (or many
 sites) like
@@ -171,7 +171,7 @@ The attack can be efficiently mitigated using `http_resp_code_block` as
 described in the next section.
 
 
-## Web cache bypass
+### Web cache bypass
 
 [Random URLs](https://blog.sucuri.net/2014/02/layer-7-ddos-blocking-http-flood-attacks.html)
 is a popular method to exhaust Web cache by negative cache entries, so valid
@@ -234,7 +234,7 @@ Connecting to tempesta-tech.com (tempesta-tech.com)|93.115.28.125|:443...
 ^C
 ```
 
-## Slow HTTP 
+### Slow HTTP 
 
 In this kind of attack the attacker tries to keep many connections to the target web
 server, sending through these connections partial HTTP requests - requests in small
@@ -265,17 +265,22 @@ frang_limits {
 keepalive_timeout 50;
 ```
 
-## HTTP/2 Rapid Reset
+### HTTP/2 Rapid Reset
 
 The HTTP/2 protocol allows clients to close streams unilaterally by sending 
-a RST_STREAM frame. In this kind of attack, the attacker opens a large number 
-of streams at once as in the standard HTTP/2 attack, but rather than waiting 
-for a response to each request stream from the server or proxy, the client 
-cancels each request immediately.
+a RST_STREAM frame. In the
+[HTTP/2 Rapid Reset](https://cloud.google.com/blog/products/identity-security/how-it-works-the-novel-http2-rapid-reset-ddos-attack)
+attack (see also [CVE-2023-44487](https://nvd.nist.gov/vuln/detail/CVE-2023-44487)),
+an attacker opens a large number of streams at once as in the standard HTTP/2 flood attack,
+but instead of waiting for a response to each request stream from a server or proxy,
+an attacking client cancels each request immediately.
 
 Tempesta FW provides options to protect against such an attack via special 
-configuration directives: `request_rate` and `request_burst`(See 
+configuration directives: `request_rate` and `request_burst` (see a corresponding
 [Frang limit](https://github.com/tempesta-tech/tempesta/wiki/HTTP-security#connection-level-limits))
+- the rate limit accounts even reset streams (requests), so it's efficient against
+the attack (see an appropriate
+[functional test](https://github.com/tempesta-tech/tempesta-test/blob/master/t_frang/test_request_rate_burst.py#L305)).
 
 Configuration example:
 ```
@@ -287,10 +292,11 @@ frang_limits {
 block_action attack drop;
 ```
 in this case, all the attacker's client connections will be blocked via RST TCP 
-(See [block_action](https://github.com/tempesta-tech/tempesta/wiki/Handling-clients#error-responses)) 
-and new connections cannot be opened for this IP (See [ip_block](https://github.com/tempesta-tech/tempesta/wiki/HTTP-security#connection-level-limits))
+(see [block_action](https://github.com/tempesta-tech/tempesta/wiki/Handling-clients#error-responses)) 
+and new connections cannot be opened for this IP (see [ip_block](https://github.com/tempesta-tech/tempesta/wiki/HTTP-security#connection-level-limits))
 
-# Targeted DDoS attacks
+
+## Targeted DDoS attacks
 
 A targeted DDoS attack is designed specially for a particular victim, so some
 protection techniques such as Cookie or JavaScript challenges can be
@@ -306,7 +312,7 @@ The classification logic is
 for next 1.0 release.
 
 
-# Whitelist traffic from Web Search Engines
+## Whitelist traffic from Web Search Engines
 
 Frang and especially Sticky Cookie modules may significantly impact user
 experience and the site availability for search engines, so
