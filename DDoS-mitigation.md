@@ -1,4 +1,4 @@
-[Tempesta FW](https://github.com/tempesta-tech/tempesta) is a hybrid of web accelerator and firewall specially designed
+[[Tempesta FW](https://github.com/tempesta-tech/tempesta) is a hybrid of web accelerator and firewall specially designed
 to be resistant to application layer DDoS attacks. High performance architecture
 allows to process usual HTTP floods without any special measures. Meantime,
 we constantly develop new filtering mechanisms helping to filter our complex
@@ -264,7 +264,31 @@ frang_limits {
 }
 keepalive_timeout 50;
 ```
- 
+
+## HTTP/2 Rapid Reset
+
+The HTTP/2 protocol allows clients to close streams unilaterally by sending 
+a RST_STREAM frame. In this kind of attack, the attacker opens a large number 
+of streams at once as in the standard HTTP/2 attack, but rather than waiting 
+for a response to each request stream from the server or proxy, the client 
+cancels each request immediately.
+
+Tempesta FW provides options to protect against such an attack via special 
+configuration directives: `request_rate` and `request_burst`(See 
+[Frang limit](https://github.com/tempesta-tech/tempesta/wiki/HTTP-security#connection-level-limits))
+
+Configuration example:
+```
+frang_limits {
+    ip_block on;
+    request_rate 100;
+    request_burst 20;
+}
+block_action attack drop;
+```
+in this case, all the attacker's client connections will be blocked via RST TCP 
+(See [block_action](https://github.com/tempesta-tech/tempesta/wiki/Handling-clients#error-responses)) 
+and new connections cannot be opened for this IP (See [ip_block](https://github.com/tempesta-tech/tempesta/wiki/HTTP-security#connection-level-limits))
 
 # Targeted DDoS attacks
 
