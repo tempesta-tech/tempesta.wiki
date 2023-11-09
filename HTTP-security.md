@@ -112,14 +112,17 @@ Maximum number of new concurrent connections (both TLS and non TLS) from a singl
 
 `client_header_timeout [TIME]`
 Maximum time in seconds to receive the whole HTTP headers set of incoming
-request.
+request. When we receive the first block of the request header, we remember
+the time when it was received. When the next block arrives, we check the time
+of its arrival and if the waiting timeout exceeds the specified one, we drop
+the request.
 `0` to disable the limit. Defaults: `0` (disabled).
 
 ***
 
 `client_body_timeout [TIME]`
 Maximum time in seconds to receive the whole HTTP body of incoming
-request.
+request. The behavior is same as for `client_header_timeout`.
 `0` to disable the limit. Defaults: `0` (disabled).
 
 ***
