@@ -249,7 +249,11 @@ configuration directives (see [Frang limit](HTTP-security#frang-security-limits-
 value: `http_header_chunk_cnt` and `http_body_chunk_cnt` directives respectively are
 intended for this purpose.
 * Limit maximum time for receiving header and/or body of HTTP message: `client_header_timeout`
-and `client_body_timeout` directives respectively.
+and `client_body_timeout` directives respectively. When we receive the first block of the request
+header or body, we remember the time when it was received. When the next block arrives, we check
+the time of its arrival and if the waiting timeout exceeds the specified one, we drop the request.
+We have no special timers to drop the request when timeout is exceeded because it is very expensive
+to have timer for each request especially in kernel space. 
 * Limit maximum time between sending of server's HTTP responses: `keepalive_timeout`
 directive; also this limit will effectively drop idle TCP connections, which is not used
 for sending/receiving HTTP traffic at all.
