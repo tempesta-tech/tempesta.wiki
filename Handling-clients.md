@@ -277,7 +277,7 @@ During Tempesta work client accounting data is stored in a database that is conf
 `сlient_db <PATH_TO_DB>`: Path to a client database file used as a storage for clients info.
 
 Defaults: `/opt/tempesta/db/client.tdb`
-The PATH must be absolute and the directory must exist. The database file must end with `.tbd`. 
+The PATH must be absolute and the directory must exist. The database file must end with `.tdb`.
 
 ***
 
@@ -297,7 +297,7 @@ There are two configuration options for the table:
 `filter_db <PATH_TO_DB>`: Path to the database file.
 
 Defaults: `/opt/tempesta/db/filter.tdb`
-The PATH must be absolute and the directory must exist. The database file must end with `.tbd`. 
+The PATH must be absolute and the directory must exist. The database file must end with `.tdb`. 
 
 ***
 

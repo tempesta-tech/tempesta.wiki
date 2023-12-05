@@ -457,7 +457,7 @@ the location and size of database.
 `sessions_db <PATH_TO_DB>`: Path to a sessions database files.
 Defaults: `/opt/tempesta/db/sessions.tdb`
 The PATH must be absolute and the directory must exist. The database file
-must end with `.tbd`.
+must end with `.tdb`.
 
 `sessions_tbl_size <SIZE>`: Size of sessions database file in bytes.
 Defaults: `16777216` (16MB).

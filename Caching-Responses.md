@@ -19,7 +19,7 @@ The next modes are available:
 `cache_db <PATH_TO_DB>`: Path to a cache database files.  
 Defaults: `/opt/tempesta/db/cache.tdb`  
 The PATH must be absolute and the directory must exist. The database file
-must end with `.tbd`. However, this is the only path pattern rather than
+must end with `.tdb`. However, this is the only path pattern rather than
 real path. Tempesta creates per NUMA node database files, so if you have two
 processor packages on modern hardware, then the following files will be
 created (one for each processor package) for the example above:
