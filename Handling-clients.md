@@ -306,3 +306,14 @@ The PATH must be absolute and the directory must exist. The database file must e
 Defaults: `16777216` (16MB).
 Suffixes like 'MB' are not supported yet. The size must be multiple of 2MB (Tempesta DB extent size).
 
+## Max header list size
+Maximum size of header list that the sender is prepared to accept, in bytes. The value is based on the uncompressed size of header fields, including the length of the name and value in bytes plus an overhead of 32 bytes for each header field (according RFC 9113 6.5.2.). Also this
+limit is acceptable for HTTP1.
+
+***
+
+`http_max_header_list_size <SIZE>`: Total size of all headers.
+
+Defaults: `0` (disabled).
+
+
