@@ -221,6 +221,8 @@ Defaults: `1073741824` (1 Gb).
 ***
 
 `http_hdr_len [NUM]`
+Maximum length of the HTTP message whole header, including the header name and value.
+Defaults: 0 (disabled)
 
 ***
 
