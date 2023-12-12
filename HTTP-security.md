@@ -214,19 +214,13 @@ Defaults: `0` (disabled).
 
 ***
 
-`http_field_len [NUM]`
-Maximum length of a single HTTP header field in an incoming request. This limit
-is helpful to prevent
-[HTTP Response Splitting](http://projects.webappsec.org/w/page/13246931/HTTP-Response-Splitting)
-and other attacks using arbitrary injections in HTTP headers.
-`0` to disable the limit.
-Defaults: `0` (disabled).
-
-***
-
 `http_body_len [NUM]`
 Maximum length of HTTP message body of incoming request. `0` to disable the limit.
 Defaults: `1073741824` (1 Gb).
+
+***
+
+`http_hdr_len [NUM]`
 
 ***
 
@@ -345,7 +339,7 @@ frang_limits {
     client_header_timeout 20;
     client_body_timeout 10;
     http_uri_len 1024;
-    http_field_len 256;
+    http_hdr_len 256;
     http_ct_required false;
     http_methods get post head;
     http_ct_vals "text/plain" "text/html";
