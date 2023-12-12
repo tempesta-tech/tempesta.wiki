@@ -135,8 +135,8 @@ inside `location` directive; directives for these limits are specified below:
 * client_header_timeout
 * client_body_timeout
 * http_uri_len
-* http_field_len
 * http_body_len
+* http_hdr_len
 * http_header_cnt
 * http_header_chunk_cnt
 * http_body_chunk_cnt
@@ -162,7 +162,7 @@ vhost primary {
 	}
 	location prefix "/static/" {
 		proxy_pass static;
-		http_field_len 256;
+		http_hdr_len 256;
 		http_methods get head;
 		http_header_chunk_cnt 10;
 		...
