@@ -7,7 +7,7 @@ unnecessary backend server reconnects, client disconnects, HTTP sessions losses.
 Tempesta FW allows to update 
 [load balancing rules](Scheduling-and-Load-Balancing)
 on the fly. It is allowed to:
-- [listening address and port](Handling-clients#listening-address)
+- [listening address, port and proto](Handling-clients#listening-address)
 - add a new server group;
 - add a new server to a server group;
 - add more connections to a server;
