@@ -226,7 +226,7 @@ Defaults: 0 (disabled)
 
 ***
 
-`http_hdr_cnt [NUM]`
+`http_header_cnt [NUM]`
 Maximum number of HTTP headers in a HTTP message. `0` to disable the limit.
 Defaults: `0` (disabled).
 
