@@ -137,7 +137,7 @@ inside `location` directive; directives for these limits are specified below:
 * http_uri_len
 * http_body_len
 * http_hdr_len
-* http_hdr_cnt
+* http_header_cnt
 * http_header_chunk_cnt
 * http_body_chunk_cnt
 * http_strict_host_checking
