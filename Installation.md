@@ -5,4 +5,4 @@ Tempesta FW can be installed from:
   get stable Tempesta FW build.
 
 * [sources](Install-from-Sources) -
-  the best for developers and ones willing to try the latest features.
+  the best for `python` and `C` developers and ones willing to try the latest features.
