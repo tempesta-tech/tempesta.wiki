@@ -143,10 +143,12 @@ TempestaFW is out-of-tree kernel module. It is recommended to reboot into
 Tempesta's patched kernel and install kernel headers before building the module.
 Simply run `make` to prepare the module:
 ```bash
+make clean
 make
 ```
 
 It is also possible to build the module against target kernel sources directory:
 ```bash
+make clean
 make KERNEL=<path-to-kernel>
 ```
