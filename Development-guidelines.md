@@ -86,6 +86,10 @@ that origins can require complex environment setups (e.g. managing cluster
 nodes), longer time to run (e.g. tests for memory leaks) and powerful hardware
 (e.g. for performance testing).
 
+We use two repositories for testing TempestaFW - `tempesta-test` and `tempesta` so 
+you should use the same branch names in these repositories if you 
+create/modify/enable tests in `tempesta-test` for your `tempesta` branch.
+
 #### Current CI jobs from Jenkins:
 
 ##### (PR)tempesta 
