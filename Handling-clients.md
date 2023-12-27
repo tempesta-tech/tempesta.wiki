@@ -196,9 +196,15 @@ The following `ACTION` keywords are supported:
   when administrator want to save resources in case of attack or a lot of errors
   which can be treated as attack. So Tempesta FW immediately close the connection
   with TCP RST both for HTTP1 and for HTTP2 connections.
-* **reply** - Response with appropriate error status will be sent to client, a
-  TCP connection remains open or closed according to the normal HTTP connection
-  handling rules.
+* **reply** - Response with appropriate error status will be sent to client.
+  If attack is detected we immediately close socket after sending TCP FIN.
+  This may leads to response loosing if especially it contains a body because
+  of two problems. (Kernel sends TCP RST if data is received on the DEAD sock,
+  so if the client send any data for us after socket closing, kernel sends
+  TCP RST to such client. Another problem is that we need to process WINDOW_UPDATE
+  frames to send error responses with a body, but we can't do it on the DEAD sock).
+  If error is detected we send TCP FIN to the client after sending error response,
+  but leave socket alive. Connection will be closed after TCP FIN from the client.
 
 The **nolog** option stated that information about error/attack situation must
 not be logged (by default logging is enabled).
