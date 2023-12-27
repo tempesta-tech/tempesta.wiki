@@ -205,6 +205,8 @@ The following `ACTION` keywords are supported:
   frames to send error responses with a body, but we can't do it on the DEAD sock).
   If error is detected we send TCP FIN to the client after sending error response,
   but leave socket alive. Connection will be closed after TCP FIN from the client.
+  In this case we continue to process WINDOW_UPDATE frames, while connection (HTTP2)
+  is alive, but drop all other incoming requests.
 
 The **nolog** option stated that information about error/attack situation must
 not be logged (by default logging is enabled).
