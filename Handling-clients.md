@@ -249,7 +249,11 @@ These directive can be specified repeatedly. In case of the same status codes
 There is one exception in this rule: directive with simple status code has
 always higher priority than directive with group of codes (`4*`, `5*`); thus,
 directive with simple status code cannot be overwritten by directive with group
-of codes.
+of codes. Pay attention, that if we deal with attack, we can't be sure that
+error response with body will be delivered to the client (We can't process
+WINDOW_UPDATE frames for HTTP2 connection after socket closing, so we can't
+send error response with a large body, moreover if kernel receive any data on
+the DEAD sock, it send TCP RST for such client) . 
 
 By default error responses are sent without bodies.
 
