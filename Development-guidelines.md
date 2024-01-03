@@ -11,6 +11,11 @@ Don't forget to check your code against
 [common code smells](https://en.wikipedia.org/wiki/Code_smell#Common_code_smells)
 before a commit.
 
+Enable Git hooks:
+```
+git config --local core.hooksPath .githooks/
+```
+
 
 ## Development branches
 
