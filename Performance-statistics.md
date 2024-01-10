@@ -35,4 +35,7 @@ Server connections schedulable          : 32
 Server RX bytes                         : 11494813434
 Server successful TLS handshakes        : 1012
 Server failed TLS handshakes            : 12
+Tempesta health statistics:
+        HTTP '404' code : 2
+        HTTP '5' code   : 3
 ```

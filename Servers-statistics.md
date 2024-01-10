@@ -17,10 +17,10 @@ Total pinned sessions           : 0
 Total schedulable connections   : 3
 HTTP health monitor is enabled  : 1
 HTTP availability       : 1
-        Time until next health checking : 10
-        HTTP '404' codes        : 30
-        HTTP '500' codes        : 0
-        HTTP '502' codes        : 0
+        Time until next health check : 10
+        HTTP '404' codes        : 30 (94 total)
+        HTTP '500' codes        : 0 (0 total)
+        HTTP '502' codes        : 0 (15 total)
 Maximum forwarding queue size   : 1000
         Connection 000 queue size       : 0
         Connection 001 queue size       : 0

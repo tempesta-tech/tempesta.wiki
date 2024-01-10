@@ -3,7 +3,7 @@ TempestaFW has health monitoring ability, which allows to measure the health of 
 ```
 server_failover_http <status> <count> <timeout>;
 ```
-* `<status>` is HTTP status of response.
+* `<status>` is HTTP status (or wildcard pattern) of response.
 * `<count>` is a limit of responses.
 * `<timeout>` is a timeframe in seconds.
 
@@ -65,3 +65,33 @@ srv_group main {
 	health h_monitor1;
 }
 ```
+
+# Health statistics directives
+
+```
+health_stat <statuses>;
+```
+* `<statuses>` is a list of space separated HTTP statuses (or wildcard patterns).
+
+Example:
+```
+health_stat 400 5*;
+```
+
+Total count of responses from Tempesta for each specified HTTP status. It includes responses directly from servers as well as from cache. Displayed in [Performance statistics](Performance-statistics).
+
+```
+health_stat_server <statuses>;
+```
+* `<statuses>` is a list of space separated HTTP statuses (or wildcard pattern).
+
+Example:
+```
+health_stat_server 400 5*;
+```
+
+Total count of responses from servers for each specified HTTP status. Only responses directly from servers are considered; responses from the cache are ignored. Displayed in [Servers statistics](Servers-statistics).
+
+The 200 HTTP status is always monitored, regardless of whether it is specified in the directive.
+
+Also note that enabling the `server_failover_http` directive automatically includes counting responses from servers. Therefore, for those HTTP statuses for which `server_failover_http` is enabled, there is no need to enable `health_stat_server`.
