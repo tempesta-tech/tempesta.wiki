@@ -190,19 +190,33 @@ pre-built packages from our servers.
 
 ## Documentation
 
-This Wiki is updated by the code developers. Please consider following tips when
+This Wiki is updated by the code developers. Please use this template when
 you update the wiki:
-1. Add 'Available from: VERSION' to a new directive to indicate which minimal
-   version must be used for the directive. E.g. directive vhost was introduced
-   in 0.6 release, but not accessible in 0.5 release.
-1. Deprecated directives and behaviour. As long as some directives are added,
-   others are removed. E.g. `http_sched_rules` directive is deprecated and
-   replaced by `http_chain` in 0.6 release. *(This rule makes sense since 1.0
-   version only - don't bother with it on 0.X versions.)*
-1. Specify the scope for every directive. E.g. `cache_bypass` may be listed out
-   of any directive blocks, inside `vhost` block and inside location block.
-1. Add configuration examples for common presets or common use cases for every
-   directive. Especially implicit directives.
+
+***
+##### cache - H5 tag for this directive
+
+```ini
+Syntax:         cache <mode>;
+Default:        cache 2;
+Context:        global
+Reconfig:       false
+Repeat:         false
+```
+
+There should be additional information about the directive here. Add configuration examples
+for common presets or common use cases for every directive. Especially implicit directives.
+
+***
+
+This is real example for `cache` directive. Here:
+
+- `Syntax` - description of the directive syntax;
+- `Default` - value by default. This should be `disabled` if directive disabled by default;
+- `Context` - specify the scope for every directive. E.g. `cache_bypass` may be 
+listed out of any directive blocks, inside `vhost` block and inside `location` block;
+- `Reconfig` - `true` | `false`. Specify whether this directive is [on-the-fly](On-the-fly-Reconfiguration.md) configuration;
+- `Repeat` - `true` | `false`. Specify whether this directive can be used multiple times;
 
 You can edit the wiki using the GitHub web interface or work with it as any
 other repo clonning it from git@github.com:tempesta-tech/tempesta.wiki.git

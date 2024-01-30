@@ -2,11 +2,18 @@ With caching enabled [Tempesta FW](https://github.com/tempesta-tech/tempesta) sa
 clients requests without contacting backend servers on each request. Cache
 database and caching policy must be configured to enable caching.
 
-# Cache DB
+***
+##### cache
 
-`cache <MODE>`: Set cache mode.  
-Defaults: `2`  
-The next modes are available:
+```ini
+Syntax:         cache <mode>;
+Default:        cache 2;
+Context:        global
+Reconfig:       false
+Repeat:         false
+```
+
+Set cache mode. The next modes are available:
 * `0` - no caching at all, pure proxying mode;
 * `1` - Sharding mode. Each NUMA node contains independent shard
 	of whole cache. This mode has the smallest memory requirements;
@@ -15,10 +22,17 @@ The next modes are available:
 	performance.
 
 ***
+##### cache_db
 
-`cache_db <PATH_TO_DB>`: Path to a cache database files.  
-Defaults: `/opt/tempesta/db/cache.tdb`  
-The PATH must be absolute and the directory must exist. The database file
+```ini
+Syntax:         cache_db <path_to_db>;
+Default:        cache_db /opt/tempesta/db/cache.tdb;
+Context:        global
+Reconfig:       false
+Repeat:         false
+```
+
+Path to a cache database files. The PATH must be absolute and the directory must exist. The database file
 must end with `.tdb`. However, this is the only path pattern rather than
 real path. Tempesta creates per NUMA node database files, so if you have two
 processor packages on modern hardware, then the following files will be
@@ -29,15 +43,21 @@ created (one for each processor package) for the example above:
 ```
 
 ***
+##### cache_size
 
-`cache_size <SIZE>`: Size of each Tempesta DB file in bytes used as Web cache
-storage.
+```ini
+Syntax:         cache_size <size>;
+Default:        cache_size 268435456; # (256MB)
+Context:        global
+Reconfig:       false
+Repeat:         false
+```
+
+Size of each Tempesta DB file in bytes used as Web cache storage. Suffixes like 'MB' 
+are not supported yet. The size must be multiple of 2MB (Tempesta DB extent size).
+
 Minimum: `16777216` (16MB)
 Maximum: `137438953472` (128GB)
-Defaults: `268435456` (256MB)
-Suffixes like 'MB' are not supported yet. The size must be multiple of 2MB
-(Tempesta DB extent size).
-
 `128GB` is the maximum size of one Tempesta DB table. If the size of isn't enough,
 then consider to use the replicated mode.
 
@@ -46,33 +66,20 @@ memory region specified with `tempesta_dbmem`. Please check
 [Prepare to start](Run-and-stop#prepare-to-start)
 chapter.
 
-
-# Caching Policy
-
-`cache_methods <METHOD LIST>` List of cacheable request methods. Responses to
-requests with these methods will be cached. 
-`METHOD LIST` - HTTP methods, separated with spaces, see example below.  
-Defaults: `GET`.  
-Default list of cacheable methods can be extended with other methods supported
-by [Tempesta FW](https://github.com/tempesta-tech/tempesta) if it is helpful for the application.  Available methods: COPY,
-DELETE, GET, HEAD, LOCK, MKCOL, MOVE, OPTIONS, PATCH, POST, PROPFIND, PROPPATCH,
-PUT, TRACE, UNLOCK.  
-Note that not all of HTTP request methods are cacheable by the HTTP standards.
-Besides, some request methods may be cacheable only when certain additional
-restrictions are satisfied.  
-Example:
-```
-cache_methods GET HEAD;
-```
-
 ***
+##### Caching Policy
+
+```ini
+Syntax:         <caching policy> <OP> <string> [<string>];
+Default:        disabled
+Context:        global, vhost, location
+Reconfig:       true
+Repeat:         true
+```
 
 Caching policy is controlled by set of rules that match the destination URL
 against the pattern specified in the rule and using the match operator
 specified in the same rule. The full syntax is as follows:
-```
-<caching policy> <OP> <string> [<string>];
-```
 
 `<caching policy>`: one of the following values:
 * `cache_fulfill` - Serve the request from cache. If the response is not
@@ -116,6 +123,36 @@ web server sends a response with `Cache-Control: no-cache`, then the response
 _is not cached_.
 
 ***
+##### cache_methods
+
+```ini
+Syntax:         cache_methods <list_of_methods>;
+Default:        cache_methods GET;
+Context:        global
+Reconfig:       false
+Repeat:         false
+```
+
+List of cacheable request methods. Responses to requests with these methods will be cached. 
+HTTP methods, separated with spaces.
+Default list of cacheable methods can be extended with other methods supported
+by [Tempesta FW](https://github.com/tempesta-tech/tempesta) if it is helpful for the application. Available methods: `COPY,
+DELETE, GET, HEAD, LOCK, MKCOL, MOVE, OPTIONS, PATCH, POST, PROPFIND, PROPPATCH,
+PUT, TRACE, UNLOCK.`
+Note that not all of HTTP request methods are cacheable by the HTTP standards.
+Besides, some request methods may be cacheable only when certain additional
+restrictions are satisfied.
+
+***
+##### cache_control_ignore
+
+```ini
+Syntax:         cache_control_ignore <list_of_arguments>;
+Default:        disabled
+Context:        global, vhost, location
+Reconfig:       true
+Repeat:         true
+```
 
 Normally, caching behavior of [Tempesta FW](https://github.com/tempesta-tech/tempesta) follows `Cache-Control` directives
 from server's responses. Particularly, server can specify to not store some
@@ -124,8 +161,7 @@ response [Tempesta FW](https://github.com/tempesta-tech/tempesta) will send cach
 for subsequent requests (provided the caching is allowed for those requests).   
 Sometimes it's hard to modify web application's behavior to make it respond
 with a custom `Cache-Control` header values. In this case [Tempesta FW](https://github.com/tempesta-tech/tempesta) can be
-told to ignore some or all of `Cache-Control` directives. This can be done
-with `cache_control_ignore <argument>...` configuration option, e.g.
+told to ignore some or all of `Cache-Control` directives. For example:
 ```
 cache_control_ignore no-cache public;
 ```
@@ -133,10 +169,18 @@ to ignore `no-cache` and `public` directives in the response's`Cache-Control`
 header.
 
 ***
+##### cache_resp_hdr_del
 
-`cache_resp_hdr_del <list of header names>` can also erase specified headers
-in cached HTTP responses. For example, if a client requests a resource returned
-with `Set-Cookie` and `X-Client-ID` headers, and [Tempesta FW](https://github.com/tempesta-tech/tempesta) has
+```ini
+Syntax:         cache_resp_hdr_del <list_of_header_names>
+Default:        disabled
+Context:        global, vhost, location
+Reconfig:       true
+Repeat:         true
+```
+
+Remove the specified headers in cached HTTP responses. For example, if a client requests
+a resource returned with `Set-Cookie` and `X-Client-ID` headers, and [Tempesta FW](https://github.com/tempesta-tech/tempesta) has
 ```
 cache_resp_hdr_del Set-Cookie X-Client-ID;
 ```
@@ -146,6 +190,7 @@ the headers and all subsequent requests will receive a cached response without
 those headers.
 
 ***
+##### cache_disable
 
 Caching policy can be changed on per request basis with http chain rules. Http chains
 let for `cache_disable` rules action. For instance:
@@ -173,8 +218,17 @@ uri == "*.png" -> cache_disable = 0;
 ```
 
 ***
+##### cache_ttl
 
-`cache_ttl <SECONDS>`: sets default lifetime of the response in the cache in
+```ini
+Syntax:         cache_ttl <seconds>;
+Default:        cache_ttl 2147483647;
+Context:        global
+Reconfig:       false
+Repeat:         false
+```
+
+sets default lifetime of the response in the cache in
 case response didn't contain any cache-related headers. This global value can be
 overriden by `cache_ttl = <SECONDS>` action of the HTTP tables mechanism.
 
@@ -209,19 +263,35 @@ which you need to pass to the upstream.
 HTTP/1 is only supported for cache entries purging.
 
 ***
+##### cache_purge
 
-`cache_purge [MODE]`: Enable manual cache purging and set purging mode.  
-Defaults: manual purging is disabled.  
+```ini
+Syntax:         cache_purge <mode>;
+Default:        disabled
+Context:        global
+Reconfig:       false
+Repeat:         false
+```
+
+Enable manual cache purging and set purging mode.
 `MODE` can be one of the following:
 * `invalidate` - just mark the cache record as stale and requiring validation.
 The cached response may still be returned to a client under certain conditions.
 This is default mode.
 
 ***
+##### cache_purge_acl
 
-`cache_purge_acl <ip_address>`:  IP addresses of hosts that are permitted to
-send PURGE requests. PURGE requests from all other hosts will be denied.  
-Defaults: deny purging from all hosts.  
+```ini
+Syntax:         cache_purge_acl <list_of_ip_address>;
+Default:        disabled
+Context:        global
+Reconfig:       false
+Repeat:         false
+```
+
+IP addresses of hosts that are permitted to send PURGE requests. PURGE requests 
+from all other hosts will be denied.
 The directive is mandatory when `cache_purge` directive is specified.
 Multiple addresses are separated with white spaces.
 
