@@ -40,8 +40,7 @@ sudo ./tempesta_installer.sh --purge
 
 ## Running Tempesta FW
 
-First, reboot to tempesta-patched kernel. You may want to set the
-patched kernel [as default](https://wiki.debian.org/GrubReboot).
+First, reboot to tempesta-patched kernel.
 
 Then, edit Tempesta FW configuration file:
 ```bash
