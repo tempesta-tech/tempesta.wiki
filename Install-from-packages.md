@@ -38,58 +38,6 @@ sudo ./tempesta_installer.sh --remove
 sudo ./tempesta_installer.sh --purge
 ```
 
-
-## Manual installation of prebuilt packages
-
-### Install patched Kernel
-
-Download Ubuntu packages from
-[the patched kernel repository releases page](https://github.com/tempesta-tech/linux-5.10.35-tfw/releases).
-Release page contains all packages built from `linux` source package. But the
-minimum set of packages to run Tempesta FW is relatively small:
-
-* linux-headers-5.10.35+\_5.10.35+-1\_amd64.deb
-* linux-image-5.10.35+\_5.10.35+-1\_amd64.deb
-* linux-libc-dev\_5.10.35+-1\_amd64.deb
-
-Simply install packages one-by-one in the same order as listed above:
-```bash
-dpkg -i <package-file>
-```
-
-Refer to [Install from Sources section](Install-from-Sources)
-to compile and install custom kernel.
-
-### Install Tempesta FW
-
-Tepmesta FW is available as a
-[DKMS](https://en.wikipedia.org/wiki/Dynamic_Kernel_Module_Support) module from
-[Tempesta FW releases page](https://github.com/tempesta-tech/tempesta/releases).
-That allow to recompile Tempesta FW once kernel was updated and support both
-AVX2 capable and not-capable machines with single package, but require to have
-compile-time dependencies.
-
-First, install Tempesta FW package dependencies. This step can be skipped
-if `gdebi` is used to install packages from `.deb` files, since it
-can download required packages automatically.
-```bash
-apt-get install dkms libboost-dev libboost-program-options-dev kdump-tools
-```
-Configure DKMS to build installed modules against all kernels, not only
-the running one. Append line below to `/etc/dkms/framework.conf`:
-```bash
-autoinstall_all_kernels="yes"
-```
-Finally, install Tempesta FW:
-
-```bash
-dpkg -i tempesta-fw-dkms*
-```
-Once package is installed it will be build against all supported kernels.
-Installation of a new version of Tempesta FW package will not stop or reload
-running Tempesta FW instance. Manual restart is required.
-
-
 ## Running Tempesta FW
 
 First, reboot to tempesta-patched kernel. You may want to set the
