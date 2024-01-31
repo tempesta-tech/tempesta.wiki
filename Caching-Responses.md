@@ -5,7 +5,7 @@ database and caching policy must be configured to enable caching.
 ***
 ##### cache
 
-```ini
+```
 Syntax:         cache <mode>;
 Default:        cache 2;
 Context:        global
@@ -24,7 +24,7 @@ Set cache mode. The next modes are available:
 ***
 ##### cache_db
 
-```ini
+```
 Syntax:         cache_db <path_to_db>;
 Default:        cache_db /opt/tempesta/db/cache.tdb;
 Context:        global
@@ -45,7 +45,7 @@ created (one for each processor package) for the example above:
 ***
 ##### cache_size
 
-```ini
+```
 Syntax:         cache_size <size>;
 Default:        cache_size 268435456; # (256MB)
 Context:        global
@@ -69,7 +69,7 @@ chapter.
 ***
 ##### Caching Policy
 
-```ini
+```
 Syntax:         <caching policy> <OP> <string> [<string>];
 Default:        disabled
 Context:        global, vhost, location
@@ -125,7 +125,7 @@ _is not cached_.
 ***
 ##### cache_methods
 
-```ini
+```
 Syntax:         cache_methods <list_of_methods>;
 Default:        cache_methods GET;
 Context:        global
@@ -146,7 +146,7 @@ restrictions are satisfied.
 ***
 ##### cache_control_ignore
 
-```ini
+```
 Syntax:         cache_control_ignore <list_of_arguments>;
 Default:        disabled
 Context:        global, vhost, location
@@ -171,7 +171,7 @@ header.
 ***
 ##### cache_resp_hdr_del
 
-```ini
+```
 Syntax:         cache_resp_hdr_del <list_of_header_names>
 Default:        disabled
 Context:        global, vhost, location
@@ -220,7 +220,7 @@ uri == "*.png" -> cache_disable = 0;
 ***
 ##### cache_ttl
 
-```ini
+```
 Syntax:         cache_ttl <seconds>;
 Default:        cache_ttl 2147483647;
 Context:        global
@@ -265,7 +265,7 @@ HTTP/1 is only supported for cache entries purging.
 ***
 ##### cache_purge
 
-```ini
+```
 Syntax:         cache_purge <mode>;
 Default:        disabled
 Context:        global
@@ -282,7 +282,7 @@ This is default mode.
 ***
 ##### cache_purge_acl
 
-```ini
+```
 Syntax:         cache_purge_acl <list_of_ip_address>;
 Default:        disabled
 Context:        global
