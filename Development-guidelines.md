@@ -196,7 +196,7 @@ you update the wiki:
 ***
 ##### cache - H5 tag for this directive
 
-```ini
+```
 Syntax:         cache <mode>;
 Default:        cache 2;
 Context:        global
