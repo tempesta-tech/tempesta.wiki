@@ -1,7 +1,7 @@
 The chapter describes performance benchmarks, the results itself as well as
 scenarios to reproduce the results.
 
-# Benchmarks
+## Benchmarks
 
 1. [HTTP cache performance](HTTP-cache-performance)
 2. [Tempesta TLS handshakes performance](HTTPS-performance)
@@ -9,7 +9,7 @@ scenarios to reproduce the results.
    under [KVM with no vAPIC](Hardware-virtualization-performance)
 
 
-# Intelpocalypse
+## Intelpocalypse
 
 Opposite to traditional user-space HTTP proxies like HAproxy or Nginx,
 Tempesta FW works in kernel space, so it doesn't pay the price for heavyweight
@@ -26,26 +26,33 @@ There are no context switches for Tempesta FW, so there is no extra cost to be
 Metdown and MDS safe.
 
 
-# Tips for Linux performance settings
+## Tips for Linux performance settings
 
-## Kernel configuration
+### Kernel configuration
 
 * `CONFIG_PREEMPT_NONE` to eliminate preemtion management overhead.
 * Switch off debugging facilities, e.g. `CONFIG_DEBUG_KMEMLEAK` and `CONFIG_KASAN`.
   Check all the `CONFIG_DEBUG` options in your `.config`.
 
-## CPU
+### CPU
 
 * Set `/sys/devices/system/cpu/cpuX/cpufreq/scaling_governor` for all CPUs to
   `performance`
 * Set `processor.max_cstate=0 intel_idle.max_cstate=0` for the Linux kernel boot
   parameters
+* Disable Turbo Boost, Hyper Threading and Enhanced Intel Speedstep Tech in BIOS
+* All the CPUs participating in the workload must be in `isolcpus`
 
+### Linux services
 
-# Resources
+* Turn off IRQbalance
+* Turn off Network manager
+
+## Resources
 
 * [Brendan Gregg's blog: Linux performance](http://www.brendangregg.com/linuxperf.html)
 * [Optimizing web servers for high throughput and low latency](https://blogs.dropbox.com/tech/2017/09/optimizing-web-servers-for-high-throughput-and-low-latency/),
   Dropbox, 2017.
 * [Intelpocalypse: goodbye fast system calls](https://medium.com/@krizhanovsky/intelpocalypse-goodbye-fast-system-calls-a0824683d67e)
 * [Benchmarking Methodology for Network Security Device Performance](https://datatracker.ietf.org/doc/html/draft-ietf-bmwg-ngfw-performance) (an RFC draft).
+* [Linux ACL Performance Analysis](https://netdevconf.info/0x15/session.html?Linux-ACL-Performance-Analysis)
