@@ -102,6 +102,36 @@ as well (Tempesta works without these options):
 * CONFIG_NF_TABLES_IPV4, CONFIG_NF_TABLES_IPV6 and CONFIG_NF_TABLES.
 
 
+#### Failover configuration
+
+For [high availability](High-availability) setup you need to make the kernel to
+reboot on any issue preventing it from normal operation.
+
+Set following kernel options:
+```
+CONFIG_WATCHDOG=y
+ONFIG_SOFTLOCKUP_DETECTOR=y
+CONFIG_BOOTPARAM_SOFTLOCKUP_PANIC=y
+CONFIG_BOOTPARAM_SOFTLOCKUP_PANIC_VALUE=1
+CONFIG_HARDLOCKUP_DETECTOR_PERF=y
+CONFIG_HARDLOCKUP_CHECK_TIMESTAMP=y
+CONFIG_HARDLOCKUP_DETECTOR=y
+CONFIG_BOOTPARAM_HARDLOCKUP_PANIC=y
+CONFIG_BOOTPARAM_HARDLOCKUP_PANIC_VALUE=1
+CONFIG_DETECT_HUNG_TASK=y
+```
+
+and set `sysctl` values in `/etc/sysctl.conf`:
+```
+kernel.panic=1
+kernel.panic_on_oops=1
+kernel.panic_on_rcu_stall=1
+vm.panic_on_oom=1
+```
+
+These settings will reboot the machine on any hung, software crash or out of memory
+event.
+
 
 ### Compile and install Kernel
 

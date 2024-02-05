@@ -5,7 +5,15 @@ acceleration and protection software, in a setup implying high availability
 scenario.
 
 
-# Keepalive
+## Kernel configuration
+
+Follow the 'Failover configuration' instruction on [Installation from Sources](Install-from-Sources)
+to make the system reboot on any issue with the kernel. The instruction on the below
+describe how to make a second (reserve) instance to go into action when the first
+reboots.
+
+
+## Keepalive
 
 A high available [Tempesta FW](https://github.com/tempesta-tech/tempesta) cluster in a cloud (see
 [Clouds](Clouds) Wiki page for
@@ -212,7 +220,7 @@ for maintenance and do not care about your site availability, keepalived cares
 about it.
 
 
-# Cross-Zone Load Balancing
+## Cross-Zone Load Balancing
 
 In some cases it's [recommended](https://www.youtube.com/watch?v=9TwkMMogojY) to
 backend site in different subnets to achieve better reliability. This is the
