@@ -50,6 +50,22 @@ as well. Basically, bug fixes must be applied to all supported releases (not
 reached end of life (EoL) state).
 
 
+## Commit messages and problem description
+
+Please pay attention to commit messages. When you submit a commit, imagine a
+developer (or yourself say in one year from now) resolving a problem with the
+code and trying to understand the reason for the change.
+
+If you found a bug and already fixed it, please make sure that the bug has a
+proper description either as Github issue or right in the commit message.
+
+Pull requests with fixes commented just like
+
+> The function `tfw_xyz()` should not set flag `ABC`.
+
+most likely will be requested for changes.
+
+
 ## Versioning
 
 Tempesta uses [Semantic versioning](https://semver.org/). If you prepare a pull
