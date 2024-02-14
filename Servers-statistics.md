@@ -32,7 +32,7 @@ Next two lines show number of pinned sessions and total schedulable connections 
 Next line display server's health monitor. Value `0` means that health monitoring is disabled. If health monitoring is enabled for current server (value `1`) then next several lines are displayed with more detailed health information:
 * HTTP availability of server (`1` - available, `0` - not available).
 * Time in seconds until next monitoring request will be sent to server.
-* Lines for each tracked HTTP status with number of accumulated responses for a certain period.  
+* Lines for each tracked HTTP status with number of accumulated responses for period, specified in `server_failover_http`, and also for the entire period, starting from the Tempesta launch (total).
 For more information refer to 
 [health monitor page](Health-monitor).  
 
