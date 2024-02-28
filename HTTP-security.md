@@ -465,39 +465,62 @@ vhost test-net.com {
 Following configuration options define allowed character sets in various HTTP
 fields:
 
-* **http_uri_brange** - URI path. Note that Accept and Referer headers are also
-  verified by the characters set.
+* **http_uri_brange** - URI path. Note that Referer headers are also verified 
+  by the characters set. 
+  Disallowed characters - `0x00-0x20`
 
 * **http_token_brange** - each header field value defined with 'token' by RFC
-  7230, e.g. unknown for Tempesta FW HTTP methods and HTTP headers, Connection
-  or Transfer-Encoding extension values, Cookie name (note that value is
-  processed with its own alphabet `http_cookie_brange`), E-Tag value.
+  7230, e.g. non-standard values for HTTP methods and HTTP headers: Connection, 
+  Transfer-Encoding, Cookie name (note that value is processed with its own 
+  alphabet `http_cookie_brange`).
+  For example: `Connection: extension` - TempestaFW checks all characters.
+  Disallowed characters - `0x00-0x20, 0x2c, 0x3b`. 
+  WARNING: please use this directive with caution. It checks a lot of headers 
+  and may have an unexpected result.
 
-* **http_qetoken_brange** - 'token' with DQUOTE and '=', e.g. Cache-Control,
-  Pragma, and Keep-Alive headers extension values.
+* **http_qetoken_brange** - 'token' with DQUOTE and '=', e.g. non-standard values
+  for headers - Cache-Control, Pragma, and Keep-Alive.
+  For example: `Cache-Control: extension=100` - TempestaFW checks all characters.
+  Disallowed characters - `0x00-0x20, 0x2c`,
 
 * **http_nctl_brange** - 'non-control characters' for generic filed values
   defined by RFC 7230 Apendix B and RFC 5234 Apendix B.1. Currently used for
   HTTP date headers, such as Expires, Date, Last-Modified, and
   If-Modified-Since, extension values only.
+  Disallowed characters - `0x00-0x1f`.
 
 * **http_xff_brange** - X-Forwarded-For Node ID defined by RFC 7239.
+  Disallowed characters - `0x00-0x20, 0x2c`
 
-* **http_etag_brange** - ETag accepted characters set (RFC  7232 2.3).
+* **http_etag_brange** - ETag accepted characters set (RFC  7232 2.3). This 
+  directive checks `if-none-match` header and value in quotes. It does 
+  not check `W/` and `*`.
+  Disallowed characters - `0x00-0x20, 0x22`
 
 * **http_cookie_brange** - Cookie header values.
+  Disallowed characters - `0x00-0x20, 0x3b, 0x3d`
 
 * **http_ctext_vchar_brange** - 'ctext | VCHAR' headers, e.g. User-Agent.
+  Disallowed characters - `0x00-0x1f`. 
+  WARNING: please use this directive with caution. It checks a lot of headers
+  and may have an unexpected result.
 
-Syntax for the directives is:
+Receiving a forbidden character is considered an attack and this
+connection will be closed.
+
 ```
-http_XXX_brange RANGES
+Syntax:         <directive> <ranges>;
+Default:        disabled
+Context:        global
+Reconfig:       false
+Repeat:         false
 ```
-, where `RANGES` is a list of space separated ranges (integers in range [0-255])
+
+`ranges` is a list of space separated ranges (integers in range [0-255])
 or integers for single characters. Hex and decimal encodings are accepted.
 Example:
 ```
-http_uri_brange 0x2f 0x61-0x7a 48 0x2A;
+http_uri_brange 0x2f 0x61-122 48 0x2A;
 ```
 
 
