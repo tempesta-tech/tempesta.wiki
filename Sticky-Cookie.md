@@ -292,7 +292,7 @@ sticky {
 ```
 
 `delay_min` - milliseconds, the minimum delay when a client is allowed to
-repeat it's request with Sticky Cookie set. Value is used in JS challenge code
+repeat its request with Sticky Cookie set. Value is used in JS challenge code
 and to be sent to client.
 
 `delay_range` - milliseconds, the period of time during which a client is
@@ -303,7 +303,7 @@ code and to be sent to client.
 Tempesta FW side during the Sticky Cookie validation and the cookie generation time.
 Optional parameter.
 
-When a client receives the JS challenge it must waits (delays) for
+When a client receives the JS challenge it must wait (delay) for
 `delay_min + <random>` milliseconds (`<random>` is between `0` and `delay_range`)
 and send the redirected request. When Tempesta FW receives the redirected request
 it ensures that it is received not earlier than `delay_min` (to mitigate a DDoS
@@ -324,7 +324,7 @@ Optional parameter, default is `/etc/tempesta/js_challenge.html`, see
 
 > NOTE: During start process `tempesta.sh` uses `grep` to update
 <SCRIPT_TEMPLATE> file with values described in `js_challenge` directive, so
-line breaks are not allowed inside directives `js_challenge` and `sticky`.
+line breaks are not allowed inside the `js_challenge` and `sticky` directives.
 
 Examples:
 ```
@@ -351,7 +351,7 @@ due to vague state of all the browser implementations.
 Also see [the Mozilla bug report](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Retry-After).
 Please file us a
 [bug report](https://github.com/tempesta-tech/tempesta/issues/new/choose)
-face any issues with the redirection timeouts.
+if you face any issues with the redirection timeouts.
 
 Learn how to configure JavaScrip challenge when
 [migrating from NGINX and testcookie-nginx-module.](Migration-Nginx#Migrating-from-testcookie-module)
