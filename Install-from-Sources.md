@@ -10,6 +10,26 @@ to other GNU/Linux distributions.
 apt-get install make flex bison gcc g++ libboost-all-dev libssl-dev bc fakeroot dwarves libelf-dev
 ```
 
+**Warning!**
+
+During lifecycle of Ubuntu 22.04, utility ```pahole``` was updated from version 1.22 to version 1.25.
+Using updated version leads to kernel build error with message:
+
+ ```load BTF from vmlinux: Invalid argument```.
+
+To avoid it:
+ 
+check version 
+
+```pahole --version```
+
+and if it needed downgrade it
+
+```apt install pahole=1.22-8```
+
+P.S. Foregoing relates only for building kernels older than version 5.15 on latest Ubuntu. Later kernels require a newer version of ```pahole```
+
+
 ## Compiling the patched Kernel
 
 ### Install build dependencies
