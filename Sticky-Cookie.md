@@ -248,6 +248,7 @@ to filter bots which are capable to follow redirects and support cookies.
 The challenge mitigates application-level (L7) DDoS attacks by
 * allowing only JavaScript-enabled clients (browsers) to access the protected website
 * and requiring all clients to slow down their request rate.
+
 This challenge isn't assumed to prevent a targeted attack, which was developed
 precisely against a particular website. Also it isn't assumed to prevent
 low-rate bot attacks like scrappers, carders and so on.
