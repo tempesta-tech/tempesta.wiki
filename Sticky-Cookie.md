@@ -245,6 +245,16 @@ While the Sticky Cookie option is a good solution to protect backend servers
 from the simplest bots, JavaScript Challenge options enhances the protection
 to filter bots which are capable to follow redirects and support cookies.
 
+The challenge mitigates application-level (L7) DDoS attacks by
+* allowing only JavaScript-enabled clients (browsers) to access the protected website
+* and requiring all clients to slow down their request rate.
+This challenge isn't assumed to prevent a targeted attack, which was developed
+precisely against a particular website. Also it isn't assumed to prevent
+low-rate bot attacks like scrappers, carders and so on.
+Please check [Tempesta FW page](https://tempesta-tech.com/tempesta-fw/)
+or [contact us](https://tempesta-tech.com/contact/) for Tempesta FW enterprise
+version providing advanced bots protection.
+
 When a new client tries to access the protected resource, Tempesta FW
 responds with 503 status code, `Set-Cookie:` header and JavaScript code in
 message body. JavaScript code will force client to reload resource at
