@@ -264,7 +264,7 @@ Defaults: `false`.
 
 `http_methods METHOD [METHOD]...`
 The list of accepted HTTP methods (see
-[OWASP recommendations](https://www.owasp.org/index.php/Test_HTTP_Methods_%28OTG-CONFIG-006%29#Summary)).
+[OWASP recommendations](https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/02-Configuration_and_Deployment_Management_Testing/06-Test_HTTP_Methods)).
 There is also one special method (unknown) which makes any method accepted.
 Defaults: limit disabled (all methods are allowed).
 Example: `http_methods get post head;`
