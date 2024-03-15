@@ -485,8 +485,8 @@ fields:
 
 * **http_nctl_brange** - 'non-control characters' for generic filed values
   defined by RFC 7230 Apendix B and RFC 5234 Apendix B.1. Currently used for
-  HTTP date headers, such as Expires, Date, Last-Modified, and
-  If-Modified-Since, extension values only.
+  HTTP date headers, such as Expires, Date, Last-Modified in responses and
+  If-Modified-Since in requests, extension values only.
   Disallowed characters - `0x00-0x1f`.
 
 * **http_xff_brange** - X-Forwarded-For Node ID defined by RFC 7239.
