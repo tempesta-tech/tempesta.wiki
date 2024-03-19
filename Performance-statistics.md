@@ -43,3 +43,10 @@ Tempesta health statistics:
 
 Note that `no-cache` requests aren't represented neither in `Cache hits` nor in
 `Cache misses` since Tempesta FW doesn't check the cache for such requests.
+
+`Cache hits` and `Client messages served from cache` may vary significantly.
+`Cache hits` counts prepared stale responses for `cache-control: stale-if-error`
+and `cache_use_stale` directive. These stale responses might not be sent to the
+client, for example, when a response is successfully received from the upstream
+server. Therefore, such responses are not counted in `Client messages served
+from cache`.

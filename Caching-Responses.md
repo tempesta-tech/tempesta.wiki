@@ -229,6 +229,28 @@ sets default lifetime of the response in the cache in
 case response didn't contain any cache-related headers. This global value can be
 overriden by `cache_ttl = <SECONDS>` action of the HTTP tables mechanism.
 
+***
+##### cache_use_stale
+
+```
+Syntax:         cache_use_stale <code|4*|5*>;
+Default:        disabled;
+Context:        global, vhost, location
+Reconfig:       true
+Repeat:         true
+```
+
+Specifies the conditions under which a stale cached response is allowed for use.
+
+Example:
+
+`cache_use_stale 500 502;` - Stale cached responses will be used when Tempesta
+receives a 500 or 502 status code from the upstream server or when Tempesta
+generates such a response.
+
+`cache_use_stale 4* 5*;` - Stale cached responses will be used when Tempesta
+receives any 5xx or 4xx status code from the upstream server or when Tempesta
+generates such a response.
 
 # Manual Cache Purging
 
@@ -257,10 +279,11 @@ request and the network. Actually, [Tempesta FW](https://github.com/tempesta-tec
 (from PURGE to GET) in the request, so you can add any other headers,
 which you need to pass to the upstream.
 
+`X-Tempesta-Cache: get` is only supported with HTTP/1.
+
 According RFC 9111 4.4: A cache MUST invalidate the target URI when it receives a non-error status code in response to an unsafe request method (including methods whose safety is unknown). A "non-error response" is one with a 2xx (Successful) or 3xx (Redirection) status code.
 [Tempesta FW](https://github.com/tempesta-tech/tempesta) follows RFC 9111 4.4.
 
-HTTP/1 is only supported for cache entries purging.
 
 ***
 ##### cache_purge
@@ -278,6 +301,7 @@ Enable manual cache purging and set purging mode.
 * `invalidate` - just mark the cache record as stale and requiring validation.
 The cached response may still be returned to a client under certain conditions.
 This is default mode.
+* `immediate` - remove the cache record from the cache.
 
 ***
 ##### cache_purge_acl
