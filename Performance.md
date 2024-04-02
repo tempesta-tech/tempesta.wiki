@@ -43,10 +43,18 @@ Metdown and MDS safe.
 * Disable Turbo Boost, Hyper Threading and Enhanced Intel Speedstep Tech in BIOS
 * All the CPUs participating in the workload must be in `isolcpus`
 
+### NIC
+
+* If you have a Mellanox ConnectX network adapter, the make sure you use a
+  [EN](https://network.nvidia.com/products/ethernet-drivers/linux/mlnx_en/) or
+  [OFED](https://network.nvidia.com/products/infiniband-drivers/linux/mlnx_ofed/) driver.
+
+
 ### Linux services
 
 * Turn off IRQbalance
 * Turn off Network manager
+
 
 ## Resources
 
@@ -56,3 +64,4 @@ Metdown and MDS safe.
 * [Intelpocalypse: goodbye fast system calls](https://medium.com/@krizhanovsky/intelpocalypse-goodbye-fast-system-calls-a0824683d67e)
 * [Benchmarking Methodology for Network Security Device Performance](https://datatracker.ietf.org/doc/html/draft-ietf-bmwg-ngfw-performance) (an RFC draft).
 * [Linux ACL Performance Analysis](https://netdevconf.info/0x15/session.html?Linux-ACL-Performance-Analysis)
+* [NVIDIA performance tuning for Mellanox adapters](https://enterprise-support.nvidia.com/s/article/performance-tuning-for-mellanox-adapters)
