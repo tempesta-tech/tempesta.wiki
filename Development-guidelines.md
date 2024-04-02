@@ -44,6 +44,14 @@ published for a review. At least 2 other developers must agree with the change.
 When the pull request is approved, the developer merges it into the **master**
 branch.
 
+Our team members create their development branches in the main,
+[Tempesta FW repo](https://github.com/tempesta-tech/tempesta), **not forks**.
+This makes code review of developer pull requests easier since a reviewer don't
+need to clone a new fork of the repo. Everyone (everyone in our team does code
+reviews) in our team don't need to keep repo clones of everyone.
+Pull request (and branch) from a cloned repo is a good and only the option for
+an external contributor, not a team member.
+
 Bug fixes from the **master** branch can be merged to
 [release branches](Development-Guidelines#releases)
 as well. Basically, bug fixes must be applied to all supported releases (not
