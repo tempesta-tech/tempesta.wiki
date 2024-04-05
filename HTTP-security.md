@@ -106,7 +106,7 @@ The option can be used independently from `tcp_connection_rate` limit.
 
 `concurrent_tcp_connections [NUM]`
 Maximum number of new concurrent connections (both TLS and non TLS) from a single client.
-`0` to disable the limit. Defaults: `0` (disabled).
+`0` to disable the limit. Defaults: `1000`.
 
 ***
 
@@ -228,7 +228,7 @@ Defaults: 0 (disabled)
 
 `http_header_cnt [NUM]`
 Maximum number of HTTP headers in a HTTP message. `0` to disable the limit.
-Defaults: `0` (disabled).
+Defaults: `50`.
 
 ***
 
