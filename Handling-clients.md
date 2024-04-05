@@ -325,6 +325,11 @@ Maximum size of header list that the sender is prepared to accept, in bytes. The
 
 `http_max_header_list_size <SIZE>`: Total size of all headers.
 
-Defaults: `0` (disabled).
+Defaults: `16384`.
 
+## Max concurrent streams
+Administrator can specify maximal count of concurrently active streams for a single connection:
 
+`max_concurrent_streams <NUM>`
+
+Defaults: `100`.
