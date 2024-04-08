@@ -318,7 +318,9 @@ The PATH must be absolute and the directory must exist. The database file must e
 Defaults: `16777216` (16MB).
 Suffixes like 'MB' are not supported yet. The size must be multiple of 2MB (Tempesta DB extent size).
 
-## Max header list size
+## HTTP/2 limits
+
+### Max header list size
 Maximum size of header list that the sender is prepared to accept, in bytes. The value is based on the uncompressed size of header fields, including the length of the name and value in bytes plus an overhead of 32 bytes for each header field (according RFC 9113 6.5.2.). Also this limit is acceptable for HTTP1.
 
 ***
@@ -327,7 +329,7 @@ Maximum size of header list that the sender is prepared to accept, in bytes. The
 
 Defaults: `16384`.
 
-## Max concurrent streams
+### Max concurrent streams
 Administrator can specify maximal count of concurrently active streams for a single connection:
 
 `max_concurrent_streams <NUM>`
