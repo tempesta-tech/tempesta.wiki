@@ -163,6 +163,17 @@ The option can be used independently from `tls_connection_rate` limit.
 Block client if it fails more than `NUM` TLS handshakes per second.
 `0` to disable the limit. Defaults: `0` (disabled).
 
+***
+
+`http_hdr_len [NUM]`
+Maximum length of the HTTP message whole header, including the header name and value.
+Defaults: 0 (disabled)
+
+***
+
+`http_header_cnt [NUM]`
+Maximum number of HTTP headers in a HTTP message. `0` to disable the limit.
+Defaults: `50`.
 
 ## Accounting history
 
@@ -217,18 +228,6 @@ Defaults: `0` (disabled).
 `http_body_len [NUM]`
 Maximum length of HTTP message body of incoming request. `0` to disable the limit.
 Defaults: `1073741824` (1 Gb).
-
-***
-
-`http_hdr_len [NUM]`
-Maximum length of the HTTP message whole header, including the header name and value.
-Defaults: 0 (disabled)
-
-***
-
-`http_header_cnt [NUM]`
-Maximum number of HTTP headers in a HTTP message. `0` to disable the limit.
-Defaults: `50`.
 
 ***
 
