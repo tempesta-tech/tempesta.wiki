@@ -54,7 +54,8 @@ a limit from this section is either not yet established or is going to be
 terminated, i.e. there is nowhere to send an error message.
 
 If the limit is reached, then Tempesta FW resets a connection (sends TCP `RST`
-segment) - this is true for all connection level limits.
+segment) - this is true for all connection level limits except http_hdr_len and http_header_cnt. 
+See explanation http_hdr_len and http_header_cnt for more details.
 A client can try to reestablish a connection and it can be serviced
 if it satisfies all the limits this time and unless the `ip_block on` is specified.
 
@@ -167,13 +168,19 @@ Block client if it fails more than `NUM` TLS handshakes per second.
 
 `http_hdr_len [NUM]`
 Maximum length of the HTTP message whole header, including the header name and value.
-Defaults: 0 (disabled)
+Defaults: 0 (disabled).
+
+This limit can trigger both the blocking on the IP layer (with ip_block option) or 
+sending an HTTP error message (with block_action).
 
 ***
 
 `http_header_cnt [NUM]`
-Maximum number of HTTP headers in a HTTP message. `0` to disable the limit.
+Maximum number of HTTP headers and HTTP/2 pseudo headers in a HTTP message. `0` to disable the limit.
 Defaults: `50`.
+
+This limit can trigger both the blocking on the IP layer (with ip_block option) or 
+sending an HTTP error message (with block_action).
 
 ## Accounting history
 
@@ -264,8 +271,13 @@ Defaults: `false`.
 `http_methods METHOD [METHOD]...`
 The list of accepted HTTP methods (see
 [OWASP recommendations](https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/02-Configuration_and_Deployment_Management_Testing/06-Test_HTTP_Methods)).
-There is also one special method (unknown) which makes any method accepted.
-Defaults: limit disabled (all methods are allowed).
+
+Full list of methods can be used here: copy, delete, get, head, lock, mkcol, move, options, patch, post, propfind, proppatch, purge, put, trace, unlock, unknown.
+
+There is one special method (unknown) which makes any method outside this list acceptable.
+
+Defaults: allowed get, post, head.
+
 Example: `http_methods get post head;`
 
 ***
