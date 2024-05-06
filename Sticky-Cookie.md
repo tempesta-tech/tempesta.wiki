@@ -71,11 +71,12 @@ sticky {
 }
 ```
 
-The only exception is the `cookie` and `js_challenge` directives, which can be
-inherited together only. Since `js_challenge` is highly depended on
-`cookie` configuration, it can be inherited only with `cookie` directive.
-If the `cookie` directive is explicitly set in a vhost, then the `js_challenge`
-directive is not derived.
+The only exception is the `cookie`, `js_challenge` and `cookie_options` directives,
+which can be inherited together only. Since `js_challenge` and `cookie_options` are
+highly depended on `cookie` configuration, they can be inherited only with `cookie`
+directive.
+If the `cookie` directive is explicitly set in a vhost, then the `js_challenge` and
+`cookie_options` directives are not derived.
 
 Detailed description of every directive is at the below, but there is also an article
 on [migration from NGINX](Migration-Nginx#Enabling-session-persistence)
@@ -110,7 +111,7 @@ configuration directive that can have several parameters. The full form of
 the directive and parameters is as follows:
 ```
 sticky {
-    cookie [name=<COOKIE_NAME>] [enforce] [max_misses=<LIMIT>] [options=<OPT>];
+    cookie [name=<COOKIE_NAME>] [enforce] [max_misses=<LIMIT>];
 }
 ```
 
@@ -127,12 +128,7 @@ that [Tempesta FW](https://github.com/tempesta-tech/tempesta) sticky cookie is s
 (with no cookie or with incorrect cookie value). This option is applicable
 only if 'enforce' mode is enabled. If configured limit is exhausted, the
 corresponding client will be blocked. `LIMIT` is non-negative integer
-(default value is 0, which means that limit verification is disabled).
-
-`options` - string of extra options for [Tempesta FW](https://github.com/tempesta-tech/tempesta) sticky cookie. Added after
-cookie value as plain string in 'Set-Cookie' header. The field may contain
-multiple options, in this case, the options must be split with semi-colon
-and space.
+(default value is 1).
 
 Below are examples of [Tempesta FW](https://github.com/tempesta-tech/tempesta) sticky cookie directive.
 ***
@@ -183,22 +179,25 @@ If it is not present, Tempesta FW sends HTTP 302 response that redirects
 the client to the same URI and includes `Set-Cookie` header field, which
 prompts that Tempesta FW sticky cookie with the name `__cookie__` is set in
 requests from the client. If the number of HTTP requests without sticky cookie
-will exceed 10 or 15 seconds have elapsed since first redirected request until
-successful cookie verification, such client will be blocked.
+will exceed 10 such client will be blocked.
 ***
 ```
 sticky {
-    cookie options="Domain=example.com ; Secure ; HttpOnly";
+    cookie;
+    cookie_options Domain=example.com Secure HttpOnly
 }
 ```
 The `Set-Cookie:` header will be formatted with extra values and will look like
-`Set-Cookie: __tfw=<HMAC_VALUE> Domain=example.com ; Secure ; HttpOnly;`.
+`Set-Cookie: __tfw=<HMAC_VALUE> Domain=example.com ; Secure ; HttpOnly; Path=/; Max-Age=4294967295;`.
+It is important to note that Tempesta FW by default adds Path and Max-Age cookie options if they
+are not explicitly set.
 Exact meanings of the options can be found in
 [MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Set-Cookie).
 ***
 ```
 sticky {
-    cookie options="Max-Age=3600";
+    cookie;
+    cookie_options Max-Age=3600;
 }
 ```
 The expire time in seconds is defined for the cookie in seconds, transforming
@@ -262,8 +261,9 @@ performed.
 ![](js-challenge-normal.png)
 
 If client tries to reach resource outside of allowed time frame, it's requests
-will be treated as Sticky Cookie violation and will be filtered. Client will be
-[blocked if it violates cookies too often](#sticky-cookie-rate-limits).
+will be treated as Sticky Cookie violation and new sticky cookie will be sent to
+such client. If client violates cookies too often (exceeded max-misses limit)
+such client will be blocked.
 
 ![](js-challenge-bot.png)
 
@@ -279,8 +279,8 @@ is used to get and build DOM. Such request always contain `text/html`
 token in `Accept` header and browser evaluates JS code even on direct
 links to images. Thus only the very first request is subject for
 JS challenge. But if HTTP client sends non-challengable request until the session is
-confirmed, it receives `503` response with `Retry-After:` hint or gets
-blocked by connection close.
+confirmed, it receives response from cache if it is present or `503` response with
+`Retry-After:` a hint.
 
 ### Configuration
 
@@ -444,6 +444,8 @@ Example:
 sess_lifetime 900;
 ```
 
+Session lifetime is used to set Max-Age cookie option if it is not explicitly
+set by administrator.
 
 ## Sessions database
 
