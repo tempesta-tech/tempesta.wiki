@@ -130,6 +130,12 @@ only if 'enforce' mode is enabled. If configured limit is exhausted, the
 corresponding client will be blocked. `LIMIT` is non-negative integer
 (default value is 1).
 
+`cookie_options` parameter sets additional cookie options. If it is not explicitly set
+Path='/'  and Max-Age='session lifetime' are added to cookie options. If Expires is set
+in cookie options and Max-Age is not Tempesta FW doesn't add Max-Age to cookie options. 
+Exact meanings of the options can be found in
+[MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Set-Cookie) 
+
 Below are examples of [Tempesta FW](https://github.com/tempesta-tech/tempesta) sticky cookie directive.
 ***
 ```
