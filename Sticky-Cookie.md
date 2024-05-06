@@ -14,7 +14,8 @@ DDoS mitigation possibilities.
 Session management options are configured per-vhost inside `sticky` block.
 ```
 sticky {
-    cookie [name=<COOKIE_NAME>] [enforce] [max_misses=<LIMIT>] [options=<OPT>];
+    cookie [name=<COOKIE_NAME>] [enforce] [max_misses=<LIMIT>];
+    cookie_options [OPTIONS];
     learn name=<NAME>;
     secret <SECRET_PHRASE>;
     js_challenge delay_min=<TIME> delay_range=<TIME> [resp_code=<CODE>]
