@@ -18,7 +18,7 @@ sticky {
     learn name=<NAME>;
     secret <SECRET_PHRASE>;
     js_challenge delay_min=<TIME> delay_range=<TIME> [resp_code=<CODE>]
-                 [delay_limit=<TIME>] [SCRIPT_TEMPLATE];
+                 [SCRIPT_TEMPLATE];
     sticky_sessions [allow_failover];
 
 }
@@ -291,7 +291,7 @@ challenge `sticky` configuration.
 sticky {
     cookie enforce;
     js_challenge delay_min=<TIME> delay_range=<TIME> [resp_code=<CODE>]
-                 [delay_limit=<TIME>] [SCRIPT_TEMPLATE];
+                 [SCRIPT_TEMPLATE];
 }
 ```
 
@@ -303,20 +303,11 @@ and to be sent to client.
 allowed to send request with Sticky Cookie set. Value is used in JS challenge
 code and to be sent to client.
 
-`delay_limit` - milliseconds, the maximum difference between current time on the
-Tempesta FW side during the Sticky Cookie validation and the cookie generation time.
-Optional parameter.
-
 When a client receives the JS challenge it must wait (delay) for
 `delay_min + <random>` milliseconds (`<random>` is between `0` and `delay_range`)
 and send the redirected request. When Tempesta FW receives the redirected request
 it ensures that it is received not earlier than `delay_min` (to mitigate a DDoS
-attack by slowing down the request rate) and not later than `delay_min + delay_limit`
-(to make a scripted attack harder).
-
-> If you see messages like
-`Warning: http_sess: jsch redirect received outside allowed time range`
-in `dmesg`, then typically `delay_limit` must be increased.
+attack by slowing down the request rate).
 
 `resp_code` - status code for response with JS challenge. Optional parameter,
 default is `503`.
@@ -334,7 +325,7 @@ Examples:
 ```
 sticky {
     cookie name=my_js_cookie enforce max_misses=3;
-    js_challenge resp_code=503 delay_min=1000 delay_range=1000 delay_limit=3000 /etc/ddos_redirect.html;
+    js_challenge resp_code=503 delay_min=1000 delay_range=1000 /etc/ddos_redirect.html;
 }
 ```
 ```
