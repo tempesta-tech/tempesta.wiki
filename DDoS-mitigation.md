@@ -98,11 +98,14 @@ With [JavaScript challenge](Sticky-Cookie#javascript-challenge)
 [Tempesta FW](https://github.com/tempesta-tech/tempesta) sends a JavaScript code to a client.
 The JavaScript script sets cryptographic Cookie, just like the Cookie challenge,
 and pauses a client for a timeout encoded in the Cookie. If a client sends next
-HTTP request before expiration of the timeout, then it's blocked.
+HTTP request before expiration of the timeout, max_misses counter will be increased, if
+this counter exceeded the limit, then the client will be blocked, otherwise JS challenge
+will be restarted.
 
 In comparison with [traditional JS Challenge]( http://kyprizel.github.io/testcookie-nginx-module/)
 the Tempesta FW module have significant improvements:
-- If bot violates timeouts defined in JS Challenge, it's blocked immediately.
+- If bot violates timeouts defined in JS Challenge, it's blocked immediately (max_misses counter
+  is equal to one by default, so any violation leads to block).
   Following timeouts enforce bot to make significant delays between requests.
   Thus, [Tempesta FW](https://github.com/tempesta-tech/tempesta) enforces a bot *to significantly decrease requests rate
   lowering the attack efficiency*.
