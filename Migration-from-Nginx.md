@@ -38,7 +38,8 @@ srv_group backend {
 vhost example.com {
     proxy_pass backend;
     sticky {
-        cookie name=srv_id options="expires=1h; domain=.example.com" path=/;
+        cookie name=srv_id;
+        cookie_options="Expires=1h; domain=.example.com" Path=/;
         sticky_sessions allow_failover;
         sess_lifetime 60;
     }
