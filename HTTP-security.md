@@ -54,8 +54,7 @@ a limit from this section is either not yet established or is going to be
 terminated, i.e. there is nowhere to send an error message.
 
 If the limit is reached, then Tempesta FW resets a connection (sends TCP `RST`
-segment) - this is true for all connection level limits except http_hdr_len and http_header_cnt. 
-See explanation http_hdr_len and http_header_cnt for more details.
+segment) - this is true for all connection level limits.
 A client can try to reestablish a connection and it can be serviced
 if it satisfies all the limits this time and unless the `ip_block on` is specified.
 
