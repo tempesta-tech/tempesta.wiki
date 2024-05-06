@@ -14,8 +14,7 @@ DDoS mitigation possibilities.
 Session management options are configured per-vhost inside `sticky` block.
 ```
 sticky {
-    cookie [name=<COOKIE_NAME>] [enforce] [max_misses=<LIMIT>] [timeout=<TMT>]
-           [options=<OPT>];
+    cookie [name=<COOKIE_NAME>] [enforce] [max_misses=<LIMIT>] [options=<OPT>];
     learn name=<NAME>;
     secret <SECRET_PHRASE>;
     js_challenge delay_min=<TIME> delay_range=<TIME> [resp_code=<CODE>]
@@ -110,7 +109,7 @@ configuration directive that can have several parameters. The full form of
 the directive and parameters is as follows:
 ```
 sticky {
-    cookie [name=<COOKIE_NAME>] [enforce] [max_misses=<LIMIT>] [timeout=<TMT>] [options=<OPT>];
+    cookie [name=<COOKIE_NAME>] [enforce] [max_misses=<LIMIT>] [options=<OPT>];
 }
 ```
 
@@ -128,12 +127,6 @@ that [Tempesta FW](https://github.com/tempesta-tech/tempesta) sticky cookie is s
 only if 'enforce' mode is enabled. If configured limit is exhausted, the
 corresponding client will be blocked. `LIMIT` is non-negative integer
 (default value is 0, which means that limit verification is disabled).
-
-`timeout` - sets the maximum period between the first redirected request and
-successful cookie verification. This option is applicable only if 'enforce' mode
-is enabled and 'max_misses' parameter has value greater then zero. If configured
-timeout is expired, the corresponding client will be blocked. `TMT` is non-negative
-integer (default value is 0, which means that timeout tracking is disabled).
 
 `options` - string of extra options for [Tempesta FW](https://github.com/tempesta-tech/tempesta) sticky cookie. Added after
 cookie value as plain string in 'Set-Cookie' header. The field may contain
@@ -180,7 +173,7 @@ an HTTP response, which prompts that Tempesta FW sticky cookie with the name
 ***
 ```
 sticky {
-    cookie name="__cookie__" enforce max_misses=10 timeout=15;
+    cookie name="__cookie__" enforce max_misses=10;
 }
 ```
 Enable Tempesta FW sticky cookie. The name of the cookie is `__cookie__`.
@@ -340,7 +333,7 @@ line breaks are not allowed inside the `js_challenge` and `sticky` directives.
 Examples:
 ```
 sticky {
-    cookie name=my_js_cookie enforce max_misses=3 timeout=3;
+    cookie name=my_js_cookie enforce max_misses=3;
     js_challenge resp_code=503 delay_min=1000 delay_range=1000 delay_limit=3000 /etc/ddos_redirect.html;
 }
 ```
