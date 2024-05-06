@@ -75,7 +75,6 @@ upstream backend {
        create=$upstream_cookie_examplecookie
        lookup=$cookie_examplecookie
        zone=client_sessions:1m
-       timeout=1h;
 }
 ```
 
@@ -225,12 +224,12 @@ http {
 can be converted to the following Tempesta configuration:
 ```
 sticky {
-    cookie name=BPC enforce max_misses=3 timeout=3;
+    cookie name=BPC enforce max_misses=3;
 
     secret keepmesecret;
 
     js_challenge resp_code=503 delay_min=1000 delay_range=1000
-                 delay_limit=3000 /etc/ddos_redirect.html;
+                 /etc/ddos_redirect.html;
 }
 
 server 127.0.0.1:80;
