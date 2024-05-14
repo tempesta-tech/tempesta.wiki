@@ -34,12 +34,22 @@ http_token_brange 0x21 0x23-0x27 0x2a-0x2b 0x2d-0x2e 0x30-0x39 0x41-0x5b 0x5d-0x
 ```
 
 ## Force https proto
+
 To avoid problem with mixed content you need to force WP work over https protocol. 
-To ensure WP will work over https just add line to config:
+To ensure WP will work over https just line to the Tempesta FW configuration file:
 
 ```
 req_hdr_add X-Forwarded-Proto "https";
 ```
+
+and
+
+```
+SetEnvIf X-Forwarded-Proto "https" HTTPS=on
+```
+to the Apache configuration file for the website (see an appropriate StackOverflow
+[reply](https://stackoverflow.com/questions/65265079/varnish-301-redirecting-loop-wordpress-website)).
+
 
 ## HTTP Method Override
 To allow overriding HTTP methods for Wordpress must be used `http_method_override_allowed`
@@ -95,7 +105,7 @@ I.e. all the requests having `staging.mywebsite.com` in the `Host` or `:authorit
 HTTP headers are routed to the staging instance. Here we use separate containers
 accepting requests on 8001 and 8002 ports.
 
-The second approach, which doesn't require URL rewrites is to use different IP
+The second approach, which doesn't require URL rewrites, is to use different IP
 addresses for both the instance and just add the staging IP address to a local
 DNS resolver for all the people working with the staging instance. Obviously,
 the drawback for the approach is that we need additional IP address. The good
