@@ -57,7 +57,114 @@ library, so a user space application can use the Linux API. Unfortunately,
 the project isn't mainstream and it looks like an overkill for us to apply and
 support the Tempesta patch for the LKL kernel and build the separate kernel
 just for the couple tests for the standalone logic.
-dd
+
+# NUMA test environment.
+Debugging some parts of code requires setups which contain more than one NUMA node. Here is an instruction on how to create a VM with NUMA support.
+
+## Install prerequisites 
+`sudo apt install qemu-kvm`
+
+`sudo apt install cloud-image-utils`
+
+## Create VM
+### Download image
+`wget https://cloud-images.ubuntu.com/releases/jammy/release/ubuntu-22.04-server-cloudimg-amd64.img`
+
+### Resize image 
+`qemu-img resize ubuntu-22.04-server-cloudimg-amd64.img +40G`
+
+### Create a user data and place it on the disk image.
+Standard cloud image is user agnostic. To save credentials and other user information we need to create yet another disk image and connect it to our VM.
+```
+$ cat > user-data <<EOF
+#cloud-config
+password: <password>
+chpasswd: { expire: False }
+ssh_pwauth: True
+EOF
+```
+`cloud-localds seed.img user-data`
+
+## Run VM with NUMA
+### Run VM with distributive kernel.
+```
+qemu-system-x86_64 \
+ -enable-kvm \
+ -cpu host \
+ -m 8G \
+ -drive if=virtio,format=qcow2,file=ubuntu-22.04-server-cloudimg-amd64.img \
+ -drive if=virtio,format=raw,file=seed.img \
+ -smp 16,sockets=4,cores=4,threads=1,maxcpus=16 \
+ -object memory-backend-ram,size=2G,id=m0 \
+ -object memory-backend-ram,size=2G,id=m1 \
+ -object memory-backend-ram,size=2G,id=m2 \
+ -object memory-backend-ram,size=2G,id=m3 \
+ -numa node,nodeid=0,memdev=m0,cpus=0-3 \
+ -numa node,nodeid=1,memdev=m1,cpus=4-7 \
+ -numa node,nodeid=2,memdev=m2,cpus=8-11 \
+ -numa node,nodeid=3,memdev=m3,cpus=12-15 \
+ -device virtio-net-pci,netdev=net0 \
+ -netdev user,id=net0,hostfwd=tcp::2222-:22 \
+ -nographic 
+```
+### Credentials
+Login: `ubuntu`
+
+Password: `<password from the user-data file>` 
+
+### SSH access
+`ssh -p 2222 ubuntu@localhost`
+
+### Check NUMA
+On the VM run:
+`sudo apt install numactl`
+
+`numactl -H`
+
+Should see NUMA configuration: 4 nodes with 4 CPUs and 2G memory as for configuration described above.
+
+### Build custom kernel
+Inside created VM install build tools, download sources and patches.
+
+Perform standard build commands.
+
+`make -j $(nproc)`
+
+`make install`
+
+Then copy `bzImage` and `initrd.img` to the host.
+
+On the host run:
+
+`scp -P 2222 ubuntu@localhost:linux-<version>/arch/x86/boot/bzImage .`
+
+`scp -P 2222 ubuntu@localhost:/boot/initrd.img-<version> .`
+
+### Run VM with custom kernel.
+```
+qemu-system-x86_64 \
+ -enable-kvm \
+ -cpu host \
+ -m 8G \
+ -drive if=virtio,format=qcow2,file=ubuntu-22.04-server-cloudimg-amd64.img \
+ -drive if=virtio,format=raw,file=seed.img \
+ -smp 16,sockets=4,cores=4,threads=1,maxcpus=16 \
+ -object memory-backend-ram,size=2G,id=m0 \
+ -object memory-backend-ram,size=2G,id=m1 \
+ -object memory-backend-ram,size=2G,id=m2 \
+ -object memory-backend-ram,size=2G,id=m3 \
+ -numa node,nodeid=0,memdev=m0,cpus=0-3 \
+ -numa node,nodeid=1,memdev=m1,cpus=4-7 \
+ -numa node,nodeid=2,memdev=m2,cpus=8-11 \
+ -numa node,nodeid=3,memdev=m3,cpus=12-15 \
+ -device virtio-net-pci,netdev=net0 \
+ -netdev user,id=net0,hostfwd=tcp::2222-:22 \
+ -kernel bzImage \
+ -initrd initrd.img-<version>
+ -nographic \
+ -append "root=/dev/vda1 console=ttyS0" \
+ -serial mon:stdio
+```
 
 # Further development
 
