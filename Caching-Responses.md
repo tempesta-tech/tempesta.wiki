@@ -136,12 +136,9 @@ Repeat:         false
 List of cacheable request methods. Responses to requests with these methods will be cached. 
 HTTP methods, separated with spaces.
 Default list of cacheable methods can be extended with other methods supported
-by [Tempesta FW](https://github.com/tempesta-tech/tempesta) if it is helpful for the application. Available methods: `COPY,
-DELETE, GET, HEAD, LOCK, MKCOL, MOVE, OPTIONS, PATCH, POST, PROPFIND, PROPPATCH,
-PUT, TRACE, UNLOCK.`
-Note that not all of HTTP request methods are cacheable by the HTTP standards.
-Besides, some request methods may be cacheable only when certain additional
-restrictions are satisfied.
+by [Tempesta FW](https://github.com/tempesta-tech/tempesta) if it is helpful for the application. Available methods: `GET, HEAD, POST.`
+Caching of all these methods is carried out in accordance with the RFC 9111. For example response to POST request can satisfy GET and HEAD but not POST requests.  
+Besides, some request methods may be cacheable only when certain additional restrictions are satisfied.
 
 ***
 ##### cache_control_ignore
