@@ -257,6 +257,9 @@ request and the network. Actually, [Tempesta FW](https://github.com/tempesta-tec
 (from PURGE to GET) in the request, so you can add any other headers,
 which you need to pass to the upstream.
 
+According RFC 9111 4.4: A cache MUST invalidate the target URI when it receives a non-error status code in response to an unsafe request method (including methods whose safety is unknown). A "non-error response" is one with a 2xx (Successful) or 3xx (Redirection) status code.
+[Tempesta FW](https://github.com/tempesta-tech/tempesta) follows RFC 9111 4.4.
+
 HTTP/1 is only supported for cache entries purging.
 
 ***
