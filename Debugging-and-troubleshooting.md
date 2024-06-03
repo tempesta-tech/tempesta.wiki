@@ -789,24 +789,9 @@ probe module("tempesta_fw").statement("tfw_h2_resp_adjust_fwd@fw/http.c:5367") {
 
 # Error injection
 
-There is an error injetion library in tempesta sources, which can be used to test difficult cases, which can't be simulated by usual python tests (for example change return code of some function in C code). How to use:
-1. Tempesta should be build with DBG_ERRINJ=1.
-2. First of all add new error injection in ERRINJ_LIST in lib/errinj.h like this:
-```
-_(ERRINJ_SS_SKB_ALLOC_FAIL, ERRINJ_BOOL, {.bparam = false})
-```
-3. How to change code executon, using error injection.
-```
-skb = ss_skb_alloc(..)
-if (!skb)
-    return NULL;
-/* If ERRINJ_SS_SKB_ALLOC_FAIL is true, then code in {} will be executed. */
-ERROR_INJECT(ERRINJ_SS_SKB_ALLOC_FAIL, { kfree_skb(skb); return NULL; })
-```
-4. By default `ERRINJ_SS_SKB_ALLOC_FAIL` is false, so ERROR_INJECT doesn't work, but it is possible to change it's value from bash
-```
-sysctl -w net.tempesta.errinj=ERRINJ_SS_SKB_ALLOC_FAIL=1
-```
-5. Examples of usage error injection you can find in tempesta-test/errinj folder.
-
-
+Tempesta FW uses fault injection infrastructure provided by linux kernel (https://docs.kernel.org/fault-injection/fault-injection.html).
+We use error injection to make tests for some difficult places in source code.
+How to use:
+1. Linux kernel should be build with CONFIG_BPF, CONFIG_BPF_KPROBE_OVERRIDE, CONFIG_FUNCTION_ERROR_INJECTION, CONFIG_FAULT_INJECTION, CONFIG_FAULT_INJECTION_DEBUG_FS and CONFIG_FAIL_FUNCTION.
+2. Add macro ALLOW_ERROR_INJECTION(function_name, error_code) after function definition that should return an error.
+3. Implement test based on one of the tests from t_fault_injection/test_fault_injection_base.py
