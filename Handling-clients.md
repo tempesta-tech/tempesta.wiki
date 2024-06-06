@@ -46,7 +46,7 @@ truncated, then it has `...` suffix.
 Tempesta listens to incoming connections on specified address and port.
 The syntax is as follows:
 ```
-listen <PORT> | <IPADDR>[:PORT] [proto=http|https|h2];
+listen <PORT> | <IPADDR>[:PORT] [proto=http|https|h2|h2,https];
 ```
 `IPADDR` may be either IPv4 or IPv6 address. Host names are not allowed.
 IPv6 address must be enclosed in square brackets (e.g. "[::0]" but not "::0").
