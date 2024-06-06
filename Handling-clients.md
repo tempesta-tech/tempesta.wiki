@@ -70,8 +70,10 @@ listen [::1]:8001;
 
 It is allowed to specify the type of listening socket via the `proto` attribute.
 At the moment following values for `proto` attribute are supported: `http` (means
-HTTP/1.1 over TCP), `https` (means HTTP/1.1 over TLS) and `h2` (means HTTP/2
-over TLS). If `proto` option is absent, then `proto=http` is supposed by default.  
+HTTP/1.1 over TCP), `https` (means HTTP/1.1 over TLS), `h2` (means HTTP/2
+over TLS) and `h2,https` (means that both HTTP/1.1 over TLS and HTTP/2 over TLS are
+possible on the port at the same time). 
+If `proto` option is absent, then `proto=http` is supposed by default.  
 
 
 ## Keep-alive timeout
