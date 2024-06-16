@@ -1,4 +1,5 @@
-# Performance Statistics
+## Performance Statistics
+
 TempestaFW has a set of performance statistics counters that show various
 aspects of TempestaFW operation. The counters and their values are
 self-explanatory. Performance statistics can be shown when TempestaFW is loaded
@@ -39,3 +40,6 @@ Tempesta health statistics:
         HTTP '404' code : 2
         HTTP '5' code   : 3
 ```
+
+Note that `no-cache` requests aren't represented neither in `Cache hits` nor in
+`Cache misses` since Tempesta FW doesn't check the cache for such requests.
