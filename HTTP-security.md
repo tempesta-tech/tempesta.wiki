@@ -262,7 +262,7 @@ Defaults: `false`.
 
 `http_trailer_split_allowed [true|false]`
 Allow the same header appear in both request header part and chunked trailer
-part.
+part. This capability helps to protect backend applications or API endpoints from attacks that attempt to exploit a specially crafted trailer or header. For example, this helps if the header contains appropriate data but the trailer contains malicious data.
 Defaults: `false`.
 
 ***
