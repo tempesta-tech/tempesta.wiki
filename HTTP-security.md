@@ -73,8 +73,11 @@ Defaults: `off` - disabled.
 Maximum number of requests per second from a single client across all it's
 connections. This directive can be used against DDoS 
 [HTTP/2 Rapid Reset](https://github.com/tempesta-tech/tempesta/wiki/DDoS-mitigation#http2-rapid-reset). 
-In HTTP/2 counts the number of HEADERS frames (with and without END_STREAM, END_HEADERS flags).
-The option can be used independently from `request_burst` limit. 
+In the HTTP/2 mode the directive accounts the number of HEADERS frames (with and
+without END_STREAM, END_HEADERS flags) sent by a client per second.
+HTTP/2 opens a stream with sending HEADERS frame, so the option essentially limits
+the number of new streams per second.
+The option can be used independently from `request_burst` limit.
 `0` to disable the limit. Defaults: `0` (disabled).
 
 ***
