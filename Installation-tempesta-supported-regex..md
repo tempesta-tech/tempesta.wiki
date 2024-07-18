@@ -54,3 +54,32 @@ copy hscollider from /linux-regex-module/bin/ to /tempesta/scripts/
 cd tempesta
 git checkout ag_Multi-pattern-regular-expressions
 ```
+
+
+**Using in http_chain**
+  * `~`: "<string_of_regex>" => `regex`, case sensitive regular expression
+  * `~*`: "<string_of_regex>" => `regex`, case insensitive regular expression
+  
+**Using for locations**
+ * location `~` "<string_of_regex>"
+ * location `~*` "<string_of_regex>"
+  
+For regular expression syntax, read the Perl regular expressions man page. https://perldoc.perl.org/perlre#Capture-groups.
+
+Not all capability implemented in Hyperscan, a list of supported and unsupported expressions is here http://intel.github.io/hyperscan/dev-reference/compilation.html#pattern-support
+   
+   
+   **Description of the implementation.**
+   
+   G-Core linux regex module added to Tempesta FW as an additional module. Avx-512 extensions are disabled in makefile of regex. (I don't have these instructions in my CPU, but Hyperscan chooses them by default and  kernel crashes happened.)
+   
+   **Starting process.**
+
+   When reading config file in tempesta_fw module, any regular expression is written to a separate text file which also contains the number of regex. This number is associated with this regular expression inside tempesta_fw module.
+
+   When tempesta_fw module is already started, external application hscollider compiles all created text files with regular expression and save results to DB format. After this, DB files are placed in a special directory for xdp_rex (/sys/kernel/config/rex/). This process may take about a couple of seconds.
+      
+   **Stopping process.**
+
+   Before stopping xdp_rex module all databases must be deleted from /sys/kernel/config/rex/ directory
+ 
