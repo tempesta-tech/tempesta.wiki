@@ -1,4 +1,4 @@
-At first it is necessary to install dependencies for Hypertext.
+At first it is necessary to install dependencies for Hyperscan.
 
 **Colm** (Colm Programming Language)
 
