@@ -4,7 +4,8 @@ At first it is necessary to install dependencies for Hyperscan.
 
 `git clone https://github.com/adrian-thurston/colm.git`
 
-```./autogen.sh
+```
+./autogen.sh
 ./configure
 make
 make install
@@ -18,7 +19,8 @@ add `LD_LIBRARY_PATH="/usr/local/lib"` to /etc/environment
 
 `git clone https://github.com/adrian-thurston/ragel.git`
 
-```./autogen.sh
+```
+./autogen.sh
 ./configure --with-colm=/usr/local
 make
 make install
@@ -32,7 +34,8 @@ download PCRE from sourceforge
 
 `tar -xf archive.tar.gz`
 
-```./configure  --enable-pcre16 --enable-pcre32
+```
+./configure  --enable-pcre16 --enable-pcre32
 make
 make install
 ```
@@ -41,7 +44,8 @@ make install
 
 `git clone https://github.com/tempesta-tech/linux-regex-module.git`
 
-```cmake ./
+```
+cmake ./
 make
 ```
 
@@ -50,7 +54,8 @@ copy hscollider from /linux-regex-module/bin/ to /tempesta/scripts/
 
 **Tempesta FW** version with regex 
 
-```git clone https://github.com/tempesta-tech/tempesta.git
+```
+git clone https://github.com/tempesta-tech/tempesta.git
 cd tempesta
 git checkout ag_Multi-pattern-regular-expressions
 ```
