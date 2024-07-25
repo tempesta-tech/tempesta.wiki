@@ -42,14 +42,15 @@ make install
 
 **Hyperscan**
 
-`git clone https://github.com/tempesta-tech/linux-regex-module.git`
-`git checkout ag_changes_for_easy_installation`
-
 ```
+git clone https://github.com/tempesta-tech/linux-regex-module.git
+git checkout ag_changes_for_easy_installation
+
 cmake -DCMAKE_BUILD_TYPE=RelWithDebInfo ./
 make
 make install
 ```
+[Description of additional cmake options for Hyperscan](http://intel.github.io/hyperscan/dev-reference/getting_started.html#cmake-configuration)
 
 **Tempesta FW** version with regex 
 
