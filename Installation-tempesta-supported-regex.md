@@ -43,14 +43,13 @@ make install
 **Hyperscan**
 
 `git clone https://github.com/tempesta-tech/linux-regex-module.git`
+`git checkout ag_changes_for_easy_installation`
 
 ```
-cmake ./
+cmake -DCMAKE_BUILD_TYPE=RelWithDebInfo ./
 make
+make install
 ```
-
-after compilation
-copy hscollider from /linux-regex-module/bin/ to /tempesta/scripts/ 
 
 **Tempesta FW** version with regex 
 
