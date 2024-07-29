@@ -52,6 +52,11 @@ make install
 ```
 [Description of additional cmake options for Hyperscan](http://intel.github.io/hyperscan/dev-reference/getting_started.html#cmake-configuration)
 
+Maybe it makes sense to clean directories of Colm, Ragel and Hyperscan after installation, because they take up a lot of space during compilation. For this, after `make install`, we can run
+```
+git clean -d -f -x
+```
+
 **Tempesta FW** version with regex 
 
 ```
