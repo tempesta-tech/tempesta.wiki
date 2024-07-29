@@ -15,7 +15,7 @@ make install
 add `LD_LIBRARY_PATH="/usr/local/lib"` to /etc/environment
 
 
-**Regal**
+**Ragel**
 
 `git clone https://github.com/adrian-thurston/ragel.git`
 
