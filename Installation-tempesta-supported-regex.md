@@ -81,7 +81,7 @@ Not all capability implemented in Hyperscan, a list of supported and unsupported
    
    **Description of the implementation.**
    
-   G-Core linux regex module added to Tempesta FW as an additional module. Avx-512 extensions are disabled in makefile of regex. (I don't have these instructions in my CPU, but Hyperscan chooses them by default and  kernel crashes happened.)
+   G-Core linux regex module added to Tempesta FW as an additional module. Avx-512 extensions are disabled in makefile of regex. (I don't have these instructions in my CPU, but Hyperscan chooses them by default and  kernel crashes occur.)
    
    **Starting process.**
 
