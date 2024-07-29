@@ -46,7 +46,7 @@ make install
 git clone https://github.com/tempesta-tech/linux-regex-module.git
 git checkout ag_changes_for_easy_installation
 
-cmake -DCMAKE_BUILD_TYPE=RelWithDebInfo ./
+cmake -DCMAKE_BUILD_TYPE=Release ./
 make
 make install
 ```
