@@ -63,7 +63,7 @@ git checkout ag_Multi-pattern-regular-expressions
 
 **Using in http_chain**
   * `~`: "<string_of_regex>" => `regex`, case sensitive regular expression
-  * `~*`: "<string_of_regex>" => `regex`, case insensitive regular expression (just add /i modifier to the end of regex)
+  * `~*`: "<string_of_regex>" => `regex`, case insensitive regular expression (simply /i modifier will be added to the end of regex)
   
 **Using for locations**
  * location `~` "<string_of_regex>"
