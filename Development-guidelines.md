@@ -16,6 +16,17 @@ Enable Git hooks:
 git config --local core.hooksPath .githooks/
 ```
 
+### Mandatory validation
+
+The coding style is automatically checked by `scripts/checkpatch.pl`, a slightly
+modified appropriate script from the Linux kernel, by a git hook on commit.
+Git commit fails even on warnings, but not all warnings are harmful, so the
+committing procedure is:
+1. `git commit -a`
+2. check all the warnings and errors printed by the script and fix them if necessary
+3. if some warnings or errors don't make sense use `git commit -n -a` to finally
+   commit the changes
+
 
 ## Development branches
 
