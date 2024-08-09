@@ -330,6 +330,10 @@ Some suggestions for debugging deployment:
 
 In addition, for official deployments, we should make a git tag, compile it into the tempesta binary, and print the tag or commit hash when tempesta starts, so that we can use it to track the source code.
 
+## References
+
+* https://d3s.mff.cuni.cz/files/teaching/nswi161/vlastimil-babka-kernel-debugging.pdf
+
 # Tracking illegal memory accesses and leaks
 
 There exist several tools to help debug memory issues.
