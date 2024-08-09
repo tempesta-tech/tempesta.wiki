@@ -166,7 +166,7 @@ If you run [Tempesta FW](https://github.com/tempesta-tech/tempesta) on a hardwar
 a `netconsole` can be used to get the output of serial console. You can use the
 [Ubuntu guide](https://wiki.ubuntu.com/Kernel/Netconsole) how to set it up.
 
-# Decoding chashdump and netconsole call traces
+# Decoding crashdump and netconsole call traces
 
 Call traces are dumped on kernel crash and on kernel warnings.
 Typical trace consists of entries which looks like
@@ -203,6 +203,45 @@ addr2line -e vmlinux -i $(perl -e 'printf("%x\n", 0x'$(nm vmlinux | grep '\<do_s
 There are scripts in linux kernel tree capable of automating this task. Those can be used like this:
 ```
 linux-kernel-source/scripts/decode_stacktrace.sh linux-kernel-source/vmlinux linux-kernel-source tempesta-source/fw/tempesta_fw.ko < dmesg.log
+```
+
+---
+
+**You can also use a more convenient tool `gdb`, to locate the source code.**
+
+`sym` is a simple wrapper function of gdb (just append it into your `~/.bashrc`):
+
+```bash
+# Usage: sym <symbol description> <binary>
+# $1: the symbol description, e.g. "tfw_hpack_decode+0x1940/0x3c50"
+# $2: the binary, e.g. "fw/tempesta_fw.ko", "/any/path/vmlinux"
+sym ()
+{
+    bin=${2:-~/kernel/linux-$(uname -r |grep -Eoh '[0-9]+\.[0-9]+\.[0-9]+')-tfw/vmlinux};
+    path=$(realpath $bin);
+    ( cd $(dirname $path) && gdb $path -q -ex "list *(${1%/*})" -ex 'quit' )
+}
+```
+
+It will use the binary to locate the source code, assuming the source code is in the same directory layout as the binary.
+With gdb, it will output color-highlighted source code with context lines.
+
+Example:
+
+```
+$ sym __inet_lookup_established+0x5f/0x140 ~/kernel/kasan/linux-5.10.35-tfw/vmlinux
+Reading symbols from /home/kingluo/kernel/kasan/linux-5.10.35-tfw/vmlinux...
+0xffffffff820ce35f is in __inet_lookup_established (net/ipv4/inet_hashtables.c:395).
+390     struct sock *__inet_lookup_established(struct net *net,
+391                                       struct inet_hashinfo *hashinfo,
+392                                       const __be32 saddr, const __be16 sport,
+393                                       const __be32 daddr, const u16 hnum,
+394                                       const int dif, const int sdif)
+395     {
+396             INET_ADDR_COOKIE(acookie, saddr, daddr);
+397             const __portpair ports = INET_COMBINED_PORTS(sport, hnum);
+398             struct sock *sk;
+399             const struct hlist_nulls_node *node;
 ```
 
 # Tracking illegal memory accesses and leaks
