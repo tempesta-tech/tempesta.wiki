@@ -166,7 +166,7 @@ If you run [Tempesta FW](https://github.com/tempesta-tech/tempesta) on a hardwar
 a `netconsole` can be used to get the output of serial console. You can use the
 [Ubuntu guide](https://wiki.ubuntu.com/Kernel/Netconsole) how to set it up.
 
-# Decoding crashdump and netconsole call traces
+# Decoding crashdump
 
 Call traces are dumped on kernel crash and on kernel warnings.
 Typical trace consists of entries which looks like
