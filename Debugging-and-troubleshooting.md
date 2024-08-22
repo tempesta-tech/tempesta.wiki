@@ -4,7 +4,7 @@ in a cloud. [Tempesta FW](https://github.com/tempesta-tech/tempesta) is a Linux 
 steps helping in Linux kernel development and debugging.
 
 
-# Automatic reboot to safe kernel
+## Automatic reboot to safe kernel
 
 Instructions at the below are for Ubuntu 22.
 
@@ -40,7 +40,7 @@ booted by default, and add the kernel parameter to reboot automatically in 1
 second after panic. The kernel parameter automatically sets `kernel.panic`
 sysctl. To apply the changes run
 ```
-# update-grub
+## update-grub
 ```
 
 Now let's determine the menu and submenu IDs for grub:
@@ -75,7 +75,7 @@ After the system reboot it will boot into the `5.10.35-tfw-secperf+` (Tempesta) 
 but if it fails the system will automatically reboot to the standard Ubuntu kernel.
 
 
-# Crash dumps
+## Crash dumps
 
 It might be useful to setup automatic storing kernel crash dumps. There are
 plenty of good documentation about kdump & crash utility, please explore the
@@ -92,14 +92,14 @@ Just some settings for quick start and to fix known issues:
 * adjust `/etc/default/grub.d/kdump-tools.default` as
   `GRUB_CMDLINE_LINUX_DEFAULT="$GRUB_CMDLINE_LINUX_DEFAULT crashkernel=2048M-:512M"`
 
-## References
+### References
 
 * http://people.redhat.com/anderson/crash_whitepaper/
 * https://www.kernel.org/doc/Documentation/kdump/kdump.txt
 * http://www.dedoimedo.com/computers/crash-book.html
 
 
-# Serial console
+## Serial console
 
 It's extremely important for the kernel debugging to get output of the serial
 console (`dmesg`), which contains call stacks and necessary system output just
@@ -123,7 +123,7 @@ kernel.printk = 8 4 1 8
 to make the kernel to send even debug messages to the console.
 
 
-## Virtual machines
+### Virtual machines
 
 If you use a KVM virtual machine, then it's very straightforward to enable serial
 console output:
@@ -160,13 +160,13 @@ Restart the libvirt services after the changes:
 systemctl restart libvirtd; systemctl restart virtlogd
 ```
 
-## Hardware servers
+### Hardware servers
 
 If you run [Tempesta FW](https://github.com/tempesta-tech/tempesta) on a hardware server and do not have access to IPMI, then
 a `netconsole` can be used to get the output of serial console. You can use the
 [Ubuntu guide](https://wiki.ubuntu.com/Kernel/Netconsole) how to set it up.
 
-# Decoding crashdump
+## Decoding crashdump
 
 Call traces are dumped on kernel crash and on kernel warnings.
 Typical trace consists of entries which looks like
@@ -244,7 +244,7 @@ Reading symbols from /home/kingluo/kernel/kasan/linux-5.10.35-tfw/vmlinux...
 399             const struct hlist_nulls_node *node;
 ```
 
-# Analyze the kernel Crash Report
+## Analyze the kernel Crash Report
 
 The crash report has many important hints:
 1. the first line of the crash will give a brief reason, e.g. `BUG: kernel NULL pointer dereference, address: 0000000000000001`.
@@ -330,14 +330,16 @@ Some suggestions for debugging deployment:
 
 In addition, for official deployments, we should make a git tag, compile it into the tempesta binary, and print the tag or commit hash when tempesta starts, so that we can use it to track the source code.
 
-## References
+### References
 
 * https://d3s.mff.cuni.cz/files/teaching/nswi161/vlastimil-babka-kernel-debugging.pdf
 
-# Tracking illegal memory accesses and leaks
+## Tracking illegal memory accesses and leaks
 
 There exist several tools to help debug memory issues.
-## kmemleak
+
+### `kmemleak`
+
 https://www.kernel.org/doc/html/v5.10/dev-tools/kmemleak.html
 > Kmemleak provides a way of detecting possible kernel memory leaks in a way similar to a tracing garbage collector.
 
@@ -385,7 +387,7 @@ unreferenced object 0xffff88813997d040 (size 704):
 unreferenced object 0xffff888137f47a80 (size 704):
 ```
 
-## page_owner
+### `page_owner`
 https://www.kernel.org/doc/html/v5.10/vm/page_owner.html
 
 `kmemleak` can't track raw pages allocations from the `buddy allocator`, so `page_owner` comes to rescue!
@@ -450,7 +452,7 @@ Page allocated via order 0, mask 0x100a20(GFP_ATOMIC|__GFP_HARDWALL)
  tcp_v4_rcv+0x2588/0x3530
 ```
 
-## KASAN
+### `KASAN`
 https://www.kernel.org/doc/html/v5.10/dev-tools/kasan.html
 > KernelAddressSANitizer (KASAN) is a dynamic memory error detector designed to find out-of-bound and use-after-free bugs.
 
@@ -612,7 +614,7 @@ Memory state around the buggy address:
 Disabling lock debugging due to kernel taint
 ```
 
-# SystemTap
+## SystemTap
 
 Source code: https://sourceware.org/git/?p=systemtap.git;a=summary
 
@@ -916,11 +918,12 @@ probe module("tempesta_fw").statement("tfw_h2_resp_adjust_fwd@fw/http.c:5367") {
 }
 ```
 
-# Error injection
+## Error injection
 
-Tempesta FW uses fault injection infrastructure provided by linux kernel (https://docs.kernel.org/fault-injection/fault-injection.html).
+Tempesta FW uses fault injection [infrastructure provided by linux kernel](https://docs.kernel.org/fault-injection/fault-injection.html).
 We use error injection to make tests for some difficult places in source code.
 How to use:
-1. Linux kernel should be build with CONFIG_BPF, CONFIG_BPF_KPROBE_OVERRIDE, CONFIG_FUNCTION_ERROR_INJECTION, CONFIG_FAULT_INJECTION, CONFIG_FAULT_INJECTION_DEBUG_FS and CONFIG_FAIL_FUNCTION.
-2. Add macro ALLOW_ERROR_INJECTION(function_name, error_code) after function definition that should return an error.
-3. Implement test based on one of the tests from t_fault_injection/test_fault_injection_base.py
+1. Linux kernel should be build with `CONFIG_BPF`, `CONFIG_BPF_KPROBE_OVERRIDE`, `CONFIG_FUNCTION_ERROR_INJECTION`,
+   `CONFIG_FAULT_INJECTION`, `CONFIG_FAULT_INJECTION_DEBUG_FS` and `CONFIG_FAIL_FUNCTION`.
+2. Add macro `ALLOW_ERROR_INJECTION(function_name, error_code)` after function definition that should return an error.
+3. Implement test based on one of the tests from `t_fault_injection/test_fault_injection_base.py`
