@@ -285,7 +285,7 @@ whitelist_mark 1 7531 777 11235;
 
 The current accounting data for [HTTP limits](HTTP-security#Frang-security-limits-enforcing-module) is stored with the client descruptor. This data is kept for some time after closing all connections for a given client in order to take better account of security restrictions. When the connection is established, the client is determined by the address of the peer from which it is received. When processing requests, the client can be precised using the User-Agent and X-Forwarded-For headers.
 
-## Cache DB
+## Client DB
 During Tempesta work client accounting data is stored in a database that is configured by the following options:
 
 `сlient_db <PATH_TO_DB>`: Path to a client database file used as a storage for clients info.
