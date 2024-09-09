@@ -139,8 +139,10 @@ server groups.
 ***
 
 `server_connect_retries <N>`: The maximum number of re-connect attempts after
-which the server connection is considered _dead_. The value of zero 
-means unlimited number of attempts.  
+which the server connection is considered _dead_ and all requests in its forward queue
+are _dropped_. Before that the requests are trying to be rescheduled onto live
+connections. The value does not include 6 back-off re-connects attempted within first
+second. The value of zero means unlimited number of attempts.
 Defaults: `10`  
 Example:
 ```
