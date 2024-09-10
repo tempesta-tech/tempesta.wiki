@@ -6,11 +6,16 @@ or [installed from binary packages](Install-from-packages).
 Boot to the patched kernel before running Tempesta FW.
 
 Optionally, add kernel parameter `tempesta_dbmem` to the kernel command line. 
-The value is the order of 2MB memory blocks reserved on each NUMA node for 
-Tempesta database. Huge pages are used if possible. The default value is 
-8 which stands for 512Mb reserved on each NUMA node. Minimum value is 4 (32MB).
+The value is the amount of memory reserved for the Tempesta database, which
+is allocated across all NUMA nodes and divided proportionally among them.
+The default value is 512M. Minimum value is 32MB per node.
+For example, for two nodes, minimum will be 64MB.
+The value is 2MB aligned.
 ```
-tempesta_dbmem=4
+Syntax: tempesta_dbmem=value[KMG]
+
+Example: tempesta_dbmem=1G
+
 ```
 
 This memory area is used by Tempesta DB tables, so the size of the area must be
