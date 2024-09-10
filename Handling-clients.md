@@ -297,8 +297,8 @@ The PATH must be absolute and the directory must exist. The database file must e
 
 `client_tbl_size <SIZE>`: Size of the Tempesta DB file in bytes used as client accounting data storage.
 
-Defaults: `16777216` (16MB).
-Suffixes like 'MB' are not supported yet. The size must be multiple of 2MB (Tempesta DB extent size).
+Defaults: `16M`.
+Can use suffixes K, M, G. The size must be multiple of 2MB (Tempesta DB extent size).
 
 ## Filter DB
 
@@ -315,10 +315,10 @@ The PATH must be absolute and the directory must exist. The database file must e
 
 ***
 
-`filter_tbl_size <SIZE>`: Size of the Tempesta DB file in bytes.
+`filter_tbl_size <SIZE>`: Size of the filter Tempesta DB.
 
-Defaults: `16777216` (16MB).
-Suffixes like 'MB' are not supported yet. The size must be multiple of 2MB (Tempesta DB extent size).
+Defaults: `16M`.
+Can use suffixes K, M, G. The size must be multiple of 2MB (Tempesta DB extent size).
 
 ## HTTP/2 limits
 
