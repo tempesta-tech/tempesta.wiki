@@ -61,6 +61,14 @@ $ TFW_CFG_PATH="/opt/tempesta.conf" ${tempesta_src_dir}/scripts/tempesta.sh --st
 $ ${tempesta_src_dir}/scripts/tempesta.sh --reload
 ```
 
+The script also configures (enables RSS and RPS) for networking interfaces.
+By default all devices are involved.
+To filter out and work with only required interfaces, you may use `-d` option:
+```
+$ ${tempesta_src_dir}/scripts/tempesta.sh --start -d "lo ens3"
+```
+or assign an environment variable `TFW_DEV`. The command line argument has more priority.
+
 
 # Systemd service
 
