@@ -5,6 +5,9 @@ back in 2019. That time browsers
 to HTTP/2 streams. Now it's 2023 and we decided to explore how the modern popular
 browsers assign stream priorities and how modern HTTP servers work with the priorities.
 
+Please also reference our recent talk on the Netdev 0x18 conference
+[Scheduling HTTP streams](https://netdevconf.info/0x18/sessions/talk/scheduling-http-streams.html).
+
 
 ## HTTP servers
 
