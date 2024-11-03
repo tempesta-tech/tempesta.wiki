@@ -42,6 +42,7 @@
 * [Contributing](Contributing)
     * [Report issues and send patches](Report-issues-and-send-patches)
     * [Development guidelines](Development-guidelines)
+    * [C++ memory safety](C++-memory-safety)
     * [Debugging and troubleshooting](Debugging-and-troubleshooting)
     * [Prepare a new release](Prepare-a-new-release)
     * [Testing](Testing)
