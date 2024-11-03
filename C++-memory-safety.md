@@ -26,7 +26,7 @@ processing, safe, yet slower, C++ techniques must be used.
 For example this unsafe C-like code:
 ```C
 char buf[1024];
-unsigned size = sizeof(buf) - json::PADDING;
+unsigned size = sizeof(buf) - SOME_CONSTANT;
 
 buf[size] = '\0';
 
@@ -37,14 +37,37 @@ Should be replaces with safer:
 
 ```C++
 constexpr auto size = 1024;
+
 std::array<char, size> buf = { 0 };
-read_json_config(buf, size - json::PADDING);
+
+read_json_config(buf, size - SOME_CONSTANT);
 ```
 
 The one problem with the original code is that it involves address arithmetics,
 which is easy to make a mistake in. Another problem is that it leaves the areas
 of uninitialized memory: if the JSON document is shorter than `size`, then there
-could be uninitialized data between the end of read string and written '\0'.
+could be uninitialized data between the end of read string and written `\0`.
+
+
+## Prefer std::unique_ptr and references to raw pointers
+
+Wherever you use `*` for a raw pointer, make sure that you can't use `std::unique_ptr`
+or references `&`. In general, for non-performance crucial code and the code, which
+doesn't need to work with raw memory, use `std::unique_ptr` or `std::shared_ptr`. E.g.
+instead of
+
+```C++
+tasks[i].client = new Client(foo);
+```
+
+use
+```C++
+tasks[i].client = std::make_unique<Client>(foo);
+```
+
+## Prefer standard containers
+
+For example instead of `char buf[100]` use `std::string`, `std::array` or `std::vector`.
 
 
 ## References
