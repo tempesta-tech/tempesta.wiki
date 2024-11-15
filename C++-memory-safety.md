@@ -65,6 +65,9 @@ use
 tasks[i].client = std::make_unique<Client>(foo);
 ```
 
+Also read [C++ Core Guidelines: R.3: A raw pointer is non-owning](http://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#r3-a-raw-pointer-a-t-is-non-owning).
+
+
 ## Prefer standard containers
 
 For example instead of `char buf[100]` use `std::string`, `std::array` or `std::vector`.
