@@ -285,6 +285,20 @@ whitelist_mark 1 7531 777 11235;
 
 The current accounting data for [HTTP limits](HTTP-security#Frang-security-limits-enforcing-module) is stored with the client descriptor. This data is kept for some time after closing all connections for a given client in order to take better account of security restrictions. When the connection is established, the client is determined by the address of the peer from which it is received. When processing requests, the client can be precised using the User-Agent and X-Forwarded-For headers.
 
+`client_lru_size <SIZE>`: Specifies the maximum number of client connections that Tempesta FW can
+retain in database using a bounded Least Recently Used (LRU) list.
+Each time a client connects, it is added to this list. If the list reaches
+the specified limit, the oldest client connection is removed from both the
+list and the database. When the client removed from database but still has
+connection, it will be freed when connection closed. This limit helps manage
+database memory usage and remove clients that was disconnected, but still
+present in database.
+
+Defaults: `8000`.
+
+**WARNING**: It affects accuracy of [Frang](https://github.com/tempesta-tech/tempesta/wiki/HTTP-security), don't set low values.
+The lower the value, the more clients will be not accounted by Frang.
+
 ## Client DB
 During Tempesta work client accounting data is stored in a database that is configured by the following options:
 
