@@ -13,6 +13,8 @@ SS pfl hits                             : 5836412
 SS pfl misses                           : 5836412
 Cache hits                              : 0
 Cache misses                            : 0
+Cache objects                           : 0
+Cache bytes                             : 0
 Client messages received                : 2918206
 Client messages forwarded               : 2918206
 Client messages served from cache       : 0
@@ -40,6 +42,10 @@ Tempesta health statistics:
         HTTP '404' code : 2
         HTTP '5' code   : 3
 ```
+
+`Cache objects` - the current number of objects stored in the cache,
+the number of cached objects, will be decreased on the removal.
+`Cache bytes` - number of bytes at the moment stored in the cache.
 
 Note that `no-cache` requests aren't represented neither in `Cache hits` nor in
 `Cache misses` since Tempesta FW doesn't check the cache for such requests.
