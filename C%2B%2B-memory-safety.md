@@ -10,6 +10,18 @@ C++ code. The modern C++ provides the rich set of safe programming practices, wh
 must be followed.
 
 
+## Follow the C++ Core Guidelines
+
+The [C++ Core Guidelines](http://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
+provide a good set of rules to achieve C++ memory safety, in particular:
+
+* [Avoid bound errors](http://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#slcon3-avoid-bounds-errors)
+* [By default use `const`](http://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#S-const).
+  In Rust all variable are constant by default and
+  [`mut`](http://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#S-const)
+  keyword is used to declare a variable as mutable.
+  With this rule, we aim to achieve the same level of control over unwanted memory changes.
+
 ## Avoid raw memory operations
 
 Typically a data plane (e.g. network packets processing) code is performance
@@ -73,7 +85,8 @@ For example, instead of `char buf[100]` use `std::string`, `std::array` or `std:
 
 If you still need a C-style array, use `std::span` or `std::string_view` to safely
 work with it's length. Consider an example serialization function (inspired by
-[the blog post](https://www.sandordargo.com/blog/2024/11/06/std-span)):
+[the blog post](https://www.sandordargo.com/blog/2024/11/06/std-span)
+and [C++ Core Guidelines: Catch run-time errors early](http://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#p7-catch-run-time-errors-early)):
 
 ```cpp
 void
@@ -146,6 +159,10 @@ std::string s("abc");
 serialize(a);
 print(s);
 ```
+
+Also reference
+[C++ Core Guidelines: Prefer using STL array or vector instead of a C array](http://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#slcon1-prefer-using-stl-array-or-vector-instead-of-a-c-array)
+for this rule.
 
 
 ## References
