@@ -16,32 +16,36 @@ The following fields are currently included in the logs sent to ClickHouse:
 * user_agent: The client's user agent string.
 * dropped_events: Amount of dropped events.
 
-Field method is a numerical value:
-0: COPY  
-1: DELETE  
-2: GET  
-3: HEAD  
-4: LOCK  
-5: MKCOL  
-6: MOVE  
-7: OPTIONS  
-8: PATCH  
-9: POST  
-10: PROPFIND  
-11: PROPPATCH  
-12: PUT  
-13: TRACE  
-14: UNLOCK  
-15: PURGE  
-16: UNKNOWN  
-17: INCOMPLETE 
+Field 'method' is a numerical value:
+```
+0: COPY
+1: DELETE
+2: GET
+3: HEAD
+4: LOCK
+5: MKCOL
+6: MOVE
+7: OPTIONS
+8: PATCH
+9: POST
+10: PROPFIND
+11: PROPPATCH
+12: PUT
+13: TRACE
+14: UNLOCK
+15: PURGE
+16: UNKNOWN
+17: INCOMPLETE
+```
 
-Field version also is a numerical value:
+Field 'version' also is a numerical value:
+```
 0: INVALID
 1: HTTP 0.9
 2: HTTP 1.0
 3: HTTP 1.1
 4: HTTP 2
+```
 
 # Usage
 
