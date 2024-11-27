@@ -1,7 +1,8 @@
 ## Access log
 
 [Tempesta FW](https://github.com/tempesta-tech/tempesta) prints access log to the kernel log or
-to a set of buffers mapped to user space.
+to a set of buffers mapped to user space where tfw_logger utility redirects them to Clickhouse DB.
+For more information about mmap logging see [tfw_logger article](https://github.com/tempesta-tech/tempesta/wiki/tfw_logger).
 The access log is switched off by default, but you can switch it on with the global
 configuration option
 ```
@@ -11,7 +12,6 @@ or
 ```
 access_log mmap mmap_host=localhost mmap_log=/var/log/tempesta_access.log;
 ```
-For more information about mmap logging see [tfw_logger article](https://github.com/tempesta-tech/tempesta/wiki/tfw_logger).
 
 You can fetch the access log records with:
 ```
