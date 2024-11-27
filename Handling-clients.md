@@ -17,7 +17,7 @@ or
 access_log mmap mmap_host=localhost mmap_log=/var/log/tempesta_access.log;
 ```
 
-### `dmesg`
+### Kernel log (`dmesg`)
 
 You can fetch the access log records with:
 ```
