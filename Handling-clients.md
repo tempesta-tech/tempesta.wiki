@@ -1,10 +1,14 @@
 ## Access log
 
-[Tempesta FW](https://github.com/tempesta-tech/tempesta) prints access log to the kernel log or
-to a set of buffers mapped to user space where tfw_logger utility redirects them to Clickhouse DB.
-For more information about mmap logging see [tfw_logger article](https://github.com/tempesta-tech/tempesta/wiki/tfw_logger).
+[Tempesta FW](https://github.com/tempesta-tech/tempesta) prints access log to the
+kernel log or directly to the Clickhouse database.
 The access log is switched off by default, but you can switch it on with the global
 configuration option
+
+It is recommended to use `mmap` logging mode for better performance and analytic
+abilities.
+
+
 ```
 access_log dmesg;
 ```
@@ -12,6 +16,8 @@ or
 ```
 access_log mmap mmap_host=localhost mmap_log=/var/log/tempesta_access.log;
 ```
+
+### `dmesg`
 
 You can fetch the access log records with:
 ```
@@ -46,6 +52,69 @@ Some of the headers values can be arbitrarily long if you don't use
 [special limits](HTTP-security#message-level-limits),
 so [Tempesta FW](https://github.com/tempesta-tech/tempesta) may truncate the strings for the access log. If the string is
 truncated, then it has `...` suffix.
+
+### Clickhouse
+
+In this mode Tempesta FW writes the access log events to  per-CPU buffers, mapped to the
+user space, where they are read and sent to the Clickhouse database by the `tfw_logger`
+daemon (also running per-CPU logs transmission threads).
+
+Thanks to the per-CPU zero-copy design, this logging mode provides much better performance
+and scaling to large number of CPUs in comparison with the `dmesg` mode. Also Clickhouse
+provides advanced analytic queries over the stored data, facilitating web performance
+analytics and security incidents (e.g. application DDoS attacks) response.
+
+Enable mmap log in the configuration file and specify Clickhouse server host and log path:
+
+`access_log mmap mmap_host=localhost mmap_log=/var/log/tfw_logger.log`
+
+Run Clickhouse server and start Tempesta FW. `acces_log` table will be automatically
+created and started to fill with access log data.
+
+The following fields are currently included in the logs sent to ClickHouse:
+* `timestamp` - the date and time of the request
+* `address` - the client's IPv6 address
+* `method` - the HTTP method used in the request
+* `version` - the HTTP protocol version
+* `status` - the HTTP response status code
+* `response_content_length` - the size of the response content in bytes
+* `response_time` - the time taken to process the request (in milliseconds)
+* `vhost` - the name of the virtual host serving the request
+* `uri` - the requested URI
+* `referer` - the referrer URL
+* `user_agent` - the client's user agent string
+* `dropped_events` - amount of dropped events
+
+Field `method` is a numerical value:
+```
+0: COPY
+1: DELETE
+2: GET
+3: HEAD
+4: LOCK
+5: MKCOL
+6: MOVE
+7: OPTIONS
+8: PATCH
+9: POST
+10: PROPFIND
+11: PROPPATCH
+12: PUT
+13: TRACE
+14: UNLOCK
+15: PURGE
+16: UNKNOWN
+17: INCOMPLETE
+```
+
+Field `version` is also a numerical value:
+```
+0: INVALID
+1: HTTP 0.9
+2: HTTP 1.0
+3: HTTP 1.1
+4: HTTP 2
+```
 
 
 ## Listening address

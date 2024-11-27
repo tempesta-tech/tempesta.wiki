@@ -10,19 +10,21 @@ C++ code. The modern C++ provides the rich set of safe programming practices, wh
 must be followed.
 
 
-## Follow the C++ Core Guidelines
+## C++
+
+### Follow the C++ Core Guidelines
 
 The [C++ Core Guidelines](http://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
 provide a good set of rules to achieve C++ memory safety, in particular:
 
 * [Avoid bound errors](http://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#slcon3-avoid-bounds-errors)
 * [By default use `const`](http://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#S-const).
-  In Rust all variable are constant by default and
+  In Rust all variables are constant by default and
   [`mut`](http://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#S-const)
   keyword is used to declare a variable as mutable.
   With this rule, we aim to achieve the same level of control over unwanted memory changes.
 
-## Avoid raw memory operations
+### Avoid raw memory operations
 
 Typically a data plane (e.g. network packets processing) code is performance
 crucial, so we do use custom memory allocators, which require raw memory
@@ -60,7 +62,7 @@ which is easy to make a mistake in. Another problem is that it leaves the areas
 of uninitialized memory: if the JSON document is shorter than `size`, then there
 could be uninitialized data between the end of read string and written `\0`.
 
-## Use std::unique_ptr instead of raw pointers
+### Use std::unique_ptr instead of raw pointers
 
 Wherever you use `*` for a raw pointer, make sure that you can't use `std::unique_ptr`
 or references `&`. In general, for non-performance crucial code and the code, which
@@ -79,7 +81,7 @@ tasks[i].client = std::make_unique<Client>(foo);
 Also read [C++ Core Guidelines: R.3: A raw pointer is non-owning](http://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#r3-a-raw-pointer-a-t-is-non-owning).
 
 
-## Avoid C-style arrays
+### Avoid C-style arrays
 
 For example, instead of `char buf[100]` use `std::string`, `std::array` or `std::vector`.
 
@@ -165,8 +167,26 @@ Also reference
 for this rule.
 
 
-## References
+## C and the Linux kernel
+
+### Avoid assertions
+
+TODO checkpatch.pl, already in CodingStyle?
+
+### Use KASAN
+
+
+
+## General practices
+
+### Code coverage
+
+### Static analyzers
+
+
+### References
 
 * [C++ Core Guidelines](http://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
+* [Delivering Safe C++ - Bjarne Stroustrup - CppCon 2023](https://www.youtube.com/watch?v=I8UvQKvOSSw)
 * [Herb Sutter: Safety, Security, Safety and C / C++ - C++ Evolution, ACCU 2024](https://www.youtube.com/watch?v=EB7yR-1317k)
 * [Jim Radigan: -memory-safe C++, CppCon 2022](https://www.youtube.com/watch?v=ml4t-6bg9-M)
