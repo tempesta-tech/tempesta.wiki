@@ -115,6 +115,10 @@ For Linux kernel 5.10.35 and version **0.7** (current) the following config opti
 * CONFIG\_SOCK\_CGROUP\_DATA
   (Needs CONFIG\_NET, CONFIG\_CGROUPS and CONFIG\_CGROUP\_NET\_PRIO to be selected)
 
+Also it is better to choose CONFIG_UNWINDER_ORC instead of CONFIG_UNWINDER_FRAME_POINTER and unset CONFIG_FRAME_POINTER,
+for greater efficiency of some cryptographic functions (it is impossible to use %rbp register for calculations if CONFIG_FRAME_POINTER or
+CONFIG_UNWINDER_FRAME_POINTER is set). 
+
 For integration of [HTTP tables](https://github.com/tempesta-tech/tempesta/wiki/HTTP-tables)
 with `iptables` and `nftables` the following config options should be set
 as well (Tempesta works without these options):
