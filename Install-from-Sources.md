@@ -7,7 +7,7 @@ to other GNU/Linux distributions.
 * [common requirements](Requirements) 
 * 35-40 GB of free disk space.
 ```bash
-apt-get install make flex bison gcc g++ libboost-all-dev libssl-dev bc fakeroot dwarves libelf-dev
+apt-get install make flex bison gcc g++ libboost-all-dev libssl-dev bc fakeroot dwarves libelf-dev cmake ninja-build libfmt-dev libspdlog-dev
 ```
 
 **Warning!**
