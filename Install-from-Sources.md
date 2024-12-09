@@ -7,7 +7,7 @@ to other GNU/Linux distributions.
 * [common requirements](Requirements) 
 * 35-40 GB of free disk space.
 ```bash
-apt-get install make flex bison gcc g++ libboost-all-dev libssl-dev bc fakeroot dwarves libelf-dev cmake ninja-build libfmt-dev libspdlog-dev
+apt-get install make flex bison gcc g++ libboost-all-dev libssl-dev bc fakeroot dwarves libelf-dev
 ```
 
 **Warning!**
@@ -180,7 +180,7 @@ make install
 
 Install build dependencies by calling the next command:
 ```bash
-apt-get install build-essential libboost-dev libboost-program-options-dev
+apt-get install build-essential libboost-dev libboost-program-options-dev cmake ninja-build libfmt-dev libspdlog-dev
 ```
 
 ### Obtain sources
