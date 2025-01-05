@@ -5,12 +5,101 @@ clients' projects, is a mission critical software, working on the Internet edges
 Security and reliability of the software is the key property.
 
 The [CISA Product Security Bad Practices](https://www.cisa.gov/resources-tools/resources/product-security-bad-practices)
-demands a memory safety roadmap. This document addresses the requirement for our
-C++ code. The modern C++ provides the rich set of safe programming practices, which
-must be followed.
+demands a memory safety roadmap.
+[The Case for Memory Safe Roadmaps](https://media.defense.gov/2023/Dec/06/2003352724/-1/-1/0/THE-CASE-FOR-MEMORY-SAFE-ROADMAPS-TLP-CLEAR.PDF)
+suggests particular steps and technologies to make C and C++ code safe(-er).
+This document provides safe and security code guidelines for C and C++.
+
+
+## General practices
+
+This section describes common for Linux kernel C as well as C++ programming practices.
+
+
+### Use address sanitizers
+
+Use [KASAN](https://docs.kernel.org/dev-tools/kasan.html) for the Linux kernel or
+[Clang AddressSanitizer](https://clang.llvm.org/docs/AddressSanitizer.html) for
+C or C++ user-space code. The Clang address sanitizer doesn't reveal as many
+issues as `valgrind`.
+
+The address sanitizers, especially `valgrind`, imply significant performance overhead,
+so they must be used with long running tests suites, not with resulting production code.
+
+
+### Use static analyzers
+
+Static analyzers also must be integrated with CI. We have good experience with
+[Coverity scan](https://scan.coverity.com/), which is free for open source
+projects, and [cppcheck](https://cppcheck.sourceforge.io/).
+[Clang static analyzer](https://cppcheck.sourceforge.io/) misses too many code
+problems.
+
+### Code coverage
+
+[gcov(1)](https://www.kernel.org/doc/html/latest/dev-tools/gcov.html) can be used
+for the Linux kernel and user-space to measure the code coverage by tests.
+
+[The Case for Memory Safe Roadmaps](https://media.defense.gov/2023/Dec/06/2003352724/-1/-1/0/THE-CASE-FOR-MEMORY-SAFE-ROADMAPS-TLP-CLEAR.PDF)
+recommends 80% coverage, but the absolute value doesn't mean much in practice.
+If the coverage is 80%, then we analyze the 20% not covered
+code and it may contain only trivial code (e.g. wrappers). Form the other hand,
+if we have coverage like 95%, then the rest 5% may container quite crucial piece
+of code.
+
+### Fuzzing
+
+We aim deterministic fuzzing, which mutate, probably infinitely, some data corpus.
+The mutations are non-random and obey particular rules to not to be rejected by
+tested system early and on the same code check. For example, if we generated
+HTTP requests randomly, then the tested HTTP server would reject the most of the
+requests on the first method character since only a small set of strings is allowed
+as a HTTP method.
+
+Also if a deterministic fuzzer discovers a problem, it can be ran again to reproduce
+the problem.
+
+
+### Use assertions only if a disaster is inevitable
+
+The Linux kernel [patch verification script](https://docs.kernel.org/dev-tools/checkpatch.html)
+shows warnings for assertions (`BUG_ON()` and family in the kernel).
+The problem with assertions is that the crash program.
+Assertions should be used only if a program crash or similar disaster is inevitable.
+A good example could be:
+
+```C
+    assert(p != NULL);
+    f(p->foo);
+```
+If `p` is `NULL`, then the program is going to crash anyway. But if we crash early,
+then we know we crash happens and we avoid possible security exploitations of the
+code flaw.
+
+Form the other hand a **bad** example is
+
+```C
+    assert(a > b);
+    f(a);
+```
+
+The relation between `a` and `b` doesn't necessary lead to a crash or data leakage.
+If it does in `f()`, then the assertion must be close to the code, which crashes.
+Also `f()` and the calling code may change in such a way that `a <= b` is a valid
+condition.
 
 
 ## C++
+
+C++ provides a lot for tools for safer programming in comparison with plain C.
+
+
+### Use new standards
+
+C++ is [getting better](https://herbsutter.com/2024/03/11/safety-in-context/)
+in terms of safety and security, so newer standards introduce safety features,
+which should be employed in our code.
+
 
 ### Follow the C++ Core Guidelines
 
@@ -23,6 +112,7 @@ provide a good set of rules to achieve C++ memory safety, in particular:
   [`mut`](http://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#S-const)
   keyword is used to declare a variable as mutable.
   With this rule, we aim to achieve the same level of control over unwanted memory changes.
+
 
 ### Avoid raw memory operations
 
@@ -61,6 +151,7 @@ The one problem with the original code is that it involves address arithmetics,
 which is easy to make a mistake in. Another problem is that it leaves the areas
 of uninitialized memory: if the JSON document is shorter than `size`, then there
 could be uninitialized data between the end of read string and written `\0`.
+
 
 ### Use std::unique_ptr instead of raw pointers
 
@@ -167,26 +258,23 @@ Also reference
 for this rule.
 
 
-## C and the Linux kernel
+### Access containers with bounds checking
 
-### Avoid assertions
-
-TODO checkpatch.pl, already in CodingStyle?
-
-### Use KASAN
+Prefer access to containers with bounds checking, e.g prefer `std::vector::at()` to
+`std::vector::operator[]`.
 
 
+### Restrict the code
 
-## General practices
-
-### Code coverage
-
-### Static analyzers
+Use `const` and `noexcept` specifiers wherever possible. This makes the code easier
+to review, faster and allows compiler and static analyzers to do their work better.
 
 
-### References
+## References
 
+* [The Case for Memory Safe Roadmaps](https://media.defense.gov/2023/Dec/06/2003352724/-1/-1/0/THE-CASE-FOR-MEMORY-SAFE-ROADMAPS-TLP-CLEAR.PDF)
 * [C++ Core Guidelines](http://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
 * [Delivering Safe C++ - Bjarne Stroustrup - CppCon 2023](https://www.youtube.com/watch?v=I8UvQKvOSSw)
+* ["C++ safety, in context", Herb Sutter](https://herbsutter.com/2024/03/11/safety-in-context/)
 * [Herb Sutter: Safety, Security, Safety and C / C++ - C++ Evolution, ACCU 2024](https://www.youtube.com/watch?v=EB7yR-1317k)
 * [Jim Radigan: -memory-safe C++, CppCon 2022](https://www.youtube.com/watch?v=ml4t-6bg9-M)

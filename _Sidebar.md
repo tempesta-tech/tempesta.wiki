@@ -42,7 +42,7 @@
 * [Contributing](Contributing)
     * [Report issues and send patches](Report-issues-and-send-patches)
     * [Development guidelines](Development-guidelines)
-    * [Safety guideline](Safety-guideline)
+    * [Memory safety guideline](Memory-safety-guideline)
     * [Debugging and troubleshooting](Debugging-and-troubleshooting)
     * [Prepare a new release](Prepare-a-new-release)
     * [Testing](Testing)
