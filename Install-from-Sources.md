@@ -1,4 +1,4 @@
-Instructions below describe compilation from sources on Ubuntu 22.04, which is the preferred
+Instructions below describe compilation from sources on Ubuntu 24.04, which is the preferred
 build and execution environment for the moment. With small changes the instruction can be applied
 to other GNU/Linux distributions.
 
@@ -12,7 +12,7 @@ apt-get install make flex bison gcc g++ libboost-all-dev libssl-dev bc fakeroot 
 
 **Warning!**
 
-During lifecycle of Ubuntu 22.04, utility ```pahole``` was updated from version 1.22 to version 1.25.
+During lifecycle of Ubuntu, utility ```pahole``` was updated from version 1.22 to version 1.25.
 Using updated version leads to kernel build error with message:
 
  ```load BTF from vmlinux: Invalid argument```.

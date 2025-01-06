@@ -68,10 +68,10 @@ Debugging some parts of code requires setups which contain more than one NUMA no
 
 ## Create VM
 ### Download image
-`wget https://cloud-images.ubuntu.com/releases/jammy/release/ubuntu-22.04-server-cloudimg-amd64.img`
+`wget https://cloud-images.ubuntu.com/releases/noble/release/ubuntu-24.04-server-cloudimg-amd64.img`
 
 ### Resize image 
-`qemu-img resize ubuntu-22.04-server-cloudimg-amd64.img +40G`
+`qemu-img resize ubuntu-24.04-server-cloudimg-amd64.img +40G`
 
 ### Create a user data and place it on the disk image.
 Standard cloud image is user agnostic. To save credentials and other user information we need to create yet another disk image and connect it to our VM.
@@ -92,7 +92,7 @@ qemu-system-x86_64 \
  -enable-kvm \
  -cpu host \
  -m 8G \
- -drive if=virtio,format=qcow2,file=ubuntu-22.04-server-cloudimg-amd64.img \
+ -drive if=virtio,format=qcow2,file=ubuntu-24.04-server-cloudimg-amd64.img \
  -drive if=virtio,format=raw,file=seed.img \
  -smp 16,sockets=4,cores=4,threads=1,maxcpus=16 \
  -object memory-backend-ram,size=2G,id=m0 \
@@ -146,7 +146,7 @@ qemu-system-x86_64 \
  -enable-kvm \
  -cpu host \
  -m 8G \
- -drive if=virtio,format=qcow2,file=ubuntu-22.04-server-cloudimg-amd64.img \
+ -drive if=virtio,format=qcow2,file=ubuntu-24.04-server-cloudimg-amd64.img \
  -drive if=virtio,format=raw,file=seed.img \
  -smp 16,sockets=4,cores=4,threads=1,maxcpus=16 \
  -object memory-backend-ram,size=2G,id=m0 \

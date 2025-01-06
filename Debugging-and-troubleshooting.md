@@ -6,7 +6,7 @@ steps helping in Linux kernel development and debugging.
 
 ## Automatic reboot to safe kernel
 
-Instructions at the below are for Ubuntu 22.
+Instructions at the below are for Ubuntu 24.
 
 If a kernel crash occurs, then the system may hang, so it has a sense to setup
 automatic reboot. Normally your Linux should reboot automatically on kernel

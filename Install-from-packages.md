@@ -1,4 +1,4 @@
-Ubuntu 22.04 is the only officially supported Linux distribution for the 
+Ubuntu 24.04 is the only officially supported Linux distribution for the 
 moment. Prebuilt packages are available for both patched kernel and Tempesta FW.
 Kernel package is build with patches from Ubuntu maintainers and kernel
 configuration.

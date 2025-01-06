@@ -18,7 +18,7 @@ After a new release is build and uploaded the following list of actions **must**
 
 ### Prerequisites
 
-Install clean Ubuntu 22.04 LTS and update to the last version.
+Install clean Ubuntu 24.04 LTS and update to the last version.
 
 Configure packager information:
 ```bash
@@ -145,7 +145,7 @@ Jul 24 16:30:24 tempesta-wh1te systemd[1]: Finished High performance HTTP proxy 
 
 This text means that tempesta-fw successfully started, you could upload your release to Nexus
 
-Install clean Ubuntu 22.04 system and follow the [installation guide](Install-from-packages). Assure that the correct version is installed and it's operational.
+Install clean Ubuntu 24.04 system and follow the [installation guide](Install-from-packages). Assure that the correct version is installed and it's operational.
 
 ### Uploading to Nexus
 
