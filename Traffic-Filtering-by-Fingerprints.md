@@ -49,7 +49,7 @@ Repeat:         true
 
 `hash_string` is a fingerprint itself represented by a hex string without any prefixes. The value may be retrieved from dmesg, mmap access log buffer or clickhouse database supplied by mmap access log data. No default value.
 
-`connections_per_second` is an allowed number of connections identified by `hash_string`. No default value.
+`connections_per_second` is an allowed number of connections for clients identified by `hash_string`. No default value.
 
 `records_per_second` is an allowed number of TLS records (if inside `ja5t`) or HTTP messages (if inside ja5h). No default value.
 
