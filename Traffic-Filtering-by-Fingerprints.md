@@ -11,19 +11,21 @@ Reconfig:       true
 Repeat:         false
 ```
 
-`storage_size` is the size of an internal LRU storage of fingerprints. The value must be a multiple of `2^21` bytes and is optional. Default is `25 * 2^21` bytes(`50 MB`). 
-Minimum is `2^21` bytes. 
-Maximum is 128849018880 bytes (`120 GB`)
+`storage_size` is the size of an internal LRU storage of fingerprints. The value must be a multiple of `2^21` bytes and is optional. Default is `25 * 2^21` bytes(`50 MB`).
+
+Minimum is `2^21` bytes.
+
+Maximum is `128849018880` bytes (`120 GB`).
 
 ##### Examples
 ```
-ja5h storage_size=2097152 {
+ja5t storage_size=2097152 {
 }
 
-ja5h {
+ja5t {
 }
 
-ja5h {
+ja5t {
     hash deadbeef12345678 10 1000;
     hash aeae463fe56e8e87 10 1000000;
 }
