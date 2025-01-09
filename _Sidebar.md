@@ -21,6 +21,7 @@
     * [Health monitor](Health-monitor)
     * [TLS](Tempesta-TLS)
     * [Virtual host confusion](Vhost-Confusion)
+    * [Filtering by Fingerprints](Filtering-by-Fingerprints)
 * [Run & Stop](Run-and-stop)
 * [Application Performance Monitoring](Application-Performance-Monitoring)
     * [Performance statistics](Performance-statistics)
