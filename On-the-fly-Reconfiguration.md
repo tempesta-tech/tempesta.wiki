@@ -19,6 +19,7 @@ on the fly. It is allowed to:
 - modify [HTTPtables](HTTP-tables)
   rules to change load distribution across virtual hosts.
 - modify [traffic filtering by fingerprints rules](Traffic-Filtering-by-Fingerprints)
+- [JA5 hash filters](Traffic-Filtering-by-Fingerprints) for online analytics and bots blocking
 
 The list of available on-the-fly reconfiguration actions may be extended in future versions.
 
