@@ -51,7 +51,7 @@ Repeat:         true
 
 `connections_per_second` is an allowed number of connections for clients identified by `hash_string`. No default value.
 
-`records_per_second` is an allowed number of TLS records (if inside `ja5t`) or HTTP messages (if inside ja5h). No default value.
+`records_per_second` is an allowed number of TLS records (if inside `ja5t`) or HTTP messages (if inside `ja5h`). No default value.
 
 ##### Examples
 ```
