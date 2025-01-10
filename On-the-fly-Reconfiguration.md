@@ -18,7 +18,7 @@ on the fly. It is allowed to:
 - modify [virtual hosts, locations and related options](Virtual-hosts-and-locations);
 - modify [HTTPtables](HTTP-tables)
   rules to change load distribution across virtual hosts.
-- modify [traffic filtering by fingerprints rules](Filtering-by-Fingerprints)
+- modify [traffic filtering by fingerprints rules](Traffic-Filtering-by-Fingerprints)
 
 The list of available on-the-fly reconfiguration actions may be extended in future versions.
 
