@@ -10,6 +10,8 @@ demands a memory safety roadmap.
 suggests particular steps and technologies to make C and C++ code safe(-er).
 This document provides safe and security code guidelines for C and C++.
 
+*This page is incomplete and is supposed to be extended and/or fixed in almost all sections.*
+
 
 ## General practices
 
@@ -91,6 +93,7 @@ condition.
 
 ## C++
 
+There are guidelines for C++ safe programming and
 C++ provides a lot for tools for safer programming in comparison with plain C.
 
 
@@ -101,10 +104,17 @@ in terms of safety and security, so newer standards introduce safety features,
 which should be employed in our code.
 
 
-### Follow the C++ Core Guidelines
+### Follow the C++ Guidelines
 
-The [C++ Core Guidelines](http://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
-provide a good set of rules to achieve C++ memory safety, in particular:
+There are at least two notable C++ guidelines:
+
+* [C++ Core Guidelines](http://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
+* [SEI CERT C++ Coding Standard](https://wiki.sei.cmu.edu/confluence/pages/viewpage.action?pageId=88046682)
+
+The guidelines provide many rules accompanied by examples of safe and unsafe code.
+If you do C++ edge server development, then you must read and follow the guidelines.
+
+Consider some of the rules briefly and in more details in the following sections:
 
 * [Avoid bound errors](http://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#slcon3-avoid-bounds-errors)
 * [By default use `const`](http://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#S-const).
