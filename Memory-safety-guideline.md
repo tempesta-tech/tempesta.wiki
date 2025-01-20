@@ -10,6 +10,9 @@ demands a memory safety roadmap.
 suggests particular steps and technologies to make C and C++ code safe(-er).
 This document provides safe and security code guidelines for C and C++.
 
+**This guideline is mandatory for all projects that process untrusted user inputs.**
+Tempesta FW or TLS are examples of such code. Tempesta DB or user-space logger aren't.
+
 *This page is incomplete and is supposed to be extended and/or fixed in almost all sections.*
 
 
@@ -161,6 +164,15 @@ The one problem with the original code is that it involves address arithmetics,
 which is easy to make a mistake in. Another problem is that it leaves the areas
 of uninitialized memory: if the JSON document is shorter than `size`, then there
 could be uninitialized data between the end of read string and written `\0`.
+
+
+### Use hardened libc++ and compiler options
+
+To enforce avoidance of using raw (and unsafe) pointers, use
+[Clang++ Safe Buffers](https://clang.llvm.org/docs/SafeBuffers.html) and
+[hardened libc++](https://libcxx.llvm.org/Hardening.html). The hardened libc++
+should be used in the fast mode for production builds and there should be a
+CI job for the build with debug mode.
 
 
 ### Use std::unique_ptr instead of raw pointers
