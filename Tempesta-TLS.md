@@ -487,6 +487,9 @@ was configured properly:
 Mon 2021-07-19 04:17:00 UTC 4h 43min left Sun 2021-07-18 18:34:01 UTC 4h 59min ago snap.certbot.renew.timer     snap.certbot.renew.service
 ```
 
+## Certificate and key in single file
+`PEM` file may contains certificate and private key in single file, however Tempesta FW can't process such files. You need to open the file using
+text editor and cut the section `-----BEGIN EC PRIVATE KEY-----...-----END EC PRIVATE KEY-----` then paste it into the new file.
 
 ## Resources
 
