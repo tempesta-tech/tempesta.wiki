@@ -11,22 +11,26 @@ i.e. it doesn't accept new requests. Once connection is restored it becomes
 schedulable again and proceeds with forwarding requests from _forward queue_.
 
 If a connection can't be restored within given number of tries it is considered
-as _dead_. All requests from it's _forward queue_ will be rescheduled to
-other server connections if possible. TempestaFW will continue trying to
-restore the connection, but it will remain not schedulable until the connection
-would be finally established.
+as _dead_. TempestaFW will continue trying to restore the connection, but it 
+will remain not schedulable until the connection would be finally established.
 
 Unlike Nginx, HAProxy and Varnish, TempestaFW supports and use by defaults
 [pipelining of HTTP messages](https://tools.ietf.org/html/rfc7230#section-6.3.2).
 Option `server_queue_size` controls size of pipelined messages queue
 (_forward queue_).
 
-Directive to add a single server:
+***
+##### server
+
 ```
-server <IPADDR>[:<PORT>] [conns_n=<N>] [weight=<N>];
+Syntax:         server <IPADDR>[:<PORT>] [conns_n=<N>] [weight=<N>];
+Default:        disable;
+Context:        global, srv_group
+Reconfig:       true
+Repeat:         true
 ```
 
-***
+Directive to add a single server
 
 `IPADDR`: Either IPv4 or IPv6 address of the server. IPv6 address must be
 enclosed in square brackets. Hostnames are not allowed.  
@@ -132,26 +136,26 @@ http_chain {
 # Server Group Options
 
 A number of options allow to tune load distribution within servers in group,
-performance and to swich off/on some features on per group basis. Options defined 
-outside of any server group can be used to override default options for the following
-server groups.
+performance and to swich off/on some features on per group basis. 
 
 ***
+##### server_connect_retries
 
-`server_connect_retries <N>`: The maximum number of re-connect attempts after
-which the server connection is considered _dead_ and all requests in its forward queue
-are _dropped_. Before that the requests are trying to be rescheduled onto live
-connections. The value does not include 6 back-off re-connects attempted within first
-second. The value of zero means unlimited number of attempts.
-Defaults: `10`  
-Example:
 ```
-srv_group static_storage {
-	server 10.10.0.1:8080;
-	
-	server_connect_retries 5;
-}
+Syntax:         server_connect_retries <N>;
+Default:        server_connect_retries 10;
+Context:        srv_group
+Reconfig:       true
+Repeat:         false
 ```
+
+The number of re-connect attempts after which all requests in the queue will be 
+forwards to another connections/servers in `srv_group`.
+The request will be dropped with a 502 response if there are no available 
+connections/servers in the `srv_group`. 
+The value does not include 6 back-off re-connects attempted within first
+second.
+The value of zero means unlimited number of attempts.
 
 ***
 
@@ -159,95 +163,89 @@ If a server connection fails intermittently, then requests may sit in the
 connection's forwarding queue for some time. The next two directives set
 certain allowed limits before these requests are considered failed.
 When one or both of these limits is exceeded for a request, the request is
-evicted and an error is returned to a client.
-
-`server_forward_retries <N>`: Number of attempts to re-forward
-the same request to a server. The value of zero means that requests will be 
-sent only once.  
-Defaults: `5`  
-Example:
-```
-srv_group static_storage {
-	server 10.10.0.1:8080;
-	
-	server_forward_retries 0;
-}
-```
-
-
-`server_forward_timeout`: Maximum time frame in seconds within which
-a request may still be forwarded. The value of zero means unlimited timeout.  
-Defaults: `60`  
-Example:
-```
-srv_group static_storage {
-	server 10.10.0.1:8080;
-	
-	server_forward_timeout 10;
-}
-```
+evicted and a 504 response is returned to a client.
 
 ***
+##### server_forward_retries
 
-`server_retry_nonidempotent`: If stated allow re-forwarding and re-scheduling of
-non-idempotent requests in a failed server connection.  
-Defaults: re-forwarding and re-scheduling of non-idempotent requests is not allowed.  
-Example:
 ```
-srv_group static_storage {
-	server 10.10.0.1:8080;
-	
-	server_retry_nonidempotent;
-}
+Syntax:         server_forward_retries <N>;
+Default:        server_forward_retries 5;
+Context:        srv_group
+Reconfig:       true
+Repeat:         false
 ```
+
+Number of attempts to re-forward the same request to a connection. The value 
+of zero means that requests will be sent only once.
 
 ***
+##### server_forward_timeout
 
-`server_queue_size <N>`: Size of _forward queue_ for each server connection in
-range \[0, 2147483647\].  
-`0` - maximum alowed size of queue;  
-`1` - pipelining is disabled.  
-Defaults: `1000`  
-Example:
 ```
-srv_group static_storage {
-	server 10.10.0.1:8080;
-	
-	server_queue_size 2000;
-}
+Syntax:         server_forward_timeout <N>;
+Default:        server_forward_timeout 60;
+Context:        srv_group
+Reconfig:       true
+Repeat:         false
 ```
+
+Maximum time frame in seconds within which a request may still be forwarded to 
+a connection. The value of zero means unlimited timeout.
 
 ***
+##### server_retry_nonidempotent
 
-`sched <SCHED_NAME> [OPTIONS]`: Scheduler used to distribute load within servers
-in group. `SCHED_NAME` - type of scheduler, `OPTIONS` - scheduler-specific options.
-For more information refer to 
-[schedulers page](Scheduling-and-Load-Balancing).  
-Defaults: `ratio` scheduler with default options.  
-Example:
 ```
-srv_group static_storage {
-	server 10.10.0.1:8080;
-	
-	sched ratio dynamic;
-}
+Syntax:         server_retry_nonidempotent;
+Default:        disabled
+Context:        srv_group
+Reconfig:       true
+Repeat:         false
 ```
+
+If stated allow re-forwarding and re-scheduling of non-idempotent requests 
+in a failed server connection.
 
 ***
+##### server_queue_size
 
-`health <ID>`: Health monitor with name `ID` to track HTTP availability of servers in server group.
-For more information refer to 
-[health monitor page](Health-monitor).  
-Defaults: health monitor is disabled for server group.  
-Example:
 ```
-srv_group main {
-	server 10.10.0.1:8080;
-	server 10.10.0.2:8080;
+Syntax:         server_queue_size <N>;
+Default:        server_queue_size 1000;
+Context:        srv_group
+Reconfig:       true
+Repeat:         false
+```
 
-	health h_monitor1;
-}
-``` 
+Size of _forward queue_ for each server connection in range \[0, 2147483647\].
+All requests will receive a 502 response if queue is full and `srv_group` has 
+not other available connections. BUT for HTTP1 client won't receive all responses 
+if the connection does not return the previous responses because, in this case, 
+the sequence of responses is important (The first 5xx response closes the connection).
+All requests in the queue can be evicted using `server_forward_timeout`, `server_forward_retries`,
+`server_connect_retries`, `keepalive_timeout` directives. 
+`0` - maximum allowed size of queue;  
+`1` - pipelining is disabled.
+
+***
+##### sched
+
+For more information refer to [schedulers page](Scheduling-and-Load-Balancing).
+
+***
+##### health
+
+```
+Syntax:         health <ID>;
+Default:        disabled
+Context:        srv_group
+Reconfig:       true
+Repeat:         false
+```
+
+Health monitor with name `ID` to track HTTP availability of servers in server group.
+For more information refer to [health monitor page](Health-monitor).
 
 # Grace shutdown
 

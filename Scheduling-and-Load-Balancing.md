@@ -52,31 +52,21 @@ generic scheduling routine.
 
 # Load Balancing Schedulers
 
+***
+##### sched
+
+```
+Syntax:         sched <SCHED_NAME> [OPTIONS];
+Default:        sched ratio static;
+Context:        srv_group
+Reconfig:       true
+Repeat:         false
+```
+
 Load balancing scheduler controls load distribution within servers in group.
-`sched` directive is applied in server group context.  
-Defaults: `ratio` scheduler with default options.  
-```
-sched <SCHED_NAME> [OPTIONS];
-```
-
-`SCHED_NAME`: The name of a scheduler available in Tempesta FW.
-`OPTIONS`: Optional parameters. Not all schedulers have additional options.
-
-Only one `sched` directive is allowed per explicit or implicit group.
-Example:
-```
-# Named server group:
-srv_group static_storage {
-	server 10.10.0.1:8080;
-
-	sched ratio dynamic;
-}
-
-# Implicit "default" group:
-server 192.168.1.1;
-sched ratio dynamic;
-```
-
+`sched` directive is applied in server group context.
+- `SCHED_NAME` - type of scheduler
+- `OPTIONS` - scheduler-specific options. Not all schedulers have additional options.
 
 ## Ratio scheduler
 
