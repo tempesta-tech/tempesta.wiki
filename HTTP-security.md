@@ -571,11 +571,6 @@ Repeat:         false
 The directive controls whether HTTP requests are allowed to include
 a `Content-Type` header even when the message body is empty.
 
-### Example:
-```
-http_allow_empty_body_content_type true;
-```
-
 # Filtering
 
 Let's see a simple example to understand Tempesta filtering.
