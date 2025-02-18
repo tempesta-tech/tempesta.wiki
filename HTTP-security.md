@@ -548,7 +548,33 @@ vhost or location:
 resp_hdr_set Strict-Transport-Security "max-age=31536000; includeSubDomains"
 ```
 
+# Relaxed Content-Type and Content-Length rules
+Some implementations may send a `Content-Length: 0` header with status codes for which Content-Length is not allowed, violating RFC requirements.
 
+> RFC 9110 8.6: A server MUST NOT send a Content-Length header field in any response with a status code of 1xx (Informational) or 204 (No Content).
+
+However, when a response does not include a body but contains the `Content-Length: 0` header, Tempesta FW relaxes this rule and processes such messages as if they do not have the `Content-Length` header. The same behavior applies to requests with methods for which `Content-Length: 0` is not allowed.
+
+Although sending a `Content-Type` header is not explicitly forbidden for messages with an empty body, Tempesta FW drops such requests by default. To allow processing of these messages, use the `http_allow_empty_body_content_type` configuration directive.
+
+***
+
+##### http_allow_empty_body_content_type
+
+```
+Syntax:         http_allow_empty_body_content_type true|false;
+Default:        false
+Context:        global
+Reconfig:       false
+Repeat:         false
+```
+The directive controls whether HTTP requests are allowed to include
+a `Content-Type` header even when the message body is empty.
+
+### Example:
+```
+http_allow_empty_body_content_type true;
+```
 
 # Filtering
 
