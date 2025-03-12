@@ -39,6 +39,10 @@ sudo apt-get install devscripts build-essential lintian debhelper dkms -y
 
 ### Packaging Tempesta
 
+Start the system with the kernel from the previous section.
+
+Install build [dependencies](https://github.com/tempesta-tech/tempesta/wiki/Install-from-Sources#install-build-dependencies-1) for TempestaFW.
+
 It's much simpler:
 ```bash
 git clone https://github.com/tempesta-tech/tempesta.git -b release-0.5
