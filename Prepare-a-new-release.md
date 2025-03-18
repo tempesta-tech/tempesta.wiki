@@ -30,7 +30,7 @@ export DEBFULLNAME="Tempesta Technologies, Inc."
 
 Install all packages required for packaging: 
 ```bash
-sudo apt-get install devscripts build-essential lintian debhelper dkms -y
+sudo apt-get install devscripts build-essential lintian debhelper dkms dh-dkms -y
 ```
 
 ### Packaging Linux kernel
