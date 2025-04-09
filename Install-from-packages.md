@@ -10,33 +10,64 @@ save crash dump information to `/var/crash/%Date%` and reboot system after the
 crash. It is highly recommended to enable `kdump` during install of 
 `kdump-tools` package. `kdump` requires system reboot after installation.
 
-## Using Installer script
+## Using apt repo
 
-Installer script allows to install latest Tempesta FW release by single command.
-It installs all the required packages, downloads latest Tempesta FW and patched
-kernel releases (~50MB) to the working directory into `tfw_downloads` directory
-and installs them.
+Run the next commands to automatically install TempestaFW:
 
-Run the next commands to automatically install or update Tempesta FW:
-```bash
-wget https://raw.githubusercontent.com/tempesta-tech/tempesta/release-0.8/pkg/scripts/tempesta_installer.sh
-chmod +x tempesta_installer.sh
-sudo ./tempesta_installer.sh --install
+```shell
+echo "deb http://172.240.91.52:8081/repository/tempesta/ focal main" | sudo tee -a /etc/apt/sources.list
+sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys 36E626F4BEBEB6A8
+sudo apt update && sudo apt upgrade
+sudo apt install tempesta-fw
+echo 'GRUB_TERMINAL="serial console"' | sudo tee -a /etc/default/grub
+echo "GRUB_DEFAULT='Advanced options for Ubuntu>Ubuntu, with Linux 5.10.35.tfw-669c591'" | sudo tee -a /etc/default/grub
+sudo update-grub
+sudo reboot
 ```
 
-Once installation is completed reboot to a freshly installed kernel is required.
-Choose entry `Ubuntu, with Linux 5.10.35+` in 
-`Advanced options for Ubuntu` submenu to load the patched kernel.
-See section [Running Tempesta FW](#running-tempestafw) for further instructions.
+Check is tempesta-fw working fine
 
-
-The same script can be used to remove Tempesta FW. `--remove` option will hold
-configuration file on server, while `--purge` completely removes Tempesta FW and
-all configuration files:
 ```bash
-sudo ./tempesta_installer.sh --remove
-sudo ./tempesta_installer.sh --purge
+systemctl status tempesta-fw
 ```
+
+<details>
+  <summary>Expected output</summary>
+
+```
+● tempesta-fw.service - High performance HTTP proxy server
+     Loaded: loaded (/usr/lib/systemd/system/tempesta-fw.service; enabled; preset: enabled)
+     Active: active (exited) since Tue 2025-04-08 09:34:28 UTC; 5min ago
+    Process: 816 ExecStart=/lib/tempesta/scripts/tempesta.sh --start (code=exited, status=0/SUCCESS)
+   Main PID: 816 (code=exited, status=0/SUCCESS)
+        CPU: 4.870s
+
+Apr 08 09:34:23 deb1 tempesta.sh[816]: ...load Tempesta modules
+Apr 08 09:34:23 deb1 tempesta.sh[816]: Loading Tempesta kernel modules...
+Apr 08 09:34:23 deb1 tempesta.sh[816]: Loading module tempesta_lib
+Apr 08 09:34:23 deb1 tempesta.sh[816]: Loading module tempesta_tls
+Apr 08 09:34:24 deb1 tempesta.sh[816]: Loading module tempesta_db
+Apr 08 09:34:24 deb1 tempesta.sh[816]: Loading module tempesta_fw tfw_cfg_path=/lib/tempesta/etc/tempesta_tmp.conf
+Apr 08 09:34:27 deb1 tempesta.sh[816]: ...compile html templates for JS challenge
+Apr 08 09:34:27 deb1 tempesta.sh[816]: ...start Tempesta FW
+Apr 08 09:34:28 deb1 tempesta.sh[816]: done
+Apr 08 09:34:28 deb1 systemd[1]: Finished tempesta-fw.service - High performance HTTP proxy server.
+```
+</details>
+
+Run the next commands to remove TempestaFW:
+```shell
+sudo apt purge tempesta-fw -y
+```
+
+And run the next commands to remove kernel patch:
+```shell
+sudo apt purge linux-headers-5.10.35.tfw-669c591 linux-image-5.10.35.tfw-669c591 -y
+sudo apt autoremove -y
+sudo update-grub
+sudo reboot
+```
+
 
 ## Running Tempesta FW
 
