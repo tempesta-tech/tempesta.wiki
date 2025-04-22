@@ -36,7 +36,7 @@ Just run release script:
 
 This script will create a new release on https://github.com/tempesta-tech/linux-5.10.35-tfw/releases.
 
-We have [Jenkins job](https://172.240.91.52:8080/view/CD/job/Deploy_release/) 
+We have [Jenkins job](https://173.0.146.228:8080/view/CD/job/Deploy_release/) 
 to create release page for kernel repositories.
 
 [Consult the manual in the separate repo (deprecated).](https://github.com/tempesta-tech/linux-packages/blob/master/README.md)

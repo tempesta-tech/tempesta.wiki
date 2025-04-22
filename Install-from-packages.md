@@ -15,7 +15,7 @@ crash. It is highly recommended to enable `kdump` during install of
 Run the next commands to automatically install TempestaFW:
 
 ```shell
-echo "deb http://172.240.91.52:8081/repository/tempesta/ focal main" | sudo tee -a /etc/apt/sources.list
+echo "deb http://173.0.146.228:8081/repository/tempesta/ focal main" | sudo tee -a /etc/apt/sources.list
 sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys 36E626F4BEBEB6A8
 sudo apt update && sudo apt upgrade
 sudo apt install tempesta-fw
