@@ -927,3 +927,27 @@ How to use:
    `CONFIG_FAULT_INJECTION`, `CONFIG_FAULT_INJECTION_DEBUG_FS` and `CONFIG_FAIL_FUNCTION`.
 2. Add macro `ALLOW_ERROR_INJECTION(function_name, error_code)` after function definition that should return an error.
 3. Implement test based on one of the tests from `t_fault_injection/test_fault_injection_base.py`
+
+
+## System Verification Script
+
+This script verifies the suitability of software and hardware for use with TFW. The list of checks includes:
+- Kernel config
+- Sysctl config
+- RAM
+- CPU flags
+- Filesystem
+- Kernel version
+
+The script can be run as a standalone tool or as part of the TFW command-line. By default, the script runs at Tempesta startup in **strict mode**: if some checks fail, TFW will exit.
+
+To prevent TFW from exiting in strict mode, use the `--non-strict` flag. In this case, you will simply receive information about existing problems, but TFW will attempt to start anyway.
+
+```bash
+tfw --non-strict
+```
+
+To run the system verification script as a standalone application, use the following command:
+```bash
+./scripts/system-check.py
+```
