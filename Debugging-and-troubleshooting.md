@@ -939,15 +939,10 @@ This script verifies the suitability of software and hardware for use with TFW. 
 - Filesystem
 - Kernel version
 
-The script can be run as a standalone tool or as part of the TFW command-line. By default, the script runs at Tempesta startup in **strict mode**: if some checks fail, TFW will exit.
+The script can be run as a standalone tool or as part of the TFW command-line. By default, it runs at Tempesta startup and displays system configuration issues.
 
-To prevent TFW from exiting in strict mode, use the `--non-strict` flag. In this case, you will simply receive information about existing problems, but TFW will attempt to start anyway.
-
-```bash
-tfw --non-strict
-```
 
 To run the system verification script as a standalone application, use the following command:
 ```bash
-./scripts/system-check.py
+./scripts/troubleshooting/system_verification.py
 ```
