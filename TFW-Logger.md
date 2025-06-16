@@ -1,6 +1,5 @@
-### TFW Logger
 
-High-performance access log processor for Tempesta FW that streams HTTP access logs to ClickHouse via memory-mapped buffers.
+### # High-performance access log processor for Tempesta FW that streams HTTP access logs to ClickHouse via memory-mapped buffers.
 
 ## Overview
 
@@ -41,7 +40,6 @@ Create JSON configuration file (e.g., `/etc/tempesta/tfw_logger.json`):
 {
     "log_path": "/var/log/tempesta/tfw_logger.log",
     "buffer_size": 16777216,
-    "cpu_count": 0,
     "clickhouse": {
         "host": "localhost",
         "port": 9000,
@@ -59,9 +57,9 @@ Create JSON configuration file (e.g., `/etc/tempesta/tfw_logger.json`):
 |--------|-------------|---------|---------|
 | `log_path` | Path to tfw_logger log file | `/var/log/tempesta/tfw_logger.log` | |
 | `buffer_size` | mmap buffer size in bytes (≥4096) | `4194304` (4MB) | `16777216` |
-| `cpu_count` | Number of worker threads (0=auto) | `0` | `4` |
 | `clickhouse.host` | ClickHouse server hostname | `localhost` | `clickhouse.example.com` |
 | `clickhouse.port` | ClickHouse native protocol port | `9000` | `9000` |  
+| `clickhouse.table_name` | ClickHouse table name | `access_log` | `custom_access_log` |
 | `clickhouse.user` | ClickHouse username (optional) | - | `tempesta_user` |
 | `clickhouse.password` | ClickHouse password (optional) | - | `secure_password` |
 | `clickhouse.max_events` | Batch size for inserts | `1000` | `500` |
@@ -172,7 +170,7 @@ sudo ./logger/tfw_logger --config /etc/tempesta/tfw_logger.json
 ./tfw_logger --config /etc/tempesta/tfw_logger.json
 
 # Override configuration options
-./tfw_logger --config config.json --host clickhouse.example.com --port 9001
+./tfw_logger --config config.json --host clickhouse.example.com --port 9001 --table custom_access_log
 
 # Test configuration
 ./tfw_logger --config config.json --help
@@ -187,9 +185,9 @@ sudo ./logger/tfw_logger --config /etc/tempesta/tfw_logger.json
 | `--config, -c PATH` | Path to JSON configuration file |
 | `--host, -H HOST` | ClickHouse hostname (override) |
 | `--port, -P PORT` | ClickHouse port (override) |  
+| `--table, -t TABLE` | ClickHouse table name (override) |
 | `--user, -u USER` | ClickHouse username (override) |
 | `--password, -p PASS` | ClickHouse password (override) |
-| `--cpu-count, -n COUNT` | Number of worker threads (override) |
 | `--log-path, -l PATH` | Log file path (override) |
 
 ## Performance Tuning
@@ -198,8 +196,8 @@ sudo ./logger/tfw_logger --config /etc/tempesta/tfw_logger.json
 
 TFW Logger automatically sets CPU affinity for worker threads:
 - Each worker thread is bound to a specific CPU core
+- Number of threads automatically matches available CPU cores (respects affinity/cgroups)
 - Improves cache locality and reduces context switching
-- Configure with `cpu_count` parameter (0 = auto-detect)
 
 ### Buffer Sizing
 
@@ -394,7 +392,7 @@ WHERE timestamp >= now() - INTERVAL 5 MINUTE
 
 ## Development and Testing
 
-TODO: Update this part after merge [PR](https://github.com/tempesta-tech/tempesta/pull/2428)
+TODO: Update this part after merge [[PR](https://github.com/tempesta-tech/tempesta/pull/2428)](https://github.com/tempesta-tech/tempesta/pull/2428)
 
 ### Quick Test
 
