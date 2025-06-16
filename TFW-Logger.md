@@ -401,6 +401,4 @@ TODO: Update this part after merge [[PR](https://github.com/tempesta-tech/tempes
 cd tempesta/logger
 make build test
 
-# Test with device access
-sudo make test-integration
 ```
