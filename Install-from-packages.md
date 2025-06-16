@@ -16,10 +16,10 @@ Run the next commands to automatically install TempestaFW:
 
 ```shell
 sudo install -m 0755 -d /etc/apt/keyrings
-sudo wget -O /etc/apt/keyrings/tempesta.asc http://173.0.146.228:8081/repository/public-keys/keys/public.key
+sudo wget -O /etc/apt/keyrings/tempesta.asc http://tempesta-tech.com:8081/repository/public-keys/keys/public.key
 sudo chmod a+r /etc/apt/keyrings/tempesta.asc
 echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/tempesta.asc] \
-http://173.0.146.228:8081/repository/tempesta/ focal main" | sudo tee /etc/apt/sources.list.d/tempesta.list
+http://tempesta-tech.com:8081/repository/tempesta/ focal main" | sudo tee /etc/apt/sources.list.d/tempesta.list
 sudo apt update && sudo apt upgrade
 sudo apt install tempesta-fw
 echo 'GRUB_TERMINAL="serial console"' | sudo tee -a /etc/default/grub
