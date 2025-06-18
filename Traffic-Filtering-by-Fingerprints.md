@@ -1,3 +1,5 @@
+# Overview
+
 [Tempesta FW](https://github.com/tempesta-tech/tempesta) provides traffic filtering
 by JA5 clients fingerprints. Currently TLS (JA5t) and HTTP (JA5h) fingerprints are
 supported. The filtering is applied by connections and records/messages number per
@@ -39,8 +41,11 @@ If JA5 is configured, Tempesta FW computes the TLS and HTTP hashes and logs them
 [access log](Handling-clients).
 
 
-***
-##### ja5t
+# Configuration
+
+The following explains how to use ja5 directives in the configuration, along with available options and examples
+
+## ja5t
 
 ```
 Syntax:         ja5t <storage_size> { }
@@ -58,7 +63,7 @@ Minimum is `2^21` bytes.
 
 Maximum is `128849018880` bytes (`120 GB`).
 
-##### Examples
+### Examples
 ```
 ja5t storage_size=2097152 {
 }
@@ -79,13 +84,9 @@ can immediately drop TLS connections and HTTP requests according to reloaded
 configuration with specific `hash` values.
 
 
-***
-##### ja5h
+## ja5h
 
 Has the same syntax as ja5t.
-
-***
-##### hash
 
 ```
 Syntax:         hash <hash_string> <connections_per_second> <records_per_second>;
@@ -105,7 +106,7 @@ by `hash_string`. No default value.
 `records_per_second` is an allowed number of TLS records (if inside `ja5t`) or HTTP messages
 (if inside `ja5h`). No default value.
 
-##### Examples
+## Examples
 ```
 hash deadbeef12345678 10 1000;
 hash aeae463fe56e8e87 0 0;
@@ -113,3 +114,60 @@ hash aeae463fe56e8e87 0 0;
 
 Zero values for `connections_per_second` and `records_per_second` mean that
 TLS connections or HTTP requests having such hashes will be blocked.
+
+# Dynamic On-the-Fly Blocking
+
+In cases of high traffic and numerous hashes to block, updating and reloading the main configuration may not be practical. It's possible to encounter thousands of blocking hashes, which would make the configuration file difficult to read and maintain.
+
+For such situations, it's useful to separate the blocking hashes into a different file and include that file in the main configuration. Moreover, this approach allows you to organize hashes into logical groups, each in its own file.
+
+Here is an example:
+
+`/etc/tempesta/tempesta_fw.conf`
+```
+listen 443 proto=https,h2;
+access_log dmesg;
+server 127.0.0.1:8000;
+
+...
+
+ja5t {
+    !include /etc/tempesta/ja5t/
+}
+ja5h {
+    !include /etc/tempesta/ja5h/
+}
+
+...    
+```
+
+`/etc/tempesta/ja5t/high-risk.conf`
+```
+hash b7007c90000 1 1;
+hash cd00ade0000 1 1;
+....
+```
+
+`/etc/tempesta/ja5t/high-risk.conf`
+```
+hash 55cbf8cce0170011 1 1;
+hash 113fa8cce1120000 1 1;
+...
+```
+
+With such a configuration, we can easily add new blocking records or remove existing ones.
+
+### To block a new hash
+```bash
+echo "hash b7007c90000 1 1;" >> /etc/tempesta/ja5t/high-risc.conf
+service tempesta reload
+
+echo "hash b7007c90000 1 1;" >> /etc/tempesta/ja5t/new-group.conf
+service tempesta reload
+```
+
+### To unblock a hash
+```bash
+sed -i "/b7007c90000/d" /etc/tempesta/ja5t/high-risc.conf
+service tempesta reload
+```
