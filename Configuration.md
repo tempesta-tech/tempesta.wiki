@@ -7,7 +7,8 @@ for complete instructions.
 The configuration file is C-program-like: you must define something before
 using it. E.g. a server group must be defined before it's first use in load
 balancing rules:
-```
+
+```nginx
 srv_group static {
 	server 10.10.0.1;
 }
@@ -34,7 +35,8 @@ Don't forget to check the [system requirements](Requirements).
 
 You can use this configuration file to quickly start Tempesta FW in a configuration
 like we've showed in the [FOSDEM talk](https://fosdem.org/2021/schedule/event/webperf_fast_tls/):
-```
+
+```nginx
 # cat etc/tempesta_fw.conf 
 listen 192.168.100.4:443 proto=https;
 listen 192.168.100.4:80;
@@ -62,8 +64,6 @@ http_chain {
     -> my_hostname;
 }
 ```
-
-`!include /etc/tempesta/sites/*` - You can use !include directive to use all Tempesta config files with match the pattern (/etc/tempesta/sites/*) and its subdirectories
 
 
 `192.168.100.4` is the listening IP address for Tempesta FW. Read more about this
@@ -93,11 +93,27 @@ be cached by Tempesta FW. You can find the details how to configure the options
 in the [Caching](Caching-Responses)
 chapter.
 
+### The `!include` Directive
+
+```nginx
+!include /etc/tempesta/sites/*
+```
+
+The include directive allows you to create separate configuration files, making large configurations easier to read and manage. It's especially useful for organizing ja5 blocking hashes, server groups, or other dynamic configuration elements that may need to be updated on-the-fly.
+
+The directive recursively replaces the line containing it with the contents of the specified files, exactly as they are. It does not follow the context of the configuration or validate variables — it simply reads the files as plain text.
+
+> [!NOTE]
+> The directive accepts a directory containing configuration files to include. It expects files with a `.conf` extension.
+
+> [!WARNING] 
+> A semicolon at the end of the include line is not required, and the path must point to a directory, not a single file.
+
 ### Run!
 
 In most of the cases you just need to
 
-```
+```bash
 tempesta.sh --start
 ```
 
