@@ -1,4 +1,5 @@
-[Tempesta FW](https://github.com/tempesta-tech/tempesta) is a hybrid of web accelerator and firewall specially designed
+[Tempesta FW](https://github.com/tempesta-tech/tempesta) is an open source hybrid of web
+accelerator and firewall specially designed
 to be resistant to application layer DDoS attacks. High performance architecture
 allows to process usual HTTP floods without any special measures. Meantime,
 we constantly develop new filtering mechanisms helping to filter our complex
