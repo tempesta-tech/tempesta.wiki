@@ -1,9 +1,9 @@
 ## Access log
 
 [Tempesta FW](https://github.com/tempesta-tech/tempesta) prints access log to the
-kernel log or directly to the Clickhouse database.
+kernel log or to external storage systems via the [TFW Logger](TFW-Logger) daemon.
 The access log is switched off by default, but you can switch it on with the global
-configuration option
+configuration option.
 
 It is recommended to use `mmap` logging mode for better performance and analytic
 abilities.
@@ -14,7 +14,11 @@ access_log dmesg;
 ```
 or
 ```
-access_log mmap mmap_host=localhost mmap_log=/var/log/tempesta_access.log;
+access_log tfw_logger=/path/to/config.json;
+```
+or
+```
+access_log dmesg tfw_logger=/path/to/config.json;
 ```
 
 ### Kernel log (`dmesg`)
@@ -55,6 +59,48 @@ Some of the headers values can be arbitrarily long if you don't use
 so [Tempesta FW](https://github.com/tempesta-tech/tempesta) may truncate the strings for the access log. If the string is
 truncated, then it has `...` suffix.
 
+
+### TFW Logger
+For high-performance access logging with external storage systems like ClickHouse, use the
+TFW Logger daemon. This provides better performance and advanced analytics
+capabilities compared to the dmesg mode.
+
+Configure TFW Logger by specifying a JSON configuration file:
+
+```
+access_log tfw_logger=/etc/tempesta/tfw_logger.json;
+
+```
+See the [TFW Logger](https://github.com/tempesta-tech/tempesta/wiki/TFW-Logger) documentation for detailed configuration options including
+ClickHouse integration, buffer sizing, and performance tuning
+
+### MMAP Buffer Size
+
+When using TFW Logger, you can configure the size of the per-CPU memory-mapped buffers
+used for storing access log events before they are transmitted to external storage:
+
+```
+mmap_log_buffer_size <SIZE>;
+
+```
+
+SIZE specifies the buffer size in bytes for each CPU. The value must be a power of 2 and
+a multiple of 4KB (page size). The allowed range is from 4KB to 128MB.
+Defaults: `1M`.
+
+Examples:
+
+```
+mmap_log_buffer_size 4M;
+mmap_log_buffer_size 512K;
+mmap_log_buffer_size 16M;
+
+```
+Larger buffer sizes can improve performance under high load by reducing the frequency of
+buffer flushes to external storage, but will consume more memory. The optimal size depends on
+your traffic patterns and available system memory.
+
+
 ### Clickhouse
 
 In this mode Tempesta FW writes the access log events to  per-CPU buffers, mapped to the
@@ -68,10 +114,9 @@ analytics and security incidents (e.g. application DDoS attacks) response.
 
 Enable mmap log in the configuration file and specify Clickhouse server host and log path:
 
-`access_log mmap mmap_host=localhost mmap_log=/var/log/tfw_logger.log`
+`access_log tfw_logger=/etc/tempesta/tfw_logger.json;`
 
-Run Clickhouse server and start Tempesta FW. `acces_log` table will be automatically
-created and started to fill with access log data.
+Run ClickHouse server and start Tempesta FW. The access_log table will be automatically created and started to fill with access log data. See the [TFW Logger](https://github.com/tempesta-tech/tempesta/wiki/TFW-Logger) documentation for detailed information about JSON configuration file format, table schema, and performance tuning parameters.
 
 The following fields are currently included in the logs sent to ClickHouse:
 * `timestamp` - the date and time of the request
