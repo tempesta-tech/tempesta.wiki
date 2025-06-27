@@ -495,7 +495,7 @@ fields:
 * **http_qetoken_brange** - 'token' with DQUOTE and '=', e.g. non-standard values
   for headers - Cache-Control, Pragma, and Keep-Alive.
   For example: `Cache-Control: extension=100` - TempestaFW checks all characters.
-  Disallowed characters - `0x00-0x20, 0x2c`,
+  Disallowed characters - `0x00-0x08 0x0a-0x1f 0x22 0x5c 0x7f`.
 
 * **http_nctl_brange** - 'non-control characters' for generic filed values
   defined by RFC 7230 Apendix B and RFC 5234 Apendix B.1. Currently used for
