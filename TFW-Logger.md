@@ -59,7 +59,7 @@ Create JSON configuration file (e.g., `/etc/tempesta/tfw_logger.json`):
 | `buffer_size` | mmap buffer size in bytes (≥4096) | `4194304` (4MB) | `16777216` |
 | `clickhouse.host` | ClickHouse server hostname | `localhost` | `clickhouse.example.com` |
 | `clickhouse.port` | ClickHouse native protocol port | `9000` | `9000` |  
-| `clickhouse.table_name` | ClickHouse table name | `access_log` | `custom_access_log` |
+| `clickhouse.table` | ClickHouse table name | `access_log` | `custom_access_log` |
 | `clickhouse.user` | ClickHouse username (optional) | - | `tempesta_user` |
 | `clickhouse.password` | ClickHouse password (optional) | - | `secure_password` |
 | `clickhouse.max_events` | Batch size for inserts | `1000` | `500` |
