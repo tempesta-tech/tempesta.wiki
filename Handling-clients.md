@@ -5,8 +5,7 @@ kernel log or to external storage systems via the [TFW Logger](TFW-Logger) daemo
 The access log is switched off by default, but you can switch it on with the global
 configuration option.
 
-It is recommended to use `mmap` logging mode for better performance and analytic
-abilities.
+It is recommended to use TFW Logger for better performance and analytic abilities.
 
 
 ```
