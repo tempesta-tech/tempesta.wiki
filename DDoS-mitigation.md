@@ -251,7 +251,9 @@ rate is very low, affected server will fill up its concurrent connections pool a
 begin to deny the legitimate clients.
 
 To mitigate slow HTTP attacks [Tempesta FW](https://github.com/tempesta-tech/tempesta) provides several possibilities via special
-configuration directives (see [Frang limit](HTTP-security#frang-security-limits-enforcing-module) and [Keep-alive timeout](Handling-clients)):
+configuration directives (see
+[Frang connection timeout limits](HTTP-security#frang-security-limits-enforcing-moduley/#connection-level-limits)
+and [Keep-alive timeout](Handling-clients/#keep-alive-timeout)):
 * Limit the chunks count of header and/or body of HTTP message to minimal reasonable
 value: `http_header_chunk_cnt` and `http_body_chunk_cnt` directives respectively are
 intended for this purpose.

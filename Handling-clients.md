@@ -200,13 +200,13 @@ If `proto` option is absent, then `proto=http` is supposed by default.
 
 ## Keep-alive timeout
 
-Tempesta may use a single TCP connection to send and receive multiple HTTP
+Tempesta FW may use a single TCP connection to send and receive multiple HTTP
 requests/responses. The syntax is as follows:
 ```
 keepalive_timeout <TIMEOUT>;
 ```
 `TIMEOUT` is a timeout in seconds during which a keep-alive client connection
-will stay open in Tempesta. The zero value disables keep-alive client
+will stay open in Tempesta FW. The zero value disables keep-alive client
 connections. Default value is 75.
 
 Below are examples of `keepalive_timeout` directive:
