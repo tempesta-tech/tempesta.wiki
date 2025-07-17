@@ -29,7 +29,7 @@ Add to your `tempesta_fw.conf`:
 
 ```
 # Enable access logging with tfw_logger
-access_log dmesg tfw_logger=/path/to/tfw_logger.json;
+access_log mmap logger_config=/path/to/tfw_logger.json;
 ```
 
 ### TFW Logger Configuration
@@ -45,6 +45,7 @@ Create JSON configuration file (e.g., `/etc/tempesta/tfw_logger.json`):
         "port": 9000,
         "user": "tempesta_user",
         "password": "secure_password",
+        "table_name": "access_log",
         "max_events": 1000,
         "max_wait_ms": 100
     }
@@ -59,7 +60,7 @@ Create JSON configuration file (e.g., `/etc/tempesta/tfw_logger.json`):
 | `buffer_size` | mmap buffer size in bytes (≥4096) | `4194304` (4MB) | `16777216` |
 | `clickhouse.host` | ClickHouse server hostname | `localhost` | `clickhouse.example.com` |
 | `clickhouse.port` | ClickHouse native protocol port | `9000` | `9000` |  
-| `clickhouse.table` | ClickHouse table name | `access_log` | `custom_access_log` |
+| `clickhouse.table_name` | ClickHouse table name | `access_log` | `custom_access_log` |
 | `clickhouse.user` | ClickHouse username (optional) | - | `tempesta_user` |
 | `clickhouse.password` | ClickHouse password (optional) | - | `secure_password` |
 | `clickhouse.max_events` | Batch size for inserts | `1000` | `500` |
@@ -143,7 +144,7 @@ GRANT ALL ON access_log.* TO tempesta_user;
 
 Add to `tempesta_fw.conf`:
 ```nginx
-access_log dmesg tfw_logger=/etc/tempesta/tfw_logger.json;
+access_log mmap logger_config=/etc/tempesta/tfw_logger.json;
 ```
 
 ### 5. Start Services
