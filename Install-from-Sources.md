@@ -215,5 +215,3 @@ check version
 and if it needed downgrade it
 
 ```apt install pahole=1.22-8```
-
-P.S. Foregoing relates only for building kernels older than version 5.15 on latest Ubuntu. Later kernels require a newer version of ```pahole```
