@@ -179,7 +179,7 @@ cd tempesta
 ```
 or release version **0.8**:
 ```bash
-git clone --branch ubuntu-24/0.8.0 https://github.com/tempesta-tech/tempesta.git
+git clone --branch release-0.8 https://github.com/tempesta-tech/tempesta.git
 cd tempesta
 ```
 
