@@ -39,7 +39,7 @@ git clone https://github.com/tempesta-tech/linux-6.12.12-tfw.git
 
 Release version **0.8**:
 ```bash
-git clone --branch ubuntu-24/0.8.0 https://github.com/tempesta-tech/linux-5.10.35-tfw.git
+git clone https://github.com/tempesta-tech/linux-5.10.35-tfw.git
 ```
 
 Or apply [version 0.9 the patch set](https://github.com/tempesta-tech/tempesta/blob/master/linux-6.12.12.patch)
