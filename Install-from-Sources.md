@@ -10,26 +10,6 @@ to other GNU/Linux distributions.
 apt-get install make flex bison gcc g++ libboost-all-dev libssl-dev bc fakeroot dwarves libelf-dev lz4
 ```
 
-**Warning!**
-
-During lifecycle of Ubuntu, utility ```pahole``` was updated from version 1.22 to version 1.25.
-Using updated version leads to kernel build error with message:
-
- ```load BTF from vmlinux: Invalid argument```.
-
-To avoid it:
- 
-check version 
-
-```pahole --version```
-
-and if it needed downgrade it
-
-```apt install pahole=1.22-8```
-
-P.S. Foregoing relates only for building kernels older than version 5.15 on latest Ubuntu. Later kernels require a newer version of ```pahole```
-
-
 ## Compiling the patched Kernel
 
 ### Install build dependencies
@@ -39,7 +19,7 @@ to use information from sources repository.
 
 Make sure that the line **deb-src** is present and uncommented in `/etc/apt/sources.list`
 ```bash
-deb-src http://archive.ubuntu.com/ubuntu jammy main restricted
+deb-src http://archive.ubuntu.com/ubuntu noble main restricted
 ```
 
 Then all the build dependencies can be simply installed:
@@ -50,23 +30,30 @@ apt-get build-dep linux
 
 ### Obtain kernel sources
 
-For the build of **0.7** (current), get Linux kernel 5.10.35 with Tempesta-Tech
-patches:
+Get Linux kernel with Tempesta-Tech patches.
+
+Version **0.9** (current master):
 ```bash
-git clone https://github.com/tempesta-tech/linux-5.10.35-tfw
+git clone https://github.com/tempesta-tech/linux-6.12.12-tfw.git
 ```
 
-Or apply [the patch set](https://github.com/tempesta-tech/tempesta/blob/master/linux-5.10.35.patch)
+Release version **0.8**:
+```bash
+git clone --branch ubuntu-24/0.8.0 https://github.com/tempesta-tech/linux-5.10.35-tfw.git
+```
+
+Or apply [version 0.9 the patch set](https://github.com/tempesta-tech/tempesta/blob/master/linux-6.12.12.patch)
+to 6.12.12 kernel sources or [release 0.8 the patch set](https://github.com/tempesta-tech/tempesta/blob/ubuntu-24/0.8.0/linux-5.10.35.patch)
 to 5.10.35 kernel sources.
 
 ### Configure Kernel
 
 Before build Linux Kernel must be configured. Recommended way is to reuse
-current kernel's configuration with TempestaFw-specific changes.
+current kernel's configuration with Tempesta FW-specific changes.
 
 Ensure that the kernel tree is absolutely clean:
 ```bash
-cd linux-5.10.35-tfw
+cd linux-6.12.12-tfw # or linux-5.10.35-tfw
 make clean && make mrproper
 ```
 
@@ -110,7 +97,7 @@ Use a text editor to manually set all these options to "y" in `.config` file:
 CONFIG_LSM="tempesta,lockdown,yama,loadpin,safesetid,integrity,selinux,smack,tomoyo,apparmor,bpf"
 ```
 
-For Linux kernel 5.10.35 and version **0.7** (current) the following config options should be set as well:
+For Linux kernel 5.10.35 and above the following config options should be set as well:
 
 * CONFIG\_SOCK\_CGROUP\_DATA
   (Needs CONFIG\_NET, CONFIG\_CGROUPS and CONFIG\_CGROUP\_NET\_PRIO to be selected)
@@ -185,9 +172,14 @@ apt-get install build-essential libboost-dev libboost-program-options-dev cmake 
 
 ### Obtain sources
 
-Get TempestaFW from Github repository:
+Get version **0.9** (current master) TempestaFW from Github repository:
 ```bash
 git clone https://github.com/tempesta-tech/tempesta
+cd tempesta
+```
+or release version **0.8**:
+```bash
+git clone --branch ubuntu-24/0.8.0 https://github.com/tempesta-tech/tempesta.git
 cd tempesta
 ```
 
@@ -206,3 +198,22 @@ It is also possible to build the module against target kernel sources directory:
 make clean
 make KERNEL=<path-to-kernel>
 ```
+
+## Troubleshooting 5.10.35 kernel
+
+During lifecycle of Ubuntu, utility ```pahole``` was updated from version 1.22 to version 1.25.
+Using updated version leads to kernel build error with message:
+
+ ```load BTF from vmlinux: Invalid argument```.
+
+To avoid it:
+ 
+check version 
+
+```pahole --version```
+
+and if it needed downgrade it
+
+```apt install pahole=1.22-8```
+
+P.S. Foregoing relates only for building kernels older than version 5.15 on latest Ubuntu. Later kernels require a newer version of ```pahole```
