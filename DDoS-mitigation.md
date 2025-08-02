@@ -286,7 +286,10 @@ a RST_STREAM frame. In the
 attack (see also [CVE-2023-44487](https://nvd.nist.gov/vuln/detail/CVE-2023-44487)),
 an attacker opens a large number of streams at once as in the standard HTTP/2 flood attack,
 but instead of waiting for a response to each request stream from a server or proxy,
-an attacking client cancels each request immediately.
+an attacking client cancels each request immediately. It's very cheap to open an
+HTTP/2 stream and immediately reset it, but this makes a reverse proxy to open and
+close the stream, allocate resource and probably schedule, transform and send an
+HTTP request to an upstream server.
 
 Tempesta FW provides options to protect against such an attack via special 
 configuration directives: `request_rate` and `request_burst` (see a corresponding
