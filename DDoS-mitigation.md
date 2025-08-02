@@ -282,7 +282,7 @@ keepalive_timeout 50;
 
 The HTTP/2 protocol allows clients to close streams unilaterally by sending 
 a RST_STREAM frame. In the
-[HTTP/2 Rapid Reset](https://cloud.google.com/blog/products/identity-security/how-it-works-the-novel-http2-rapid-reset-ddos-attack)
+[HTTP/2 Rapid Reset](https://www.cisa.gov/news-events/alerts/2023/10/10/http2-rapid-reset-vulnerability-cve-2023-44487)
 attack (see also [CVE-2023-44487](https://nvd.nist.gov/vuln/detail/CVE-2023-44487)),
 an attacker opens a large number of streams at once as in the standard HTTP/2 flood attack,
 but instead of waiting for a response to each request stream from a server or proxy,
