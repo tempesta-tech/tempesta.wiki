@@ -8,7 +8,7 @@ The configuration file is C-program-like: you must define something before
 using it. E.g. a server group must be defined before it's first use in load
 balancing rules:
 
-```nginx
+```bash
 srv_group static {
 	server 10.10.0.1;
 }
@@ -36,7 +36,7 @@ Don't forget to check the [system requirements](Requirements).
 You can use this configuration file to quickly start Tempesta FW in a configuration
 like we've showed in the [FOSDEM talk](https://fosdem.org/2021/schedule/event/webperf_fast_tls/):
 
-```nginx
+```bash
 # cat etc/tempesta_fw.conf 
 listen 192.168.100.4:443 proto=https;
 listen 192.168.100.4:80;
@@ -95,7 +95,7 @@ chapter.
 
 ### The `!include` Directive
 
-```nginx
+```bash
 !include /etc/tempesta/sites/*
 ```
 

@@ -143,7 +143,7 @@ GRANT ALL ON access_log.* TO tempesta_user;
 ### 4. Configure Tempesta FW
 
 Add to `tempesta_fw.conf`:
-```nginx
+```bash
 access_log mmap logger_config=/etc/tempesta/tfw_logger.json;
 ```
 
