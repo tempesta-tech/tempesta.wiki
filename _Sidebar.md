@@ -22,7 +22,7 @@
     * [TLS](Tempesta-TLS)
     * [Virtual host confusion](Vhost-Confusion)
     * [Traffic Filtering by Fingerprints](Traffic-Filtering-by-Fingerprints)
-    * [TFW-Logger](TFW-Logger)
+    * [Access Log Analytics](Access-Log-Analytics)
 * [Run & Stop](Run-and-stop)
 * [Application Performance Monitoring](Application-Performance-Monitoring)
     * [Performance statistics](Performance-statistics)

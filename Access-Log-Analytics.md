@@ -1,13 +1,24 @@
+## Client Access Data Analytics
 
-### # High-performance access log processor for Tempesta FW that streams HTTP access logs to ClickHouse via memory-mapped buffers.
+Tempesta FW uses an `mmap()`ed memory area to deliver client access logs to
+the user-space in a zero-copy fashion. `tfw_logger` is a user-space daemon
+spawning a worker thread per a CPU core and gathers access log records from
+the `mmap()`ed area with no locks and no copying. The received from the kernel
+access log records are grouped and sent to the [ClikHouse](https://github.com/ClickHouse/ClickHouse)
+database. Thanks to the batches, ClickHouse can absorb millions of records
+per second on a modest hardware node.
 
-## Overview
+ClickHouse is a powerful analytical
+([column-oriented DBMS](https://en.wikipedia.org/wiki/Data_orientation#Column-oriented))
+for online analytical processing (OLAP). We have chosen ClickHouse because
 
-`tfw_logger` is a specialized daemon that:
-- Reads HTTP access log data from Tempesta FW kernel module via mmap device
-- Processes log events in real-time using multi-threaded workers  
-- Streams data to ClickHouse for analytics and monitoring
-- Provides CPU affinity optimization for high-throughput scenarios
+* it can eat enormous number of batched records per second
+* it provides [powerful SQL-based query language](https://clickhouse.com/docs/sql-reference)
+* it's open source
+
+The ClickHouse advanced analytic queries over the stored data facilitate web performance
+analytics and security incidents (e.g. application DDoS attacks) response.
+
 
 ## Architecture
 
@@ -32,11 +43,36 @@ Add to your `tempesta_fw.conf`:
 access_log mmap logger_config=/path/to/tfw_logger.json;
 ```
 
-### TFW Logger Configuration
+When using `tfw_logger`, you can configure the size of the per-CPU memory-mapped buffers
+used for storing access log events before they are transmitted to external storage:
+
+```
+mmap_log_buffer_size <SIZE>;
+
+```
+
+`SIZE` specifies the buffer size in bytes for each CPU. The value must be a power of 2 and
+a multiple of 4KB (page size). The allowed range is from 4KB to 128MB.
+Defaults: `1M`.
+
+Examples:
+
+```
+mmap_log_buffer_size 4M;
+mmap_log_buffer_size 512K;
+mmap_log_buffer_size 16M;
+
+```
+Larger buffer sizes can improve performance under high load by reducing the frequency of
+buffer flushes to external storage, but will consume more memory. The optimal size depends on
+your traffic patterns and available system memory.
+
+
+### `tfw_logger` Configuration
 
 Create JSON configuration file (e.g., `/etc/tempesta/tfw_logger.json`):
 
-```json
+```
 {
     "log_path": "/var/log/tempesta/tfw_logger.log",
     "buffer_size": 16777216,
@@ -77,20 +113,23 @@ Buffer size must be multiple of page size and ≥4096 bytes.
 
 ## Access Log Schema
 
-TFW Logger creates the following ClickHouse table structure:
+`tfw_logger` creates the following ClickHouse table structure:
 
 ```sql
-CREATE TABLE access_log.access_log (
-    timestamp DateTime64(3),
-    addr IPv6,
+CREATE TABLE IF NOT EXISTS access_log.access_log (
+    timestamp DateTime64(3, 'UTC'),
+    address IPv6,
     method UInt8,
+    version UInt8,
     status UInt16, 
-    content_length UInt64,
+    response_content_length UInt64,
     response_time UInt64,
-    host String,
+    vhost String,
     uri String,
-    user_agent String,
     referer String,
+    user_agent String,
+    ja5t UInt64,
+    ja5h UInt64,
     dropped_events UInt64
 ) ENGINE = MergeTree()
 ORDER BY timestamp;
@@ -103,18 +142,53 @@ ORDER BY timestamp;
 | `timestamp` | DateTime64(3) | Request timestamp with millisecond precision |
 | `addr` | IPv6 | Client IP address (IPv4 mapped to IPv6) |
 | `method` | UInt8 | HTTP method (GET=1, POST=2, etc.) |
+| `version` | UInt8 | HTTP method (GET=1, POST=2, etc.) |
 | `status` | UInt16 | HTTP response status code |
-| `content_length` | UInt64 | Response content length in bytes |
+| `response_content_length` | UInt64 | Response content length in bytes |
 | `response_time` | UInt64 | Response time in microseconds |
-| `host` | String | Host header value |
+| `vhost` | String | Host header value |
 | `uri` | String | Request URI path and query |
-| `user_agent` | String | User-Agent header |
 | `referer` | String | Referer header |
+| `user_agent` | String | User-Agent header |
+| `ja5t` | UInt64 | [JA5 TLS hash](Traffic-Filtering-by-Fingerprints) |
+| `ja5h` | UInt64 | [JA5 HTTP hash](Traffic-Filtering-by-Fingerprints/) |
 | `dropped_events` | UInt64 | Number of dropped events (monitoring) |
+
+Field `method` is a numerical value:
+```
+0: COPY
+1: DELETE
+2: GET
+3: HEAD
+4: LOCK
+5: MKCOL
+6: MOVE
+7: OPTIONS
+8: PATCH
+9: POST
+10: PROPFIND
+11: PROPPATCH
+12: PUT
+13: TRACE
+14: UNLOCK
+15: PURGE
+16: UNKNOWN
+17: INCOMPLETE
+```
+
+Field `version` is also a numerical value:
+```
+0: INVALID
+1: HTTP 0.9
+2: HTTP 1.0
+3: HTTP 1.1
+4: HTTP 2
+```
+
 
 ## Installation and Usage
 
-### 1. Build TFW Logger
+### 1. Build `tfw_logger`
 
 ```bash
 cd tempesta/logger
@@ -153,7 +227,7 @@ access_log mmap logger_config=/etc/tempesta/tfw_logger.json;
 # Start Tempesta FW (creates mmap device)
 sudo ./scripts/tempesta.sh --start
 
-# TFW Logger will be started automatically by tempesta.sh
+# tfw_ogger will be started automatically by tempesta.sh
 # Or start manually:
 sudo ./logger/tfw_logger --config /etc/tempesta/tfw_logger.json
 ```
@@ -195,7 +269,7 @@ sudo ./logger/tfw_logger --config /etc/tempesta/tfw_logger.json
 
 ### CPU Affinity
 
-TFW Logger automatically sets CPU affinity for worker threads:
+`tfw_logger` automatically sets CPU affinity for worker threads:
 - Each worker thread is bound to a specific CPU core
 - Number of threads automatically matches available CPU cores (respects affinity/cgroups)
 - Improves cache locality and reduces context switching
@@ -280,7 +354,7 @@ WHERE timestamp >= now() - INTERVAL 1 HOUR;
 
 ### Common Issues
 
-**TFW Logger won't start**
+**`tfw_logger` won't start**
 ```bash
 # Check if Tempesta FW is running
 sudo ./scripts/tempesta.sh --status

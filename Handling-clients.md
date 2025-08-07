@@ -1,17 +1,14 @@
 ## Access log
 
 [Tempesta FW](https://github.com/tempesta-tech/tempesta) prints access log to the
-kernel log or to external storage systems via the [TFW Logger](TFW-Logger) daemon.
+kernel log and/or to the [ClickHouse analytical database](Access-Log-Analytics)
+via a dedicated high-throughput daemon `tfw_logger`.
 The access log is switched off by default, but you can switch it on with the global
 configuration option.
 
-It is recommended to use TFW Logger for better performance and analytic abilities.
+It is recommended to use [ClickHouse](#ClickHouse) for maximum performance and
+advanced data analytics:
 
-
-```
-access_log dmesg;
-```
-or
 ```
 access_log tfw_logger=/path/to/config.json;
 ```
@@ -19,6 +16,13 @@ or
 ```
 access_log dmesg tfw_logger=/path/to/config.json;
 ```
+
+To use only kernel console use following configuration:
+
+```
+access_log dmesg;
+```
+
 
 ### Kernel log (`dmesg`)
 
@@ -59,108 +63,23 @@ so [Tempesta FW](https://github.com/tempesta-tech/tempesta) may truncate the str
 truncated, then it has `...` suffix.
 
 
-### TFW Logger
-For high-performance access logging with external storage systems like ClickHouse, use the
-TFW Logger daemon. This provides better performance and advanced analytics
-capabilities compared to the dmesg mode.
+### ClickHouse
 
-Configure TFW Logger by specifying a JSON configuration file:
+Tempesta FW can export access logs to a [ClickHouse](Access-Log-Analytics)
+database for advanced data analytics via a dedicated daemon `tfw_logger`.
+This provides much better performance and more powerful analytics
+capabilities in comparison with the dmesg mode.
+
+Configure `tfw_logger` by specifying a JSON configuration file:
 
 ```
 access_log tfw_logger=/etc/tempesta/tfw_logger.json;
 
 ```
-See the [TFW Logger](https://github.com/tempesta-tech/tempesta/wiki/TFW-Logger) documentation for detailed configuration options including
-ClickHouse integration, buffer sizing, and performance tuning
 
-### MMAP Buffer Size
-
-When using TFW Logger, you can configure the size of the per-CPU memory-mapped buffers
-used for storing access log events before they are transmitted to external storage:
-
-```
-mmap_log_buffer_size <SIZE>;
-
-```
-
-SIZE specifies the buffer size in bytes for each CPU. The value must be a power of 2 and
-a multiple of 4KB (page size). The allowed range is from 4KB to 128MB.
-Defaults: `1M`.
-
-Examples:
-
-```
-mmap_log_buffer_size 4M;
-mmap_log_buffer_size 512K;
-mmap_log_buffer_size 16M;
-
-```
-Larger buffer sizes can improve performance under high load by reducing the frequency of
-buffer flushes to external storage, but will consume more memory. The optimal size depends on
-your traffic patterns and available system memory.
-
-
-### Clickhouse
-
-In this mode Tempesta FW writes the access log events to  per-CPU buffers, mapped to the
-user space, where they are read and sent to the Clickhouse database by the `tfw_logger`
-daemon (also running per-CPU logs transmission threads).
-
-Thanks to the per-CPU zero-copy design, this logging mode provides much better performance
-and scaling to large number of CPUs in comparison with the `dmesg` mode. Also Clickhouse
-provides advanced analytic queries over the stored data, facilitating web performance
-analytics and security incidents (e.g. application DDoS attacks) response.
-
-Enable mmap log in the configuration file and specify Clickhouse server host and log path:
-
-`access_log tfw_logger=/etc/tempesta/tfw_logger.json;`
-
-Run ClickHouse server and start Tempesta FW. The access_log table will be automatically created and started to fill with access log data. See the [TFW Logger](https://github.com/tempesta-tech/tempesta/wiki/TFW-Logger) documentation for detailed information about JSON configuration file format, table schema, and performance tuning parameters.
-
-The following fields are currently included in the logs sent to ClickHouse:
-* `timestamp` - the date and time of the request
-* `address` - the client's IPv6 address
-* `method` - the HTTP method used in the request
-* `version` - the HTTP protocol version
-* `status` - the HTTP response status code
-* `response_content_length` - the size of the response content in bytes
-* `response_time` - the time taken to process the request (in milliseconds)
-* `vhost` - the name of the virtual host serving the request
-* `uri` - the requested URI
-* `referer` - the referrer URL
-* `user_agent` - the client's user agent string
-* `dropped_events` - amount of dropped events
-
-Field `method` is a numerical value:
-```
-0: COPY
-1: DELETE
-2: GET
-3: HEAD
-4: LOCK
-5: MKCOL
-6: MOVE
-7: OPTIONS
-8: PATCH
-9: POST
-10: PROPFIND
-11: PROPPATCH
-12: PUT
-13: TRACE
-14: UNLOCK
-15: PURGE
-16: UNKNOWN
-17: INCOMPLETE
-```
-
-Field `version` is also a numerical value:
-```
-0: INVALID
-1: HTTP 0.9
-2: HTTP 1.0
-3: HTTP 1.1
-4: HTTP 2
-```
+See the [access log analytics](Access-Log-Analytics) documentation for detailed
+configuration options including ClickHouse integration, buffer sizing, and performance
+tuning.
 
 
 ## Listening address
