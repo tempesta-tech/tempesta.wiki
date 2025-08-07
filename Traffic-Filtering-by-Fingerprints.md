@@ -16,7 +16,7 @@ The hashes are commuted as:
 
 **TLS (ja5t)**
 
-1. 1 bit: TLS version (1.2 or 1.3, constant for now, left 1.3 for #1031 )
+1. 1 bit: TLS version
 1. 1 bit: abbreviated handshake
 1. 1 bit: found vhost for SNI
 1. 3 bits: ALPN: `h2`, `http/1.1`,`http/1.1,h2`, `h2,http/1.1`, other, zero value for empty
