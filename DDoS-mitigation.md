@@ -22,11 +22,12 @@ drop malicious traffic early:
 ![](tfw_arch.png)
 
 
-## TCP/IP layer DDoS attacks
+## TCP/IP Layer DDoS attacks
 
 [Tempesta FW](https://github.com/tempesta-tech/tempesta) extends standard Linux TCP/IP stack, so all well known Linux
 solutions to mitigate DDoS attacks such as Netfilter, Synproxy and eBPF can
-be used with [Tempesta FW](https://github.com/tempesta-tech/tempesta).
+be used with [Tempesta FW](https://github.com/tempesta-tech/tempesta) to
+mitigate volumetric DDoS attacks.
 
 
 ### Sockstress
@@ -47,8 +48,9 @@ malicious connections, the server will start denying service to legitimated
 clients.
 
 This kind of attacks can be mitigated using `concurrent_tcp_connections` directive
-in [Tempesta FW](https://github.com/tempesta-tech/tempesta) (see [Frang limit](HTTP-security#frang-security-limits-enforcing-module)), which limit maximum number of concurrent connections per
-one client, e.g. 
+in [Tempesta FW](https://github.com/tempesta-tech/tempesta)
+(see [Frang limit](HTTP-security#frang-security-limits-enforcing-module)), which limit
+maximum number of concurrent connections per one client, e.g. 
 ```
 concurrent_tcp_connections 10;
 ```
@@ -62,7 +64,7 @@ attacks.
 
 ### HTTP floods
 
-First of all [Tempesta FW](https://github.com/tempesta-tech/tempesta)
+[Tempesta FW](https://github.com/tempesta-tech/tempesta)
 [servers from the cache up to 1.8M HTTP requests per second](HTTP-cache-performance)
 on cheapest Xeon CPU, so in most cases you don't need to do any effort to
 protect your backend servers against HTTP floods.
@@ -278,38 +280,25 @@ frang_limits {
 keepalive_timeout 50;
 ```
 
-### HTTP/2 Rapid Reset
+### HTTP/2 Floods
 
-The HTTP/2 protocol allows clients to close streams unilaterally by sending 
-a RST_STREAM frame. In the
-[HTTP/2 Rapid Reset](https://www.cisa.gov/news-events/alerts/2023/10/10/http2-rapid-reset-vulnerability-cve-2023-44487)
-attack (see also [CVE-2023-44487](https://nvd.nist.gov/vuln/detail/CVE-2023-44487)),
-an attacker opens a large number of streams at once as in the standard HTTP/2 flood attack,
-but instead of waiting for a response to each request stream from a server or proxy,
-an attacking client cancels each request immediately. It's very cheap to open an
-HTTP/2 stream and immediately reset it, but this makes a reverse proxy to open and
-close the stream, allocate resource and probably schedule, transform and send an
-HTTP request to an upstream server.
+There are many types of HTTP/2 floods:
 
-Tempesta FW provides options to protect against such an attack via special 
-configuration directives: `request_rate` and `request_burst` (see a corresponding
-[Frang limit](HTTP-security#connection-level-limits)) - the rate limit accounts
-even reset streams (requests), so it's efficient against
-the attack (see an appropriate
-[functional test](https://github.com/tempesta-tech/tempesta-test/blob/master/t_frang/test_request_rate_burst.py#L305)).
+* [Made You Reset (CVE-2025-8671)](https://kb.cert.org/vuls/id/767506)
+* [HTTP/2 Rapid Reset ( CVE-2023-44487)](https://www.cisa.gov/news-events/alerts/2023/10/10/http2-rapid-reset-vulnerability-cve-2023-44487)
+* [Reset Flood (CVE-2019-9514)](https://kb.cert.org/vuls/id/605641/)
+* [CONTINUATION frames attack (CVE-2024-2758)](https://www.kb.cert.org/vuls/id/421644)
+* [Ping Flood (CVE-2019-9512)](https://kb.cert.org/vuls/id/605641/)
+* [Reset Flood (CVE-2019-9514)](https://kb.cert.org/vuls/id/605641/)
+* [Settings Flood (CVE-2019-9515)](https://kb.cert.org/vuls/id/605641/)
 
-Configuration example:
-```
-frang_limits {
-    ip_block on;
-    request_rate 100;
-    request_burst 20;
-}
-block_action attack drop;
-```
-in this case, all the attacker's client connections will be blocked via RST TCP 
-(see [block_action](Handling-clients#error-responses)) 
-and new connections cannot be opened for this IP (see [ip_block](HTTP-security#connection-level-limits))
+Tempesta FW limits the rate control frames with small values by default.
+The rate limits are adjustable in [configuration file](HTTP-security/#http2-control-frames-flood-protection).
+
+Reference
+[The ‘Made You Reset’ HTTP/2 DDoS Attack: Analysis and Mitigation](https://tempesta-tech.com/blog/made-you-reset-http2-ddos-attack-analysis-and-mitigation/)
+for the details on the HTTP/2 flood attacks, the internal Tempesta FW mitigation
+strategies and configuration and monitoring details.
 
 
 ## Targeted DDoS attacks
