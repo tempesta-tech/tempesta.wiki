@@ -568,6 +568,34 @@ Context:        global
 Reconfig:       false
 Repeat:         false
 ```
+
+# HTTP2 flood prevention
+There are a lot of types of attacks in HTTP2 protocol, which are based on flood of different types of control frames. To prevent all types of this attacks Tempesta FW use rate limits, which are different for different types of control frames (100 ping frames, 5 settings frames, 5 rst frames and 30 priority frames per second). Tempesta FW also allows not more than 6 window update frames for one sent data frame and not more one window update frame for each 128 byte. Tempesta FW have two different settings two control this limits. Both this settings used to multiply the number of allowed frames by the specified multiplier.
+
+***
+
+##### ctrl_frame_rate_multiplier
+
+```
+Syntax:         ctrl_frame_rate_multiplier 256;
+Default:        1
+Range:          1 - 65536
+Context:        global
+Reconfig:       true
+Repeat:         false
+```
+
+##### window_update_frame_rate_multiplier
+
+```
+Syntax:         window_update_frame_rate_multiplier 256;
+Default:        1
+Range:          1 - 65536
+Context:        global
+Reconfig:       true
+Repeat:         false
+```
+
 The directive controls whether HTTP requests are allowed to include
 a `Content-Type` header even when the message body is empty.
 

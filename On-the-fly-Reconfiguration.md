@@ -17,8 +17,9 @@ on the fly. It is allowed to:
 - modify various [server group options](Backend-servers);
 - modify [virtual hosts, locations and related options](Virtual-hosts-and-locations);
 - modify [HTTPtables](HTTP-tables)
-  rules to change load distribution across virtual hosts.
-- modify [traffic filtering by fingerprints rules](Traffic-Filtering-by-Fingerprints)
+  rules to change load distribution across virtual hosts;
+- modify [traffic filtering by fingerprints rules](Traffic-Filtering-by-Fingerprints);
+- change count of allowed control frames per second for HTTP2 connections;
 - [JA5 hash filters](Traffic-Filtering-by-Fingerprints) for online analytics and bots blocking
 
 The list of available on-the-fly reconfiguration actions may be extended in future versions.
