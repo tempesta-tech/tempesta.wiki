@@ -6,7 +6,7 @@ After a new release is build and uploaded the following list of actions **must**
 
 * [X] Only release branch are packaged, not bugfix or feature branch. Currently only one release branch exists: `release-0.8`
 * [X] [Release](https://github.com/tempesta-tech/tempesta/blob/d8e59204e4164e4cc91365cec01e79646b56bc36/fw/tempesta_fw.h#L36) version must be bumped.
-* [X] [Troubleshooting](https://github.com/tempesta-tech/tempesta/blob/master/scripts/troubleshooting/system_verification.py#L24) version must be bumped.
+* [X] [Troubleshooting](https://github.com/tempesta-tech/tempesta/blob/master/scripts/troubleshooting/system_verification.py#L24) allowed kernel version must be bumped. Also, please other requirements
 * [X] [Changelog](https://github.com/tempesta-tech/tempesta/blob/master/pkg/debian/changelog#L1) must be updated.
 * [X] Actual commit in the release branch used to build the package must be marked by a git tag with name equal to release version.
 * [X] Clean environment must be used to build the package.
@@ -33,7 +33,7 @@ Clone the `tempesta` and `tempesta-ci` repositories:
 Just run release script:
 
 `tempesta-ci/scripts/kernel_release.py --tempesta_path /home/ubuntu/tempesta --release-version 0.8.0 --token <access_token>`
-   * create [access_token](https://docs.github.com/ru/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token)
+   * create [access_token](https://docs.github.com/ru/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token) with owner Tempesta-Tech and request the access (token might be accepted by organization owner)
 
 This script will create a new release on https://github.com/tempesta-tech/linux-5.10.35-tfw/releases.
 
