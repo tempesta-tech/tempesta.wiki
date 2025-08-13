@@ -19,7 +19,7 @@ on the fly. It is allowed to:
 - modify [HTTPtables](HTTP-tables)
   rules to change load distribution across virtual hosts;
 - modify [traffic filtering by fingerprints rules](Traffic-Filtering-by-Fingerprints);
-- change count of allowed control frames per second for HTTP2 connections;
+- change count of [allowed control frames](HTTP-security#HTTP/2-Control-Frames-Flood-Protection) per second for a HTTP/2 connections;
 - [JA5 hash filters](Traffic-Filtering-by-Fingerprints) for online analytics and bots blocking
 
 The list of available on-the-fly reconfiguration actions may be extended in future versions.
