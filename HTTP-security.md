@@ -1,4 +1,4 @@
-# Frang security limits enforcing module
+## Frang security limits enforcing module
 
 **Frang** is an internal Tempesta module for enforcing security limits to
 prevent Web attacks and mitigate HTTP(S) (D)DoS attacks. It uses static
@@ -40,7 +40,7 @@ inherit the global limits.
 See examples below how the limits can be configured and overridden.
 
 
-## Connection level limits
+### Connection level limits
 
 Connection level limits are applied at very early processing stages,
 when there is not enough data to determine target vhost. E.g. when a client
@@ -184,7 +184,7 @@ Defaults: `50`.
 This limit can trigger both the blocking on the IP layer (with ip_block option) or 
 sending an HTTP error message (with block_action).
 
-## Accounting history
+### Accounting history
 
 Some of the limits (all `*_burst` and `*_rate` limits) work using a
 history ring buffer of 8 slots each of 125ms, so the tracking history is
@@ -199,7 +199,7 @@ slots in the history buffer instead of one. Keep this in mind during configurati
 and troubleshooting.
 
 
-## Message level limits
+### Message level limits
 
 Message level limits are accounted on later processing stages when
 target vhost and location are already known. Such request can be configured
@@ -319,7 +319,7 @@ directive, otherwise it will be blocked. Keep in mind that in all cases unsafe
 method cannot override safe method (GET, HEAD, OPTIONS, TRACE, PROPFIND).
 
 
-## Combinations with `block_action` and `ip_block`
+### Combinations with `block_action` and `ip_block`
 
 To clarify possible combinations of `block_action` and `ip_block` let's
 consider all the combinations:
@@ -342,7 +342,7 @@ consider all the combinations:
    layer).
 
 
-## Configuration examples
+### Configuration examples
 
 **Example 1.** Configure all Frang limits globally for all vhosts.
 ```bash
@@ -474,7 +474,7 @@ vhost test-net.com {
 ```
 
 
-# Custom character sets
+## Custom character sets
 
 Following configuration options define allowed character sets in various HTTP
 fields:
@@ -538,7 +538,7 @@ http_uri_brange 0x2f 0x61-122 48 0x2A;
 ```
 
 
-# HTTP Strict Transport Security (HSTS)
+## HTTP Strict Transport Security (HSTS)
 
 [HTTP Strict Transport Security (HSTS)](https://en.wikipedia.org/wiki/HTTP_Strict_Transport_Security)
 is defined in ([RFC 6797](https://tools.ietf.org/html/rfc6797)) and can be
@@ -568,10 +568,53 @@ Context:        global
 Reconfig:       false
 Repeat:         false
 ```
+
 The directive controls whether HTTP requests are allowed to include
 a `Content-Type` header even when the message body is empty.
 
-# Filtering
+
+## HTTP/2 Control Frames Flood Protection
+
+There are many of types of HTTP/2 floods and many of them employ control frames.
+Tempesta FW protects against HTTP/2 control frame floods using special rate limiting,
+which are by default (per a TCP client connection):
+
+* 100 `PING` frames per second
+* 5 `SETTINGS` frames per second
+* 5 `RST_STREAM` frames per second
+* 30 `PRIORITY` frames per second
+
+Tempesta FW also allows not more than 6 client `WINDOW UPDATE` frames per `DATA`
+frame sent by Tempesta FW and not more than 1 `WINDOW UPDATE` frame per each 128
+bytes of sent data.
+Tempesta FW provides two different settings to control these limits.
+The both of them are used to multiply the number of allowed frames by the specified multiplier.
+
+***
+
+##### ctrl_frame_rate_multiplier
+
+```
+Syntax:         ctrl_frame_rate_multiplier 256;
+Default:        1
+Range:          1 - 65536
+Context:        global
+Reconfig:       true
+Repeat:         false
+```
+
+##### window_update_frame_rate_multiplier
+
+```
+Syntax:         window_update_frame_rate_multiplier 256;
+Default:        1
+Range:          1 - 65536
+Context:        global
+Reconfig:       true
+Repeat:         false
+```
+
+## Filtering
 
 Let's see a simple example to understand Tempesta filtering.
 
