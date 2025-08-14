@@ -8,6 +8,7 @@ After a new release is build and uploaded the following list of actions **must**
 * [X] [Release](https://github.com/tempesta-tech/tempesta/blob/d8e59204e4164e4cc91365cec01e79646b56bc36/fw/tempesta_fw.h#L36) version must be bumped.
 * [X] [Troubleshooting](https://github.com/tempesta-tech/tempesta/blob/master/scripts/troubleshooting/system_verification.py#L24) allowed kernel version must be bumped. Also, please other requirements
 * [X] [Changelog](https://github.com/tempesta-tech/tempesta/blob/master/pkg/debian/changelog#L1) must be updated.
+* [X] Check for changes [Wiki Page 1](https://github.com/tempesta-tech/tempesta/wiki/Install-from-packages), [Wiki Page 2](https://github.com/tempesta-tech/tempesta/wiki/Install-from-Sources)
 * [X] Actual commit in the release branch used to build the package must be marked by a git tag with name equal to release version.
 * [X] Clean environment must be used to build the package.
 * [X] Build the package
@@ -89,7 +90,8 @@ Install clean Ubuntu 24.04 system and follow the [installation guide](Install-fr
 
 ### Uploading to Nexus
 
-Navigate to [Nexus](http://5.199.170.3:8081/#browse/browse:tempesta) and upload builded tempesta-fw package via `Upload component` button
+Navigate to [Nexus](http://5.199.170.3:8081/#browse/browse:tempesta) and upload builded tempesta-fw package via `Upload component` button.
+> If you receive a network error and, after 5 retries, still can’t upload the build, check the upload request details in the browser’s network tab. Then, use those details to make a cURL request and upload directly from the virtual machine used to build it.
 
 ### Uploading to GitHub
 
