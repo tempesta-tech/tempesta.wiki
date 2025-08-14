@@ -23,7 +23,7 @@ http://tempesta-tech.com:8081/repository/tempesta/ focal main" | sudo tee /etc/a
 sudo apt update && sudo apt upgrade
 sudo apt install tempesta-fw
 echo 'GRUB_TERMINAL="serial console"' | sudo tee -a /etc/default/grub
-echo "GRUB_DEFAULT='Advanced options for Ubuntu>Ubuntu, with Linux 6.12.12.tfw-1493f1e'" | sudo tee -a /etc/default/grub
+echo "GRUB_DEFAULT='Advanced options for Ubuntu>Ubuntu, with Linux 5.10.35.tfw-562f4af'" | sudo tee -a /etc/default/grub
 sudo update-grub
 sudo reboot
 ```
@@ -65,7 +65,7 @@ sudo apt purge tempesta-fw -y
 
 And run the next commands to remove kernel patch:
 ```shell
-sudo apt purge linux-headers-6.12.12.tfw-1493f1e linux-image-6.12.12.tfw-1493f1e -y
+sudo apt purge linux-headers-5.10.35.tfw-562f4af linux-image-5.10.35.tfw-562f4af -y
 sudo apt autoremove -y
 sudo update-grub
 sudo reboot
