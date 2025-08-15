@@ -24,10 +24,10 @@ drop malicious traffic early:
 
 ## TCP/IP Layer DDoS attacks
 
-[Tempesta FW](https://github.com/tempesta-tech/tempesta) extends standard Linux TCP/IP stack, so all well known Linux
-solutions to mitigate DDoS attacks such as Netfilter, Synproxy and eBPF can
-be used with [Tempesta FW](https://github.com/tempesta-tech/tempesta) to
-mitigate volumetric DDoS attacks.
+[Tempesta FW](https://github.com/tempesta-tech/tempesta) just extends the Linux
+TCP/IP stack, so all well known Linux solutions to mitigate DDoS attacks such as
+Netfilter, Synproxy and eBPF can
+be used to mitigate volumetric DDoS attacks.
 
 
 ### Sockstress
@@ -57,9 +57,9 @@ concurrent_tcp_connections 10;
 
 ## HTTP DDoS attacks
 
-[Tempesta FW](https://github.com/tempesta-tech/tempesta) introduces application layer (HTTP) DDoS protection to web services.
-Following sections describe [Tempesta FW](https://github.com/tempesta-tech/tempesta) use cases for several types for DDoS
-attacks.
+[Tempesta FW](https://github.com/tempesta-tech/tempesta) introduces application layer (L7)
+DDoS protection for web applications.
+Following sections describe the use cases for several types of DDoS attacks.
 
 
 ### HTTP floods
