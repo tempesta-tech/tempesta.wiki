@@ -75,12 +75,12 @@ Create JSON configuration file (e.g., `/etc/tempesta/tfw_logger.json`):
 ```
 {
     "log_path": "/var/log/tempesta/tfw_logger.log",
-    "buffer_size": 16777216,
     "clickhouse": {
         "host": "localhost",
         "port": 9000,
         "user": "tempesta_user",
         "password": "secure_password",
+        "db_name": "default",
         "table_name": "access_log",
         "max_events": 1000,
         "max_wait_ms": 100
@@ -93,9 +93,9 @@ Create JSON configuration file (e.g., `/etc/tempesta/tfw_logger.json`):
 | Option | Description | Default | Example |
 |--------|-------------|---------|---------|
 | `log_path` | Path to tfw_logger log file | `/var/log/tempesta/tfw_logger.log` | |
-| `buffer_size` | mmap buffer size in bytes (≥4096) | `4194304` (4MB) | `16777216` |
 | `clickhouse.host` | ClickHouse server hostname | `localhost` | `clickhouse.example.com` |
-| `clickhouse.port` | ClickHouse native protocol port | `9000` | `9000` |  
+| `clickhouse.port` | ClickHouse native protocol port | `9000` | `9000` |
+| `clickhouse.db_name` | ClickHouse database name | `default` | `custom_default` |
 | `clickhouse.table_name` | ClickHouse table name | `access_log` | `custom_access_log` |
 | `clickhouse.user` | ClickHouse username (optional) | - | `tempesta_user` |
 | `clickhouse.password` | ClickHouse password (optional) | - | `secure_password` |
@@ -122,8 +122,8 @@ CREATE TABLE IF NOT EXISTS access_log.access_log (
     method UInt8,
     version UInt8,
     status UInt16, 
-    response_content_length UInt64,
-    response_time UInt64,
+    response_content_length UInt32,
+    response_time UInt32,
     vhost String,
     uri String,
     referer String,
@@ -144,8 +144,8 @@ ORDER BY timestamp;
 | `method` | UInt8 | HTTP method (GET=1, POST=2, etc.) |
 | `version` | UInt8 | HTTP method (GET=1, POST=2, etc.) |
 | `status` | UInt16 | HTTP response status code |
-| `response_content_length` | UInt64 | Response content length in bytes |
-| `response_time` | UInt64 | Response time in microseconds |
+| `response_content_length` | UInt32 | Response content length in bytes |
+| `response_time` | UInt32 | Response time in microseconds |
 | `vhost` | String | Host header value |
 | `uri` | String | Request URI path and query |
 | `referer` | String | Referer header |
@@ -260,6 +260,7 @@ sudo ./logger/tfw_logger --config /etc/tempesta/tfw_logger.json
 | `--config, -c PATH` | Path to JSON configuration file |
 | `--host, -H HOST` | ClickHouse hostname (override) |
 | `--port, -P PORT` | ClickHouse port (override) |  
+| `--database, -d DATABASE` | ClickHouse database name (override) |
 | `--table, -t TABLE` | ClickHouse table name (override) |
 | `--user, -u USER` | ClickHouse username (override) |
 | `--password, -p PASS` | ClickHouse password (override) |
@@ -388,7 +389,6 @@ clickhouse-client --query "SHOW GRANTS FOR tempesta_user"
 ```bash
 # Reduce buffer size in configuration
 {
-    "buffer_size": 4194304,  # Reduce from 16MB to 4MB
     "clickhouse": {
         "max_events": 500     # Reduce batch size
     }
@@ -464,10 +464,6 @@ FROM access_log.access_log
 WHERE timestamp >= now() - INTERVAL 5 MINUTE
   AND response_time > 1000000; -- > 1 second
 ```
-
-## Development and Testing
-
-TODO: Update this part after merge [[PR](https://github.com/tempesta-tech/tempesta/pull/2428)](https://github.com/tempesta-tech/tempesta/pull/2428)
 
 ### Quick Test
 
