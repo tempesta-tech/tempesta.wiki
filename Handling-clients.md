@@ -10,11 +10,11 @@ It is recommended to use [ClickHouse](#ClickHouse) for maximum performance and
 advanced data analytics:
 
 ```
-access_log tfw_logger=/path/to/config.json;
+access_log mmap tfw_logger=/path/to/config.json;
 ```
 or
 ```
-access_log dmesg tfw_logger=/path/to/config.json;
+access_log dmesg mmap tfw_logger=/path/to/config.json;
 ```
 
 To use only kernel console use following configuration:
@@ -73,7 +73,7 @@ capabilities in comparison with the dmesg mode.
 Configure `tfw_logger` by specifying a JSON configuration file:
 
 ```
-access_log tfw_logger=/etc/tempesta/tfw_logger.json;
+access_log mmap tfw_logger=/etc/tempesta/tfw_logger.json;
 
 ```
 
