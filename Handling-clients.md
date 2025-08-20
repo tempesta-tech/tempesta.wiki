@@ -7,21 +7,25 @@ The access log is switched off by default, but you can switch it on with the glo
 configuration option.
 
 It is recommended to use [ClickHouse](#ClickHouse) for maximum performance and
-advanced data analytics:
+advanced data analytics. For the current development version **0.9** you can do this
+with
 
 ```
-access_log mmap tfw_logger=/path/to/config.json;
-```
-or
-```
-access_log dmesg mmap tfw_logger=/path/to/config.json;
+access_log mmap logger_config=/path/to/config.json;
 ```
 
-To use only kernel console use following configuration:
+The stable version **0.8** uses a different syntax:
+```
+access_log mmap mmap_host=localhost mmap_log=/var/log/tempesta_access.log;
+```
 
+You can use `dmesg` to enable logging solely to the kernel console:
 ```
 access_log dmesg;
 ```
+or just add `dmesg` to previous examples for ClickHouse logging if you need the
+both logging facilities.
+
 
 
 ### Kernel log (`dmesg`)

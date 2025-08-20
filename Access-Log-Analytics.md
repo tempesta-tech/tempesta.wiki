@@ -36,11 +36,14 @@ HTTP Request → Tempesta FW → mmap buffer → tfw_logger → ClickHouse
 
 ### Tempesta FW Configuration
 
-Add to your `tempesta_fw.conf`:
+For the current development version **0.9** add to your `tempesta_fw.conf`:
 
 ```
-# Enable access logging with tfw_logger
 access_log mmap logger_config=/path/to/tfw_logger.json;
+```
+For the stable version **0.8** use:
+```
+access_log mmap mmap_host=localhost mmap_log=/var/log/tempesta_access.log;
 ```
 
 When using `tfw_logger`, you can configure the size of the per-CPU memory-mapped buffers
@@ -70,7 +73,9 @@ your traffic patterns and available system memory.
 
 ### `tfw_logger` Configuration
 
-Create JSON configuration file (e.g., `/etc/tempesta/tfw_logger.json`):
+#### 0.9 (current)
+
+Create a separate JSON configuration file (e.g., `/etc/tempesta/tfw_logger.json`):
 
 ```
 {
@@ -86,6 +91,14 @@ Create JSON configuration file (e.g., `/etc/tempesta/tfw_logger.json`):
         "max_wait_ms": 100
     }
 }
+```
+
+#### 0.8 (stable)
+
+In 0.8 `tfw_logger` is configured by attributes for the `access_log` configuration
+option in the main Tempesta FW configuration `tempesta_fw.conf`:
+```
+access_log mmap mmap_host=localhost mmap_usser=tempesta_user mmap_password=secure_password mmap_log=/var/log/tempesta_access.log;
 ```
 
 ### Configuration Options
@@ -195,7 +208,7 @@ cd tempesta/logger
 make build
 ```
 
-### 2. Create Configuration
+### 2. Create Configuration (0.9 only)
 
 ```bash
 # Generate default configuration
@@ -216,9 +229,13 @@ GRANT ALL ON access_log.* TO tempesta_user;
 
 ### 4. Configure Tempesta FW
 
-Add to `tempesta_fw.conf`:
+Add to `tempesta_fw.conf` FOR **0.9**:
 ```bash
 access_log mmap logger_config=/etc/tempesta/tfw_logger.json;
+```
+or for **0.8**:
+```
+access_log mmap mmap_host=localhost mmap_log=/var/log/tempesta_access.log;
 ```
 
 ### 5. Start Services
@@ -232,16 +249,13 @@ sudo ./scripts/tempesta.sh --start
 sudo ./logger/tfw_logger --config /etc/tempesta/tfw_logger.json
 ```
 
-## Command Line Interface
+## Command Line Interface (for 0.9 only)
 
 ```bash
 # Show help
 ./tfw_logger --help
 
-# Generate default configuration
-./tfw_logger --generate --config /path/to/config.json
-
-# Start with specific configuration
+# Start with specific configuration 
 ./tfw_logger --config /etc/tempesta/tfw_logger.json
 
 # Override configuration options
