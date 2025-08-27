@@ -80,7 +80,7 @@ Create a separate JSON configuration file (e.g., `/etc/tempesta/tfw_logger.json`
 ```
 {
     "log_path": "/var/log/tempesta/tfw_logger.log",
-    "clickhouse": {
+    "access_log": {
         "host": "localhost",
         "port": 9000,
         "user": "tempesta_user",
@@ -106,14 +106,14 @@ access_log mmap mmap_host=localhost mmap_usser=tempesta_user mmap_password=secur
 | Option | Description | Default | Example |
 |--------|-------------|---------|---------|
 | `log_path` | Path to tfw_logger log file | `/var/log/tempesta/tfw_logger.log` | |
-| `clickhouse.host` | ClickHouse server hostname | `localhost` | `clickhouse.example.com` |
-| `clickhouse.port` | ClickHouse native protocol port | `9000` | `9000` |
-| `clickhouse.db_name` | ClickHouse database name | `default` | `custom_default` |
-| `clickhouse.table_name` | ClickHouse table name | `access_log` | `custom_access_log` |
-| `clickhouse.user` | ClickHouse username (optional) | - | `tempesta_user` |
-| `clickhouse.password` | ClickHouse password (optional) | - | `secure_password` |
-| `clickhouse.max_events` | Batch size for inserts | `1000` | `500` |
-| `clickhouse.max_wait_ms` | Max wait time before force commit | `100` | `200` |
+| `access_log.host` | ClickHouse server hostname | `localhost` | `clickhouse.example.com` |
+| `access_log.port` | ClickHouse native protocol port | `9000` | `9000` |
+| `access_log.db_name` | ClickHouse database name | `default` | `custom_default` |
+| `access_log.table_name` | ClickHouse table name | `access_log` | `custom_access_log` |
+| `access_log.user` | ClickHouse username (optional) | - | `tempesta_user` |
+| `access_log.password` | ClickHouse password (optional) | - | `secure_password` |
+| `access_log.max_events` | Batch size for inserts | `1000` | `500` |
+| `access_log.max_wait_ms` | Max wait time before force commit | `100` | `200` |
 
 ### Buffer Size Guidelines
 
