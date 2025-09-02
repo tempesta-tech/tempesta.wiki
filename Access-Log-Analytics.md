@@ -135,7 +135,7 @@ CREATE TABLE IF NOT EXISTS access_log.access_log (
     method UInt8,
     version UInt8,
     status UInt16, 
-    response_content_length UInt32,
+    response_content_length UInt64,
     response_time UInt32,
     vhost String,
     uri String,
@@ -157,7 +157,7 @@ ORDER BY timestamp;
 | `method` | UInt8 | HTTP method (GET=1, POST=2, etc.) |
 | `version` | UInt8 | HTTP method (GET=1, POST=2, etc.) |
 | `status` | UInt16 | HTTP response status code |
-| `response_content_length` | UInt32 | Response content length in bytes |
+| `response_content_length` | UInt64 | Response content length in bytes |
 | `response_time` | UInt32 | Response time in microseconds |
 | `vhost` | String | Host header value |
 | `uri` | String | Request URI path and query |
