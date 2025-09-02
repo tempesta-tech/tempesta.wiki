@@ -167,26 +167,26 @@ ORDER BY timestamp;
 | `ja5h` | UInt64 | [JA5 HTTP hash](Traffic-Filtering-by-Fingerprints/) |
 | `dropped_events` | UInt64 | Number of dropped events (monitoring) |
 
-Field `method` is a numerical value:
+Field `method` is a numerical value (see `tfw_http_meth_t` in
+[http.h](https://github.com/tempesta-tech/tempesta/blob/master/fw/http.h#L93)):
 ```
-0: COPY
-1: DELETE
-2: GET
-3: HEAD
-4: LOCK
-5: MKCOL
-6: MOVE
-7: OPTIONS
-8: PATCH
-9: POST
-10: PROPFIND
-11: PROPPATCH
-12: PUT
-13: TRACE
-14: UNLOCK
-15: PURGE
-16: UNKNOWN
-17: INCOMPLETE
+1: COPY
+2: DELETE
+3: GET
+4: HEAD
+5: LOCK
+6: MKCOL
+7: MOVE
+8: OPTIONS
+9: PATCH
+10: POST
+11: PROPFIND
+12: PROPPATCH
+13: PUT
+14: TRACE
+15: UNLOCK
+16: PURGE
+17: UNKNOWN
 ```
 
 Field `version` is also a numerical value:
