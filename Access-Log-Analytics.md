@@ -87,8 +87,7 @@ Create a separate JSON configuration file (e.g., `/etc/tempesta/tfw_logger.json`
         "password": "secure_password",
         "db_name": "default",
         "table_name": "access_log",
-        "max_events": 1000,
-        "max_wait_ms": 100
+        "max_events": 10000,
     }
 }
 ```
@@ -113,7 +112,6 @@ access_log mmap mmap_host=localhost mmap_usser=tempesta_user mmap_password=secur
 | `access_log.user` | ClickHouse username (optional) | - | `tempesta_user` |
 | `access_log.password` | ClickHouse password (optional) | - | `secure_password` |
 | `access_log.max_events` | Batch size for inserts | `1000` | `500` |
-| `access_log.max_wait_ms` | Max wait time before force commit | `100` | `200` |
 
 ### Buffer Size Guidelines
 
@@ -162,7 +160,7 @@ ORDER BY timestamp;
 | `vhost` | String | Host header value |
 | `uri` | String | Request URI path and query |
 | `referer` | String | Referer header |
-| `user_agent` | String | User-Agent header |
+| `user_agent` | String | User-Agent header 
 | `ja5t` | UInt64 | [JA5 TLS hash](Traffic-Filtering-by-Fingerprints) |
 | `ja5h` | UInt64 | [JA5 HTTP hash](Traffic-Filtering-by-Fingerprints/) |
 | `dropped_events` | UInt64 | Number of dropped events (monitoring) |
