@@ -158,7 +158,7 @@ ORDER BY timestamp;
 | `version` | UInt8 | HTTP method (GET=1, POST=2, etc.) |
 | `status` | UInt16 | HTTP response status code |
 | `response_content_length` | UInt64 | Response content length in bytes |
-| `response_time` | UInt32 | Response time in microseconds |
+| `response_time` | UInt32 | Response time in milliseconds |
 | `vhost` | String | Host header value |
 | `uri` | String | Request URI path and query |
 | `referer` | String | Referer header |
