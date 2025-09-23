@@ -80,6 +80,16 @@ the number of new streams per second.
 The option can be used independently from `request_burst` limit.
 `0` to disable the limit. Defaults: `0` (disabled).
 
+> The rate limiter enforces a client to significantly reduce intensity once
+a limit is reached. It accounts successful requests as well as filtered out and
+"remembers" a client behavior for 1 second. I.e. if the value of the rate limit
+is 100 and a client sends 150 requests per second, Tempesta FW
+*will not* process 100 requests starting from the 2n second. Tempesta Fw
+accounts 150 requests for the 1st second, so roughly up to 50 extra requests are
+accounted for the 2nd second and if client sends not more that 50 requests for
+the 2nd second, it will get normal budget of 100 requests for the 3rd second.
+
+
 ***
 
 `request_burst [NUM]`
@@ -94,6 +104,15 @@ The option can be used independently from `request_rate` limit.
 `tcp_connection_rate [NUM]`
 Maximum number of new connection openings (both TLS and non TLS) per second from a single client.
 `0` to disable the limit. Defaults: `0` (disabled).
+
+> The rate limiter enforces a client to significantly reduce intensity once
+a limit is reached. It accounts successful connections as well as filtered out and
+"remembers" a client behavior for 1 second. I.e. if the value of the rate limit
+is 100 and a client attempts to establish 150 connections per second, it
+*will not* able to establish 100 connection starting from the 2n second. Tempesta Fw
+accounts 150 attempts for the 1st second, so roughly up to 50 extra connections are
+accounted for the 2nd second and if client attempts to establish not more that 50
+new connections for the 2nd second, it will get normal budget of 100 connections for the 3rd second.
 
 ***
 
@@ -152,6 +171,15 @@ previous one. Malicious clients can DDoS server constantly establishing
 thousands new TLS connection. With the option Tempesta blocks new connections
 with a client, if it establishes new TLS connections too often.
 `0` to disable the limit. Defaults: `0` (disabled).
+
+> The rate limiter enforces a client to significantly reduce intensity once
+a limit is reached. It accounts successful connections as well as filtered out and
+"remembers" a client behavior for 1 second. I.e. if the value of the rate limit
+is 100 and a client attempts to establish 150 connections per second, it
+*will not* able to establish 100 connection starting from the 2n second. Tempesta Fw
+accounts 150 attempts for the 1st second, so roughly up to 50 extra connections are
+accounted for the 2nd second and if client attempts to establish not more that 50
+new connections for the 2nd second, it will get normal budget of 100 connections for the 3rd second.
 
 ***
 
