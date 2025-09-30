@@ -41,6 +41,7 @@
     * [HTTP transactions](HTTP-transactions-performance)
     * [HTTPS](HTTPS-performance)
     * [HTTP2 streams prioritization](HTTP2-streams-prioritization)
+* [Bot Protection](Bot-Protection)
 * [Contributing](Contributing)
     * [Report issues and send patches](Report-issues-and-send-patches)
     * [Development guidelines](Development-guidelines)
