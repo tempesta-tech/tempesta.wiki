@@ -167,7 +167,7 @@ make install
 
 Install build dependencies by calling the next command:
 ```bash
-apt-get install build-essential libboost-dev libboost-program-options-dev cmake ninja-build libfmt-dev libspdlog-dev
+apt-get install build-essential libboost-dev libboost-program-options-dev cmake ninja-build libfmt-dev libspdlog-dev pkgconf
 ```
 
 ### Obtain sources
