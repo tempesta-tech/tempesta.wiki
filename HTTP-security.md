@@ -615,7 +615,7 @@ which are by default (per a TCP client connection):
 For `WINDOW_UPDATE` frames Tempesta FW uses two different limits:
 
 * Tempesta FW allows not more than 6 client `WINDOW UPDATE` frames per one `DATA` frame sent by Tempesta FW.
-* Tempesta FW calculates minimal count of bytes to sent in one http2 `DATA` frame (to prevent sending too small
+* Tempesta FW calculates minimal count of bytes to send in one http2 `DATA` frame (to prevent sending too small
   frames). This count is equal to minimum of (512 bytes, mtu - TLS_MAX_OVERHEAD (32 bytes), half of http2 window).
   Tempesta FW doesn't allow to send more then one `WINDOW_UPDATE` frame per this calculated limit. 
 
