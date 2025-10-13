@@ -612,9 +612,13 @@ which are by default (per a TCP client connection):
 * 5 `RST_STREAM` frames per second
 * 30 `PRIORITY` frames per second
 
-Tempesta FW also allows not more than 6 client `WINDOW UPDATE` frames per `DATA`
-frame sent by Tempesta FW and not more than 1 `WINDOW UPDATE` frame per each 128
-bytes of sent data.
+For `WINDOW_UPDATE` frames Tempesta FW uses two different limits:
+
+* Tempesta FW allows not more than 6 client `WINDOW UPDATE` frames per one `DATA` frame sent by Tempesta FW.
+* Tempesta FW calculates minimal count of bytes to sent in one http2 `DATA` frame (to prevent sending too small
+  frames). This count is equal to minimum of (512 bytes, mtu - TLS_MAX_OVERHEAD (32 bytes), half of http2 window).
+  Tempesta FW doesn't allow to send more then one `WINDOW_UPDATE` frame per this calculated limit. 
+
 Tempesta FW provides two different settings to control these limits.
 The both of them are used to multiply the number of allowed frames by the specified multiplier.
 
