@@ -45,7 +45,7 @@ If TF is configured, Tempesta FW computes the TLS and HTTP hashes and logs them 
 
 The following explains how to use TF directives in the configuration, along with available options and examples
 
-## ja5t
+## TFt
 
 ```
 Syntax:         tft <storage_size> { }
@@ -84,7 +84,7 @@ can immediately drop TLS connections and HTTP requests according to reloaded
 configuration with specific `hash` values.
 
 
-## tfh
+## TFh
 
 Has the same syntax as tft.
 
