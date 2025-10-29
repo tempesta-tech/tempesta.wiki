@@ -1,20 +1,20 @@
 # Overview
 
 [Tempesta FW](https://github.com/tempesta-tech/tempesta) provides traffic filtering
-by JA5 clients fingerprints. Currently TLS (JA5t) and HTTP (JA5h) fingerprints are
+by TF clients fingerprints. Currently TLS (TFt) and HTTP (TFh) fingerprints are
 supported. The filtering is applied by connections and records/messages number per
 second.
 
-The fingerprint computation and filtration are enabled with `ja5t` and `ja5h`
+The fingerprint computation and filtration are enabled with `tft` and `tfh`
 configuration options.
 
 As opposed to JA3 and JA4 hashes using cryptographic MD5 and SHA-256 hashes,
-JA5 employs faster hashing more suitable for automatic classification (machine
+TF employs faster hashing more suitable for automatic classification (machine
 learning) usage.
 
 The hashes are commuted as:
 
-**TLS (ja5t)**
+**TLS (tft)**
 
 1. 1 bit: TLS version
 1. 1 bit: abbreviated handshake
@@ -26,7 +26,7 @@ The hashes are commuted as:
 1. 2 bytes: `sum * 11 + extension_type`
 1. 2 bytes: `sum * 11 + elliptic_curve`
 
-**HTTP (ja5h)**
+**HTTP (tfh)**
 
 1. 1 bit: http version (h1 or h2)
 1. 5 bits: HTTP method (`tfw_http_meth_t` value)
@@ -37,19 +37,19 @@ The hashes are commuted as:
 1. 4 bytes: `sum * 11 + header`, where `header` is a 4 bytes HTTP/1 header prefix
    or value from static of decoded dynamic table value for HTTP/2
 
-If JA5 is configured, Tempesta FW computes the TLS and HTTP hashes and logs them into the
+If TF is configured, Tempesta FW computes the TLS and HTTP hashes and logs them into the
 [access log](Handling-clients).
 
 
 # Configuration
 
-The following explains how to use ja5 directives in the configuration, along with available options and examples
+The following explains how to use TF directives in the configuration, along with available options and examples
 
 ## ja5t
 
 ```
-Syntax:         ja5t <storage_size> { }
-Default:        ja5t 2097152;
+Syntax:         tft <storage_size> { }
+Default:        tft 2097152;
 Context:        global
 Reconfig:       true
 Repeat:         false
@@ -65,13 +65,13 @@ Maximum is `128849018880` bytes (`120 GB`).
 
 ### Examples
 ```
-ja5t storage_size=2097152 {
+tft storage_size=2097152 {
 }
 
-ja5t {
+tft {
 }
 
-ja5t {
+tft {
     hash deadbeef12345678 10 1000;
     hash aeae463fe56e8e87 10 1000000;
 }
@@ -79,19 +79,19 @@ ja5t {
 
 This empty configuration says to Tempesta FW that it has to compute fingerprints
 for all clients and compute their connection, HTTP requests and/or TLS records
-rates. Tempesta FW does not block anything with an empty JA5 configuration, but
+rates. Tempesta FW does not block anything with an empty TF configuration, but
 can immediately drop TLS connections and HTTP requests according to reloaded
 configuration with specific `hash` values.
 
 
-## ja5h
+## tfh
 
-Has the same syntax as ja5t.
+Has the same syntax as tft.
 
 ```
 Syntax:         hash <hash_string> <connections_per_second> <records_per_second>;
 Default:        none
-Context:        ja5h, ja5t
+Context:        tfh, tft
 Reconfig:       true
 Repeat:         true
 ```
@@ -103,8 +103,8 @@ supplied by `tfw_logger` process. No default value.
 `connections_per_second` is an allowed number of connections for clients identified
 by `hash_string`. No default value.
 
-`records_per_second` is an allowed number of TLS records (if inside `ja5t`) or HTTP messages
-(if inside `ja5h`). No default value.
+`records_per_second` is an allowed number of TLS records (if inside `tft`) or HTTP messages
+(if inside `tfh`). No default value.
 
 ## Examples
 ```
@@ -131,24 +131,24 @@ server 127.0.0.1:8000;
 
 ...
 
-ja5t {
-    !include /etc/tempesta/ja5t/
+tft {
+    !include /etc/tempesta/tft/
 }
-ja5h {
-    !include /etc/tempesta/ja5h/
+tfh {
+    !include /etc/tempesta/tfh/
 }
 
 ...    
 ```
 
-`/etc/tempesta/ja5t/high-risk.conf`
+`/etc/tempesta/tft/high-risk.conf`
 ```
 hash b7007c90000 1 1;
 hash cd00ade0000 1 1;
 ....
 ```
 
-`/etc/tempesta/ja5t/high-risk.conf`
+`/etc/tempesta/tfh/high-risk.conf`
 ```
 hash 55cbf8cce0170011 1 1;
 hash 113fa8cce1120000 1 1;
@@ -159,15 +159,15 @@ With such a configuration, we can easily add new blocking records or remove exis
 
 ### To block a new hash
 ```bash
-echo "hash b7007c90000 1 1;" >> /etc/tempesta/ja5t/high-risc.conf
+echo "hash b7007c90000 1 1;" >> /etc/tempesta/tft/high-risc.conf
 service tempesta reload
 
-echo "hash b7007c90000 1 1;" >> /etc/tempesta/ja5t/new-group.conf
+echo "hash b7007c90000 1 1;" >> /etc/tempesta/tfh/new-group.conf
 service tempesta reload
 ```
 
 ### To unblock a hash
 ```bash
-sed -i "/b7007c90000/d" /etc/tempesta/ja5t/high-risc.conf
+sed -i "/b7007c90000/d" /etc/tempesta/tft/high-risc.conf
 service tempesta reload
 ```
