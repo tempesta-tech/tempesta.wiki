@@ -69,7 +69,7 @@ Following sections describe the use cases for several types of DDoS attacks.
 on cheapest Xeon CPU, so in most cases you don't need to do any effort to
 protect your backend servers against HTTP floods.
 
-[JA5 fingerprinting](Traffic-Filtering-by-Fingerprints) is an efficient method to
+[TF fingerprinting](Traffic-Filtering-by-Fingerprints) is an efficient method to
 identify and filter application-layer DDoS attacks.
 
 #### HTTP Cookie challenge
