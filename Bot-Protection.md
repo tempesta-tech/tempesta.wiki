@@ -3,7 +3,7 @@
 ## Brief
 ### How it works
 Tempesta provides [extended information about user requests](https://tempesta-tech.com/knowledge-base/Handling-clients/). In this case, we're interested in the user's IP address, 
-as well as their JA5T and JA5H hashes. These hashes allow us to distinguish users based on similar characteristics, 
+as well as their TFt and TFh hashes. These hashes allow us to distinguish users based on similar characteristics, 
 such as TLS connection or HTTP request fingerprints.
 
 Additionally, access logs can be stored in [ClickHouse](https://tempesta-tech.com/knowledge-base/Access-Log-Analytics/), which offers extremely powerful capabilities for analyzing traffic.
@@ -12,7 +12,7 @@ The WebShield connects to the ClickHouse database and, at regular intervals, ana
 It compares aggregated values (such as the total number of requests, accumulated response time, and total number of
 error responses) against predefined thresholds. All of these thresholds can be customized in the application configuration.
 
-To block a user, the WebShield adds the user's JA5 hashes to the Tempesta FW configuration and reloads the server.
+To block a user, the WebShield adds the user's TF hashes to the Tempesta FW configuration and reloads the server.
 
 ### Historical Mode
 The WebShield can be configured to start in historical mode. In this mode the script learns form the historical 
@@ -101,15 +101,15 @@ The WebShield supports several methods for blocking users:
 
 | NAME | DESCRIPTION                                |
 |-|--------------------------------------------|
-| ja5t | Client TLS connection fingerprint          |
-| ja5h | Client HTTP fingerprint                    |
+| tft | Client TLS connection fingerprint          |
+| tfh | Client HTTP fingerprint                    |
 | ipset | Block by  ip using ipset + iptables |
 | nftables | Block by ip using nftables |
 
-By default, the ja5t blocking method is used. However, multiple methods can be specified, including combinations:
+By default, the tft blocking method is used. However, multiple methods can be specified, including combinations:
 
 ```bash
-BLOCKING_TYPES=["ja5t", "ipset"]
+BLOCKING_TYPES=["tft", "ipset"]
 ```
 
 ### Unblocking Users
@@ -155,9 +155,9 @@ Additionally, the `BLOCKING_WINDOW_DURATION_SEC` parameter defines the time inte
 Assume the current time is `2025-01-01 02:00:00`, and we have:
 
 * `BLOCKING_WINDOW_DURATION_SEC = 3600` (1 hour)
-* `DETECTOR_JA5T_RPS_INTERSECTION_PERCENT = 10`
+* `DETECTOR_TFT_RPS_INTERSECTION_PERCENT = 10`
 
-In this case, the `JA5T_DETECTOR` should fetch the top active users that exceed the detector’s threshold from the following two intervals:
+In this case, the `TFT_DETECTOR` should fetch the top active users that exceed the detector’s threshold from the following two intervals:
 
 * **Group A**: [2025-01-01 00:00:00 – 2025-01-01 01:00:00)
 * **Group B**: [2025-01-01 01:00:00 – 2025-01-01 02:00:00)
@@ -209,67 +209,67 @@ Aggregate users by IP address and calculate the number of responses finished wit
 | DETECTOR_IP_ERRORS_BLOCK_USERS_PER_ITERATION | 100             | Defines the number of users that can be blocked per check.                                   |
 | DETECTOR_IP_ERRORS_ALLOWED_STATUSES          | [100, 101, ...] | Defines the list of response status codes ignored by WebShield                               |
 
-### Detector JA5T_RPS
+### Detector TFT_RPS
 
-Aggregate users by JA5T-hash and calculate their RPS
-
-| NAME                                        | VALUE | DESCRIPTION                                                                                 |
-|---------------------------------------------|-------|---------------------------------------------------------------------------------------------|
-| DETECTOR_JA5T_RPS_DEFAULT_THRESHOLD         | 10    | Installs the default RPS threshold                                                          |
-| DETECTOR_JA5T_RPS_INTERSECTION_PERCENT     | 10    | Defines, in percent, how many users from Group B also persist in Group A.
-| DETECTOR_JA5T_RPS_BLOCK_USERS_PER_ITERATION | 100   | Defines the number of users that can be blocked per check.               |
-
-### Detector JA5T_TIME
-
-Aggregate users by JA5T-hash and calculate their cumulative response time.
-
-| NAME                                         | VALUE | DESCRIPTION                                                                                  |
-|----------------------------------------------|-------|----------------------------------------------------------------------------------------------|
-| DETECTOR_JA5T_TIME_DEFAULT_THRESHOLD         | 10    | Installs the default accumulative time threshold                                             |
-| DETECTOR_JA5T_TIME_INTERSECTION_PERCENT     | 10    | Defines, in percent, how many users from Group B also persist in Group A.
-| DETECTOR_JA5T_TIME_BLOCK_USERS_PER_ITERATION | 100   | Defines the number of users that can be blocked per check.                                   |
-
-### Detector JA5T_ERRORS
-
-Aggregate users by JA5T-hash and calculate the number of responses finished with errors
-
-| NAME                                           | VALUE | DESCRIPTION                                                                                  |
-|------------------------------------------------|-------|----------------------------------------------------------------------------------------------|
-| DETECTOR_JA5T_ERRORS_DEFAULT_THRESHOLD         | 10    | Installs the default responses error threshold                                               |
-| DETECTOR_JA5T_ERRORS_INTERSECTION_PERCENT     | 10    | Defines, in percent, how many users from Group B also persist in Group A.
-| DETECTOR_JA5T_ERRORS_BLOCK_USERS_PER_ITERATION | 100   | Defines the number of users that can be blocked per check.                                   |
-| DETECTOR_JA5T_ERRORS_ALLOWED_STATUSES          | [100, 101, ...] | Defines the list of response status codes ignored by WebShield                               |
-
-### Detector JA5H_RPS
-
-Aggregate users by JA5H-hash and calculate their RPS
+Aggregate users by TFT-hash and calculate their RPS
 
 | NAME                                        | VALUE | DESCRIPTION                                                                                 |
 |---------------------------------------------|-------|---------------------------------------------------------------------------------------------|
-| DETECTOR_JA5H_RPS_DEFAULT_THRESHOLD         | 10    | Installs the default RPS threshold                                                          |
-| DETECTOR_JA5H_RPS_INTERSECTION_PERCENT     | 10    | Defines, in percent, how many users from Group B also persist in Group A.
-| DETECTOR_JA5H_RPS_BLOCK_USERS_PER_ITERATION | 100   | Defines the number of users that can be blocked per check.               |
+| DETECTOR_TFT_RPS_DEFAULT_THRESHOLD         | 10    | Installs the default RPS threshold                                                          |
+| DETECTOR_TFT_RPS_INTERSECTION_PERCENT     | 10    | Defines, in percent, how many users from Group B also persist in Group A.
+| DETECTOR_TFT_RPS_BLOCK_USERS_PER_ITERATION | 100   | Defines the number of users that can be blocked per check.               |
 
-### Detector JA5H_TIME
+### Detector TFT_TIME
 
-Aggregate users by JA5H-hash and calculate their cumulative response time.
+Aggregate users by TFT-hash and calculate their cumulative response time.
 
 | NAME                                         | VALUE | DESCRIPTION                                                                                  |
 |----------------------------------------------|-------|----------------------------------------------------------------------------------------------|
-| DETECTOR_JA5H_TIME_DEFAULT_THRESHOLD         | 10    | Installs the default accumulative time threshold                                             |
-| DETECTOR_JA5H_TIME_INTERSECTION_PERCENT     | 10    | Defines, in percent, how many users from Group B also persist in Group A.
-| DETECTOR_JA5H_TIME_BLOCK_USERS_PER_ITERATION | 100   | Defines the number of users that can be blocked per check.                                   |
+| DETECTOR_TFT_TIME_DEFAULT_THRESHOLD         | 10    | Installs the default accumulative time threshold                                             |
+| DETECTOR_TFT_TIME_INTERSECTION_PERCENT     | 10    | Defines, in percent, how many users from Group B also persist in Group A.
+| DETECTOR_TFT_TIME_BLOCK_USERS_PER_ITERATION | 100   | Defines the number of users that can be blocked per check.                                   |
 
-### Detector JA5H_ERRORS
+### Detector TFT_ERRORS
 
-Aggregate users by JA5H-hash and calculate the number of responses finished with errors
+Aggregate users by TFT-hash and calculate the number of responses finished with errors
 
 | NAME                                           | VALUE | DESCRIPTION                                                                                  |
 |------------------------------------------------|-------|----------------------------------------------------------------------------------------------|
-| DETECTOR_JA5H_ERRORS_DEFAULT_THRESHOLD         | 10    | Installs the default responses error threshold                                               |
-| DETECTOR_JA5H_ERRORS_INTERSECTION_PERCENT     | 10    | Defines, in percent, how many users from Group B also persist in Group A.
-| DETECTOR_JA5H_ERRORS_BLOCK_USERS_PER_ITERATION | 100   | Defines the number of users that can be blocked per check.                                   |
-| DETECTOR_JA5H_ERRORS_ALLOWED_STATUSES          | [100, 101, ...] | Defines the list of response status codes ignored by WebShield                               |
+| DETECTOR_TFT_ERRORS_DEFAULT_THRESHOLD         | 10    | Installs the default responses error threshold                                               |
+| DETECTOR_TFT_ERRORS_INTERSECTION_PERCENT     | 10    | Defines, in percent, how many users from Group B also persist in Group A.
+| DETECTOR_TFT_ERRORS_BLOCK_USERS_PER_ITERATION | 100   | Defines the number of users that can be blocked per check.                                   |
+| DETECTOR_TFT_ERRORS_ALLOWED_STATUSES          | [100, 101, ...] | Defines the list of response status codes ignored by WebShield                               |
+
+### Detector TFH_RPS
+
+Aggregate users by TFH-hash and calculate their RPS
+
+| NAME                                        | VALUE | DESCRIPTION                                                                                 |
+|---------------------------------------------|-------|---------------------------------------------------------------------------------------------|
+| DETECTOR_TFH_RPS_DEFAULT_THRESHOLD         | 10    | Installs the default RPS threshold                                                          |
+| DETECTOR_TFH_RPS_INTERSECTION_PERCENT     | 10    | Defines, in percent, how many users from Group B also persist in Group A.
+| DETECTOR_TFH_RPS_BLOCK_USERS_PER_ITERATION | 100   | Defines the number of users that can be blocked per check.               |
+
+### Detector TFH_TIME
+
+Aggregate users by TFH-hash and calculate their cumulative response time.
+
+| NAME                                         | VALUE | DESCRIPTION                                                                                  |
+|----------------------------------------------|-------|----------------------------------------------------------------------------------------------|
+| DETECTOR_TFH_TIME_DEFAULT_THRESHOLD         | 10    | Installs the default accumulative time threshold                                             |
+| DETECTOR_TFH_TIME_INTERSECTION_PERCENT     | 10    | Defines, in percent, how many users from Group B also persist in Group A.
+| DETECTOR_TFH_TIME_BLOCK_USERS_PER_ITERATION | 100   | Defines the number of users that can be blocked per check.                                   |
+
+### Detector TFH_ERRORS
+
+Aggregate users by TFH-hash and calculate the number of responses finished with errors
+
+| NAME                                           | VALUE | DESCRIPTION                                                                                  |
+|------------------------------------------------|-------|----------------------------------------------------------------------------------------------|
+| DETECTOR_TFH_ERRORS_DEFAULT_THRESHOLD         | 10    | Installs the default responses error threshold                                               |
+| DETECTOR_TFH_ERRORS_INTERSECTION_PERCENT     | 10    | Defines, in percent, how many users from Group B also persist in Group A.
+| DETECTOR_TFH_ERRORS_BLOCK_USERS_PER_ITERATION | 100   | Defines the number of users that can be blocked per check.                                   |
+| DETECTOR_TFH_ERRORS_ALLOWED_STATUSES          | [100, 101, ...] | Defines the list of response status codes ignored by WebShield                               |
 
 ### Detector GeoIP
 
@@ -288,24 +288,24 @@ It is also possible to define a list of whitelisted cities that will be ignored 
 ## Prepare Tempesta FW
 The script requires a specific Tempesta FW configuration.
 Let's create two directories inside the Tempesta configuration directory `/etc/tempesta/`:
-`ja5t` and `ja5h`.
+`tft` and `tfh`.
 
 Inside each directory, create an empty block.conf file.
 The final paths should look like this:
 
 ```bash
-/etc/tempesta/ja5t/block.conf
-/etc/tempesta/ja5h/block.conf
+/etc/tempesta/tft/block.conf
+/etc/tempesta/tfh/block.conf
 ```
 
 Next, update your main Tempesta FW configuration file to include the following settings:
 
 ```nginx
-ja5t {
-    !include /etc/tempesta/ja5t
+tft {
+    !include /etc/tempesta/tft
 }
-ja5h {
-    !include /etc/tempesta/ja5h
+tfh {
+    !include /etc/tempesta/tfh
 }
 ```
 
@@ -314,7 +314,7 @@ Once the configuration is updated, reload Tempesta FW:
 ```bash
 service tempesta --reload
 ```
-This setup allows the WebShield to dynamically update ja5t and ja5h blocking rules.
+This setup allows the WebShield to dynamically update tft and tfh blocking rules.
 
 ## Start WebShield
 
@@ -365,8 +365,8 @@ If you're seeing dozens of such responses, it likely means something is going wr
 Based on a typical blog or online shop scenario, the following configuration is a reasonable starting point:
 
 ```bash
-DETECTORS=["ja5_rps","ja5_time","ja5_errors"]
-BLOCKING_TYPES=["ja5t"]
+DETECTORS=["tft_rps","tft_time","tft_errors"]
+BLOCKING_TYPES=["tft"]
 BLOCKING_WINDOW_DURATION_SEC=10
 ```
 These detectors and time limits balance between responsiveness and protection, ensuring that legitimate traffic is allowed
@@ -397,8 +397,8 @@ TRAINING_MODE_DURATION_MIN=10
 PERSISTENT_USERS_ALLOW=True
 PERSISTENT_USERS_WINDOW_OFFSET_MIN=10
 PERSISTENT_USERS_WINDOW_DURATION_MIN=10
-DETECTORS=["ja5_rps","ja5_time","ja5_errors"]
-BLOCKING_TYPES=["ja5t"]
+DETECTORS=["tft_rps","tft_time","tft_errors"]
+BLOCKING_TYPES=["tft"]
 BLOCKING_WINDOW_DURATION_SEC=10
 ```
 
@@ -441,11 +441,11 @@ frang_limits {
     http_methos get post head options;
 }
 
-ja5t {
-    !include /etc/tempesta/ja5t
+tft {
+    !include /etc/tempesta/tft
 }
-ja5h {
-    !include /etc/tempesta/ja5h
+tfh {
+    !include /etc/tempesta/tfh
 }
 
 server 127.0.0.1:8000;
@@ -489,7 +489,7 @@ Now, start the WebShield. You should see output similar to the following:
 
 Let’s restart MHDDoS and see how the WebShield reacts to the simulated attack:
 ```bash
-[2025-07-17 03:56:30,760][root][WARNING]: Blocked user User(ja5t='66cbe62b13320000', blocked_at=1752717390) by ja5t
+[2025-07-17 03:56:30,760][root][WARNING]: Blocked user User(tft='66cbe62b13320000', blocked_at=1752717390) by tft
 ```
 
 ## Future Cases
