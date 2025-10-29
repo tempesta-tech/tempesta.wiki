@@ -139,8 +139,8 @@ CREATE TABLE IF NOT EXISTS access_log.access_log (
     uri String,
     referer String,
     user_agent String,
-    ja5t UInt64,
-    ja5h UInt64,
+    tft UInt64,
+    tfh UInt64,
     dropped_events UInt64
 ) ENGINE = MergeTree()
 ORDER BY timestamp;
@@ -161,8 +161,8 @@ ORDER BY timestamp;
 | `uri` | String | Request URI path and query |
 | `referer` | String | Referer header |
 | `user_agent` | String | User-Agent header 
-| `ja5t` | UInt64 | [JA5 TLS hash](Traffic-Filtering-by-Fingerprints) |
-| `ja5h` | UInt64 | [JA5 HTTP hash](Traffic-Filtering-by-Fingerprints/) |
+| `tft` | UInt64 | [TF TLS hash](Traffic-Filtering-by-Fingerprints) |
+| `tfh` | UInt64 | [TF HTTP hash](Traffic-Filtering-by-Fingerprints/) |
 | `dropped_events` | UInt64 | Number of dropped events (monitoring) |
 
 Field `method` is a numerical value (see `tfw_http_meth_t` in
