@@ -99,7 +99,7 @@ chapter.
 !include /etc/tempesta/sites/*
 ```
 
-The include directive allows you to create separate configuration files, making large configurations easier to read and manage. It's especially useful for organizing ja5 blocking hashes, server groups, or other dynamic configuration elements that may need to be updated on-the-fly.
+The include directive allows you to create separate configuration files, making large configurations easier to read and manage. It's especially useful for organizing TF blocking hashes, server groups, or other dynamic configuration elements that may need to be updated on-the-fly.
 
 The directive recursively replaces the line containing it with the contents of the specified files, exactly as they are. It does not follow the context of the configuration or validate variables — it simply reads the files as plain text.
 
