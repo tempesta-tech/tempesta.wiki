@@ -7,7 +7,7 @@ to other GNU/Linux distributions.
 * [common requirements](Requirements) 
 * 35-40 GB of free disk space.
 ```bash
-apt-get install make flex bison gcc g++ libboost-all-dev libssl-dev bc fakeroot dwarves libelf-dev lz4 debhelper-compat
+apt-get install make flex bison gcc g++ libboost-all-dev libssl-dev bc fakeroot dwarves libelf-dev lz4
 ```
 
 ## Compiling the patched Kernel
@@ -149,6 +149,7 @@ event.
 The recommended way is to compile the kernel and prepare packages to be
 installed via package manager:
 ```bash
+apt-get install debhelper-compat
 make deb-pkg -j$(nproc)
 dpkg -i ../linux-headers-* ../linux-image-*
 ```
