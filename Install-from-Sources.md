@@ -94,7 +94,7 @@ Use a text editor to manually set all these options to "y" in `.config` file:
 * CONFIG\_DEFAULT\_SECURITY\_TEMPESTA
 * "tempesta" listed first in CONFIG\_LSM, e.g.
 ```
-CONFIG_LSM="tempesta,landlock,lockdown,yama,loadpin,safesetid,selinux,smack,tomoyo,apparmor,ipe,bpf"
+CONFIG_LSM="tempesta,lockdown,yama,loadpin,safesetid,integrity,selinux,smack,tomoyo,apparmor,bpf"
 ```
 
 For Linux kernel 5.10.35 and above the following config options should be set as well:
