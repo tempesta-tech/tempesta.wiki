@@ -62,29 +62,20 @@ Copy current kernel's configuration:
 cp /boot/config-$(uname -r) .config
 ```
 
-Comment the following lines in copied `.config` file in a text editor if set to "y" before proceed:
+#### Use a text editor for the copied `.config`:
+
+to comment the following lines if set to "y" before proceed:
 
 * CONFIG_SYSTEM_TRUSTED_KEYRING
 * CONFIG_SYSTEM_TRUSTED_KEYS
-
-Also comment these lines if you wish `make olddefconfig` to automatically set `CONFIG_LSM` option:
-
+* CONFIG_SYSTEM_REVOCATION_LIST
+* CONFIG_SYSTEM_REVOCATION_KEYS
 * all CONFIG_DEFAULT_SECURITY_* lines
-* CONFIG_LSM line 
 
-Use default options:
-```bash
-make olddefconfig
-```
+Why:
+Vanilla kernels don’t include files like debian/canonical-certs.pem. Leaving these options enabled causes build errors or interactive prompts during module signing.
 
-Or update the configuration to suit the sources interactively, this will ask about the differences:
-```bash
-make oldconfig
-```
-
-#### Or 
-
-Use a text editor to manually set all these options to "y" in `.config` file:
+to manually set all these options to "y":
 
 * CONFIG\_SLUB
 * CONFIG\_HUGETLB\_PAGE
@@ -94,13 +85,15 @@ Use a text editor to manually set all these options to "y" in `.config` file:
 * CONFIG\_DEFAULT\_SECURITY\_TEMPESTA
 * "tempesta" listed first in CONFIG\_LSM, e.g.
 ```
-CONFIG_LSM="tempesta,lockdown,yama,loadpin,safesetid,integrity,selinux,smack,tomoyo,apparmor,bpf"
+CONFIG_LSM="tempesta,lockdown..."
 ```
 
-For Linux kernel 5.10.35 and above the following config options should be set as well:
+For Linux kernel 5.10.35 and above the following config options should be set "y":
 
 * CONFIG\_SOCK\_CGROUP\_DATA
-  (Needs CONFIG\_NET, CONFIG\_CGROUPS and CONFIG\_CGROUP\_NET\_PRIO to be selected)
+* CONFIG\_NET
+* CONFIG\_CGROUPS
+* CONFIG\_CGROUP\_NET\_PRIO
 
 Also it is better to choose CONFIG_UNWINDER_ORC instead of CONFIG_UNWINDER_FRAME_POINTER and unset CONFIG_FRAME_POINTER,
 for greater efficiency of some cryptographic functions (it is impossible to use %rbp register for calculations if CONFIG_FRAME_POINTER or
@@ -145,14 +138,6 @@ event.
 
 
 ### Compile and install Kernel
-
-The recommended way is to compile the kernel and prepare packages to be
-installed via package manager:
-```bash
-apt-get install debhelper-compat
-make deb-pkg -j$(nproc)
-dpkg -i ../linux-headers-* ../linux-image-*
-```
 
 Traditional way is to compile the kernel and manually install modules and
 kernel image:
