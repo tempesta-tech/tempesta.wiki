@@ -1,6 +1,5 @@
-# Tempesta WebShield
+## Tempesta WebShield
 
-## Brief
 ### How it works
 Tempesta provides [extended information about user requests](https://tempesta-tech.com/knowledge-base/Handling-clients/). In this case, we're interested in the user's IP address, 
 as well as their TFt and TFh hashes. These hashes allow us to distinguish users based on similar characteristics, 
@@ -13,6 +12,81 @@ It compares aggregated values (such as the total number of requests, accumulated
 error responses) against predefined thresholds. All of these thresholds can be customized in the application configuration.
 
 To block a user, the WebShield adds the user's TF hashes to the Tempesta FW configuration and reloads the server.
+
+### Quick Start
+
+0. Prerequisites
+
+WebShield analyzes Tempesta FW access logs, stored in Clickhouse, so to use
+WebShield, you need to install Tempesta FW and configure
+[access log in Clickhouse]().
+
+WebShield uses `systemctl` to dynamically add and delete filtration rules to
+Tempesta FW configuration, so you need to either
+[install Tempesta FW from packages](https://tempesta-tech.com/knowledge-base/Install-from-packages/)
+or manually create `systemd` scripts for `tempesta` service.
+
+
+1. Clone the project and prepare basic configuration:
+```bash
+$ git clone git@github.com:tempesta-tech/webshield.git
+$ cd webshield
+
+$ python3 -m venv tempesta-webshield
+$ source tempesta-webshield/bin/activate
+
+$ pip install -r requirements.txt
+
+$ mkdir /etc/tempesta-webshield
+$ cp example.env /etc/tempesta-webshield/app.env
+$ touch /etc/tempesta-webshield/allow_user_agents.txt
+```
+
+2. Configure Tempesta FW blocking rules paths and files.
+   The default configuration in `/etc/tempesta-webshield/app.env` defines the paths as
+```bash
+PATH_TO_TFT_CONFIG="/etc/tempesta/tft/blocked.conf"
+PATH_TO_TFH_CONFIG="/etc/tempesta/tfh/blocked.conf"
+```
+You need to change the lines if you have Tempesta FW installed at non-standard paths.
+Create directories for fingerprint rules:
+```bash
+$ mkdir /etc/tempesta/tft
+$ mkdir /etc/tempesta/tfh
+```
+
+3. Add blocking rule sets to Tempesta FW configuration file as (check correctness
+   of the paths!):
+```bash
+tft {
+    !include /etc/tempesta/tft
+}
+tfh {
+    !include /etc/tempesta/tfh
+}
+```
+
+Once the configuration is updated, reload Tempesta FW:
+```bash
+$ service tempesta --reload
+```
+This setup allows the WebShield to dynamically update tft and tfh blocking rules.
+
+4. Check Clickhouse configuration:
+```bash
+$ grep CLICKHOUSE /etc/tempesta-webshield/app.env
+CLICKHOUSE_HOST="127.0.0.1"
+CLICKHOUSE_PORT=9000
+CLICKHOUSE_USER="default"
+CLICKHOUSE_PASSWORD=""
+CLICKHOUSE_TABLE_NAME="access_log"
+CLICKHOUSE_DATABASE="default"
+```
+
+4. Start the daemon
+```bash
+$ python3 app.py
+```
 
 ### Historical Mode
 The WebShield can be configured to start in historical mode. In this mode the script learns form the historical 
@@ -65,7 +139,7 @@ PERSISTENT_USERS_WINDOW_OFFSET_MIN=60
 PERSISTENT_USERS_WINDOW_DURATION_MIN=60
 ```
 
-### Known UserAgents
+### Known User-Agent Values
 Another way to protect trusted users during a DDoS attack is by maintaining a list of known User-Agents.
 You can define these in a separate configuration file.
 
@@ -285,55 +359,9 @@ It is also possible to define a list of whitelisted cities that will be ignored 
 | DETECTOR_GEOIP_PATH_TO_DB                    | /etc/tempesta-webshield/city.db           | Defines the path to the MaxMind City GeoIP database.                                                                                     |
 | DETECTOR_GEOIP_PATH_ALLOWED_CITIES_LIST      | /etc/tempesta-webshield/allowed_cities.db | Defines the path to the MaxMind City GeoIP database.                                                                                     |
 
-## Prepare Tempesta FW
-The script requires a specific Tempesta FW configuration.
-Let's create two directories inside the Tempesta configuration directory `/etc/tempesta/`:
-`tft` and `tfh`.
-
-Inside each directory, create an empty block.conf file.
-The final paths should look like this:
-
-```bash
-/etc/tempesta/tft/block.conf
-/etc/tempesta/tfh/block.conf
-```
-
-Next, update your main Tempesta FW configuration file to include the following settings:
-
-```nginx
-tft {
-    !include /etc/tempesta/tft
-}
-tfh {
-    !include /etc/tempesta/tfh
-}
-```
-
-Once the configuration is updated, reload Tempesta FW:
-
-```bash
-service tempesta --reload
-```
-This setup allows the WebShield to dynamically update tft and tfh blocking rules.
-
-## Start WebShield
-
-### Run Manually
-Manual startup is slightly more complex but doesn't require anything special.
-You just need to create a virtual environment, install the requirements, copy the default config, and create an 
-empty file for the User-Agent list:
-
-```bash
-python3 -m venv tempesta-webshield
-source tempesta-webshield/bin/activate
-pip install -r requirements.txt
-cp example.env /etc/tempesta-webshield/app.env
-touch /etc/tempesta-webshield/allow_user_agents.txt
-python3 app.py 
-```
-
 ## How to Defend Your App
-The WebShield currently provides basic protection suitable for small to medium-sized applications,
+
+WebShield currently provides basic protection suitable for small to medium-sized applications,
 where traffic spikes are not extremely frequent or unpredictable.
 
 ### Blog or Online Shop

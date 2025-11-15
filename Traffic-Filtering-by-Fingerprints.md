@@ -1,9 +1,9 @@
-# Overview
+## Overview
 
 [Tempesta FW](https://github.com/tempesta-tech/tempesta) provides traffic filtering
-by TF clients fingerprints. Currently TLS (TFt) and HTTP (TFh) fingerprints are
-supported. The filtering is applied by connections and records/messages number per
-second.
+by TF (Tempesta Fingerprints) clients fingerprints.
+Currently TLS (TFt) and HTTP (TFh) fingerprints are supported.
+The filtering is applied by connections and records/messages number per second.
 
 The fingerprint computation and filtration are enabled with `tft` and `tfh`
 configuration options.
@@ -16,10 +16,11 @@ The hashes are commuted as:
 
 **TLS (tft)**
 
-1. 1 bit: TLS version
-1. 1 bit: abbreviated handshake
+1. 3 bits: ALPN: `h2`, `http/1.1`,`http/1.1,h2`, `h2,http/1.1`
+1. 1 bit: set if has unknown ALPN
 1. 1 bit: found vhost for SNI
-1. 3 bits: ALPN: `h2`, `http/1.1`,`http/1.1,h2`, `h2,http/1.1`, other, zero value for empty
+1. 1 bit: abbreviated handshake
+1. 1 bit: TLS version
 1. alignment to 1 byte
 1. 2 bytes: `sum * 11 + cipher_suite` (11 is just a small prime, relatively far from a power of 2).
    This scheme represents the order of cipher suites.
@@ -41,11 +42,11 @@ If TF is configured, Tempesta FW computes the TLS and HTTP hashes and logs them 
 [access log](Handling-clients).
 
 
-# Configuration
+## Configuration
 
 The following explains how to use TF directives in the configuration, along with available options and examples
 
-## TFt
+### TFt
 
 ```
 Syntax:         tft <storage_size> { }
@@ -63,7 +64,7 @@ Minimum is `2^21` bytes.
 
 Maximum is `128849018880` bytes (`120 GB`).
 
-### Examples
+#### Examples
 ```
 tft storage_size=2097152 {
 }
@@ -84,7 +85,7 @@ can immediately drop TLS connections and HTTP requests according to reloaded
 configuration with specific `hash` values.
 
 
-## TFh
+### TFh
 
 Has the same syntax as tft.
 
@@ -106,7 +107,7 @@ by `hash_string`. No default value.
 `records_per_second` is an allowed number of TLS records (if inside `tft`) or HTTP messages
 (if inside `tfh`). No default value.
 
-## Examples
+### Examples
 ```
 hash deadbeef12345678 10 1000;
 hash aeae463fe56e8e87 0 0;
@@ -115,7 +116,7 @@ hash aeae463fe56e8e87 0 0;
 Zero values for `connections_per_second` and `records_per_second` mean that
 TLS connections or HTTP requests having such hashes will be blocked.
 
-# Dynamic On-the-Fly Blocking
+## Dynamic On-the-Fly Blocking
 
 In cases of high traffic and numerous hashes to block, updating and reloading the main configuration may not be practical. It's possible to encounter thousands of blocking hashes, which would make the configuration file difficult to read and maintain.
 
@@ -157,7 +158,7 @@ hash 113fa8cce1120000 1 1;
 
 With such a configuration, we can easily add new blocking records or remove existing ones.
 
-### To block a new hash
+#### To block a new hash
 ```bash
 echo "hash b7007c90000 1 1;" >> /etc/tempesta/tft/high-risc.conf
 service tempesta reload
@@ -166,7 +167,7 @@ echo "hash b7007c90000 1 1;" >> /etc/tempesta/tfh/new-group.conf
 service tempesta reload
 ```
 
-### To unblock a hash
+#### To unblock a hash
 ```bash
 sed -i "/b7007c90000/d" /etc/tempesta/tft/high-risc.conf
 service tempesta reload

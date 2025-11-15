@@ -1,5 +1,3 @@
-## Client Access Data Analytics
-
 Tempesta FW uses an `mmap()`ed memory area to deliver client access logs to
 the user-space in a zero-copy fashion. `tfw_logger` is a user-space daemon
 spawning a worker thread per a CPU core and gathers access log records from
