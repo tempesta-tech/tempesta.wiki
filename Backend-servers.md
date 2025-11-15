@@ -1,4 +1,4 @@
-TempestaFW maintains user defined number of connections to the each backend
+Tempesta FW maintains user defined number of connections to the each backend
 server. Each connection can be in one of the next states: _active_, 
 _failovering_ or _dead_.
 
@@ -11,10 +11,10 @@ i.e. it doesn't accept new requests. Once connection is restored it becomes
 schedulable again and proceeds with forwarding requests from _forward queue_.
 
 If a connection can't be restored within given number of tries it is considered
-as _dead_. TempestaFW will continue trying to restore the connection, but it 
+as _dead_. Tempesta FW will continue trying to restore the connection, but it 
 will remain not schedulable until the connection would be finally established.
 
-Unlike Nginx, HAProxy and Varnish, TempestaFW supports and use by defaults
+Unlike Nginx, HAProxy and Varnish, Tempesta FW supports and use by defaults
 [pipelining of HTTP messages](https://tools.ietf.org/html/rfc7230#section-6.3.2).
 Option `server_queue_size` controls size of pipelined messages queue
 (_forward queue_).
@@ -74,7 +74,7 @@ server 192.168.1.2 weight=93;
 ```
 
 
-# Server Groups
+## Server Groups
 
 _Interchangeable_ backend servers can be grouped together into a single 
 control unit called _server group_. Load distribution between
@@ -133,7 +133,7 @@ http_chain {
 ```
 
 
-# Server Group Options
+## Server Group Options
 
 A number of options allow to tune load distribution within servers in group,
 performance and to swich off/on some features on per group basis. 
@@ -247,27 +247,27 @@ Repeat:         false
 Health monitor with name `ID` to track HTTP availability of servers in server group.
 For more information refer to [health monitor page](Health-monitor).
 
-# Grace shutdown
+## Grace shutdown
 
 When the on-the-fly reconfiguration is requested a removed backend server remain 
-used by TempestaFW until there is active sessions pinned to the server. See
+used by Tempesta FW until there is active sessions pinned to the server. See
 [on-the-fly reconfiguration](On-the-fly-reconfiguration) for more details.
 
 `grace_shutdown_time <LIMIT>`: maximum time limit in seconds to wait before
 all connections to the removed server are terminated. 
 
 
-# Maximum Supported Connections
+## Maximum Supported Connections
 
-Optimal configuration for an HTTP server that is hidden behind a reverse proxy differs from optimal configuration for a server that serves clients directly. A server behind TempestaFW doesn't need to handle lots of connections from different clients. Instead it handles the exact number of connections created by TempestaFW. The number is specified in TempestaFW configuration file with the option `conns_n` of the directive `server`, e.g.:
+Optimal configuration for an HTTP server that is hidden behind a reverse proxy differs from optimal configuration for a server that serves clients directly. A server behind Tempesta FW doesn't need to handle lots of connections from different clients. Instead it handles the exact number of connections created by Tempesta FW. The number is specified in Tempesta FW configuration file with the option `conns_n` of the directive `server`, e.g.:
 ```
 server 192.168.0.1:8080 conns_n=64;
 ```
 
-Most modern HTTP servers allow to configure the number of parallel threads or processes and the maximum number of connections that can be handled by a single thread/process. If each thread/process is configured to handle significantly more connections than the number of connections that will actually be active, then a single thread/process of a backend server may pull all the load. That would lead to misuse of resources. Thus, the configured number of connections across all threads/processes should be twice as large as the value of `conns_n` option in TempestaFW configuration. That would allow TempestaFW to successfully reopen connections closed by a backend server. As a result, the load handled by a backend server would be distributed fairly across all threads/processes.
+Most modern HTTP servers allow to configure the number of parallel threads or processes and the maximum number of connections that can be handled by a single thread/process. If each thread/process is configured to handle significantly more connections than the number of connections that will actually be active, then a single thread/process of a backend server may pull all the load. That would lead to misuse of resources. Thus, the configured number of connections across all threads/processes should be twice as large as the value of `conns_n` option in Tempesta FW configuration. That would allow Tempesta FW to successfully reopen connections closed by a backend server. As a result, the load handled by a backend server would be distributed fairly across all threads/processes.
 
 E.g.:
-TempestaFW configuration:
+Tempesta FW configuration:
 ```
 server 192.168.0.1:8080 conns_n=256;
 ```
@@ -283,9 +283,9 @@ events {
 ...
 ```
 
-# Connection Lifetime
+## Connection Lifetime
 
-TempestaFW maintains the exact number of connections with each backend server. If a server closes connections too soon, then the overall throughput will remain low under high load since TempestaFW-to-backend connections will be closed and reopened too often. For example, Nginx closes connections every 100 requests by default. To maximize the overall throughput the backend servers should be configured to keep connections open as long and possible. That would reduce the frequency of reopening  TempestaFW-to-backend connections.
+Tempesta FW maintains the exact number of connections with each backend server. If a server closes connections too soon, then the overall throughput will remain low under high load since Tempesta FW-to-backend connections will be closed and reopened too often. For example, Nginx closes connections every 100 requests by default. To maximize the overall throughput the backend servers should be configured to keep connections open as long and possible. That would reduce the frequency of reopening  Tempesta FW-to-backend connections.
 
 E.g., Ngnix configuration:
 ```
@@ -297,7 +297,7 @@ http {
 ...
 ```
 
-# Request Timeout
+## Request Timeout
 
 Some HTTP servers can send 408 (Request Timeout) responses if a client doesn't send a request for long time. Since Tempesta FW establishes persistent connections with a backend server, the server can generate such responses, so you can find many records like the blow in your access log:
 ```

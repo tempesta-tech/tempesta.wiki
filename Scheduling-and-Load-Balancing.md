@@ -50,7 +50,7 @@ Sticky Sessions scheduler pins HTTP sessions to specific servers and bypasses
 generic scheduling routine. 
 
 
-# Load Balancing Schedulers
+## Load Balancing Schedulers
 
 ***
 ##### sched
@@ -68,7 +68,7 @@ Load balancing scheduler controls load distribution within servers in group.
 - `SCHED_NAME` - type of scheduler
 - `OPTIONS` - scheduler-specific options. Not all schedulers have additional options.
 
-## Ratio scheduler
+### Ratio scheduler
 
 Ratio scheduler balances the load across servers in a group based on each
 server's weight. Requests are forwarded more to servers with more weight,
@@ -176,13 +176,13 @@ connections have a non-idempotent request in them, then such a connection
 is used as there's no other choice.
 
 
-## Hash scheduler
+### Hash scheduler
 
 Hash scheduler distributes load in completely different way. Requests for the
 same resources are pinned to the same servers in group by the Rendezvous hashing
 (Highest Random Weight) principle. The pinning is persistent: failure of one
 server doesn't cause re-pinning of all resources, only resources of the
-failed server will be temporaly re-pinned to other servers. When the server will
+failed server will be temporarily re-pinned to other servers. When the server will
 return back online temporal pinning will be removed and the server will proceed
 serving the same resources.
 
@@ -231,7 +231,7 @@ processing of  _non-idempotent requests_ unlike _ratio_ scheduler.
 
 
 
-# Sticky Sessions Scheduler
+## Sticky Sessions Scheduler
 
 Another way to distribute load among servers - pin client sessions to
 specific servers. The method is also known as persistent sessions. User session
@@ -264,8 +264,8 @@ vhost example.com {
 }
 ```
 
-TempestaFW can also learn sessions created from backend servers. In this case it
-doesn't set any cookie to the client itself. Insted the `Set-Cookie:` header is
+Tempesta FW can also learn sessions created from backend servers. In this case it
+doesn't set any cookie to the client itself. Instead, the `Set-Cookie:` header is
 learned from backend server and all the requests with the same cookie will be
 be delivered to that client.
 
@@ -329,11 +329,11 @@ application. Each scheduler have it's own restrictions and performance
 recommendations as explained above. Here is a few examples that shows
 schedulers in action.
 
-Note, that examples below may be extended by enabling other TempestaFW options,
+Note, that examples below may be extended by enabling other Tempesta FW options,
 such as cache. But this is not the subject of this guide, which covers only
 different types of schedulers.
 
-## Example 1: Lot of servers with different services
+### Example 1: Lot of servers with different services
 
 In the situation when there is a lot of backend servers and each provides
 the unique web service _HTTP tables_ is the only option. Put every server in
@@ -367,7 +367,7 @@ http_chain {
 }
 ```
 
-## Example 2: A/B Testing
+### Example 2: A/B Testing
 
 _HTTP tables_ can also help to organize A/B testing. Group backends in two
 groups depending on service version and use match rules to chose target group.
@@ -392,7 +392,7 @@ http_chain {
 }
 ```
 
-## Example 3: Lot of dynamic content in one web service
+### Example 3: Lot of dynamic content in one web service
 
 The service have a huge number of dynamic resources and access to every
 resource is quite a slow operation requiring a lot of I/O or synchronization.
@@ -403,7 +403,7 @@ the same backend server.
 
 To have optimal load distribution across all backends total number of resources
 should be much bigger than total number of connections between backends and
-TempestaFW.
+Tempesta FW.
 
 Example:
 ```
@@ -417,7 +417,7 @@ srv_group lot_of_resources {
 }
 ```
 
-## Example 4: Mixed static and dynamic content
+### Example 4: Mixed static and dynamic content
 
 Backends providing static and dynamic content in the same time normally process
 requests for static content much faster than dynamic ones. It is recommended to

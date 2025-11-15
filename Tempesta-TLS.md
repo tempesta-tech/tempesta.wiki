@@ -60,8 +60,8 @@ from source code.
 
 ## Configuration
 
-TempestaFW allows the use of TLS-encrypted HTTP connections (HTTPS).
-HTTPS traffic is terminated on TempestaFW. Backend servers always receive
+Tempesta FW allows the use of TLS-encrypted HTTP connections (HTTPS).
+HTTPS traffic is terminated on Tempesta FW. Backend servers always receive
 unencrypted traffic.
 
 First configure TLS listening ports by adding `proto=https` option for the `listen`
@@ -368,7 +368,7 @@ cat server.crt intermediate1_cart.crt intermediate1_cart.crt > server_chained.cr
 
 ### TLS Session Resumption
 
-TempestaFW can resume previously established TLS sessions without storing
+Tempesta FW can resume previously established TLS sessions without storing
 session state as described in [RFC 5077](https://tools.ietf.org/html/rfc5077).
 This allows to save heavy computations on TLS handshake stage and reduce single
 packet round-trip between server and client. *TLS Session ticket* extension
@@ -386,13 +386,13 @@ session.
 Abbreviated handshakes are
 [less expensive for server](https://netdevconf.info/0x14/session.html?talk-performance-study-of-kernel-TLS-handshakes)
 and enabled by default on majority of the clients, so the feature is enabled by
-default in TempestaFW too. But the configuration can be changed for each
+default in Tempesta FW too. But the configuration can be changed for each
 virtual host.
 
-To reduce number of tickets, encrypted by the same key, TempestaFW uses
+To reduce number of tickets, encrypted by the same key, Tempesta FW uses
 individual keys for each virtual host and constantly rotates the ticket keys.
-Key rotation can be synchronised between multiple TempestaFW server, allowing
-to resume session created on another TempestaFW node. No shared cache is required,
+Key rotation can be synchronised between multiple Tempesta FW server, allowing
+to resume session created on another Tempesta FW node. No shared cache is required,
 all the necessary information is stored inside TLS session ticket.
 
 TLS tickets can be configured in vhost context with the following syntax:
@@ -402,7 +402,7 @@ tls_tickets secret="SECRET" lifetime=SECS;
 where `secret` - secret string, used to synchronize key rotation between multiple
 servers. If not defined, a random value will be used on each node. `lifetime` -
 describes both key rotation time and maximum ticket lifetime, default -
-`3600` (1 hour). When a ticket is received by TempestaFW, it's creation time
+`3600` (1 hour). When a ticket is received by Tempesta FW, it's creation time
 is evaluated and, if it's already expired, fallback to full handshake is performed.
 
 
@@ -428,7 +428,7 @@ weaken server authentication. Such network-based redirection attacks can lead to
 cookies and sign-on tokens theft, sessions hijacking, or certificate validation
 bypass.
 
-In TempestaFW each session ticket is encrypted with a key, unique for each
+In Tempesta FW each session ticket is encrypted with a key, unique for each
 virtual host, contains authentication tag and requested SNI information. Thus
 ticket issued for one virtual host can't be used to resume session with another
 virtual host.

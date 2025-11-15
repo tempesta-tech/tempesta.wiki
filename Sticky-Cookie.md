@@ -363,7 +363,7 @@ Learn how to configure JavaScrip challenge when
 It's recommended to modify default JS challenge response template file
 `js_challenge.tpl` located in configuration files directory
 (`/etc/tempesta/` by default) rather than provide a brand new template file
-since JS challenge code must be synchronised with TempestaFW configuration file.
+since JS challenge code must be synchronised with Tempesta FW configuration file.
 Attribute `name` of `sticky` directive, attributes `delay_min` and `delay_range`
 of `js_challenge` directive must be passed to JS challenge code template.
 
@@ -399,11 +399,11 @@ Learned sessions can't be used to mitigate DDoS attacks. It doesn't involve
 any challenges to clients before accessing backends and requests are forwarded
 to backends immediately.
 
-TempestaFW reads `Set-Cookie:` header from backend server response and creates
+Tempesta FW reads `Set-Cookie:` header from backend server response and creates
 a new session entry pinned to that backend server. All the requests  with the
 same cookie will be forwarded to that server.
 
-Unlike native TempestaFW **sticky cookie** the **learned cookie** doesn't
+Unlike native Tempesta FW **sticky cookie** the **learned cookie** doesn't
 cryptographically confirm the exact cookie owner - client with it's own unique
 IP-address and User-Agent, so malicious clients may try to steal the session
 and try to bypass the load balancer and exhaust singe backend server. Thus
@@ -434,7 +434,7 @@ Directive `secret` has no affect on `learn` directive.
 Session lifetime is different from cookie lifetime. Cookie lifetime is
 configured in `Set-Cookie:` response header and controls how long clients will
 keep the cookie and try to use it. Session lifetime controls how long the
-session entry is stored in TempestaFW database.
+session entry is stored in Tempesta FW database.
 
 If the **sticky cookie** session is expired then client is forced to restart the
 cookie challenge. If the **learned** session is expired, the request will be

@@ -18,7 +18,7 @@ sched_http_rules {
 ```
 
 Configuration directives are described on 
-[TempestaFW Wiki pages](https://github.com/tempesta-tech/tempesta/wiki)
+[Tempesta FW Wiki pages](https://github.com/tempesta-tech/tempesta/wiki)
 and the brief description is provided as
 [a sample configration file](https://github.com/tempesta-tech/tempesta/blob/master/etc/tempesta_fw.conf).
 

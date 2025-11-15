@@ -6,7 +6,7 @@ Preferred way to report incident is to use
 Please, add as much as possible information about incident:
 * Issue description, e.g. crash, freeze or unexpected behaviour;
 * Steps to reproduce the issue;
-* Linux Kernel and TempestaFW versions. If built from sources tree-ish (SHA-1)
+* Linux Kernel and Tempesta FW versions. If built from sources tree-ish (SHA-1)
   is required. If install from packages, Release tag is needed;
 * Kernel crash information from `/var/crash/%Date%` directory:  `dmesg` and
   `dump` files. For issues happen on custom kernels information about

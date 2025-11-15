@@ -56,8 +56,8 @@ to create release page for kernel repositories.
    sudo reboot
    ```
 3. Check the kernel version - `uname -r`, it should have a similar pattern - `5.10.35.tfw-669c591`
-4. Install build [dependencies](https://github.com/tempesta-tech/tempesta/wiki/Install-from-Sources#install-build-dependencies-1) for TempestaFW.
-5. Build TempestaFW:
+4. Install build [dependencies](https://github.com/tempesta-tech/tempesta/wiki/Install-from-Sources#install-build-dependencies-1) for Tempesta FW.
+5. Build Tempesta FW:
    ```bash
    cd tempesta
    make

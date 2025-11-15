@@ -1,5 +1,5 @@
-# Health Monitor
-TempestaFW has health monitoring ability, which allows to measure the health of backend servers in sense of HTTP availability. If health monitor is enabled for the server and such server produces a large number of "bad" responses (with undesirable HTTP statuses) beyond a given limit in certain timeout, it will be excluded from scheduling of client requests until new "good" responses (with separately specified conditions) will be received from it. Limits, timeouts and "bad" HTTP statuses are set via special directive. The syntax is as follows:
+## Health Monitor
+Tempesta FW has health monitoring ability, which allows to measure the health of backend servers in sense of HTTP availability. If health monitor is enabled for the server and such server produces a large number of "bad" responses (with undesirable HTTP statuses) beyond a given limit in certain timeout, it will be excluded from scheduling of client requests until new "good" responses (with separately specified conditions) will be received from it. Limits, timeouts and "bad" HTTP statuses are set via special directive. The syntax is as follows:
 ```
 server_failover_http <status> <count> <timeout>;
 ```
@@ -26,7 +26,7 @@ health_check <name> {
 * `<crc32>` is a hex number - calculated CRC32 checksum for expected response body (the <crc32> value along with <codes> value defines conditions for "good" responses, which will signal that server is alive); also keyword `auto` can be specified instead of hex number - this means that no `crc32` verification is required (the same as the absence of `resp_crc32` directive); user can generate CRC32 checksum via Linux utility `crc32`, which is a part of `libarchive-zip-perl` package.
 * `<timeout>` is a timeout in seconds after which new health monitoring request (specified in `request` directive) will be send to backend server (if there were no client requests satisfying condition, given in `request_url` directive).
 
-Administrator must configure either `resp_code` or `resp_crc32` (or both directives) with explicit values (not `auto`). The `health_check` section may be repeated to configure several health monitors in TempestaFW. Default health monitor with name `auto` is always present in TempestaFW. Its configuration is given below:
+Administrator must configure either `resp_code` or `resp_crc32` (or both directives) with explicit values (not `auto`). The `health_check` section may be repeated to configure several health monitors in Tempesta FW. Default health monitor with name `auto` is always present in Tempesta FW. Its configuration is given below:
 ```
 health_check auto {
 	request		"GET / HTTP/1.0\r\n\r\n";
@@ -66,7 +66,7 @@ srv_group main {
 }
 ```
 
-# Health statistics directives
+## Health statistics directives
 
 ```
 health_stat <statuses>;

@@ -1,6 +1,6 @@
-# Header Via
+## Header Via
 As an intermediary between a client and a back end
-server, TempestaFW adds HTTP `Via:` header field to each message. 
+server, Tempesta FW adds HTTP `Via:` header field to each message. 
 
 `hdr_via <string>`: sets the value of the header field, not including
 the mandatory HTTP protocol version number. Note that the value should

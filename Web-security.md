@@ -8,7 +8,7 @@ which can offload many checks from more advanced WAFs and protect them from DDoS
 attacks or usual overloading.
 
 
-# Injection attacks
+## Injection attacks
 
 The most famous injection attacks are
 [XSS](https://www.owasp.org/index.php/Cross-site_Scripting_(XSS)),
@@ -63,7 +63,7 @@ so the SSRF example above can be filtered out by simple prohibition of `:` in
 the `http_ur_brange`.
 
 
-# Password crackers
+## Password crackers
 
 If your web application works with user accounts, then typically it requires
 a user authentication. If you implement the user authentication on your web
@@ -88,7 +88,7 @@ blocks an attacker's IP address if a protected web application return 10 error
 responses with codes 401 or 403 within 3 seconds.
 
 
-# HTTP Request Smuggling
+## HTTP Request Smuggling
 
 [HTTP Request Smuggling](https://web.archive.org/web/20210206145707/https://securiteam.com/securityreviews/5GP0220G0U/) (or original [article](https://web.archive.org/web/20210818222544/https://doc.lagout.org/Others/EN-HTTP-Request-Smuggling.pdf) or [slides](https://github.com/tempesta-tech/tempesta/files/7994421/Hacker_WAF-Bypass-Techniques_Soroush-Dalili_AppSecEU2018.pptx))
 attack becomes possible when one or more HTTP entities (e.g. proxy server or web application firewall (WAF)) are
@@ -156,7 +156,7 @@ input1='union all select * from users--
 Especially this technique exploitable with conjunction with other mentioned or not mentioned here techniques. As standard let recipients to decide if they should reject GET messages with payload it would be standard conforming to reject them. Tempesta FW rejects such messages.
 
 
-# HTTP Response Splitting
+## HTTP Response Splitting
 
 [HTTP Response Splitting](https://www.owasp.org/index.php/HTTP_Response_Splitting)
 is also a type of injection attacks, so it can be mitigated by strong alphabet
@@ -165,7 +165,7 @@ and responses and warns a system administrator if they don't match, i.e. the
 attack took place.
 
 
-# DNS rebinding
+## DNS rebinding
 
 Host header must be validated to prevent
 [DNS rebinding](https://en.wikipedia.org/wiki/DNS_rebinding) attack, so it's
@@ -186,7 +186,7 @@ http_chain {
 by Tempesta FW.
 
 
-# Race conditions
+## Race conditions
 
 Attacks exploiting race conditions in a Web application require many concurrent
 requests, so it's recommended to use
@@ -194,7 +194,7 @@ requests, so it's recommended to use
 prevent the attacks.
 
 
-# Cache Attacks
+## Cache Attacks
 
 Most widespread attacks on cache subsystem are:
 - cache depletion,
@@ -202,8 +202,8 @@ Most widespread attacks on cache subsystem are:
 
 With cache depletion attacks intruders are trying to exhaust cache system on
 Application delivery controller and to vastly increase number of backend server
-requests making it unreachable by end user. Another type of attack here -- is forcing to cache private responses and make them publically available. To cope
-the attack TempestaFW analyses both request and responses and avoids caching
+requests making it unreachable by end user. Another type of attack here -- is forcing to cache private responses and make them publicaly available. To cope
+the attack Tempesta FW analyses both request and responses and avoids caching
 private responses. For full cache depletion attack mitigations Frang limits
 will be used, but the feature is under development.
 
@@ -211,7 +211,7 @@ Cache poisoning attacks are targeted on filling the web cache by incorrect
 responses. E.g. temporal backend server errors can be cached or intruder may
 forge the request so ADC and backend server will understand the request in
 very different manners. See [CPDoS](https://cpdos.org/) for examples. To
-mitigate the attack TempestaFW doesn't cache error responses as stated in
-the relevant RFCs and parses additional well-known not-standarded headers that
-might cause the cache issues. TempestaFW is not vulnerable for attacks listed
-in CPDoS whitepapers.
+mitigate the attack Tempesta FW doesn't cache error responses as stated in
+the relevant RFCs and parses additional well-known non-standard headers that
+might cause the cache issues. Tempesta FW is not vulnerable for attacks listed
+in CPDoS white papers.

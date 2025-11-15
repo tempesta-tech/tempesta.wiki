@@ -147,7 +147,7 @@ make modules_install
 make install
 ```
 
-## Compiling TempestaFW
+## Compiling Tempesta FW
 
 ### Install build dependencies
 
@@ -158,7 +158,7 @@ apt-get install build-essential libboost-dev libboost-program-options-dev cmake 
 
 ### Obtain sources
 
-Get version **0.9** (current master) TempestaFW from Github repository:
+Get version **0.9** (current master) Tempesta FW from Github repository:
 ```bash
 git clone https://github.com/tempesta-tech/tempesta
 cd tempesta
@@ -169,9 +169,9 @@ git clone --branch release-0.8 https://github.com/tempesta-tech/tempesta.git
 cd tempesta
 ```
 
-### Compile TempestaFW
+### Compile Tempesta FW
 
-TempestaFW is out-of-tree kernel module. It is recommended to reboot into
+Tempesta FW is out-of-tree kernel module. It is recommended to reboot into
 Tempesta's patched kernel and install kernel headers before building the module.
 Simply run `make` to prepare the module:
 ```bash

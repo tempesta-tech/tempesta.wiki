@@ -250,4 +250,4 @@ flexibility on clients whitelisting.
 As all flexible servers, Nginx can be configured incorrectly or insecurely.
 A [separate article](Vhost-Confusion)
 contains tricky configuration issues and how the same issues are resolved in
-TempestaFW.
+Tempesta FW.

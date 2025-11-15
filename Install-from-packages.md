@@ -12,7 +12,7 @@ crash. It is highly recommended to enable `kdump` during install of
 
 ## Using apt repo
 
-Run the next commands to automatically install TempestaFW:
+Run the next commands to automatically install Tempesta FW:
 
 ```shell
 sudo install -m 0755 -d /etc/apt/keyrings
@@ -58,7 +58,7 @@ Apr 08 09:34:28 deb1 systemd[1]: Finished tempesta-fw.service - High performance
 ```
 </details>
 
-Run the next commands to remove TempestaFW:
+Run the next commands to remove Tempesta FW:
 ```shell
 sudo apt purge tempesta-fw -y
 ```

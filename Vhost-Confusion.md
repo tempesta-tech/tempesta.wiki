@@ -6,16 +6,16 @@ misimplementation of security checks.
 [An article from Black Hat conference](http://bh.ht.vc/vhost_confusion.pdf)
 describes, how the most common mistakes in configuration and implementation
 details of Nginx may lead to virtual host confusion. This security threats
-was taken into account during TempestaFW development, but the more flexible
+was taken into account during Tempesta FW development, but the more flexible
 configuration is, the more attention from administrators is required to provide
 the most optimal and secure configuration.
 
 In this article we describe the current state of virtual host confusion (original
-article was published in 2014), and how it can be mitigated/avoided in TempestaFW.
+article was published in 2014), and how it can be mitigated/avoided in Tempesta FW.
 The last section contains some hints upon reproducing test cases.
 
 
-# TCP layer confusion
+## TCP layer confusion
 
 
 For TCP layer confusion examples, it's required to assign multiple IP addresses
@@ -38,7 +38,7 @@ make a request. Some combinations of `host` file content and URI may represent
 a client attempt to confuse HTTP routing engine.
 
 
-## Confusion on Nginx
+### Confusion on Nginx
 
 Two virtual hosts are existing in the same configuration, but configured on
 different listen ports.
@@ -126,7 +126,7 @@ same certificate (common on cloud installations), a client browser won't be
 able to spot the attack.
 
 
-## Confusion on Tempesta
+### Confusion on Tempesta
 
 The TCP-level confusion is not reproduced in Tempesta. Although port and IP-address
 isolation is not yet supported, when multiple virtual hosts
@@ -139,16 +139,16 @@ For the same behaviour Nginx requires to have an explicit virtual `server`
 section with explicit empty `server_name` directive and `return 4xx` directive.
 
 
-# Confusion on HTTP layer
+## Confusion on HTTP layer
 
 Nginx's configuration contains multiple files which can be included to each other.
 Of course, it gives a lot of flexibility in configuration. But resulting HTTP
 routing rules are built implicitly from many files, may contain regular expressions,
-and it's harder to track the HTTP confusions. TempestaFW uses a single
+and it's harder to track the HTTP confusions. Tempesta FW uses a single
 configuration file, which is less flexible, but explicit routing rules are
 easier to debug and understand.
 
-## HTTP routing rules
+### HTTP routing rules
 
 Every incoming request is matched against
 [HTTP Tables](HTTP-tables).
@@ -242,7 +242,7 @@ virtual host confusion, even requests with the host `example.com`, but with a
 matching cookie will be routed to a wrong virtual host.
 
 
-# Confusion on TLS layer
+## Confusion on TLS layer
 
 When a client connects to a Web server using TLS connections, it usually sets an
 SNI TLS extension header to identify the requested server. If an attacker has a server
@@ -258,7 +258,7 @@ server group was assigned to its connection. With this in mind an attacker may
 force a client to make requests to attackers content in the same security context
 as requests to the origin backend server.
 
-## SNI validation with http\_strict\_host\_checking
+### SNI validation with http\_strict\_host\_checking
 
 SNI paired with HTTP tables-based routing also could be misconfigured if
 `http_strict_host_checking` is enabled in the frang layer.
@@ -312,7 +312,7 @@ between two vhosts (let's say `SAN=*.my-site.com` and vhosts `css.my-site.com` a
 more than one certificate.
 
 
-## Confusion on Nginx
+### Confusion on Nginx
 
 With TLS layer confusion, the TLS session cache or TLS session tickets might be
 confused when a previously opened TLS session with one virtual host can be
@@ -365,14 +365,14 @@ quite synthetic, an attacker may still exploit implementation mistakes in client
 code to force the client to resume a session with an untrusted server.
 Source code of such scenarios are listed in
 [functional tests](https://github.com/tempesta-tech/tempesta-test/blob/6df30c5c253b6cffe444a7597c821c9f3570167a/tls/test_tls_tickets.py#L147)
-for TempestaFW.
+for Tempesta FW.
 
 Nginx can't be configured to mitigate attack entirely.
 
 
-## Confusion on Tempesta
+### Confusion on Tempesta
 
-TempestaFW directly manipulates TLS ticket content. TLS server name and
+Tempesta FW directly manipulates TLS ticket content. TLS server name and
 client IP address are always added into TLS ticket data, thus tickets can't be
 shared between clients or reused for different TLS server names.
 This option is always on and can't be disabled.
@@ -400,9 +400,9 @@ client connection will be blocked:
 Frang limits by default are enabled with reasonable defaults.
 
 
-# Required files to reproduce
+## Required files to reproduce
 
-## Generate multi domain certificate
+### Generate multi domain certificate
 
 First, create a self-signed multi domain certificate, create a file `key.conf`:
 
@@ -451,7 +451,7 @@ It will contain a section:
 ```
 
 
-## Generate resources for virtual hosts
+### Generate resources for virtual hosts
 
 Since virtual host confusion is evaluated, different resources must be created
 for each virtual host and must be easily distinguished from each other. E.g.:
