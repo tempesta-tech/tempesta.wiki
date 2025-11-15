@@ -87,7 +87,7 @@ Just some settings for quick start and to fix known issues:
   isn't in time to create a memory image and this setting fixes the problem.
 
 * it's better to use as small `tempesta_dbmem` kernel parameter as possible,
-  e.g. `tempesta_dbmem=4`. Smaller TempestaDB memory leave more space for kdump.
+  e.g. `tempesta_dbmem=4`. Smaller Tempesta DB memory leave more space for kdump.
 
 * adjust `/etc/default/grub.d/kdump-tools.default` as
   `GRUB_CMDLINE_LINUX_DEFAULT="$GRUB_CMDLINE_LINUX_DEFAULT crashkernel=2048M-:512M"`

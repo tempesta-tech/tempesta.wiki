@@ -455,7 +455,7 @@ set by administrator.
 
 ## Sessions database
 
-Sessions are stored in TempestaDB. The following configuration options controls
+Sessions are stored in Tempesta DB. The following configuration options controls
 the location and size of database.
 
 `sessions_db <PATH_TO_DB>`: Path to a sessions database files.

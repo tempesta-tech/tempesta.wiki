@@ -17,7 +17,7 @@ drop malicious traffic early:
    blocked at step 1.
 1. Otherwise the request is serviced from the cache or forwarded to an upstream
    server according to the established load balancing policy. The web cache and
-   filtering database are built on top of TempestaDB.
+   filtering database are built on top of Tempesta DB.
 
 ![](tfw_arch.png)
 
