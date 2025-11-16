@@ -28,7 +28,7 @@ or manually create `systemd` scripts for `tempesta` service.
 
 
 #### 1. Clone the project and prepare basic configuration:
-```sh
+```shell
 $ git clone git@github.com:tempesta-tech/webshield.git
 $ cd webshield
 
@@ -44,20 +44,20 @@ $ touch /etc/tempesta-webshield/allow_user_agents.txt
 
 #### 2. Configure Tempesta FW blocking rules paths and files.
    The default configuration in `/etc/tempesta-webshield/app.env` defines the paths as
-```sh
+```shell
 PATH_TO_TFT_CONFIG="/etc/tempesta/tft/blocked.conf"
 PATH_TO_TFH_CONFIG="/etc/tempesta/tfh/blocked.conf"
 ```
 You need to change the lines if you have Tempesta FW installed at non-standard paths.
 Create directories for fingerprint rules:
-```sh
+```shell
 $ mkdir /etc/tempesta/tft
 $ mkdir /etc/tempesta/tfh
 ```
 
 #### 3. Add blocking rule sets to Tempesta FW configuration file as (check correctness
    of the paths!):
-```sh
+```shell
 tft {
     !include /etc/tempesta/tft
 }
@@ -67,13 +67,13 @@ tfh {
 ```
 
 Once the configuration is updated, reload Tempesta FW:
-```sh
+```shell
 $ service tempesta --reload
 ```
 This setup allows the WebShield to dynamically update tft and tfh blocking rules.
 
 #### 4. Check Clickhouse configuration:
-```sh
+```shell
 $ grep CLICKHOUSE /etc/tempesta-webshield/app.env
 CLICKHOUSE_HOST="127.0.0.1"
 CLICKHOUSE_PORT=9000
@@ -84,7 +84,7 @@ CLICKHOUSE_DATABASE="default"
 ```
 
 #### 5. Start the daemon
-```sh
+```shell
 $ python3 app.py
 ```
 
