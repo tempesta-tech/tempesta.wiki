@@ -21,11 +21,12 @@ WebShield analyzes Tempesta FW access logs, stored in Clickhouse, so to use
 WebShield, you need to install Tempesta FW and configure
 [access log in Clickhouse]().
 
-WebShield uses `systemctl` to dynamically add and delete filtration rules to
-Tempesta FW configuration, so you need to either
-[install Tempesta FW from packages](https://tempesta-tech.com/knowledge-base/Install-from-packages/)
-or manually create `systemd` scripts for `tempesta` service.
+Install IPSet package:
+```bash
+apt install ipset
+```
 
+Download [MaxMind GeoLite City database](https://dev.maxmind.com/geoip/geolite2-free-geolocation-data/) (GeoLite2-City)
 
 #### 1. Clone the project and prepare basic configuration:
 ```bash
@@ -42,7 +43,15 @@ $ cp example.env /etc/tempesta-webshield/app.env
 $ touch /etc/tempesta-webshield/allow_user_agents.txt
 ```
 
-#### 2. Configure Tempesta FW blocking rules paths and files.
+Copy `GeoLite2-City.mmdb`, downloaded at the previous step, to
+`/etc/tempesta-webshield/city.db` or change the path in
+`/etc/tempesta-webshield/app.env`.
+
+If you installed Tempesta FW [from sources](https://tempesta-tech.com/knowledge-base/Install-from-Sources/),
+then you need to set the path to `tempesta.sh` in `TEMPESTA_EXECUTABLE_PATH`
+variable in `/etc/tempesta-webshield/app.env`
+
+#### 2. Configure Tempesta FW blocking rules paths and files
    The default configuration in `/etc/tempesta-webshield/app.env` defines the paths as
 ```bash
 PATH_TO_TFT_CONFIG="/etc/tempesta/tft/blocked.conf"
@@ -55,8 +64,11 @@ $ mkdir /etc/tempesta/tft
 $ mkdir /etc/tempesta/tfh
 ```
 
-#### 3. Add blocking rule sets to Tempesta FW configuration file as (check correctness
-   of the paths!):
+#### 3. Add blocking rule sets to Tempesta FW configuration file
+
+If you uses standard configuration paths from the last step, then you can just
+copy and paste the example configuration at the below or use the same patsh
+from the last step.
 ```bash
 tft {
     !include /etc/tempesta/tft
