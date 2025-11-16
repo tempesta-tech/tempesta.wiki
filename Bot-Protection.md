@@ -15,7 +15,7 @@ To block a user, the WebShield adds the user's TF hashes to the Tempesta FW conf
 
 ### Quick Start
 
-0. Prerequisites
+#### 0. Prerequisites
 
 WebShield analyzes Tempesta FW access logs, stored in Clickhouse, so to use
 WebShield, you need to install Tempesta FW and configure
@@ -27,7 +27,7 @@ Tempesta FW configuration, so you need to either
 or manually create `systemd` scripts for `tempesta` service.
 
 
-1. Clone the project and prepare basic configuration:
+#### 1. Clone the project and prepare basic configuration:
 ```bash
 $ git clone git@github.com:tempesta-tech/webshield.git
 $ cd webshield
@@ -42,7 +42,7 @@ $ cp example.env /etc/tempesta-webshield/app.env
 $ touch /etc/tempesta-webshield/allow_user_agents.txt
 ```
 
-2. Configure Tempesta FW blocking rules paths and files.
+#### 2. Configure Tempesta FW blocking rules paths and files.
    The default configuration in `/etc/tempesta-webshield/app.env` defines the paths as
 ```bash
 PATH_TO_TFT_CONFIG="/etc/tempesta/tft/blocked.conf"
@@ -55,7 +55,7 @@ $ mkdir /etc/tempesta/tft
 $ mkdir /etc/tempesta/tfh
 ```
 
-3. Add blocking rule sets to Tempesta FW configuration file as (check correctness
+#### 3. Add blocking rule sets to Tempesta FW configuration file as (check correctness
    of the paths!):
 ```bash
 tft {
@@ -72,7 +72,7 @@ $ service tempesta --reload
 ```
 This setup allows the WebShield to dynamically update tft and tfh blocking rules.
 
-4. Check Clickhouse configuration:
+#### 4. Check Clickhouse configuration:
 ```bash
 $ grep CLICKHOUSE /etc/tempesta-webshield/app.env
 CLICKHOUSE_HOST="127.0.0.1"
@@ -83,7 +83,7 @@ CLICKHOUSE_TABLE_NAME="access_log"
 CLICKHOUSE_DATABASE="default"
 ```
 
-4. Start the daemon
+#### 5. Start the daemon
 ```bash
 $ python3 app.py
 ```
