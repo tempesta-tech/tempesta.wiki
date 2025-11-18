@@ -100,7 +100,15 @@ CLICKHOUSE_DATABASE="default"
 $ python3 app.py
 ```
 
-### Historical Mode
+### Operation Modes
+
+WebShield can learn your normal traffic in `historical` or `real` modes or just use
+predefined thresholds in no training mode
+```bash
+TRAINING_MODE="off"
+```
+
+#### Historical Mode
 The WebShield can be configured to start in historical mode. In this mode the script learns form the historical 
 data stored and retrieved from ClickHouse. To enable it, set the following in your app configuration:
 ```bash
@@ -113,7 +121,7 @@ to use the default thresholds from the configuration.
 This mode is especially useful when the actual average system load is unknown, and it's more effective to 
 let the WebShield determine reasonable thresholds automatically.
 
-### Real Mode
+#### Real Mode
 In cases where historical data is not available, but you still want to automatically set thresholds,
 you can start the WebShield with:
 
