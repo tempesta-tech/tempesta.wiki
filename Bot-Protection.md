@@ -1,5 +1,8 @@
 ## Tempesta WebShield
 
+*The current version of WebShield is experimental and should not be used in production.*
+
+
 ### How it works
 Tempesta provides [extended information about user requests](https://tempesta-tech.com/knowledge-base/Handling-clients/). In this case, we're interested in the user's IP address, 
 as well as their TFt and TFh hashes. These hashes allow us to distinguish users based on similar characteristics, 
