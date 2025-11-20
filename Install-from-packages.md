@@ -3,6 +3,10 @@ moment. Prebuilt packages are available for both patched kernel and Tempesta FW.
 Kernel package is build with patches from Ubuntu maintainers and kernel
 configuration.
 
+**We support packages only for stable versions.**
+Please [install from sources](Install-from-Sources) if you need the current `master`
+build.
+
 Since Tempesta FW is implemented as in-kernel module and it is under development,
 issues in it can affect stability of the kernel and may lead to a kernel
 crush. As a solution `kdump` is set as dependency for Tempesta FW. It allows to
