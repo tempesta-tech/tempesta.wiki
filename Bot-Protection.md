@@ -106,10 +106,15 @@ $ python3 app.py
 ### Operation Modes
 
 WebShield can learn your normal traffic in `historical` or `real` modes or just use
-predefined thresholds in no training mode
+predefined thresholds in no training mode.
 ```bash
 TRAINING_MODE="off"
 ```
+
+In this mode standard deviation and mean are determined using sliding window with
+time offset and duration as
+`[-BLOCKING_WINDOW_DURATION_SEC * 3, -BLOCKING_WINDOW_DURATION_SEC *2]`.
+This way is flexible and doesn't require static parameters, but immediate spikes are caught.
 
 #### Historical Mode
 The WebShield can be configured to start in historical mode. In this mode the script learns form the historical 

@@ -66,10 +66,10 @@ cp /boot/config-$(uname -r) .config
 
 to comment the following lines if set to "y" before proceed:
 
-* CONFIG_SYSTEM_TRUSTED_KEYRING
-* CONFIG_SYSTEM_TRUSTED_KEYS
-* CONFIG_SYSTEM_REVOCATION_LIST
-* CONFIG_SYSTEM_REVOCATION_KEYS
+* `CONFIG_SYSTEM_TRUSTED_KEYRING`
+* `CONFIG_SYSTEM_TRUSTED_KEYS`
+* `CONFIG_SYSTEM_REVOCATION_LIST`
+* `CONFIG_SYSTEM_REVOCATION_KEYS`
 * all CONFIG_DEFAULT_SECURITY_* lines
 
 Why:
@@ -77,12 +77,12 @@ Vanilla kernels don’t include files like debian/canonical-certs.pem. Leaving t
 
 to manually set all these options to "y":
 
-* CONFIG\_SLUB
-* CONFIG\_HUGETLB\_PAGE
-* CONFIG\_SECURITY
-* CONFIG\_SECURITY\_NETWORK
-* CONFIG\_SECURITY\_TEMPESTA
-* CONFIG\_DEFAULT\_SECURITY\_TEMPESTA
+* `CONFIG_SLUB`
+* `CONFIG_HUGETLB_PAGE`
+* `CONFIG_SECURITY`
+* `CONFIG_SECURITY_NETWORK`
+* `CONFIG_SECURITY_TEMPESTA`
+* `CONFIG_DEFAULT_SECURITY_TEMPESTA`
 * "tempesta" listed first in CONFIG\_LSM, e.g.
 ```
 CONFIG_LSM="tempesta,lockdown..."
@@ -90,20 +90,24 @@ CONFIG_LSM="tempesta,lockdown..."
 
 For Linux kernel 5.10.35 and above the following config options should be set "y":
 
-* CONFIG\_SOCK\_CGROUP\_DATA
-* CONFIG\_NET
-* CONFIG\_CGROUPS
-* CONFIG\_CGROUP\_NET\_PRIO
+* `CONFIG_SOCK_CGROUP_DATA`
+* `CONFIG_NET`
+* `CONFIG_CGROUPS`
+* `CONFIG_CGROUP_NET_PRIO`
 
-Also it is better to choose CONFIG_UNWINDER_ORC instead of CONFIG_UNWINDER_FRAME_POINTER and unset CONFIG_FRAME_POINTER,
-for greater efficiency of some cryptographic functions (it is impossible to use %rbp register for calculations if CONFIG_FRAME_POINTER or
-CONFIG_UNWINDER_FRAME_POINTER is set). 
+Also it is better to choose `CONFIG_UNWINDER_ORC` instead of `CONFIG_UNWINDER_FRAME_POINTER`
+and unset `CONFIG_FRAME_POINTER`, for greater efficiency of some cryptographic functions
+(it is impossible to use %rbp register for calculations if `CONFIG_FRAME_POINTER` or
+`CONFIG_UNWINDER_FRAME_POINTER` is set). 
 
 For integration of [HTTP tables](https://github.com/tempesta-tech/tempesta/wiki/HTTP-tables)
-with `iptables` and `nftables` the following config options should be set
+and [WebShield](/Bot-Protection) with `iptables` and `nftables` the following config options should be set
 as well (Tempesta works without these options):
 
-* CONFIG_NF_TABLES_IPV4, CONFIG_NF_TABLES_IPV6 and CONFIG_NF_TABLES.
+* `CONFIG_NF_TABLES_IPV4`
+* `CONFIG_NF_TABLES_IPV6`
+* `CONFIG_NF_TABLES`
+* `CONFIG_NF_TABLES_INET`
 
 
 #### Failover configuration
