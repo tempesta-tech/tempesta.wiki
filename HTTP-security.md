@@ -659,7 +659,7 @@ $ dmesg | grep frang
 Frang's rate limiting
 calls the filter module that stores the blocked IPs in Tempesta DB, so now we
 can run some queries on the database (you can read more about
-[tdbq](https://github.com/tempesta-tech/tempesta/tree/master/tempesta_db#tempesta-db-query-tool)):
+[tdbq](https://github.com/tempesta-tech/tempesta/tree/master/db#tempesta-db-query-tool)):
 ```
 # ./tdbq -a info
 

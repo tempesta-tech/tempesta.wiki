@@ -30,6 +30,9 @@ HTTP Request → Tempesta FW → mmap buffer → tfw_logger → ClickHouse
                 ClickHouse Database
 ```
 
+> Always keep your ClickHouse database separate from the edge servers that may
+  come under a DDoS attack - this ensures you can analyze the incident in near real time.
+
 ## Configuration
 
 ### Tempesta FW Configuration
