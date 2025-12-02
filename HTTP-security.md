@@ -126,12 +126,12 @@ new connections for the 2nd second, it will get normal budget of 100 connections
 
 `tcp_connection_burst NUM`
 Maximum burst of new connection openings rate (both TLS and non TLS) on short periods 
-of time ($\frac{1}{8}$ of `TIME_FRAME_IN_SECONDS` specified for `tcp_connection_rate`)
+of time (1/8 of `TIME_FRAME_IN_SECONDS` specified for `tcp_connection_rate`)
 from a single client. Having that browsers may issue about 6 connections simultaneously
 to a host, a reasonable value for the limit is `10-20`.
 The option can be used independently from `tcp_connection_rate` limit, however time
 frame set for `tcp_connection_rate` affects this directive. Example: set `tcp_connection_rate 70 10`
-and `tcp_connection_burst 40` it implies allowed only 40 connection openings per 1.25 second ($\frac{1}{8}$ of 10).
+and `tcp_connection_burst 40` it implies allowed only 40 connection openings per 1.25 second (1/8 of 10).
 
 `0` to disable the limit. Defaults: `0` (disabled).
 
