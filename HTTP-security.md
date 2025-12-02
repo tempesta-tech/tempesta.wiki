@@ -69,22 +69,24 @@ Defaults: `off` - disabled.
 
 ***
 
-`request_rate [NUM]`
-Maximum number of requests per second from a single client across all it's
+`request_rate NUM [TIME_FRAME_IN_SECONDS]`
+Maximum number of requests per time frame from a single client across all its
 connections. This directive can be used against DDoS 
 [HTTP/2 Rapid Reset](https://github.com/tempesta-tech/tempesta/wiki/DDoS-mitigation#http2-rapid-reset). 
 In the HTTP/2 mode the directive accounts the number of HEADERS frames (with and
 without END_STREAM, END_HEADERS flags) sent by a client per second.
 HTTP/2 opens a stream with sending HEADERS frame, so the option essentially limits
-the number of new streams per second.
-The option can be used independently from `request_burst` limit.
-`0` to disable the limit. Defaults: `0` (disabled).
+the number of new streams time frame.
+The option can be used independently from `request_burst` limit, however set time
+frame also affects `request_burst`.
+
+`0` to disable the limit. Defaults: `NUM=0` (disabled), `TIME_FRAME_IN_SECONDS=1`.
 
 > The rate limiter enforces a client to significantly reduce intensity once
 a limit is reached. It accounts successful requests as well as filtered out and
-"remembers" a client behavior for 1 second. I.e. if the value of the rate limit
-is 100 and a client sends 150 requests per second, Tempesta FW
-*will not* process 100 requests starting from the 2n second. Tempesta Fw
+"remembers" a client behavior for specified time frame. I.e. if the value of the
+rate limit is 100 with time frame set to 1 and a client sends 150 requests per second,
+Tempesta FW *will not* process 100 requests starting from the 2n second. Tempesta FW
 accounts 150 requests for the 1st second, so roughly up to 50 extra requests are
 accounted for the 2nd second and if client sends not more that 50 requests for
 the 2nd second, it will get normal budget of 100 requests for the 3rd second.
@@ -92,36 +94,45 @@ the 2nd second, it will get normal budget of 100 requests for the 3rd second.
 
 ***
 
-`request_burst [NUM]`
-Maximum burst of request rate on short periods of time (125 ms). This directive can be 
-used against DDoS [HTTP/2 Rapid Reset](https://github.com/tempesta-tech/tempesta/wiki/DDoS-mitigation#http2-rapid-reset).
+`request_burst NUM`
+Maximum burst of request rate on short periods of time ($\frac{1}{8}$ of `TIME_FRAME_IN_SECONDS`
+specified for `request_rate`). This directive can be used against DDoS [HTTP/2 Rapid Reset](https://github.com/tempesta-tech/tempesta/wiki/DDoS-mitigation#http2-rapid-reset).
 In HTTP/2 counts the number of HEADERS frames (with and without END_STREAM, END_HEADERS flags).
-The option can be used independently from `request_rate` limit. 
+The option can be used independently from `request_rate` limit, however time frame set for `request_rate`
+affects this directive. Example: set `request_rate 100 10` and `request_burst 30` it implies allowed only 30
+requests per 1.25 second ($\frac{1}{8}$ of 10).
+
 `0` to disable the limit. Defaults: `0` (disabled).
 
 ***
 
-`tcp_connection_rate [NUM]`
-Maximum number of new connection openings (both TLS and non TLS) per second from a single client.
-`0` to disable the limit. Defaults: `0` (disabled).
+`tcp_connection_rate NUM [TIME_FRAME_IN_SECONDS]`
+Maximum number of new connection openings (both TLS and non TLS) per time frame from a single client.
+The option can be used independently from `tcp_connection_burst` limit, however set time
+frame also affects `tcp_connection_burst`.
+
+`0` to disable the limit. Defaults: `NUM=0` (disabled), `TIME_FRAME_IN_SECONDS=1`.
 
 > The rate limiter enforces a client to significantly reduce intensity once
 a limit is reached. It accounts successful connections as well as filtered out and
-"remembers" a client behavior for 1 second. I.e. if the value of the rate limit
-is 100 and a client attempts to establish 150 connections per second, it
-*will not* able to establish 100 connection starting from the 2n second. Tempesta Fw
+"remembers" a client behavior for for specified time frame. I.e. if the value of the rate limit
+is 100 with time frame set to 1 and a client attempts to establish 150 connections per second, it
+*will not* able to establish 100 connection starting from the 2n second. Tempesta FW
 accounts 150 attempts for the 1st second, so roughly up to 50 extra connections are
 accounted for the 2nd second and if client attempts to establish not more that 50
 new connections for the 2nd second, it will get normal budget of 100 connections for the 3rd second.
 
 ***
 
-`tcp_connection_burst [NUM]`
+`tcp_connection_burst NUM`
 Maximum burst of new connection openings rate (both TLS and non TLS) on short periods 
-of time (125 ms) from a single client.
-Having that browsers may issue about 6 connections simultaneously to a host,
-a reasonable value for the limit is `10-20`.
-The option can be used independently from `tcp_connection_rate` limit.
+of time ($\frac{1}{8}$ of `TIME_FRAME_IN_SECONDS` specified for `tcp_connection_rate`)
+from a single client. Having that browsers may issue about 6 connections simultaneously
+to a host, a reasonable value for the limit is `10-20`.
+The option can be used independently from `tcp_connection_rate` limit, however time
+frame set for `tcp_connection_rate` affects this directive. Example: set `tcp_connection_rate 70 10`
+and `tcp_connection_burst 40` it implies allowed only 40 connection openings per 1.25 second ($\frac{1}{8}$ of 10).
+
 `0` to disable the limit. Defaults: `0` (disabled).
 
 ***
