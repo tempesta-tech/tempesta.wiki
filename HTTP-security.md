@@ -95,12 +95,12 @@ the 2nd second, it will get normal budget of 100 requests for the 3rd second.
 ***
 
 `request_burst NUM`
-Maximum burst of request rate on short periods of time ($\frac{1}{8}$ of `TIME_FRAME_IN_SECONDS`
+Maximum burst of request rate on short periods of time (1/8 of `TIME_FRAME_IN_SECONDS`
 specified for `request_rate`). This directive can be used against DDoS [HTTP/2 Rapid Reset](https://github.com/tempesta-tech/tempesta/wiki/DDoS-mitigation#http2-rapid-reset).
-In HTTP/2 counts the number of HEADERS frames (with and without END_STREAM, END_HEADERS flags).
+In HTTP/2 counts the number of HEADERS frames (with and without `END_STREAM, END_HEADERS` flags).
 The option can be used independently from `request_rate` limit, however time frame set for `request_rate`
 affects this directive. Example: set `request_rate 100 10` and `request_burst 30` it implies allowed only 30
-requests per 1.25 second ($\frac{1}{8}$ of 10).
+requests per 1.25 second (1/8 of 10).
 
 `0` to disable the limit. Defaults: `0` (disabled).
 
