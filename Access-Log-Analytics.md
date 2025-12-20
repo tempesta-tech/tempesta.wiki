@@ -82,6 +82,7 @@ Create a separate JSON configuration file (e.g., `/etc/tempesta/tfw_logger.json`
 {
     "log_path": "/var/log/tempesta/tfw_logger.log",
     "access_log": {
+        "plugin_path": "/opt/tempesta/access_log.so",
         "host": "localhost",
         "port": 9000,
         "user": "tempesta_user",
@@ -106,6 +107,7 @@ access_log mmap mmap_host=localhost mmap_usser=tempesta_user mmap_password=secur
 | Option | Description | Default | Example |
 |--------|-------------|---------|---------|
 | `log_path` | Path to tfw_logger log file | `/var/log/tempesta/tfw_logger.log` | |
+| `plugin_path` | Path to access logger plugin | none | `/opt/tempesta/access_log.so` |
 | `access_log.host` | ClickHouse server hostname | `localhost` | `clickhouse.example.com` |
 | `access_log.port` | ClickHouse native protocol port | `9000` | `9000` |
 | `access_log.db_name` | ClickHouse database name | `default` | `custom_default` |
