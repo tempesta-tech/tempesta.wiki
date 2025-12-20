@@ -107,12 +107,12 @@ access_log mmap mmap_host=localhost mmap_usser=tempesta_user mmap_password=secur
 | Option | Description | Default | Example |
 |--------|-------------|---------|---------|
 | `log_path` | Path to tfw_logger log file | `/var/log/tempesta/tfw_logger.log` | |
-| `plugin_path` | Path to access logger plugin | none | `/opt/tempesta/access_log.so` |
+| `plugin_path` | Path to access logger plugin | - | `/opt/tempesta/access_log.so` |
 | `access_log.host` | ClickHouse server hostname | `localhost` | `clickhouse.example.com` |
 | `access_log.port` | ClickHouse native protocol port | `9000` | `9000` |
 | `access_log.db_name` | ClickHouse database name | `default` | `custom_default` |
 | `access_log.table_name` | ClickHouse table name | `access_log` | `custom_access_log` |
-| `access_log.user` | ClickHouse username (optional) | - | `tempesta_user` |
+| `access_log.user` | ClickHouse username (optional) | `default` | `tempesta_user` |
 | `access_log.password` | ClickHouse password (optional) | - | `secure_password` |
 | `access_log.max_events` | Batch size for inserts | `1000` | `500` |
 
