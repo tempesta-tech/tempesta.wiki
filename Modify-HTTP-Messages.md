@@ -40,13 +40,48 @@ With directive `resp_hdr_set Cache-Control;`:
 - already existing header `Cache-Control: no-store` will be removed; 
 - if `Cache-Control` header is not found in response, no modifications will happen.
 
-***
+Up to 64 directives (64 modifications) may be specified for each of request and response. The directives can be grouped by locations as defined in the 
+[Locations](Locations) section.
+
+### Inheritance
+Inner scopes do not inherit directives from outer scopes unless the inner scope lacks those directives.
+This means that, in the following example, only the `location_scope_header` header will be added to the request
+with uri "/test".
+
+```
+req_hdr_add global_hdr "global_hdr_val";
+vhost tempesta-tech.com {
+    req_hdr_add vhost_scope_header "vhost_scope_header_val";
+
+    location prefix "/test" {
+        req_hdr_add location_scope_header "location_scope_header_val";
+        proxy_pass grp2;
+    }
+
+    proxy_pass grp1;
+}
+
+```
+
+However, in this example, the `vhost_scope_header` header will be added. The `global_hdr` header will be ignored,
+as in the example above.
+```
+req_hdr_add global_hdr "global_hdr_val";
+vhost tempesta-tech.com {
+    req_hdr_add vhost_scope_header "vhost_scope_header_val";
+
+    location prefix "/test" {
+        proxy_pass grp2;
+    }
+
+    proxy_pass grp1;
+}
+```
+
+### Usage example
 
 A usage example to implement
 [HTTP Strict Transport Security](https://en.wikipedia.org/wiki/HTTP_Strict_Transport_Security)
 ```
 resp_hdr_set Strict-Transport-Security "max-age=31536000; includeSubDomains"
 ```
-
-Up to 64 directives (64 modifications) may be specified for each of request and response. The directives can be grouped by locations as defined in the 
-[Locations](Locations) section.
