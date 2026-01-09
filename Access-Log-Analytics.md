@@ -47,6 +47,9 @@ For the stable version **0.8** use:
 access_log mmap mmap_host=localhost mmap_log=/var/log/tempesta_access.log;
 ```
 
+Do not use `dmesg` for access_log! This can lead to kernel hung under heavy load and should
+used only for debug purposes! 
+
 When using `tfw_logger`, you can configure the size of the per-CPU memory-mapped buffers
 used for storing access log events before they are transmitted to external storage:
 
