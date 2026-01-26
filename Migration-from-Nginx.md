@@ -163,7 +163,7 @@ The configuration above can be migrated to the following:
 frang_limits {
     concurrent_tcp_connections 1000;
     request_rate 1;
-    ip_block;
+    ip_block 0;
 }
 ```
 
