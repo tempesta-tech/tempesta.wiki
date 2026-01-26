@@ -13,7 +13,7 @@ limits. The rules how the limits can be defined and the ways how malicious traff
 can be blocked differ for both of the types.
 
 The main portion of it's logic is on the HTTP layer, so it's recommended that
-`ip_block` option (enabled by default) is used to block malicious users
+`ip_block` option (disabled by default) is used to block malicious users
 at IP layer.
 
 
@@ -56,16 +56,25 @@ terminated, i.e. there is nowhere to send an error message.
 If the limit is reached, then Tempesta FW resets a connection (sends TCP `RST`
 segment) - this is true for all connection level limits.
 A client can try to reestablish a connection and it can be serviced
-if it satisfies all the limits this time and unless the `ip_block on` is specified.
+if it satisfies all the limits this time and unless the `ip_block` is enabled.
 
 
 ***
 
-`ip_block [off|on]`
-If disabled, client connection(-s) are closed of security events (the way of closing
-depends on `block_action attack` section). If enabled, all client connections with
-this IP are aborted (with RST packet) and new clients will be blocked by it's IP address.
-Defaults: `off` - disabled.
+`ip_block <SECONDS>`
+The `<SECONDS>` parameter defines the block duration: if set to `0`, the block is permanent;
+if set to a non-zero value, the block remains active for the specified number of seconds.
+If `ip_block` is not specified in the configuration, it is disabled by default.
+
+If disabled, client connections are closed when security events occur (the method
+of closing depends on the `block_action attack` setting). If enabled, all existing
+client connections from the specified IP address are immediately aborted
+(via RST packets), and new connections from that IP are blocked for the specified
+duration.
+If `ip_block` is not specified in the configuration, it is disabled by default.
+
+If `ip_block` is specified multiple times in the configuration, the last definition
+always overrides the previous ones.
 
 ***
 
@@ -229,7 +238,7 @@ Some of the limits (all `*_burst` and `*_rate` limits) work using a
 history ring buffer of 8 slots each of 125ms, so the tracking history is
 1 second. This implies the property of amnesia: if a client has issued say
 1000 requests immediately with only 10 requests per second in a rate limit,
-then after 1 second it still can be normally serviced unless `ip_block on`
+then after 1 second it still can be normally serviced unless `ip_block`
 was specified.
 
 Minor bursts also can actually exceed the specified limit, but not more than
@@ -251,7 +260,7 @@ However, bear in mind how both of the options interact with each other, i.e. if 
 of them are enabled like in the **wrong** configuration:
 ```
 frang_limits {
-    ip_block on;
+    ip_block 0;
     http_ct_required true;
 }
 block_action attack reply;
@@ -363,18 +372,18 @@ method cannot override safe method (GET, HEAD, OPTIONS, TRACE, PROPFIND).
 To clarify possible combinations of `block_action` and `ip_block` let's
 consider all the combinations:
 
-* `ip_block off`, `block_action attack reply`: this configuration doesn't impact
+* `ip_block` disabled, `block_action attack reply`: this configuration doesn't impact
    connection level limits, so if such a limit is triggered, then just TCP `RST`
    is sent to a malicious client. If a message level limit is triggered, then
    a TCP connection closed gracefully (`FIN`) and HTTP error response is sent.
 
-* `ip_block off`, `block_action attack drop`: triggering a limit on any level
+* `ip_block` disabled, `block_action attack drop`: triggering a limit on any level
    leads to a TCP connection reset (`RST`) and no HTTP responses.
 
-* `ip_block on`, `block_action attack drop`: triggering a limit on any level
+* `ip_block 0`, `block_action attack drop`: triggering a limit on any level
    leads to a TCP connection reset (`RST`), client IP blocking and no HTTP responses.
 
-* `ip_block on`, `block_action attack reply`: this is equivalent to the previous one
+* `ip_block 0`, `block_action attack reply`: this is equivalent to the previous one
    for connection level limits (TCP `RST`, IP blocking and no HTTP responses), but
    for the message level limits this is a *misconfiguration* since `reply` doesn't
    work together with blocking IP (TCP can not operate with a blocked peer on the IP
