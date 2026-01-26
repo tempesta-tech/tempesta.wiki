@@ -213,7 +213,7 @@ to mitigate such kind of attacks, e.g.
 
 ```
 frang_limits {
-    ip_block on;
+    ip_block 0;
 
     http_resp_code_block 401 403 100 10;
 }
