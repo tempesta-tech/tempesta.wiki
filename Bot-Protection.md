@@ -4,11 +4,11 @@
 
 
 ### How it works
-Tempesta provides [extended information about user requests](https://tempesta-tech.com/knowledge-base/Handling-clients/). In this case, we're interested in the user's IP address, 
+Tempesta provides [extended information about user requests](Handling-clients). In this case, we're interested in the user's IP address, 
 as well as their TFt and TFh hashes. These hashes allow us to distinguish users based on similar characteristics, 
 such as TLS connection or HTTP request fingerprints.
 
-Additionally, access logs can be stored in [ClickHouse](https://tempesta-tech.com/knowledge-base/Access-Log-Analytics/), which offers extremely powerful capabilities for analyzing traffic.
+Additionally, access logs can be stored in [ClickHouse](Access-Log-Analytics), which offers extremely powerful capabilities for analyzing traffic.
 
 The WebShield connects to the ClickHouse database and, at regular intervals, analyzes user traffic. 
 It compares aggregated values (such as the total number of requests, accumulated response time, and total number of
@@ -22,7 +22,7 @@ To block a user, the WebShield adds the user's TF hashes to the Tempesta FW conf
 
 WebShield analyzes Tempesta FW access logs, stored in Clickhouse, so to use
 WebShield, you need to install Tempesta FW and configure
-[access log in Clickhouse]().
+[access log in Clickhouse](Access-Log-Analytics).
 
 Install IPSet package:
 ```bash
@@ -50,7 +50,7 @@ Copy `GeoLite2-City.mmdb`, downloaded at the previous step, to
 `/etc/tempesta-webshield/city.db` or change the path in
 `/etc/tempesta-webshield/app.env`.
 
-If you installed Tempesta FW [from sources](https://tempesta-tech.com/knowledge-base/Install-from-Sources/),
+If you installed Tempesta FW [from sources](Install-from-Sources),
 then you need to set the path to `tempesta.sh` in `TEMPESTA_EXECUTABLE_PATH`
 variable in `/etc/tempesta-webshield/app.env`
 
