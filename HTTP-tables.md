@@ -232,7 +232,7 @@ Tempesta FW will **drop** all the requests.
 ## HTTP Chain Misconfiguration
 
 Be careful when using the default chain rule `-> vhost`, as it may lead to unexpected routing and caching behavior.
-In most cases, this rule is unnecessary unless you intentionally have a default virtual host designed to handle requests that do not match any other vhost. The example below illustrates an incorrect configuration: a request with an arbitrary `Host` header is forwarded to `example.com`. An attacker can replace `example.com` with any host value and gain access to arbitrary virtual hosts on the upstream server.
+In most cases, this rule is unnecessary unless you intentionally have a default virtual host designed to handle requests that do not match any other vhost. The example below illustrates an incorrect configuration: a request with an arbitrary `Host` header is forwarded to `example.com`. An attacker can replace `example.com` with any host value and gain access to arbitrary virtual hosts on the upstream server. Especially if you have a *www* version of the site on the same upstream that behaves differently, you should define a separate vhost for the *www* version or configure a redirect using Tempesta FW.
 
 ```
 srv_group main {
@@ -247,7 +247,7 @@ http_chain {
     -> example.com;
 }
 ```
-In this case correct configuration should looks like
+In this case the correct configuration should look like the following
 ```
 ...
 http_chain {
