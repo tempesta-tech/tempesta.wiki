@@ -229,7 +229,36 @@ http_chain {
 ```
 Tempesta FW will **drop** all the requests.
 
-Below are examples of HTTP table configuration:
+## HTTP Chain Misconfiguration
+
+Be careful when using the default chain rule `-> vhost`, as it may lead to unexpected routing and caching behavior.
+In most cases, this rule is unnecessary unless you intentionally have a default virtual host designed to handle requests that do not match any other vhost. The example below illustrates an incorrect configuration: a request with an arbitrary `Host` header is forwarded to `example.com`. An attacker can replace `example.com` with any host value and gain access to arbitrary virtual hosts on the upstream server.
+
+```
+srv_group main {
+    server 192.168.1.100:8080;
+}
+
+vhost example.com {
+    proxy_pass main;
+}
+
+http_chain {
+    -> example.com;
+}
+```
+In this case correct configuration should looks like
+```
+...
+http_chain {
+    host == example.com -> example.com;
+    -> block; #optional. Use for connection reset.
+}
+```
+The `-> block` rule is optional here. With this rule, if the `Host` header does not match any vhost, the connection will be closed without a response. If the rule is not specified, a `403 Forbidden` response will be returned instead.
+
+## Examples of HTTP table configuration
+
 ```
 srv_group static { ... }
 srv_group nts_app { ... }
