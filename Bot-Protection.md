@@ -20,14 +20,11 @@ To block a user, the WebShield adds the user's TF hashes to the Tempesta FW conf
 
 #### 0. Prerequisites
 
-WebShield analyzes Tempesta FW access logs, stored in Clickhouse, so to use
+WebShield analyzes Tempesta FW access logs, stored in Clickhouse, so to use 
 WebShield, you need to install Tempesta FW and configure
 [access log in Clickhouse](Access-Log-Analytics).
 
-Install IPSet package:
-```bash
-apt install ipset
-```
+Please ensure that both **Tempesta FW** and [**Tempesta Logger**](https://tempesta-tech.com/knowledge-base/Handling-clients/#access-log) are installed, and that the `access_log` table exists in the ClickHouse database.
 
 Download [MaxMind GeoLite City database](https://dev.maxmind.com/geoip/geolite2-free-geolocation-data/) (GeoLite2-City)
 
@@ -35,15 +32,7 @@ Download [MaxMind GeoLite City database](https://dev.maxmind.com/geoip/geolite2-
 ```bash
 $ git clone git@github.com:tempesta-tech/webshield.git
 $ cd webshield
-
-$ python3 -m venv tempesta-webshield
-$ source tempesta-webshield/bin/activate
-
-$ pip install -r requirements.txt
-
-$ mkdir /etc/tempesta-webshield
-$ cp example.env /etc/tempesta-webshield/app.env
-$ touch /etc/tempesta-webshield/allow_user_agents.txt
+$ sudo ./setup.sh
 ```
 
 Copy `GeoLite2-City.mmdb`, downloaded at the previous step, to
