@@ -17,6 +17,7 @@ One important thing to understand: the client can configure different detectors,
 
 Field meanings:
 
+
 | Field Name  | Description                              |
 |-------------|------------------------------------------|
 | address     | The IP address of the blocked user       |
@@ -25,7 +26,9 @@ Field meanings:
 | reason      | The reason why the block was performed   |
 | timestamp   | The time when the block was made         |
 
+
 Block reason codes:
+
 
 | Reason | Description                                      |
 |--------|--------------------------------------------------|
