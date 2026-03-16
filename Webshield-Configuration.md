@@ -73,7 +73,7 @@ You can define these in a separate configuration file.
 By default, the path to this file is:
 
 ```bash
-/etc/tempesta-webshield/allow_user_agents.txt
+/etc/tempesta/webshield/allow_user_agents.txt
 
 ```
 An example configuration might look like:
