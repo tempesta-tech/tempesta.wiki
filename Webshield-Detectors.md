@@ -171,5 +171,5 @@ It is also possible to define a list of whitelisted cities that will be ignored 
 | DETECTOR_GEOIP_RPS_DEFAULT_THRESHOLD         | 10                                        | Installs the default RPS threshold                                                           |
 | DETECTOR_GEOIP_INTERSECTION_PERCENT         | 10                                        | Defines, in percent, how many cities from Group B also persist in Group A.
 | DETECTOR_GEOIP_BLOCK_USERS_PER_ITERATION     | 100                                       | Defines the number of users that can be blocked per check.                                   |
-| DETECTOR_GEOIP_PATH_TO_DB                    | /etc/tempesta-webshield/city.db           | Defines the path to the MaxMind City GeoIP database.                                                                                     |
-| DETECTOR_GEOIP_PATH_ALLOWED_CITIES_LIST      | /etc/tempesta-webshield/allowed_cities.db | Defines the path to the MaxMind City GeoIP database.      
+| DETECTOR_GEOIP_PATH_TO_DB                    | /etc/tempesta/webshield/city.db           | Defines the path to the MaxMind City GeoIP database.                                                                                     |
+| DETECTOR_GEOIP_PATH_ALLOWED_CITIES_LIST      | /etc/tempesta/webshield/allowed_cities.db | Defines the path to the MaxMind City GeoIP database.      
