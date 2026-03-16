@@ -48,7 +48,9 @@ For example, if we have 3 users with RPS values of 1, 2, and 3 respectively, the
 the standard deviation (1σ) is 0.82. The updated threshold is therefore 2 + 0.82 = 2.82. This means users with RPS greater 
 than 2.82 fall into the risky group.
 
-# Detector IP_RPS
+
+## Detector IP_RPS
+
 
 Aggregate users by IP address and calculate their RPS
 
@@ -56,9 +58,11 @@ Aggregate users by IP address and calculate their RPS
 |-------------------------------------------|-------|--------------------------------------------------------------------------------------------------------------------------|
 | DETECTOR_IP_RPS_DEFAULT_THRESHOLD         | 10    | Installs the default RPS threshold                                                                                       |
 | DETECTOR_IP_RPS_INTERSECTION_PERCENT     | 10    | Defines, in percent, how many users from Group B also persist in Group A.
-| DETECTOR_IP_RPS_BLOCK_USERS_PER_ITERATION | 100   | Defines the number of users that can be blocked per check.                                                               |
+| DETECTOR_IP_RPS_BLOCK_USERS_PER_ITERATION | 100   | Defines the number of users that can be blocked per check.                                                               
+
 
 ## Detector IP_TIME
+
 
 Aggregate users by IP address and calculate their cumulative response time.
 
@@ -66,9 +70,11 @@ Aggregate users by IP address and calculate their cumulative response time.
 |--------------------------------------------|-------|----------------------------------------------------------------------------------------------|
 | DETECTOR_IP_TIME_DEFAULT_THRESHOLD         | 10    | Installs the default accumulative time threshold                                             |
 | DETECTOR_IP_TIME_INTERSECTION_PERCENT     | 10    | Defines, in percent, how many users from Group B also persist in Group A.
-| DETECTOR_IP_TIME_BLOCK_USERS_PER_ITERATION | 100   | Defines the number of users that can be blocked per check.                                   |
+| DETECTOR_IP_TIME_BLOCK_USERS_PER_ITERATION | 100   | Defines the number of users that can be blocked per check.                                   
+
 
 ## Detector IP_ERRORS
+
 
 Aggregate users by IP address and calculate the number of responses finished with errors
 
@@ -77,9 +83,11 @@ Aggregate users by IP address and calculate the number of responses finished wit
 | DETECTOR_IP_ERRORS_DEFAULT_THRESHOLD         | 10              | Installs the default responses error threshold                                               |
 | DETECTOR_IP_ERRORS_INTERSECTION_PERCENT     | 10              | Defines, in percent, how many users from Group B also persist in Group A.
 | DETECTOR_IP_ERRORS_BLOCK_USERS_PER_ITERATION | 100             | Defines the number of users that can be blocked per check.                                   |
-| DETECTOR_IP_ERRORS_ALLOWED_STATUSES          | [100, 101, ...] | Defines the list of response status codes ignored by WebShield                               |
+| DETECTOR_IP_ERRORS_ALLOWED_STATUSES          | [100, 101, ...] | Defines the list of response status codes ignored by WebShield                               
+
 
 ## Detector TFT_RPS
+
 
 Aggregate users by TFT-hash and calculate their RPS
 
@@ -89,7 +97,9 @@ Aggregate users by TFT-hash and calculate their RPS
 | DETECTOR_TFT_RPS_INTERSECTION_PERCENT     | 10    | Defines, in percent, how many users from Group B also persist in Group A.
 | DETECTOR_TFT_RPS_BLOCK_USERS_PER_ITERATION | 100   | Defines the number of users that can be blocked per check.               |
 
+
 ## Detector TFT_TIME
+
 
 Aggregate users by TFT-hash and calculate their cumulative response time.
 
@@ -97,9 +107,11 @@ Aggregate users by TFT-hash and calculate their cumulative response time.
 |----------------------------------------------|-------|----------------------------------------------------------------------------------------------|
 | DETECTOR_TFT_TIME_DEFAULT_THRESHOLD         | 10    | Installs the default accumulative time threshold                                             |
 | DETECTOR_TFT_TIME_INTERSECTION_PERCENT     | 10    | Defines, in percent, how many users from Group B also persist in Group A.
-| DETECTOR_TFT_TIME_BLOCK_USERS_PER_ITERATION | 100   | Defines the number of users that can be blocked per check.                                   |
+| DETECTOR_TFT_TIME_BLOCK_USERS_PER_ITERATION | 100   | Defines the number of users that can be blocked per check.                                   
+
 
 ## Detector TFT_ERRORS
+
 
 Aggregate users by TFT-hash and calculate the number of responses finished with errors
 
@@ -108,7 +120,8 @@ Aggregate users by TFT-hash and calculate the number of responses finished with 
 | DETECTOR_TFT_ERRORS_DEFAULT_THRESHOLD         | 10    | Installs the default responses error threshold                                               |
 | DETECTOR_TFT_ERRORS_INTERSECTION_PERCENT     | 10    | Defines, in percent, how many users from Group B also persist in Group A.
 | DETECTOR_TFT_ERRORS_BLOCK_USERS_PER_ITERATION | 100   | Defines the number of users that can be blocked per check.                                   |
-| DETECTOR_TFT_ERRORS_ALLOWED_STATUSES          | [100, 101, ...] | Defines the list of response status codes ignored by WebShield                               |
+| DETECTOR_TFT_ERRORS_ALLOWED_STATUSES          | [100, 101, ...] | Defines the list of response status codes ignored by WebShield                               
+
 
 ## Detector TFH_RPS
 
@@ -120,7 +133,9 @@ Aggregate users by TFH-hash and calculate their RPS
 | DETECTOR_TFH_RPS_INTERSECTION_PERCENT     | 10    | Defines, in percent, how many users from Group B also persist in Group A.
 | DETECTOR_TFH_RPS_BLOCK_USERS_PER_ITERATION | 100   | Defines the number of users that can be blocked per check.               |
 
+
 ## Detector TFH_TIME
+
 
 Aggregate users by TFH-hash and calculate their cumulative response time.
 
@@ -128,9 +143,11 @@ Aggregate users by TFH-hash and calculate their cumulative response time.
 |----------------------------------------------|-------|----------------------------------------------------------------------------------------------|
 | DETECTOR_TFH_TIME_DEFAULT_THRESHOLD         | 10    | Installs the default accumulative time threshold                                             |
 | DETECTOR_TFH_TIME_INTERSECTION_PERCENT     | 10    | Defines, in percent, how many users from Group B also persist in Group A.
-| DETECTOR_TFH_TIME_BLOCK_USERS_PER_ITERATION | 100   | Defines the number of users that can be blocked per check.                                   |
+| DETECTOR_TFH_TIME_BLOCK_USERS_PER_ITERATION | 100   | Defines the number of users that can be blocked per check.                                   
+
 
 ## Detector TFH_ERRORS
+
 
 Aggregate users by TFH-hash and calculate the number of responses finished with errors
 
@@ -139,9 +156,11 @@ Aggregate users by TFH-hash and calculate the number of responses finished with 
 | DETECTOR_TFH_ERRORS_DEFAULT_THRESHOLD         | 10    | Installs the default responses error threshold                                               |
 | DETECTOR_TFH_ERRORS_INTERSECTION_PERCENT     | 10    | Defines, in percent, how many users from Group B also persist in Group A.
 | DETECTOR_TFH_ERRORS_BLOCK_USERS_PER_ITERATION | 100   | Defines the number of users that can be blocked per check.                                   |
-| DETECTOR_TFH_ERRORS_ALLOWED_STATUSES          | [100, 101, ...] | Defines the list of response status codes ignored by WebShield                               |
+| DETECTOR_TFH_ERRORS_ALLOWED_STATUSES          | [100, 101, ...] | Defines the list of response status codes ignored by WebShield                               
+
 
 ## Detector GeoIP
+
 
 Aggregate users by city and calculate their total RPS. All users from cities with unusual traffic should be blocked.
 It is also possible to define a list of whitelisted cities that will be ignored by the filter.
