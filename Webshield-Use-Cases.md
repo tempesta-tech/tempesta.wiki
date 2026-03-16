@@ -75,7 +75,8 @@ and apply scaled thresholds based on live behavior — which is ideal for dynami
 
 # Future Cases
 
-## Abnormal Traffic
+#### Abnormal Traffic
+
 In large-scale applications, traffic patterns can vary significantly depending on many factors, such as:
 
 - Marketing campaigns
