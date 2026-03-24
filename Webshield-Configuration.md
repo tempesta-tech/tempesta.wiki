@@ -2,6 +2,7 @@
 
 WebShield can learn your normal traffic in `historical` or `real` modes or just use
 predefined thresholds in no training mode.
+
 ```bash
 TRAINING_MODE="off"
 ```
@@ -15,9 +16,11 @@ This way is flexible and doesn't require static parameters, but immediate spikes
 
 The WebShield can be configured to start in historical mode. In this mode the script learns form the historical 
 data stored and retrieved from ClickHouse. To enable it, set the following in your app configuration:
+
 ```bash
 TRAINING_MODE="historical"
 ```
+
 You can also configure the `TRAINING_MODE_DURATION_MIN` variable, which defines how far back (in minutes) the script 
 should look to analyze user traffic. If the calculated values are too low, the script will prefer 
 to use the default thresholds from the configuration.
@@ -33,6 +36,7 @@ you can start the WebShield with:
 ```bash
 TRAINING_MODE="real"
 ```
+
 This mode works similarly to historical, with one key difference:
 the script waits for a specified amount of time to collect fresh data, and only then begins analysis.
 
@@ -41,6 +45,7 @@ To train the script using the last 10 minutes of live traffic, you can use:
 ```bash
 TRAINING_MODE_DURATION_MIN=10
 ```
+
 During this period, the WebShield will gather user activity, calculate average metrics,
 apply multipliers (as in historical mode), and set the thresholds accordingly.
 
@@ -74,11 +79,11 @@ By default, the path to this file is:
 
 ```bash
 /etc/tempesta/webshield/allow_user_agents.txt
-
 ```
+
 An example configuration might look like:
 
-```text
+```log
 Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.6367.91 Safari/537.36
 Mozilla/5.0 (X11; Linux x86_64; rv:127.0) Gecko/20100101 Firefox/127.0
 ```
@@ -96,6 +101,43 @@ This is quite unreliable way to whitelist client since many, even relatively sim
 life user agents. In practice this is the most useful for Web API if your clients use some specific User-Agent values. 
 This still won't help if an attacker prepares an attack specifically for your service, but it'd safe to say that 90% or 
 more DDoS attacks aren't prepared for a specific target.
+
+# Whitelisted Bots
+
+There are many different bots that generate legitimate traffic. These include Google crawlers, Facebook crawlers, various security bots, and others. Blocking some of them may have negative effects on Search Engine Optimization (SEO) and other processes.
+
+Webshield supports a whitelist of Google bots. It is enabled by default.
+
+```env
+BOTS_WHITE_LIST_ALLOWED=["google"]
+```
+
+You can also define your own bots and use them in Webshield. Here is an example of such an external module. Let’s create the file `/etc/tempesta/shield/custom_bot_whitelist.py`:
+
+```python
+import ipaddress
+
+class MyCustomIPWhitelist:
+    name = 'external'
+
+    def __init__(self, logger): 
+        ...
+
+    async def get_list(self):",
+        return [ipaddress.IPv4Network('127.0.0.1/32')]",
+
+def get_class_list() -> list[ipaddress.IPv4Network | ipaddress.IPv4Network]: 
+    return [TestClass]
+```
+
+Here are some important points: you should define the global method `get_class_list`, which does not accept any arguments but returns a list of classes that describe parsers. Each class should have a class-level attribute `name` and a coroutine `get_list` that returns a list of IP networks.
+
+Then you need to add this file to the config and enable your whitelist by name:
+
+```env
+BOTS_WHITE_LIST_ALLOWED=["external"]
+BOTS_WHITE_LIST_EXTERNAL_SOURCES=['/etc/tempesta/shield/custom_bot_whitelist.py']
+```
 
 # Blocking Methods
 
