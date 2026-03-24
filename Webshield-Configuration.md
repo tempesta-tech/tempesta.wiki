@@ -123,10 +123,10 @@ class MyCustomIPWhitelist:
     def __init__(self, logger): 
         ...
 
-    async def get_list(self):
+    async def get_list(self) -> list[ipaddress.IPv4Network | ipaddress.IPv4Network]:
         return [ipaddress.IPv4Network('127.0.0.1/32')]
 
-def get_class_list() -> list[ipaddress.IPv4Network | ipaddress.IPv4Network]: 
+def get_class_list() -> list: 
     return [TestClass]
 ```
 
