@@ -136,7 +136,7 @@ Then you need to add this file to the config and enable your whitelist by name:
 
 ```env
 BOTS_WHITE_LIST_ALLOWED=["external"]
-BOTS_WHITE_LIST_EXTERNAL_SOURCES=['/etc/tempesta/shield/custom_bot_whitelist.py']
+BOTS_WHITE_LIST_EXTERNAL_SOURCES=["/etc/tempesta/shield/custom_bot_whitelist.py"]
 ```
 
 # Blocking Methods
