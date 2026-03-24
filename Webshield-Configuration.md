@@ -108,7 +108,7 @@ There are many different bots that generate legitimate traffic. These include Go
 
 Webshield supports a whitelist of Google bots. It is enabled by default.
 
-```env
+```bash
 BOTS_WHITE_LIST_ALLOWED=["google"]
 ```
 
@@ -134,7 +134,7 @@ Here are some important points: you should define the global method `get_class_l
 
 Then you need to add this file to the config and enable your whitelist by name:
 
-```env
+```bash
 BOTS_WHITE_LIST_ALLOWED=["external"]
 BOTS_WHITE_LIST_EXTERNAL_SOURCES=["/etc/tempesta/shield/custom_bot_whitelist.py"]
 ```
