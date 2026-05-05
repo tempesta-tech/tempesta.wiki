@@ -668,6 +668,25 @@ Repeat:         false
 
 ## Memory limits
 
+Tempesta FW tracks per-client memory consumption to protect the system from memory exhaustion attacks (like slow read).
+
+Memory usage is tracked across all connections associated with a client. Accounting is performed at both the network level (memory consumed by sk_buff structures) and the HTTP layer (memory used by various internal structures such as requests and responses).
+
+Tempesta FW provides special setting to control client memory consumption.
+
+***
+
+##### client_mem
+
+```
+Syntax:         client_mem 100M 200M;
+Default:        500M 1G
+Range:          1M - 1G
+Context:        global
+Reconfig:       true
+Repeat:         false
+```
+
 
 
 ## Filtering
