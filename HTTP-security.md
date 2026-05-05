@@ -666,6 +666,10 @@ Reconfig:       true
 Repeat:         false
 ```
 
+## Memory limits
+
+
+
 ## Filtering
 
 Let's see a simple example to understand Tempesta filtering.
