@@ -681,13 +681,13 @@ Tempesta FW provides special setting to control client memory consumption.
 ```
 Syntax:         client_mem 100M 200M;
 Default:        500M 1G
-Range:          1M - 1G
+Range:          1K - 1G
 Context:        global
 Reconfig:       true
 Repeat:         false
 ```
 
-
+First value <soft limit> currently is not used, the second one <hard limit> is used to limit total client memory consumption. If client memory exceeded configured <hard limit> all client connections will be dropped with TCP RST (if `ip_block` is set, client will be also blocked by IP).
 
 ## Filtering
 
