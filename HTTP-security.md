@@ -687,7 +687,7 @@ Reconfig:       true
 Repeat:         false
 ```
 
-First value <soft limit> currently is not used, the second one <hard limit> is used to limit total client memory consumption. If client memory exceeded configured <hard limit> all client connections will be dropped with TCP RST (if `ip_block` is set, client will be also blocked by IP).
+First value `soft limit` currently is not used, the second one `hard limit` is used to limit total client memory consumption. If client memory exceeded configured `hard limit` all client connections will be dropped with TCP RST (if `ip_block` is set, client will be also blocked by IP).
 
 ## Filtering
 
