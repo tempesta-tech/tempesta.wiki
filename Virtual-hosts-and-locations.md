@@ -21,7 +21,13 @@ location <OP> "<string>" {
 ```
 
 `<OP>` and `<string>` are specified the same way as defined in the
-[Caching Policy](Caching-Responses#caching-policy) section.
+[Caching Policy](Caching-Responses#caching-policy) section. Additionally [regular expression](https://github.com/tempesta-tech/tempesta/wiki/HTTP-tables#regular-expressions) can be used for location matching using operation `~`:
+
+```
+location ~ "/^add\/[0-9]+/" {
+	...
+}
+```
 
 Multiple virtual hosts and locations may be defined and are processed strictly in the order they
 are defined in the configuration file. Virtual host directive block can include location directive block. 
