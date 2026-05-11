@@ -25,7 +25,7 @@ sudo chmod a+r /etc/apt/keyrings/tempesta.asc
 echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/tempesta.asc] \
 https://tempesta-tech.com:8081/repository/tempesta/ focal main" | sudo tee /etc/apt/sources.list.d/tempesta.list
 sudo apt update && sudo apt upgrade
-sudo apt install tempesta-fw
+sudo apt install tempesta-fw linux-regex
 echo 'GRUB_TERMINAL="serial console"' | sudo tee -a /etc/default/grub
 echo "GRUB_DEFAULT='Advanced options for Ubuntu>Ubuntu, with Linux 5.10.35.tfw-562f4af'" | sudo tee -a /etc/default/grub
 sudo update-grub
