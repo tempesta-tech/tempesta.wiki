@@ -64,7 +64,7 @@ Apr 08 09:34:28 deb1 systemd[1]: Finished tempesta-fw.service - High performance
 
 Run the next commands to remove Tempesta FW:
 ```shell
-sudo apt purge tempesta-fw -y
+sudo apt purge tempesta-fw linux-regex -y
 ```
 
 And run the next commands to remove kernel patch:
