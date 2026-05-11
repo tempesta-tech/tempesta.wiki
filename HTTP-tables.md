@@ -68,6 +68,7 @@ with value extracted for `FIELD_NAME` field. The type of comparison for `FIELD` 
 and on wildcard existence in `ARG`:
   * `==`: "ARG" => `eq`, "ARG\*" => `eq_prefix`, "*ARG" => `eq_suffix`.
   * `!=`: "ARG" => `non_eq`, "ARG\*" => `non_eq_prefix`, "*ARG" => `non_eq_suffix`.
+  * `~`: "ARG" => `regular_expression`.
 
 Types of comparison operations:
   * `eq` - `FIELD` is fully equal to the string specified in `ARG`.
@@ -76,6 +77,7 @@ Types of comparison operations:
   * `non_eq_prefix` - `FIELD` doesn't starts with the string specified in `ARG`.
   * `eq_suffix` - `FIELD` ends with the string specified in `ARG`.
   * `non_eq_suffix` - `FIELD` doesn't ends with the string specified in `ARG`.
+  * `regular_expression` - Matches `FIELD` against the regular expression specified in `ARG`.
 
 Wildcard inside of `ARG` has no any special meaning and is a regular symbol. Backslash can be used in `ARG` - during configuration processing it is just dropped, leaving escaped symbol in `ARG` (e.g. `\\` means regular simple backslash symbol `\`). If wildcard (at the beginning or end of `ARG`) is escaped, then it will not have any special `prefix/suffix` meaning and will be used as a regular symbol. Also HTTP tables cannot match double-wildcard patterns `*ARG*`, so prefix pattern automatically applied in such cases.
 
@@ -125,6 +127,19 @@ Rule entry is a single instruction for HTTP table that says: take the `FIELD`
 of http request, compare it with `ARG`. If they match, then apply rule `ACTION`
 (with possible `VAL`) to that request.
 
+### Regular expressions
+Tempesta FW supports regular expressions using [limited](https://intel.github.io/hyperscan/dev-reference/compilation.html#unsupported-constructs) PCRE syntax.
+Each regular expression in the configuration file must follow the pattern:
+
+* `/<regex>/<flags>`
+
+```
+http_chain {
+    hdr "referer" ~ "/good/i" -> good_host;
+}
+```
+
+Although Tempesta FW supports many flags, only `i` is relevant for header matching, as it enables case-insensitive matching.
 
 ## The chains and rules
 
@@ -308,8 +323,10 @@ http_chain natsys {
 http_chain {
     mark                    == 1                     -> app;
     mark                    == 2                     -> block;
+    hdr "User-agent"        ~  "/grabber|injection/" -> block;
     hdr "Connection"        == "keep-alive"          -> heavy;
     hdr "Host"              == "bar.*"               -> heavy;
+    hdr "Host"              ~  "/^bar\./"            -> heavy;
     hdr "Host"              == "*natsys-lab.com"     -> natsys;
     hdr "Host"              == "bar.natsys-lab.com"  -> mark = 3;
     hdr "X-Custom-Bar-Hdr"  == "*"                   -> mark = 4;
