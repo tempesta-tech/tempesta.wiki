@@ -189,6 +189,13 @@ make clean
 make KERNEL=<path-to-kernel>
 ```
 
+### Regular expressions support
+Tempesta FW supports regular expressions for HTTP tables and location matching. To enable regular expression support, install the regex compiler package:
+
+`sudo apt install linux-regex`
+
+Make sure the Tempesta FW APT repository is added before running the installation command. [How to add repo](https://github.com/tempesta-tech/tempesta/wiki/Install-from-packages#using-apt-repo). Alternatively, you can build the compiler manually from [this repository](https://github.com/tempesta-tech/linux-regex-module).
+
 ## Troubleshooting 5.10.35 kernel
 
 During lifecycle of Ubuntu, utility ```pahole``` was updated from version 1.22 to version 1.25.
