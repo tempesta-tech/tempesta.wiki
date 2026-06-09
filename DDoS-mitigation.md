@@ -304,10 +304,10 @@ strategies and configuration and monitoring details.
 
 Tempesta FW is not vulnerable to the [HTTP/2 Bomb](https://github.com/califio/publications/tree/main/MADBugs/http2-bomb) vulnerability. The attack is mitigated by built-in limits on HTTP/2 header processing.
 
-The number of HTTP headers is restricted by the [http_header_cnt](https://github.com/tempesta-tech/tempesta/wiki/HTTP-security) setting, while the total size of all headers is limited by [http_max_header_list_size](https://github.com/tempesta-tech/tempesta/wiki/Handling-clients#max-header-list-size). These limits are applied to all decoded headers, regardless of whether they originate from the HPACK static table, the dynamic table, or are transmitted as literal header fields.
+The number of HTTP headers is restricted by the [http_header_cnt](HTTP-security) setting, while the total size of all headers is limited by [http_max_header_list_size](Handling-clients#max-header-list-size). These limits are applied to all decoded headers, regardless of whether they originate from the HPACK static table, the dynamic table, or are transmitted as literal header fields.
 These limits prevent excessive header expansion and protect Tempesta FW from the conditions exploited by HTTP/2 Bomb.
 
-In addition, the [client_mem](https://github.com/tempesta-tech/tempesta/wiki/HTTP-security#client_mem) directive is used as an extra mitigation mechanism by limiting memory consumption on a per-client basis and helps protect against memory exhaustion attacks.
+In addition, the [client_mem](HTTP-security#client_mem) directive is used as an extra mitigation mechanism by limiting memory consumption on a per-client basis and helps protect against memory exhaustion attacks.
 
 ## Targeted DDoS attacks
 
