@@ -75,15 +75,83 @@ Please pay attention to commit messages. When you submit a commit, imagine a
 developer (or yourself say in one year from now) resolving a problem with the
 code and trying to understand the reason for the change.
 
-If you found a bug and already fixed it, please make sure that the bug has a
-proper description either as Github issue or right in the commit message.
+### Format and Rules
 
-Pull requests with fixes commented just like
+A commit message consists of a subject line, followed by an empty line,
+an optional body, and optional trailers.
 
-> The function `tfw_xyz()` should not set flag `ABC`.
+* The subject must be capitalized, use the imperative mood, and be no
+  longer than **72 characters**.
+* Leave **one empty line** between the subject and the body.
+* Wrap all body lines at **72 characters**.
+* The body must explain **why** the change was made, not **how** it
+  was implemented.
+* An issue number is not a description and cannot replace a clear
+  explanation of the fix. The commit message must describe the issue
+  being fixed.
+* If the commit is associated with an issue, you may reference its
+  identifier using the `Issue:` trailer.
+* If a commit is part of a multi-commit change, use the `Part-of:`
+  trailer to group related commits under a shared feature or fix name.
 
-most likely will be requested for changes.
+**Good:**
 
+```text
+Parse HTTP/2 frame headers correctly
+
+Malformed frame headers can cause the parser to misread payload
+boundaries, accept invalid lengths, and desynchronize the connection
+state. When that happens, later frames may be interpreted against the
+wrong stream or skipped entirely, making recovery impossible. This
+change rejects invalid headers before they can affect subsequent reads.
+
+Issue: #1234
+```
+
+**Bad:**
+
+```text
+Parse HTTP/2 frame headers correctly
+
+Fixes #1234 adding better parsing of frame headers
+```
+
+**Bad:**
+
+```text
+The function `tfw_xyz()` should not set flag `ABC`
+```
+
+The first bad example doesn't explain the changes, it only refers to the issue. The second bad example explains the implementation instead of the reason for the change.
+
+### Series of Related Commits
+
+When a feature is implemented as multiple commits that logically
+represent a single change, add the `Part-of:` trailer to each commit.
+
+Example with two commits that fix a single HTTP/2 issue in steps:
+
+```text
+Introduce stream-level flow control tracking for HTTP/2
+
+HTTP/2 connections may stall when stream-level flow control state is
+not tracked consistently across DATA frame processing. This change
+adds the necessary bookkeeping to observe per-stream window usage,
+but does not yet modify the behavior.
+
+Part-of: http2-flow-control-stall-fix
+```
+
+```text
+Fix HTTP/2 connection stall caused by missing flow control updates
+
+Previously, streams were not correctly updating flow control state
+during DATA frame processing, causing the connection to stop reading
+further frames. This change uses the previously introduced tracking
+to correctly advance the window and restore normal flow.
+
+Part-of: http2-flow-control-stall-fix
+```
 
 ## Versioning
 
