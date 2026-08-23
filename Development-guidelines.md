@@ -28,6 +28,34 @@ committing procedure is:
    commit the changes
 
 
+## AI Assistance
+
+We use ChatGPT and Codexa with some Claude for code review and boilerplate code
+generation. The AI tool guides are defined in AGENTS.md, which is just imported by
+CLAUDE.md.
+
+AI tools *can* increase performance of development and QA teams, but also can
+significantly degrade code quality and team efficiency.
+
+At least these rules must be followed to preserve the code quality and the team
+performance:
+
+1. Always fully read and understand the AI generated code. If necessary, ask a chat
+   or an agent about proposed changes. Always. Line by line. If you generate
+   thousands of lines of documentation, issue or code and just submit it for a
+   review, then reviewers are just buried under huge changes, most of which makes
+   little sense. *You are responsible for every line you submit.*
+2. Ask AI about the code. If you're a Python/QA, then now you can get the knowledge
+   about the C/C++ code, which you're testing with the help of an AI. If you're not
+   familiar with Python, the Linux kernel and/or other technology, you can get your
+   questions answered (correctly in most cases). Use the opportunity.
+3. Be transparent about the role of AI in your work. Don't just publish a pull
+   request or an issue with no information whether it was done by an AI. By default
+   we expect that AI is used only as an assistant, not the main author. For example,
+   this chapter was fully written by a human and AI was used only as a reviewer, with
+   no any text changes.
+
+
 ## Development branches
 
 We don't use standard
