@@ -54,6 +54,9 @@ performance:
    we expect that AI is used only as an assistant, not the main author. For example,
    this chapter was fully written by a human and AI was used only as a reviewer, with
    no any text changes.
+4. Use AI to review your pull requests before publishing them for review and say
+   explicitly in each PR that it was reviewed with AI, e.g. "reviewed with
+   GPT-5.6-sol High".
 
 
 ## Development branches
