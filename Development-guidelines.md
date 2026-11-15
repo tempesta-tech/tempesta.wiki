@@ -58,6 +58,19 @@ performance:
    explicitly in each PR that it was reviewed with AI, e.g. "reviewed with
    GPT-5.6-sol High".
 
+### Workflow
+
+For sophisticated features development following workflow should be used to get
+maximum code quality:
+
+1. Start with no-code *planning* mode (`/plan` in Codex CLI). Do as many iterations
+   as the design looks good. Require testing, performance and scalability features of
+   the code. Plan CLI, configuration changes and the documentation changes.
+2. Using the *plan* develop the code.
+3. Ask an agent to review the code and do required changes
+4. Review the code. Ask an agent to fix it or do manual fixes and comments.
+5. Finally, review the code with another AI agent
+
 
 ## Development branches
 
